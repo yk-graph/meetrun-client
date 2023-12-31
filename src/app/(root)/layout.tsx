@@ -6,11 +6,9 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="w-full">
+    <div>
       <Header />
-      <main className="flex min-h-screen flex-col justify-between px-24 py-8">
-        {children}
-      </main>
+      {children}
     </div>
   )
 }
