@@ -1,18 +1,21 @@
 export default function TopLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="h-screen w-ful relative">
-      <div className="fixed inset-0 -z-10 overflow-hidden">
+    <>
+      {/* TOPページの背景動画を固定するレイアウト指定 */}
+      <div className="relative h-screen">
         <video
-          className="absolute min-h-full min-w-full -z-10"
           playsInline
-          autoPlay
           muted
+          autoPlay
           loop
+          className="fixed -z-10 bg-fixed bg-center bg-cover bg-no-repeat inset-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.77777778vh] h-[56.25vw] min-h-full min-w-full"
         >
-          <source src="/running.mp4" type="video/mp4" />
+          <source src="/running.mp4" />
         </video>
       </div>
-      {children}
-    </div>
+
+      {/* TOPページに表示されるコンテンツは背景動画の上でパララックスにする */}
+      <div className="absolute inset-0">{children}</div>
+    </>
   )
 }
