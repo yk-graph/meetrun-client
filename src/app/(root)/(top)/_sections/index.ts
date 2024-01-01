@@ -1,5 +1,4 @@
 export { default as EventsSection } from './events'
 export { default as MapSection } from './map'
 export { default as ProgramsSection } from './programs'
-export { default as ResultSection } from './result'
 export { default as SearchSection } from './search'
