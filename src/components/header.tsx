@@ -7,7 +7,7 @@ export const Header: FC = () => {
   const router = useRouter()
 
   return (
-    <header className="flex justify-between items-center py-8 px-16">
+    <header className="flex justify-between items-center py-8 px-16 fixed z-10 w-full">
       <h1
         className="text-xl font-semibold cursor-pointer"
         onClick={() => router.push('/')}
