@@ -19,7 +19,12 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-RUN npm run build
+# buildするタイミングでCloudRunの環境変数で定義しているDATABASE_URLの値を渡す
+ARG DATABASE_URL
+ENV DATABASE_URL ${DATABASE_URL}
+
+RUN npx prisma generate && \
+    npm run build
 
 # Production image, copy all the files and run next
 FROM base AS runner
