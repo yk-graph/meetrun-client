@@ -10,7 +10,7 @@ export default function TopLayout({ children }: { children: React.ReactNode }) {
           loop
           className="fixed -z-10 bg-fixed bg-center bg-cover bg-no-repeat inset-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.77777778vh] h-[56.25vw] min-h-full min-w-full"
         >
-          <source src="/about-meetrun.mp4" />
+          <source src="/running.mp4" />
         </video>
       </div>
 

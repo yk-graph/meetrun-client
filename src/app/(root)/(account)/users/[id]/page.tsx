@@ -1,5 +1,5 @@
 import { db } from '@/lib/db'
-import { Age, Gender } from '@/enums'
+import { Age, Gender, UserRole } from '@/enums'
 
 export default async function UserDetailPage({ params }: { params: { id: string } }) {
   const user = await db.user.findUnique({
@@ -28,7 +28,7 @@ export default async function UserDetailPage({ params }: { params: { id: string 
     nameSei: user.nameSei,
     nameMei: user.nameMei,
     email: user.email,
-    role: user.role,
+    role: UserRole[user.role],
     avatarUrl: user.avatarUrl,
     gender: user.gender ? Gender[user.gender] : '未設定',
     age: user.age ? Age[user.age] : '未設定',
@@ -39,6 +39,17 @@ export default async function UserDetailPage({ params }: { params: { id: string 
     })),
   }
 
+  const displayActiveAreas: { prefecture: string; cities: string[] }[] = []
+  for (const item of userDetail.activeAreas) {
+    const existingPref = displayActiveAreas.find((item) => item.prefecture === item.prefecture)
+
+    if (existingPref) {
+      existingPref.cities.push(item.city)
+    } else {
+      displayActiveAreas.push({ prefecture: item.prefecture, cities: [item.city] })
+    }
+  }
+
   return (
     <div>
       <h1 className="text-2xl font-semibold mb-8">User Detail Page</h1>
@@ -46,6 +57,7 @@ export default async function UserDetailPage({ params }: { params: { id: string 
       <p>
         name: {userDetail.nameSei} {userDetail.nameMei}
       </p>
+      <p>role: {userDetail.role}</p>
       <p>gender: {userDetail.gender}</p>
       <p>age: {userDetail.age}</p>
       <p>
@@ -60,13 +72,19 @@ export default async function UserDetailPage({ params }: { params: { id: string 
       </p>
       <div>
         areas:{' '}
-        {userDetail.activeAreas.length === 0
+        {displayActiveAreas.length === 0
           ? '未設定'
-          : userDetail.activeAreas.map((area, index) => (
-              <p key={index}>
+          : displayActiveAreas.map((area, i) => (
+              <span key={i}>
                 <span className="mr-2">{area.prefecture}</span>
-                <span>{area.city}</span>
-              </p>
+                <span>
+                  {area.cities.map((city) => (
+                    <span key={city} className="mr-1">
+                      {city}
+                    </span>
+                  ))}
+                </span>
+              </span>
             ))}
       </div>
     </div>
