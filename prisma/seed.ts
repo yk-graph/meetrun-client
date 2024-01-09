@@ -68,11 +68,11 @@ async function createActiveAreas() {
 }
 
 async function main() {
-  // await createUsers()
-  // await createPrefectures()
-  // await createCities()
-  // await createJobs()
-  // await createUserJobs()
+  await createUsers()
+  await createPrefectures()
+  await createCities()
+  await createJobs()
+  await createUserJobs()
   await createActiveAreas()
 }
 
