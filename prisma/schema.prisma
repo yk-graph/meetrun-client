@@ -53,7 +53,7 @@ model User {
   activateToken         ActivateToken[]
   passwordResetToken    PasswordResetToken[]
   activeAreas           ActiveArea[]
-  jobs                  UserJob[]
+  userJobs              UserJob[]
   gyms                  Gym[] 
   gymMembers            GymMember[]
   programs              Program[]
@@ -150,9 +150,9 @@ model Gym {
   name                  String        // ジム名
   copy                  String        @db.Text // ジムのキャッチコピー文
   imageUrl              String        // キービジュアル画像パス
-  concept               String        @db.Text // ジムのコンセプト文
-  message               String?       @db.Text // ジムオーナーからのメッセージ
+  concept               String        // ジムのコンセプト（タイトル）
   description           String        @db.Text // ジムの説明文
+  message               String?       @db.Text // ジムオーナーからのメッセージ
   prefectureId          Int
   cityId                Int
   place                 String?       // ジムの活動拠点の場所名
@@ -208,7 +208,7 @@ model Program {
   title                 String        // プログラム名
   copy                  String        @db.Text // プログラムのキャッチコピー文
   imageUrl              String        // キービジュアル画像パス
-  message               String?       @db.Text // プログラム主催者からのメッセージ
+  concept               String        // プログラムのコンセプト（タイトル）
   description           String        @db.Text // プログラムの説明文
   status                ProgramStatus @default(OPEN) // プログラムのステータス
   prefectureId          Int
