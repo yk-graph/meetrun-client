@@ -1,1 +1,5 @@
-export const TOP_HEADER_HEIGHT = 80
+const SIZE = {
+  TOP_HEADER_HEIGHT: 80,
+}
+
+export default SIZE

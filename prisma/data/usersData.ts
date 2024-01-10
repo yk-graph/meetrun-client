@@ -1,3 +1,5 @@
+import { UserRole } from '@prisma/client'
+
 const userData = [
   {
     id: 'clr4ckga0000108l9d9he63yy',
@@ -8,6 +10,7 @@ const userData = [
     email: 'yokokura.tatsuya@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',
     isActivated: true,
+    role: UserRole.ADMIN,
     gender: 1,
     age: 3,
     profile: '管理者です',
