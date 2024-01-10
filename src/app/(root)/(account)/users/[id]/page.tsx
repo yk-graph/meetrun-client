@@ -1,6 +1,5 @@
 import { db } from '@/lib/db'
 import { Age, Gender, UserRole } from '@/enums'
-import { SIZE } from '@/constants'
 
 export default async function UserDetailPage({ params }: { params: { id: string } }) {
   const user = await db.user.findUnique({
@@ -17,6 +16,13 @@ export default async function UserDetailPage({ params }: { params: { id: string 
           city: true,
         },
       },
+      gyms: true,
+      gymMembers: {
+        include: {
+          gym: true,
+        },
+      },
+      programs: true,
     },
   })
 
@@ -37,6 +43,18 @@ export default async function UserDetailPage({ params }: { params: { id: string 
     activeAreas: user.activeAreas.map((activeArea) => ({
       prefecture: activeArea.prefecture.name,
       city: activeArea.city.name,
+    })),
+    ownerGyms: user.gyms.map((gym) => ({
+      id: gym.id,
+      name: gym.name,
+    })),
+    belongsGyms: user.gymMembers.map((gymMember) => ({
+      id: gymMember.gym.id,
+      name: gymMember.gym.name,
+    })),
+    organizedPrograms: user.programs.map((program) => ({
+      id: program.id,
+      name: program.title,
     })),
   }
 
@@ -70,17 +88,54 @@ export default async function UserDetailPage({ params }: { params: { id: string 
     </span>
   ))
 
+  const displayOwnerGyms: React.ReactNode = userDetail.ownerGyms.map((gym) => (
+    <div key={gym.id}>
+      <span className="mr-2">{gym.id}</span>
+      <span>MeetRun{gym.name}</span>
+    </div>
+  ))
+
+  const displayBelongsGyms: React.ReactNode = userDetail.belongsGyms.map((gym) => (
+    <div key={gym.id}>
+      <span className="mr-2">{gym.id}</span>
+      <span>MeetRun{gym.name}</span>
+    </div>
+  ))
+
+  const displayOrganizedPrograms: React.ReactNode = userDetail.organizedPrograms.map((program) => (
+    <div key={program.id}>
+      <span className="mr-2">{program.id}</span>
+      <span>{program.name}</span>
+    </div>
+  ))
+
   return (
     <div>
       <h1 className="text-2xl font-semibold mb-8">User Detail Page</h1>
-      <div>id: {userDetail.id}</div>
-      <div>name: {userDetail.nameSei}</div>
-      <div>role: {userDetail.role}</div>
-      <div>gender: {userDetail.gender}</div>
-      <div>age: {userDetail.age}</div>
-      <div>jobs: {userDetail.userJobs.length === 0 ? '未設定' : displayUserJobs}</div>
-      <div>areas: {exchangedActiveAreas.length === 0 ? '未設定' : displayActiveAreas}</div>
-      <div>{SIZE.TOP_HEADER_HEIGHT}</div>
+      <div className="mb-8">
+        <h2 className="text-xl font-semibold mb-4">ユーザー情報</h2>
+        <div>id: {userDetail.id}</div>
+        <div>
+          name: {userDetail.nameSei} {userDetail.nameMei} さん
+        </div>
+        <div>role: {userDetail.role}</div>
+        <div>gender: {userDetail.gender}</div>
+        <div>age: {userDetail.age}</div>
+        <div>jobs: {userDetail.userJobs.length === 0 ? '未設定' : displayUserJobs}</div>
+        <div>areas: {exchangedActiveAreas.length === 0 ? '未設定' : displayActiveAreas}</div>
+      </div>
+      <div className="mb-8">
+        <h2 className="text-xl font-semibold mb-4">管理しているジム</h2>
+        {userDetail.ownerGyms.length === 0 ? '管理しているジムはありません' : displayOwnerGyms}
+      </div>
+      <div className="mb-8">
+        <h2 className="text-xl font-semibold mb-4">所属ジム</h2>
+        <div>{userDetail.belongsGyms.length === 0 ? 'どこにも所属していません' : displayBelongsGyms}</div>
+      </div>
+      <div className="mb-8">
+        <h2 className="text-xl font-semibold mb-4">管理しているプログラム</h2>
+        {userDetail.organizedPrograms.length === 0 ? '管理しているプログラムはありません' : displayOrganizedPrograms}
+      </div>
     </div>
   )
 }

@@ -6,6 +6,10 @@ import cityData from './data/cityData'
 import jobData from './data/jobData'
 import userJobData from './data/userJobData'
 import activeAreaData from './data/activeAreaData'
+import gymData from './data/gymData'
+import gymMemberData from './data/gymMemberData'
+import programData from './data/programData'
+import programEntryData from './data/programEntryData'
 
 const prisma = new PrismaClient()
 
@@ -67,13 +71,65 @@ async function createActiveAreas() {
   }
 }
 
+// ジムの作成
+async function createGyms() {
+  for (const gym of gymData) {
+    await prisma.gym.create({
+      data: {
+        ...gym,
+        createdAt: new Date(gym.createdAt),
+        updatedAt: new Date(gym.updatedAt),
+      },
+    })
+  }
+}
+
+// ユーザーの活動エリアデータ
+async function createGymMember() {
+  for (const data of gymMemberData) {
+    await prisma.gymMember.create({
+      data,
+    })
+  }
+}
+
+// プログラムの作成
+async function createPrograms() {
+  for (const program of programData) {
+    await prisma.program.create({
+      data: {
+        ...program,
+        startDate: new Date(program.startDate),
+        endDate: new Date(program.endDate),
+        recruitLimitDate: new Date(program.recruitLimitDate),
+        cancelLimitDate: new Date(program.cancelLimitDate),
+        createdAt: new Date(program.createdAt),
+        updatedAt: new Date(program.updatedAt),
+      },
+    })
+  }
+}
+
+// プログラムの参加者データ
+async function createProgramEntry() {
+  for (const data of programEntryData) {
+    await prisma.programEntry.create({
+      data,
+    })
+  }
+}
+
 async function main() {
-  await createUsers()
-  await createPrefectures()
-  await createCities()
-  await createJobs()
-  await createUserJobs()
-  await createActiveAreas()
+  // await createUsers()
+  // await createPrefectures()
+  // await createCities()
+  // await createJobs()
+  // await createUserJobs()
+  // await createActiveAreas()
+  // await createGyms()
+  // await createGymMember()
+  // await createPrograms()
+  await createProgramEntry()
 }
 
 main()
