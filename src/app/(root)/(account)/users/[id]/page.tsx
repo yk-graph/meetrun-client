@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { db } from '@/lib/db'
 import { Age, Gender, UserRole } from '@/enums'
 
@@ -22,7 +24,11 @@ export default async function UserDetailPage({ params }: { params: { id: string 
           gym: true,
         },
       },
-      programs: true,
+      programs: {
+        include: {
+          gym: true,
+        },
+      },
     },
   })
 
@@ -55,6 +61,10 @@ export default async function UserDetailPage({ params }: { params: { id: string 
     organizedPrograms: user.programs.map((program) => ({
       id: program.id,
       name: program.title,
+      gym: {
+        id: program.gym.id,
+        name: program.gym.name,
+      },
     })),
   }
 
@@ -91,33 +101,38 @@ export default async function UserDetailPage({ params }: { params: { id: string 
   const displayOwnerGyms: React.ReactNode = userDetail.ownerGyms.map((gym) => (
     <div key={gym.id}>
       <span className="mr-2">{gym.id}</span>
-      <span>MeetRun{gym.name}</span>
+      <Link href={`/gyms/${gym.id}`}>
+        <span>MeetRun{gym.name}</span>
+      </Link>
     </div>
   ))
 
   const displayBelongsGyms: React.ReactNode = userDetail.belongsGyms.map((gym) => (
     <div key={gym.id}>
       <span className="mr-2">{gym.id}</span>
-      <span>MeetRun{gym.name}</span>
+      <Link href={`/gyms/${gym.id}`}>
+        <span>MeetRun{gym.name}</span>
+      </Link>
     </div>
   ))
 
   const displayOrganizedPrograms: React.ReactNode = userDetail.organizedPrograms.map((program) => (
     <div key={program.id}>
       <span className="mr-2">{program.id}</span>
-      <span>{program.name}</span>
+      <Link href={`/gyms/${program.gym.id}/programs/${program.id}`}>
+        <span>{program.name}</span>
+      </Link>
     </div>
   ))
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold mb-8">User Detail Page</h1>
+      <h1 className="text-2xl font-semibold mb-8">
+        {userDetail.nameSei} {userDetail.nameMei}
+      </h1>
       <div className="mb-8">
         <h2 className="text-xl font-semibold mb-4">ユーザー情報</h2>
         <div>id: {userDetail.id}</div>
-        <div>
-          name: {userDetail.nameSei} {userDetail.nameMei} さん
-        </div>
         <div>role: {userDetail.role}</div>
         <div>gender: {userDetail.gender}</div>
         <div>age: {userDetail.age}</div>
