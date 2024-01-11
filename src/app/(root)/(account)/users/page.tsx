@@ -1,10 +1,27 @@
 import Link from 'next/link'
 import type { User } from '@prisma/client'
+import { PrismaClientInitializationError, PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
 import { db } from '@/lib/db'
 
 export default async function UsersPage() {
-  const users = await db.user.findMany()
+  let users: User[]
+
+  try {
+    users = await db.user.findMany()
+  } catch (error: unknown) {
+    let errorMessages
+
+    if (error instanceof PrismaClientInitializationError) {
+      errorMessages = 'データベースへの接続に失敗しました'
+    }
+
+    if (error instanceof PrismaClientKnownRequestError) {
+      errorMessages = `何かしらのエラーが発生しました \n エラーコード : ${error.code}`
+    }
+
+    throw new Error(errorMessages)
+  }
 
   return (
     <div>

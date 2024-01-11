@@ -10,11 +10,7 @@ export const metadata: Metadata = {
     'ココロ、カラダ、トトノウをコンセプトに、月会費無料で自分の好きなジムに入会できるアウトドアフィットネスプログラム。仲間と一緒に楽しくフィットネス。そして実年齢マイナス10歳の実現を。',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja">
       <body className={inter.className}>{children}</body>

@@ -1,16 +1,33 @@
 import Link from 'next/link'
 import type { Gym, User } from '@prisma/client'
+import { PrismaClientInitializationError, PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
 import { db } from '@/lib/db'
 
 type GymIndex = Gym & { user: User }
 
 export default async function GymsPage() {
-  const gyms = await db.gym.findMany({
-    include: {
-      user: true,
-    },
-  })
+  let gyms: GymIndex[]
+
+  try {
+    gyms = await db.gym.findMany({
+      include: {
+        user: true,
+      },
+    })
+  } catch (error: unknown) {
+    let errorMessages
+
+    if (error instanceof PrismaClientInitializationError) {
+      errorMessages = 'データベースへの接続に失敗しました'
+    }
+
+    if (error instanceof PrismaClientKnownRequestError) {
+      errorMessages = `何かしらのエラーが発生しました \n エラーコード : ${error.code}`
+    }
+
+    throw new Error(errorMessages)
+  }
 
   return (
     <div>
