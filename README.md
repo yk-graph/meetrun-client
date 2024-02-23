@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# MeetRun Client Project
 
-## Getting Started
+## Index
 
-First, run the development server:
+1. 構成
+2. アカウント・認証管理
+3. 導入ライブラリ
+4. style ルール
+5. fetch ルール
+6. Tips
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 1. 構成
+
+```
+.
+├── Dockerfile			本番環境・テスト環境へデプロイする時に読み込まれるDockerファイル
+├── Dockerfile.dev		開発環境をDockerComposeで起動する時に読み込まれるDockerファイル
+├── README.md			---
+├── cloudbuild.yaml		GCPのCloudBuild
+├── next-env.d.ts		？？？
+├── next.config.js		NextJSのプロジェクトの設定
+├── package-lock.json	---
+├── package.json		---
+├── postcss.config.js	TailwindCSSをインストールする際に設定されるファイル
+├── prisma				ｓ
+│   ├── data			ダミーデータを格納しているディレクトリ データを入れる際はseed.tsを動かす
+│   ├── schema.prisma	prismaのスキーマファイル
+│   └── seed.ts			ダミーデータをインサートする際の処理を記述
+├── public				ｂ
+├── src					ｂ
+│   ├── app				ｂ
+│   ├── components		ｂ
+│   ├── constants		サイト内で使用する定数を記述
+│   ├── enums			ｂ
+│   ├── httpClient		ｂ
+│   ├── lib				外部ライブラリを使用する時の設定処理を記述
+│   ├── service			データフェッチをする際の関数はこちらに記述
+│   ├── types			ｂ
+│   └── utils			ｂ
+├── tailwind.config.ts	tailwindの設定ファイル
+└── tsconfig.json		typescriptの設定
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 2. アカウント・認証管理
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 会員登録
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+- ① 氏名 ② メールアドレス ③ パスワードで会員登録をする
+- アカウント有効化の処理はさせないため、会員登録が完了したらサインインした状態で TOP に遷移する導線
 
-## Learn More
+#### follow
 
-To learn more about Next.js, take a look at the following resources:
+1. ① 氏名 ② メールアドレス ③ パスワードを入力 submit ボタンをクリック
+2. エラー検知<br>
+   ・すでにメールが登録されている場合<br>
+   ・ユーザー登録に失敗した場合
+3. パスワードをハッシュ化して User テーブルに情報をインサート
+4. サインイン処理
+5. TOP ページに遷移※直前に閲覧していたページがあればそこに遷移する
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### ログイン
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+- ① メールアドレス ③ パスワードでログインをする
 
-## Deploy on Vercel
+#### follow
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. ① メールアドレス ③ パスワードを入力 submit ボタンをクリック
+2. エラー検知<br>
+   ・メールアドレスに該当するユーザーが存在しない場合<br>
+   ・メールアドレスとパスワードが一致しない場合
+3. サインイン処理
+4. TOP ページに遷移※直前に閲覧していたページがあればそこに遷移する
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+### Tips
+
+| overview                        | hints       |
+| :------------------------------ | :---------- |
+| tailwind でベースの設定をしたい | @layer base |
