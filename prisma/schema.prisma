@@ -31,14 +31,10 @@ enum EventStatus {
 // ユーザーテーブル
 model User {
   // --- 以下はアカウント作成時の必須項目 ---
-  id                    String        @id @default(cuid())
+  id                    String        @unique // nanoId で生成したユニークID
   email                 String        @unique
-  nameSei               String
-  nameMei               String
-  kanaSei               String
-  kanaMei               String
+  name                  String
   password              String
-  isActivated           Boolean       @default(false) // アカウント有効化フラグ -> true: 有効化済み, false: 未有効化
   role                  UserRole      @default(USER)
   // --- 以下は追加情報項目 ---
   avatarUrl             String?
@@ -50,7 +46,6 @@ model User {
   updatedAt             DateTime      @updatedAt
   deletedAt             DateTime?
   // --- 以下はリレーション ---
-  activateToken         ActivateToken[]
   passwordResetToken    PasswordResetToken[]
   activeAreas           ActiveArea[]
   userJobs              UserJob[]
@@ -60,17 +55,6 @@ model User {
   programEntries        ProgramEntry[]
   events                Event[]
   eventEntries          EventEntry[]
-}
-
-// アクティベート化トークンテーブル
-model ActivateToken {
-  id                    Int           @id @default(autoincrement())
-  userId                String
-  token                 String        @unique
-  createdAt             DateTime      @default(now())
-  activatedAt           DateTime?     // アカウント有効化日時 -> null: 未有効化, not null: 有効化済み (アカウント作成時にはnullで作成される)
-
-  user                  User          @relation(fields: [userId], references: [id])
 }
 
 // パスワードリセットトークンテーブル
