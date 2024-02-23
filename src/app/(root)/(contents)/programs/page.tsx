@@ -39,7 +39,7 @@ export default async function ProgramsPage() {
             <li>
               <p>presented by MeetRun{program.gym.name}</p>
               <h2 className="font-bold">{program.title}</h2>
-              <p>organizer is... {program.user.nameSei}さん</p>
+              <p>organizer is... {program.user.name}さん</p>
             </li>
             <hr className="my-2" />
           </Link>

@@ -60,7 +60,7 @@ export const LoginForm = () => {
   }
 
   return (
-    <CardWrapper headerLabel="Login" footerLabel="アカウント作成はこちら" footerHref="/register">
+    <CardWrapper headerLabel="ログイン" footerLabel="会員登録はこちら" footerHref="/register">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-4">
@@ -100,7 +100,7 @@ export const LoginForm = () => {
             />
           </div>
           <Button disabled={isPending} type="submit" className="w-full">
-            Login
+            ログインする
           </Button>
         </form>
       </Form>

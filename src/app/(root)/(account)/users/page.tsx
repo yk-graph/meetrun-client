@@ -30,9 +30,7 @@ export default async function UsersPage() {
         {users.map((user: User) => (
           <Link key={user.id} href={`/users/${user.id}`}>
             <li>
-              <span className="mr-2">
-                {user.nameSei} {user.nameMei}
-              </span>
+              <span className="mr-2">{user.name}</span>
               <span className="mr-2">{user.email}</span>
               <span className="mr-2">{user.role}</span>
             </li>

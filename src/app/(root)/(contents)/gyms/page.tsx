@@ -37,7 +37,7 @@ export default async function GymsPage() {
           <Link key={gym.id} href={`/gyms/${gym.id}`}>
             <li>
               <h2 className="font-bold">MeetRun{gym.name}</h2>
-              <p>owner is... {gym.user.nameSei}さん</p>
+              <p>owner is... {gym.user.name}さん</p>
             </li>
             <hr className="my-2" />
           </Link>

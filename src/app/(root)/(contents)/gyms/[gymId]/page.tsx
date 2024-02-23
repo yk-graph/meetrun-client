@@ -29,8 +29,7 @@ export default async function GymDetailPage({ params }: { params: { gymId: strin
     id: gym.id,
     ownerUser: {
       id: gym.user.id,
-      nameSei: gym.user.nameSei,
-      nameMei: gym.user.nameMei,
+      name: gym.user.name,
     },
     name: gym.name,
     imageUrl: gym.imageUrl,
@@ -38,7 +37,7 @@ export default async function GymDetailPage({ params }: { params: { gymId: strin
     isActive: gym.isActive,
     members: gym.gymMembers.map((member) => ({
       id: member.user.id,
-      nameSei: member.user.nameSei,
+      name: member.user.name,
     })),
     programs: gym.programs.map((program) => ({
       id: program.id,
@@ -47,8 +46,7 @@ export default async function GymDetailPage({ params }: { params: { gymId: strin
       endDate: program.endDate,
       organizeUser: {
         id: program.user.id,
-        nameSei: program.user.nameSei,
-        nameMei: program.user.nameMei,
+        name: program.user.name,
       },
     })),
   }
@@ -57,7 +55,7 @@ export default async function GymDetailPage({ params }: { params: { gymId: strin
     <div key={member.id}>
       <span className="mr-2">{member.id}</span>
       <Link href={`/users/${member.id}`}>
-        <span>{member.nameSei}さん</span>
+        <span>{member.name}さん</span>
       </Link>
     </div>
   ))
@@ -85,9 +83,7 @@ export default async function GymDetailPage({ params }: { params: { gymId: strin
       <div className="mb-8">
         <h2 className="text-xl font-semibold mb-4">ジムオーナー情報</h2>
         <span className="mr-2">{gymDetail.ownerUser.id}</span>
-        <Link href={`/users/${gymDetail.ownerUser.id}`}>
-          {gymDetail.ownerUser.nameSei} {gymDetail.ownerUser.nameMei}
-        </Link>
+        <Link href={`/users/${gymDetail.ownerUser.id}`}>{gymDetail.ownerUser.name}</Link>
       </div>
 
       <div className="mb-8">

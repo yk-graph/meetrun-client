@@ -26,8 +26,7 @@ export default async function ProgramDetailPage({ params }: { params: { gymId: s
     id: program.id,
     organizeUser: {
       id: program.user.id,
-      nameSei: program.user.nameSei,
-      nameMei: program.user.nameMei,
+      name: program.user.name,
     },
     belongsGym: {
       id: program.gym.id,
@@ -39,7 +38,7 @@ export default async function ProgramDetailPage({ params }: { params: { gymId: s
     point: program.point,
     members: program.programEntries.map((programEntry) => ({
       id: programEntry.user.id,
-      nameSei: programEntry.user.nameSei,
+      name: programEntry.user.name,
     })),
   }
 
@@ -47,7 +46,7 @@ export default async function ProgramDetailPage({ params }: { params: { gymId: s
     <div key={member.id}>
       <span className="mr-2">{member.id}</span>
       <Link href={`/users/${member.id}`}>
-        <span>{member.nameSei}さん</span>
+        <span>{member.name}さん</span>
       </Link>
     </div>
   ))
@@ -66,9 +65,7 @@ export default async function ProgramDetailPage({ params }: { params: { gymId: s
       <div className="mb-8">
         <h2 className="text-xl font-semibold mb-4">オーガナイザー情報</h2>
         <span className="mr-2">{programDetail.organizeUser.id}</span>
-        <Link href={`/users/${programDetail.organizeUser.id}`}>
-          {programDetail.organizeUser.nameSei} {programDetail.organizeUser.nameMei}
-        </Link>
+        <Link href={`/users/${programDetail.organizeUser.id}`}>{programDetail.organizeUser.name}</Link>
       </div>
 
       <div className="mb-8">

@@ -38,8 +38,7 @@ export default async function UserDetailPage({ params }: { params: { id: string 
 
   const userDetail = {
     id: user.id,
-    nameSei: user.nameSei,
-    nameMei: user.nameMei,
+    name: user.name,
     email: user.email,
     role: UserRole[user.role],
     avatarUrl: user.avatarUrl,
@@ -127,9 +126,7 @@ export default async function UserDetailPage({ params }: { params: { id: string 
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold mb-8">
-        {userDetail.nameSei} {userDetail.nameMei}
-      </h1>
+      <h1 className="text-2xl font-semibold mb-8">{userDetail.name}</h1>
       <div className="mb-8">
         <h2 className="text-xl font-semibold mb-4">ユーザー情報</h2>
         <div>id: {userDetail.id}</div>
