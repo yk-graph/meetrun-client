@@ -82,7 +82,7 @@
 | :------- | :--------- | :---------------------------------------------------- |
 | Authjs   | 認証まわり | [NextAuthv5](https://authjs.dev/guides/upgrade-to-v5) |
 | bcryptjs | ハッシュ化 | [bcryptjs](https://www.npmjs.com/package/bcryptjs)    |
-| nanoid   |            | [bcryptjs](https://www.npmjs.com/package/bcryptjs)    |
+| nanoid   | id 作成    | [nanoid](https://www.npmjs.com/package/nanoid)        |
 
 ## 6. Tips
 
