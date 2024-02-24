@@ -1,30 +1,22 @@
 'use client'
 
+import { useState, useTransition } from 'react'
 import Link from 'next/link'
 
-import * as z from 'zod'
-import { useForm } from 'react-hook-form'
-import { useState, useTransition } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import * as z from 'zod'
 
+import { register } from '@/actions/register'
 import { RegisterSchema } from '@/validations'
-import { Input } from '@/components/ui/input'
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { CardWrapper } from '@/components/auth/card-wrapper'
+
+import { CardWrapper } from '@/components/auth'
+import { FormError, FormSuccess } from '@/components/common'
 import { Button } from '@/components/ui/button'
-// import { FormError } from '@/components/form-error'
-// import { FormSuccess } from '@/components/form-success'
-// import { login } from '@/actions/login'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
 
-export const RegisterForm = () => {
-  // const searchParams = useSearchParams();
-  // const callbackUrl = searchParams.get("callbackUrl");
-  // const urlError =
-  //   searchParams.get("error") === "OAuthAccountNotLinked"
-  //     ? "Email already in use with different provider!"
-  //     : "";
-
-  // const [showTwoFactor, setShowTwoFactor] = useState(false);
+const RegisterForm = () => {
   const [error, setError] = useState<string | undefined>('')
   const [success, setSuccess] = useState<string | undefined>('')
   const [isPending, startTransition] = useTransition()
@@ -32,6 +24,7 @@ export const RegisterForm = () => {
   const form = useForm<z.infer<typeof RegisterSchema>>({
     resolver: zodResolver(RegisterSchema),
     defaultValues: {
+      name: '',
       email: '',
       password: '',
     },
@@ -40,23 +33,21 @@ export const RegisterForm = () => {
   const onSubmit = (values: z.infer<typeof RegisterSchema>) => {
     setError('')
     setSuccess('')
-    // startTransition(() => {
-    //   login(values)
-    //     .then((data) => {
-    //       if (data?.error) {
-    //         form.reset();
-    //         setError(data.error);
-    //       }
-    //       if (data?.success) {
-    //         form.reset();
-    //         setSuccess(data.success);
-    //       }
-    //       // if (data?.twoFactor) {
-    //       //   setShowTwoFactor(true);
-    //       // }
-    //     })
-    //     .catch(() => setError("Something went wrong"));
-    // });
+
+    startTransition(() => {
+      register(values)
+        .then((data) => {
+          if (data.error) {
+            form.reset()
+            setError(data.error)
+          }
+          if (data.success) {
+            form.reset()
+            setSuccess(data.success)
+          }
+        })
+        .catch(() => setError('処理に失敗しました。時間をおいて再度お試しください。'))
+    })
   }
 
   return (
@@ -109,14 +100,18 @@ export const RegisterForm = () => {
                   <FormControl>
                     <Input {...field} disabled={isPending} placeholder="******" type="password" />
                   </FormControl>
-                  <Button size="sm" variant="link">
-                    <Link href="/auth/reset">パスワード再設定</Link>
-                  </Button>
                   <FormMessage />
                 </FormItem>
               )}
             />
+            <div className="text-right">
+              <Button size="sm" variant="link">
+                <Link href="/auth/reset">パスワード再設定</Link>
+              </Button>
+            </div>
           </div>
+          <FormError message={error} />
+          <FormSuccess message={success} />
           <Button disabled={isPending} type="submit" className="w-full">
             登録する
           </Button>
@@ -125,3 +120,5 @@ export const RegisterForm = () => {
     </CardWrapper>
   )
 }
+
+export default RegisterForm

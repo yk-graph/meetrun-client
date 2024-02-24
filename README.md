@@ -28,6 +28,7 @@
 │   └── seed.ts			ダミーデータをインサートする際の処理を記述
 ├── public				ｂ
 ├── src					ｂ
+│   ├── actions			ServerActionを使ってAPIにリクエストをする際の処理を記述
 │   ├── app				ｂ
 │   ├── components		ｂ
 │   ├── constants		サイト内で使用する定数を記述
@@ -37,11 +38,15 @@
 │   ├── service			データフェッチをする際の関数はこちらに記述
 │   ├── types			ｂ
 │   └── utils			ｂ
+│   └── validations		フロント側で制御するバリデーションはこちらに記述
 ├── tailwind.config.ts	tailwindの設定ファイル
 └── tsconfig.json		typescriptの設定
 ```
 
 ## 2. アカウント・認証管理
+
+- 認証には Auth.js(NextAuth) を使用
+- Database Adapters には prisma-adapter を使用
 
 ### 会員登録
 
@@ -71,7 +76,15 @@
 3. サインイン処理
 4. TOP ページに遷移※直前に閲覧していたページがあればそこに遷移する
 
-### Tips
+## 3. 導入ライブラリ
+
+| lib      | overview   | URL                                                   |
+| :------- | :--------- | :---------------------------------------------------- |
+| Authjs   | 認証まわり | [NextAuthv5](https://authjs.dev/guides/upgrade-to-v5) |
+| bcryptjs | ハッシュ化 | [bcryptjs](https://www.npmjs.com/package/bcryptjs)    |
+| nanoid   |            | [bcryptjs](https://www.npmjs.com/package/bcryptjs)    |
+
+## 6. Tips
 
 | overview                        | hints       |
 | :------------------------------ | :---------- |

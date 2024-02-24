@@ -1,9 +1,8 @@
 'use client'
 
-import { FC } from 'react'
 import { useRouter } from 'next/navigation'
 
-export const Header: FC = () => {
+const Header = () => {
   const router = useRouter()
 
   return (
@@ -34,3 +33,5 @@ export const Header: FC = () => {
     </header>
   )
 }
+
+export default Header

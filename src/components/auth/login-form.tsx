@@ -10,13 +10,13 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { LoginSchema } from '@/validations'
 import { Input } from '@/components/ui/input'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { CardWrapper } from '@/components/auth/card-wrapper'
+import { CardWrapper } from '@/components/auth'
 import { Button } from '@/components/ui/button'
 // import { FormError } from '@/components/form-error'
 // import { FormSuccess } from '@/components/form-success'
 // import { login } from '@/actions/login'
 
-export const LoginForm = () => {
+const LoginForm = () => {
   // const searchParams = useSearchParams();
   // const callbackUrl = searchParams.get("callbackUrl");
   // const urlError =
@@ -91,13 +91,15 @@ export const LoginForm = () => {
                   <FormControl>
                     <Input {...field} disabled={isPending} placeholder="******" type="password" />
                   </FormControl>
-                  <Button size="sm" variant="link">
-                    <Link href="/auth/reset">パスワード再設定</Link>
-                  </Button>
                   <FormMessage />
                 </FormItem>
               )}
             />
+            <div className="text-right">
+              <Button size="sm" variant="link">
+                <Link href="/auth/reset">パスワード再設定</Link>
+              </Button>
+            </div>
           </div>
           <Button disabled={isPending} type="submit" className="w-full">
             ログインする
@@ -107,3 +109,5 @@ export const LoginForm = () => {
     </CardWrapper>
   )
 }
+
+export default LoginForm

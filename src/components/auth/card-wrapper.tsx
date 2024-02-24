@@ -12,7 +12,7 @@ interface CardWrapperProps {
   footerHref: string
 }
 
-export const CardWrapper = ({ children, headerLabel, footerLabel, footerHref }: CardWrapperProps) => {
+const CardWrapper = ({ children, headerLabel, footerLabel, footerHref }: CardWrapperProps) => {
   return (
     <Card className="rounded shadow-md">
       <CardHeader className="text-2xl text-center font-bold">{headerLabel}</CardHeader>
@@ -25,3 +25,5 @@ export const CardWrapper = ({ children, headerLabel, footerLabel, footerHref }: 
     </Card>
   )
 }
+
+export default CardWrapper
