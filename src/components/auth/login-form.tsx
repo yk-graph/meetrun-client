@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, useTransition } from 'react'
 import Link from 'next/link'
+import { useState, useTransition } from 'react'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
@@ -15,6 +15,7 @@ import { FormError } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { PasswordInput } from '@/components/ui/password-input'
 
 const LoginForm = () => {
   const [error, setError] = useState<string | undefined>('')
@@ -73,7 +74,7 @@ const LoginForm = () => {
                 <FormItem>
                   <FormLabel>パスワード</FormLabel>
                   <FormControl>
-                    <Input {...field} disabled={isPending} placeholder="******" type="password" />
+                    <PasswordInput {...field} disabled={isPending} placeholder="******" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

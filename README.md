@@ -5,7 +5,7 @@
 1. 構成
 2. アカウント・認証管理
 3. 導入ライブラリ
-4. style ルール
+4. ルール
 5. fetch ルール
 6. Tips
 
@@ -83,6 +83,11 @@
 | Authjs   | 認証まわり | [NextAuthv5](https://authjs.dev/guides/upgrade-to-v5) |
 | bcryptjs | ハッシュ化 | [bcryptjs](https://www.npmjs.com/package/bcryptjs)    |
 | nanoid   | id 作成    | [nanoid](https://www.npmjs.com/package/nanoid)        |
+
+## 4. ルール
+
+- 実装時に知ったテクニックはコメントアウトで Tips と記述する
+- shadcn のスタイルを変更するときはコメントアウトで Arrange と記述する
 
 ## 6. Tips
 

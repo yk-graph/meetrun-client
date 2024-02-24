@@ -15,6 +15,7 @@ import { FormError } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { PasswordInput } from '@/components/ui/password-input'
 
 const RegisterForm = () => {
   const [error, setError] = useState<string | undefined>('')
@@ -95,7 +96,7 @@ const RegisterForm = () => {
                 <FormItem>
                   <FormLabel>パスワード</FormLabel>
                   <FormControl>
-                    <Input {...field} disabled={isPending} placeholder="******" type="password" />
+                    <PasswordInput {...field} disabled={isPending} placeholder="******" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
