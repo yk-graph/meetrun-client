@@ -1,5 +1,6 @@
 'use client'
 
+import { logout } from '@/actions'
 import { useRouter } from 'next/navigation'
 
 const Header = () => {
@@ -26,7 +27,7 @@ const Header = () => {
         <div className="cursor-pointer" onClick={() => router.push('/mypage')}>
           MyPage
         </div>
-        <div className="cursor-pointer" onClick={() => {}}>
+        <div className="cursor-pointer" onClick={() => logout()}>
           Logout
         </div>
       </nav>
