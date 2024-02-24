@@ -2,7 +2,7 @@ import { UserRole } from '@prisma/client'
 
 const userData = [
   {
-    id: 'clr4ckga0000108l9d9he63yy',
+    id: 'c0on2u6x48',
     name: '横倉達也',
     email: 'yokokura.tatsuya@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',
@@ -14,7 +14,7 @@ const userData = [
     updatedAt: '2024-01-01T00:00:00Z',
   },
   {
-    id: 'clr4ckga0000208l91hw1h3q7',
+    id: 'asnpkm7m7y',
     name: '鈴木',
     email: 'suzuki@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',
@@ -25,7 +25,7 @@ const userData = [
     updatedAt: '2024-01-02T00:00:00Z',
   },
   {
-    id: 'clr4ckga0000308l9dyii6pp8',
+    id: 'ay6aentlez',
     name: '佐藤',
     email: 'sato@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',
@@ -33,7 +33,7 @@ const userData = [
     updatedAt: '2024-01-03T00:00:00Z',
   },
   {
-    id: 'clr4ckga0000408l92lkg62q0',
+    id: 'fx6os60pl3',
     name: '高橋',
     email: 'takahashi@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',
@@ -44,7 +44,7 @@ const userData = [
     updatedAt: '2024-01-04T00:00:00Z',
   },
   {
-    id: 'clr4ckga0000508l9et8zh4ur',
+    id: '07bzchte9k',
     name: '加藤',
     email: 'kato@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',
@@ -55,7 +55,7 @@ const userData = [
     updatedAt: '2024-01-05T00:00:00Z',
   },
   {
-    id: 'clr4ckga0000608l939gj7jc4',
+    id: 'ako5p3u27h',
     name: '井上',
     email: 'inoue@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',
@@ -63,7 +63,7 @@ const userData = [
     updatedAt: '2024-01-06T00:00:00Z',
   },
   {
-    id: 'clr4ckga0000708l94y2h1dbj',
+    id: 'thd9frsdc8',
     name: '大塚',
     email: 'otsuka@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',
@@ -74,7 +74,7 @@ const userData = [
     updatedAt: '2024-01-07T00:00:00Z',
   },
   {
-    id: 'clr4ckga0000808l97jq3ajns',
+    id: 'eo93h0ynta',
     name: '金子',
     email: 'kaneko@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',
@@ -85,7 +85,7 @@ const userData = [
     updatedAt: '2024-01-08T00:00:00Z',
   },
   {
-    id: 'clr4ckga0000908l9br4j71mp',
+    id: 'hgx7zed1ry',
     name: '戸田',
     email: 'toda@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',
@@ -96,7 +96,7 @@ const userData = [
     updatedAt: '2024-01-09T00:00:00Z',
   },
   {
-    id: 'clr4ckga0000a08l9g47cc7tu',
+    id: '8z47m1mfuy',
     name: '後藤',
     email: 'goto@gmail.com',
     password: '$2b$12$SSERJhMzAQK.QWfQAxY0OO3cWa/C2EJgSpUrZ311NdnqE5JuJttPe',

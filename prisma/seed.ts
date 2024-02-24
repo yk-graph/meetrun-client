@@ -120,7 +120,7 @@ async function createProgramEntry() {
 }
 
 async function main() {
-  // await createUsers()
+  await createUsers()
   // await createPrefectures()
   // await createCities()
   // await createJobs()
@@ -129,7 +129,7 @@ async function main() {
   // await createGyms()
   // await createGymMember()
   // await createPrograms()
-  await createProgramEntry()
+  // await createProgramEntry()
 }
 
 main()
