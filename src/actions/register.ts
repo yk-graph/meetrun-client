@@ -7,15 +7,15 @@ import { db } from '@/lib/db'
 import { RegisterSchema } from '@/validations'
 import { gerenateNanoId } from '@/utils'
 
-export const register = async (values: z.infer<typeof RegisterSchema>) => {
-  const validatedFileds = RegisterSchema.safeParse(values) // [Tips] valuesがRegisterSchemaに適合しているかをチェックする
+const register = async (values: z.infer<typeof RegisterSchema>) => {
+  const validatedFields = RegisterSchema.safeParse(values) // [Tips] valuesがRegisterSchemaに適合しているかをチェックする
 
   // サーバーサイド側でエラーを検知してメッセージを返す処理
-  if (!validatedFileds.success) {
+  if (!validatedFields.success) {
     return { error: '入力された値が正しくありません' }
   }
 
-  const { name, email, password } = validatedFileds.data
+  const { name, email, password } = validatedFields.data
 
   // [Tips] パスワードのハッシュ化
   const hashedPassword = await bcrypt.hash(password, 10)
@@ -41,3 +41,5 @@ export const register = async (values: z.infer<typeof RegisterSchema>) => {
 
   return { success: '登録に成功しました' }
 }
+
+export default register
