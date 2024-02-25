@@ -3,8 +3,6 @@
 import { logout } from '@/actions'
 import { useRouter } from 'next/navigation'
 
-import { toast } from 'react-hot-toast'
-
 const Header = () => {
   const router = useRouter()
 

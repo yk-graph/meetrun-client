@@ -6,7 +6,7 @@
 2. アカウント・認証管理
 3. 導入ライブラリ
 4. ルール
-5. fetch ルール
+5. Prisma
 6. Tips
 
 ## 1. 構成
@@ -89,6 +89,14 @@
 
 - 実装時に知ったテクニックはコメントアウトで Tips と記述する
 - shadcn のスタイルを変更するときはコメントアウトで Arrange と記述する
+
+## 5. Prisma
+
+| overview                                  | command                  |
+| :---------------------------------------- | :----------------------- |
+| prisma インスタンスを作成したい           | npx prisma generate      |
+| DB に migrate file を作らずに反映させたい | npx prisma db push       |
+| DB をリセットしたい                       | npx prisma migrate reset |
 
 ## 6. Tips
 
