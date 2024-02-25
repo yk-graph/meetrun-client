@@ -78,11 +78,12 @@
 
 ## 3. 導入ライブラリ
 
-| lib      | overview   | URL                                                   |
-| :------- | :--------- | :---------------------------------------------------- |
-| Authjs   | 認証まわり | [NextAuthv5](https://authjs.dev/guides/upgrade-to-v5) |
-| bcryptjs | ハッシュ化 | [bcryptjs](https://www.npmjs.com/package/bcryptjs)    |
-| nanoid   | id 作成    | [nanoid](https://www.npmjs.com/package/nanoid)        |
+| lib                                                   | overview    |
+| :---------------------------------------------------- | :---------- |
+| [NextAuthv5](https://authjs.dev/guides/upgrade-to-v5) | 認証まわり  |
+| [bcryptjs](https://www.npmjs.com/package/bcryptjs)    | ハッシュ化  |
+| [nanoid](https://www.npmjs.com/package/nanoid)        | id 作成     |
+| [react-hot-toast](https://react-hot-toast.com/)       | トースト UI |
 
 ## 4. ルール
 

@@ -1,7 +1,8 @@
 'use client'
 
+import { useTransition } from 'react'
 import Link from 'next/link'
-import { useState, useTransition } from 'react'
+import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
@@ -11,14 +12,12 @@ import { login } from '@/actions'
 import { LoginSchema } from '@/validations'
 
 import { CardWrapper } from '@/components/auth'
-import { FormError } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
 
 const LoginForm = () => {
-  const [error, setError] = useState<string | undefined>('')
   const [isPending, startTransition] = useTransition()
 
   const form = useForm<z.infer<typeof LoginSchema>>({
@@ -30,17 +29,14 @@ const LoginForm = () => {
   })
 
   const onSubmit = (values: z.infer<typeof LoginSchema>) => {
-    setError('')
-
     startTransition(() => {
       login(values)
         .then((data) => {
           if (data?.error) {
-            form.reset()
-            setError(data.error)
+            toast.error(data.error)
           }
         })
-        .catch(() => setError('エラーが発生しました。時間をおいて再度お試しください'))
+        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
     })
   }
 
@@ -86,7 +82,6 @@ const LoginForm = () => {
               </Button>
             </div>
           </div>
-          <FormError message={error} />
           <Button disabled={isPending} type="submit" className="w-full">
             ログインする
           </Button>

@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react'
 import Link from 'next/link'
+import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
@@ -11,7 +12,6 @@ import { register } from '@/actions'
 import { RegisterSchema } from '@/validations'
 
 import { CardWrapper } from '@/components/auth'
-import { FormError } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
@@ -38,10 +38,11 @@ const RegisterForm = () => {
         .then((data) => {
           if (data.error) {
             form.reset()
-            setError(data.error)
+            toast.error(data.error)
           }
           if (data.success) {
             form.reset()
+            toast.success(data.success)
           }
         })
         .catch(() => setError('処理に失敗しました。時間をおいて再度お試しください。'))
@@ -108,7 +109,6 @@ const RegisterForm = () => {
               </Button>
             </div>
           </div>
-          <FormError message={error} />
           <Button disabled={isPending} type="submit" className="w-full">
             登録する
           </Button>
