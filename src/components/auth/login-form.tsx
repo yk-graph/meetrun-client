@@ -2,6 +2,7 @@
 
 import { useTransition } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -18,6 +19,7 @@ import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
 
 const LoginForm = () => {
+  const router = useRouter()
   const [isPending, startTransition] = useTransition()
 
   const form = useForm<z.infer<typeof LoginSchema>>({
@@ -32,8 +34,12 @@ const LoginForm = () => {
     startTransition(() => {
       login(values)
         .then((data) => {
-          if (data?.error) {
+          if (data.error) {
             toast.error(data.error)
+          }
+          if (data.success) {
+            toast.success(data.success)
+            router.push('/')
           }
         })
         .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))

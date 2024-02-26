@@ -21,8 +21,10 @@ const login = async (values: z.infer<typeof LoginSchema>) => {
     await signIn('credentials', {
       email,
       password,
-      redirectTo: '/',
+      redirect: false,
     })
+
+    return { success: 'ログインしました！' }
   } catch (error) {
     // [Tips] instanceof を使って、発生したエラーの種類を識別する -> NextAuth で発生したエラーの場合は、AuthError という型でエラーが返ってくる
     if (error instanceof AuthError) {

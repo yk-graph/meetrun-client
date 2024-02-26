@@ -1,14 +1,15 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useTransition } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { register } from '@/actions'
+import { login, register } from '@/actions'
 import { RegisterSchema } from '@/validations'
 
 import { CardWrapper } from '@/components/auth'
@@ -16,9 +17,11 @@ import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
+import { useConfettiStore } from '@/stores'
 
 const RegisterForm = () => {
-  const [error, setError] = useState<string | undefined>('')
+  const router = useRouter()
+  const confetti = useConfettiStore()
   const [isPending, startTransition] = useTransition()
 
   const form = useForm<z.infer<typeof RegisterSchema>>({
@@ -31,21 +34,24 @@ const RegisterForm = () => {
   })
 
   const onSubmit = (values: z.infer<typeof RegisterSchema>) => {
-    setError('')
-
     startTransition(() => {
       register(values)
         .then((data) => {
-          if (data.error) {
-            form.reset()
-            toast.error(data.error)
-          }
+          if (data.error) toast.error(data.error)
+
           if (data.success) {
-            form.reset()
-            toast.success(data.success)
+            login({ email: values.email, password: values.password }).then((result) => {
+              if (!result.success) {
+                throw Error
+              }
+
+              toast.success(data.success)
+              confetti.onOpen()
+              router.push('/')
+            })
           }
         })
-        .catch(() => setError('処理に失敗しました。時間をおいて再度お試しください。'))
+        .catch(() => toast.error('処理に失敗しました。時間をおいて再度お試しください。'))
     })
   }
 

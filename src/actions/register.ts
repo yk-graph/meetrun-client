@@ -39,7 +39,7 @@ const register = async (values: z.infer<typeof RegisterSchema>) => {
     },
   })
 
-  return { success: '登録に成功しました' }
+  return { success: '会員登録しました！' }
 }
 
 export default register

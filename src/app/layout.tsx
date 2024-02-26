@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 
-import { ToastProvider } from '@/providers'
+import { ConfettiProvider, ToastProvider } from '@/providers'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -16,6 +16,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ja">
       <body className={inter.className}>
+        <div className="relative z-50">
+          <ConfettiProvider />
+        </div>
         <ToastProvider />
         {children}
       </body>
