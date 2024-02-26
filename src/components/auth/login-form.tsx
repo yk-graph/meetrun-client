@@ -1,8 +1,8 @@
 'use client'
 
-import { useTransition } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { useTransition } from 'react'
 import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -12,15 +12,17 @@ import * as z from 'zod'
 import { login } from '@/actions'
 import { LoginSchema } from '@/validations'
 
-import { CardWrapper } from '@/components/auth'
+import { AuthFormWrapper } from '@/components/auth'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
+import { useLoginModalStore } from '@/stores'
 
 const LoginForm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
+  const loginModal = useLoginModalStore()
 
   const form = useForm<z.infer<typeof LoginSchema>>({
     resolver: zodResolver(LoginSchema),
@@ -39,7 +41,8 @@ const LoginForm = () => {
           }
           if (data.success) {
             toast.success(data.success)
-            router.push('/')
+            loginModal.onClose()
+            router.refresh()
           }
         })
         .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
@@ -47,7 +50,7 @@ const LoginForm = () => {
   }
 
   return (
-    <CardWrapper headerLabel="ログイン" footerLabel="会員登録はこちら" footerHref="/register">
+    <AuthFormWrapper headerLabel="ログイン" footerLabel="会員登録はこちら">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-4">
@@ -93,7 +96,7 @@ const LoginForm = () => {
           </Button>
         </form>
       </Form>
-    </CardWrapper>
+    </AuthFormWrapper>
   )
 }
 

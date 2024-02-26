@@ -55,8 +55,6 @@ export const {
       return session
     },
     async jwt({ token }) {
-      console.log('[JWT]token --->', token)
-
       // tokenの中身 ->　sub(id), name, email, iat, exp, jti のプロパティが含まるオブジェクトがtokenに含まれている
       if (!token.sub) return token
 
@@ -68,7 +66,7 @@ export const {
       token.email = existingUser.email
       token.role = existingUser.role
 
-      // ここでreturnされたtokenの値が 上述してる session の token へ渡る
+      // ここでreturnされたtokenの値が上述してる session の token へ渡る
       return token
     },
   },

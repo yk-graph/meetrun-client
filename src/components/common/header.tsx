@@ -1,35 +1,32 @@
-'use client'
+import Image from 'next/image'
+import Link from 'next/link'
 
-import { logout } from '@/actions'
-import { useRouter } from 'next/navigation'
+import { auth } from '@/lib/auth'
+import { AuthNav } from '@/components/auth'
 
-const Header = () => {
-  const router = useRouter()
+const Header = async () => {
+  const sesstion = await auth()
 
   return (
-    <header className="flex h-20 justify-between items-center px-16 fixed z-10 w-full bg-white">
-      <h1 className="text-xl font-semibold cursor-pointer" onClick={() => router.push('/')}>
-        Client
-      </h1>
+    <header className="flex h-16 justify-between items-center px-16 fixed z-10 w-full bg-white">
+      <Link href="/">
+        <Image src="/logos/main-logo.svg" height={120} width={120} alt="MeetRun" className="cursor-pointer" />
+      </Link>
+
       <nav className="flex gap-x-8">
-        <div className="cursor-pointer" onClick={() => router.push('/gyms')}>
+        <Link className="cursor-pointer" href="/gyms">
           Gyms
-        </div>
-        <div className="cursor-pointer" onClick={() => router.push('/programs')}>
+        </Link>
+        <Link className="cursor-pointer" href="/programs">
           Programs
-        </div>
-        <div className="cursor-pointer" onClick={() => router.push('/events')}>
+        </Link>
+        <Link className="cursor-pointer" href="/events">
           Events
-        </div>
-        <div className="cursor-pointer" onClick={() => router.push('/users')}>
+        </Link>
+        <Link className="cursor-pointer" href="/users">
           Users
-        </div>
-        <div className="cursor-pointer" onClick={() => router.push('/mypage')}>
-          MyPage
-        </div>
-        <div className="cursor-pointer" onClick={() => logout()}>
-          Logout
-        </div>
+        </Link>
+        <AuthNav isLogin={!!sesstion} />
       </nav>
     </header>
   )

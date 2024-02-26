@@ -12,17 +12,18 @@ import * as z from 'zod'
 import { login, register } from '@/actions'
 import { RegisterSchema } from '@/validations'
 
-import { CardWrapper } from '@/components/auth'
+import { AuthFormWrapper } from '@/components/auth'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
-import { useConfettiStore } from '@/stores'
+import { useConfettiStore, useRegisterModalStore } from '@/stores'
 
 const RegisterForm = () => {
   const router = useRouter()
-  const confetti = useConfettiStore()
   const [isPending, startTransition] = useTransition()
+  const confetti = useConfettiStore()
+  const registerModal = useRegisterModalStore()
 
   const form = useForm<z.infer<typeof RegisterSchema>>({
     resolver: zodResolver(RegisterSchema),
@@ -46,8 +47,9 @@ const RegisterForm = () => {
               }
 
               toast.success(data.success)
+              registerModal.onClose()
               confetti.onOpen()
-              router.push('/')
+              router.refresh()
             })
           }
         })
@@ -56,9 +58,9 @@ const RegisterForm = () => {
   }
 
   return (
-    <CardWrapper headerLabel="会員登録" footerLabel="ログインはこちら" footerHref="/login">
+    <AuthFormWrapper headerLabel="会員登録" footerLabel="ログインはこちら">
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="space-y-4">
             <FormField
               control={form.control}
@@ -109,18 +111,13 @@ const RegisterForm = () => {
                 </FormItem>
               )}
             />
-            <div className="text-right">
-              <Button size="sm" variant="link">
-                <Link href="/auth/reset">パスワード再設定</Link>
-              </Button>
-            </div>
           </div>
           <Button disabled={isPending} type="submit" className="w-full">
             登録する
           </Button>
         </form>
       </Form>
-    </CardWrapper>
+    </AuthFormWrapper>
   )
 }
 

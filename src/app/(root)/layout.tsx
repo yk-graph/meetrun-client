@@ -1,13 +1,12 @@
 import { Header } from '@/components/common'
-import { auth } from '@/lib/auth'
+import { LoginModal, RegisterModal } from '@/components/modal'
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const session = await auth()
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-full w-full">
+      <LoginModal />
+      <RegisterModal />
       <Header />
-      {JSON.stringify(session)}
       {children}
     </div>
   )
