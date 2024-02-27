@@ -10,14 +10,16 @@ const ConfettiProvider = () => {
   if (!confetti.isOpen) return null
 
   return (
-    <ReactConfetti
-      className="pointer-events-none z-50"
-      numberOfPieces={500}
-      recycle={false}
-      onConfettiComplete={() => {
-        confetti.onClose()
-      }}
-    />
+    <div className="relative z-50 w-full">
+      <ReactConfetti
+        className="pointer-events-none z-50"
+        numberOfPieces={500}
+        recycle={false}
+        onConfettiComplete={() => {
+          confetti.onClose()
+        }}
+      />
+    </div>
   )
 }
 

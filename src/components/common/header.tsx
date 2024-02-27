@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { auth } from '@/lib/auth'
-import { AuthNav } from '@/components/auth'
+import { AuthNavigation } from '@/components/auth'
 
 const Header = async () => {
   const sesstion = await auth()
@@ -26,7 +26,7 @@ const Header = async () => {
         <Link className="cursor-pointer" href="/users">
           Users
         </Link>
-        <AuthNav isLogin={!!sesstion} />
+        <AuthNavigation session={sesstion} />
       </nav>
     </header>
   )

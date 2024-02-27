@@ -1,7 +1,6 @@
 'use client'
 
 import { useTransition } from 'react'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
@@ -12,7 +11,7 @@ import * as z from 'zod'
 import { login, register } from '@/actions'
 import { RegisterSchema } from '@/validations'
 
-import { AuthFormWrapper } from '@/components/auth'
+import { FormWrapper } from '@/components/auth'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
@@ -58,7 +57,7 @@ const RegisterForm = () => {
   }
 
   return (
-    <AuthFormWrapper headerLabel="会員登録" footerLabel="ログインはこちら">
+    <FormWrapper headerLabel="会員登録" footerLabel="ログインはこちら">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <div className="space-y-4">
@@ -69,12 +68,7 @@ const RegisterForm = () => {
                 <FormItem>
                   <FormLabel>名前</FormLabel>
                   <FormControl>
-                    <Input
-                      {...field}
-                      // disabled={isPending}
-                      placeholder="田中 太郎"
-                      type="text"
-                    />
+                    <Input {...field} disabled={isPending} placeholder="田中 太郎" type="text" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -87,12 +81,7 @@ const RegisterForm = () => {
                 <FormItem>
                   <FormLabel>メールアドレス</FormLabel>
                   <FormControl>
-                    <Input
-                      {...field}
-                      // disabled={isPending}
-                      placeholder="tanaka@example.com"
-                      type="email"
-                    />
+                    <Input {...field} disabled={isPending} placeholder="tanaka@example.com" type="email" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -105,7 +94,7 @@ const RegisterForm = () => {
                 <FormItem>
                   <FormLabel>パスワード</FormLabel>
                   <FormControl>
-                    <PasswordInput {...field} disabled={isPending} placeholder="******" />
+                    <PasswordInput {...field} disabled={isPending} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -117,7 +106,7 @@ const RegisterForm = () => {
           </Button>
         </form>
       </Form>
-    </AuthFormWrapper>
+    </FormWrapper>
   )
 }
 

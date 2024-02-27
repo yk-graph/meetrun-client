@@ -3,13 +3,13 @@
 import { useLoginModalStore, useRegisterModalStore } from '@/stores'
 import { Button } from '@/components/ui/button'
 
-interface AuthFormWrapperProps {
+interface FormWrapperProps {
   children: React.ReactNode
   headerLabel: string
   footerLabel: string
 }
 
-const AuthFormWrapper = ({ children, headerLabel, footerLabel }: AuthFormWrapperProps) => {
+const FormWrapper = ({ children, headerLabel, footerLabel }: FormWrapperProps) => {
   const loginModal = useLoginModalStore()
   const registerModal = useRegisterModalStore()
 
@@ -34,4 +34,4 @@ const AuthFormWrapper = ({ children, headerLabel, footerLabel }: AuthFormWrapper
   )
 }
 
-export default AuthFormWrapper
+export default FormWrapper

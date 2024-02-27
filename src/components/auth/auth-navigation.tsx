@@ -2,16 +2,16 @@
 
 import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
+import type { Session } from 'next-auth'
 
 import { logout } from '@/actions'
 import { useLoginModalStore, useRegisterModalStore } from '@/stores'
-import { Button } from '../ui/button'
 
-interface AuthNavProps {
-  isLogin: boolean
+interface AuthNavigationProps {
+  session: Session | null
 }
 
-const AuthNav = ({ isLogin }: AuthNavProps) => {
+const AuthNavigation = ({ session }: AuthNavigationProps) => {
   const router = useRouter()
   const loginModal = useLoginModalStore()
   const registerModal = useRegisterModalStore()
@@ -35,19 +35,16 @@ const AuthNav = ({ isLogin }: AuthNavProps) => {
       })
   }
 
-  const handleModal = () => {
-    loginModal.onOpen()
-  }
-
-  if (isLogin) {
+  if (session) {
     return (
-      <div onClick={handleLogout} className="cursor-pointer">
-        LogOut
-      </div>
+      <>
+        <div>{session.user.name}</div>
+        <div onClick={handleLogout}>LogOut</div>
+      </>
     )
   } else {
     return <div onClick={handleLogin}>Auth</div>
   }
 }
 
-export default AuthNav
+export default AuthNavigation

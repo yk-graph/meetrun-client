@@ -12,7 +12,7 @@ import * as z from 'zod'
 import { login } from '@/actions'
 import { LoginSchema } from '@/validations'
 
-import { AuthFormWrapper } from '@/components/auth'
+import { FormWrapper } from '@/components/auth'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
@@ -50,7 +50,7 @@ const LoginForm = () => {
   }
 
   return (
-    <AuthFormWrapper headerLabel="ログイン" footerLabel="会員登録はこちら">
+    <FormWrapper headerLabel="ログイン" footerLabel="会員登録はこちら">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           <div className="space-y-4">
@@ -61,12 +61,7 @@ const LoginForm = () => {
                 <FormItem>
                   <FormLabel>メールアドレス</FormLabel>
                   <FormControl>
-                    <Input
-                      {...field}
-                      // disabled={isPending}
-                      placeholder="tanaka@example.com"
-                      type="email"
-                    />
+                    <Input {...field} disabled={isPending} placeholder="tanaka@example.com" type="email" />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -79,7 +74,7 @@ const LoginForm = () => {
                 <FormItem>
                   <FormLabel>パスワード</FormLabel>
                   <FormControl>
-                    <PasswordInput {...field} disabled={isPending} placeholder="******" />
+                    <PasswordInput {...field} disabled={isPending} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -96,7 +91,7 @@ const LoginForm = () => {
           </Button>
         </form>
       </Form>
-    </AuthFormWrapper>
+    </FormWrapper>
   )
 }
 

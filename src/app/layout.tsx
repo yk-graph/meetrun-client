@@ -16,9 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ja">
       <body className={inter.className}>
-        <div className="relative z-50">
-          <ConfettiProvider />
-        </div>
+        <ConfettiProvider />
         <ToastProvider />
         {children}
       </body>
