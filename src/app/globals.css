@@ -11,6 +11,9 @@ video {
   body {
     color: theme('colors.slate.700');
   }
+  /* *:focus-visible {
+    outline: none;
+  } */
   a {
     transition: 0.2s;
   }
