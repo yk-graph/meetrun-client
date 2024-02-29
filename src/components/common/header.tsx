@@ -8,7 +8,7 @@ const Header = async () => {
   const sesstion = await auth()
 
   return (
-    <header className="flex h-16 justify-between items-center px-16 fixed z-10 w-full bg-white">
+    <header className="flex h-16 justify-between items-center px-16 fixed z-50 w-full bg-white">
       <Link href="/">
         <Image src="/logos/main-logo.svg" height={120} width={120} alt="MeetRun" className="cursor-pointer" />
       </Link>

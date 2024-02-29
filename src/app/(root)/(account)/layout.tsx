@@ -1,3 +1,3 @@
-export default function AccountLayout({ children }: { children: React.ReactNode }) {
-  return <div className="pt-24 px-16 relative">{children}</div>
+export default async function AccountLayout({ children }: { children: React.ReactNode }) {
+  return <div className="relative px-16">{children}</div>
 }
