@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { auth } from '@/lib/auth'
-import { AuthNavigation } from '@/components/auth'
+import { Navigation } from '@/components/auth'
 
 const Header = async () => {
   const sesstion = await auth()
@@ -13,7 +13,7 @@ const Header = async () => {
         <Image src="/logos/main-logo.svg" height={120} width={120} alt="MeetRun" className="cursor-pointer" />
       </Link>
 
-      <nav className="flex gap-x-8">
+      <nav className="flex items-center gap-x-8">
         <Link className="cursor-pointer" href="/gyms">
           Gyms
         </Link>
@@ -26,7 +26,7 @@ const Header = async () => {
         <Link className="cursor-pointer" href="/users">
           Users
         </Link>
-        <AuthNavigation session={sesstion} />
+        <Navigation session={sesstion} />
       </nav>
     </header>
   )
