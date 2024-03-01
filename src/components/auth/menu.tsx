@@ -60,10 +60,16 @@ const Menu = ({ user }: MenuProps) => {
 
         <div className="flex flex-col gap-y-1">
           <Link href="/profile">
-            <DropdownMenuItem className="cursor-pointer">マイページ</DropdownMenuItem>
+            <DropdownMenuItem className="cursor-pointer">プロフィール</DropdownMenuItem>
           </Link>
-          <Link href="/settings">
-            <DropdownMenuItem className="cursor-pointer">設定</DropdownMenuItem>
+          <Link href="/calendar">
+            <DropdownMenuItem className="cursor-pointer">カレンダー</DropdownMenuItem>
+          </Link>
+          <Link href="/event-manage">
+            <DropdownMenuItem className="cursor-pointer">イベント管理</DropdownMenuItem>
+          </Link>
+          <Link href="/point-manage">
+            <DropdownMenuItem className="cursor-pointer">ポイント管理</DropdownMenuItem>
           </Link>
 
           <DropdownMenuItem onSelect={(event) => handleLogout(event)} className="cursor-pointer">
