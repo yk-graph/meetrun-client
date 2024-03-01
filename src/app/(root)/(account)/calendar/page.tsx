@@ -11,7 +11,7 @@ export default async function CalendarPage() {
 
   return (
     <>
-      <h1 className="absolite pt-80">カレンダーページ</h1>
+      <h1>カレンダーページ</h1>
     </>
   )
 }

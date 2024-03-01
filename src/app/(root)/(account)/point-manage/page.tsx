@@ -11,7 +11,7 @@ export default async function PointManagePage() {
 
   return (
     <>
-      <h1 className="absolite pt-80">ポイント管理ページ</h1>
+      <h1>ポイント管理ページ</h1>
     </>
   )
 }

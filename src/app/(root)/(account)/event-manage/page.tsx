@@ -11,7 +11,7 @@ export default async function EventManagePage() {
 
   return (
     <>
-      <h1 className="absolite pt-80">イベント管理ページ</h1>
+      <h1>イベント管理ページ</h1>
     </>
   )
 }
