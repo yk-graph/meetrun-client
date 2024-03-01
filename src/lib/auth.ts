@@ -6,7 +6,7 @@ import { PrismaAdapter } from '@auth/prisma-adapter'
 import authConfig from '@/lib/auth.config'
 import { db } from '@/lib/db'
 import { getUserById } from '@/services/user'
-import { UserRole } from '@prisma/client'
+import type { UserRole } from '@prisma/client'
 
 export const {
   handlers: { GET, POST },
@@ -17,31 +17,9 @@ export const {
   adapter: PrismaAdapter(db),
   session: { strategy: 'jwt' },
   callbacks: {
-    // async signIn({ user, account }) {
-    //   // Allow OAuth without email verification
-    //   if (account?.provider !== "credentials") return true;
-
-    //   const existingUser = await getUserById(user.id);
-
-    //   // Prevent sign in without email verification
-    //   if (!existingUser?.emailVerified) return false;
-
-    //   if (existingUser.isTwoFactorEnabled) {
-    //     const twoFactorConfirmation = await getTwoFactorConfirmationByUserId(existingUser.id);
-
-    //     if (!twoFactorConfirmation) return false;
-
-    //     // Delete two factor confirmation for next sign in
-    //     await db.twoFactorConfirmation.delete({
-    //       where: { id: twoFactorConfirmation.id }
-    //     });
-    //   }
-
-    //   return true;
-    // },
     async session({ token, session }) {
-      // tokenの中身 ->　jwtでreturnしたtoken の情報がそのまま sessionのtokenに含まれる
-      // sessionの中身 ->　オブジェクトが返される オブジェクトの中身は userオブジェクトの中に name, email, image というプロパティ + expiresのプロパティが含まる
+      // tokenの中身 ->　jwtでreturnしたtokenの情報がそのままtokenに入る
+      // sessionの中身 ->　オブジェクトが返される(userオブジェクトの中に name, email, image というプロパティ + expiresのプロパティが含まる)
 
       if (token.sub && session.user) {
         session.user.id = token.sub
