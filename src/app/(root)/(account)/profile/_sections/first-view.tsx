@@ -1,16 +1,18 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
 import { User } from '@prisma/client'
 
 import { Button } from '@/components/ui/button'
+import { useProfileEditModal } from '@/stores'
 
 interface FirstViewPageProps {
   user: User
 }
 
 const FirstViewPage = ({ user }: FirstViewPageProps) => {
+  const profileEditModal = useProfileEditModal()
+
   return (
     <section className="absolute top-0 left-0 h-80 w-full">
       <div className="absolute z-10 h-full w-full bg-black/25" />
@@ -28,8 +30,8 @@ const FirstViewPage = ({ user }: FirstViewPageProps) => {
           <p className="text-white text-xl">{user.email}</p>
         </div>
       </div>
-      <Button className="absolute z-20 bottom-4 right-40 " variant="outline" asChild>
-        <Link href="/profile/edit">プロフィールを編集</Link>
+      <Button className="absolute z-20 bottom-4 right-40 " variant="outline" onClick={() => profileEditModal.onOpen()}>
+        プロフィールを編集
       </Button>
     </section>
   )

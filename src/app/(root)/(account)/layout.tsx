@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 
 import { auth } from '@/lib/auth'
+import { ProfileEditModal } from '@/components/modal'
 
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
@@ -9,5 +10,10 @@ export default async function AccountLayout({ children }: { children: React.Reac
     redirect('/')
   }
 
-  return <div className="relative px-16">{children}</div>
+  return (
+    <div className="relative px-16">
+      <ProfileEditModal />
+      {children}
+    </div>
+  )
 }
