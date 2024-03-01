@@ -2,10 +2,10 @@
 
 import { LoginForm } from '@/components/auth'
 import { Modal } from '@/components/ui/modal'
-import { useLoginModalStore } from '@/stores'
+import { useLoginModal } from '@/stores'
 
 const LoginModal = () => {
-  const loginModal = useLoginModalStore()
+  const loginModal = useLoginModal()
 
   return (
     <Modal isOpen={loginModal.isOpen} onClose={loginModal.onClose}>

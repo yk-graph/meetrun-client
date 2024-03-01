@@ -16,13 +16,13 @@ import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
-import { useConfettiStore, useRegisterModalStore } from '@/stores'
+import { useConfetti, useRegisterModal } from '@/stores'
 
 const RegisterForm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const confetti = useConfettiStore()
-  const registerModal = useRegisterModalStore()
+  const confetti = useConfetti()
+  const registerModal = useRegisterModal()
 
   const form = useForm<z.infer<typeof RegisterSchema>>({
     resolver: zodResolver(RegisterSchema),

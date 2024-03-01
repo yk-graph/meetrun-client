@@ -1,15 +1,15 @@
 import { create } from 'zustand'
 
-type LoginModalStore = {
+type RegisterModal = {
   isOpen: boolean
   onOpen: () => void
   onClose: () => void
 }
 
-const useLoginModalStore = create<LoginModalStore>((set) => ({
+const useRegisterModal = create<RegisterModal>((set) => ({
   isOpen: false,
   onOpen: () => set({ isOpen: true }),
   onClose: () => set({ isOpen: false }),
 }))
 
-export default useLoginModalStore
+export default useRegisterModal

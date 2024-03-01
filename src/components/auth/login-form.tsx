@@ -17,12 +17,12 @@ import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
-import { useLoginModalStore } from '@/stores'
+import { useLoginModal } from '@/stores'
 
 const LoginForm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const loginModal = useLoginModalStore()
+  const loginModal = useLoginModal()
 
   const form = useForm<z.infer<typeof LoginSchema>>({
     resolver: zodResolver(LoginSchema),

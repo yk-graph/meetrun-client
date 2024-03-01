@@ -2,10 +2,10 @@
 
 import ReactConfetti from 'react-confetti'
 
-import { useConfettiStore } from '@/stores'
+import { useConfetti } from '@/stores'
 
 const ConfettiProvider = () => {
-  const confetti = useConfettiStore()
+  const confetti = useConfetti()
 
   if (!confetti.isOpen) return null
 

@@ -2,7 +2,7 @@
 
 import type { Session } from 'next-auth'
 
-import { useLoginModalStore, useRegisterModalStore } from '@/stores'
+import { useLoginModal, useRegisterModal } from '@/stores'
 import { Menu } from '@/components/auth'
 import { Button } from '@/components/ui/button'
 
@@ -11,8 +11,8 @@ interface NavigationProps {
 }
 
 const Navigation = ({ session }: NavigationProps) => {
-  const loginModal = useLoginModalStore()
-  const registerModal = useRegisterModalStore()
+  const loginModal = useLoginModal()
+  const registerModal = useRegisterModal()
 
   const handleLogin = () => {
     if (registerModal.isOpen) {

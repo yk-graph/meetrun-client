@@ -1,3 +1,4 @@
-export { default as useConfettiStore } from './use-confetti-store'
-export { default as useLoginModalStore } from './use-login-modal-store'
-export { default as useRegisterModalStore } from './use-register-modal-store'
+export { default as useConfetti } from './use-confetti-modal'
+export { default as useLoginModal } from './use-login-modal'
+export { default as useProfileEditModal } from './use-profile-edit-modal'
+export { default as useRegisterModal } from './use-register-modal'

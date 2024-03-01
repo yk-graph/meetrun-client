@@ -2,10 +2,10 @@
 
 import { RegisterForm } from '@/components/auth'
 import { Modal } from '@/components/ui/modal'
-import { useRegisterModalStore } from '@/stores'
+import { useRegisterModal } from '@/stores'
 
 const RegisterModal = () => {
-  const registerModal = useRegisterModalStore()
+  const registerModal = useRegisterModal()
 
   return (
     <Modal isOpen={registerModal.isOpen} onClose={registerModal.onClose}>

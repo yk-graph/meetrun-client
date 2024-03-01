@@ -1,6 +1,6 @@
 'use client'
 
-import { useLoginModalStore, useRegisterModalStore } from '@/stores'
+import { useLoginModal, useRegisterModal } from '@/stores'
 import { Button } from '@/components/ui/button'
 
 interface FormWrapperProps {
@@ -10,8 +10,8 @@ interface FormWrapperProps {
 }
 
 const FormWrapper = ({ children, headerLabel, footerLabel }: FormWrapperProps) => {
-  const loginModal = useLoginModalStore()
-  const registerModal = useRegisterModalStore()
+  const loginModal = useLoginModal()
+  const registerModal = useRegisterModal()
 
   const handleToggleAuth = () => {
     if (loginModal.isOpen) {
