@@ -3,14 +3,14 @@
 import Image from 'next/image'
 import { User } from '@prisma/client'
 
-import { Button } from '@/components/ui/button'
 import { useProfileEditModal } from '@/stores'
+import { Image as ImageIcon } from 'lucide-react'
 
-interface FirstViewPageProps {
+interface FirstViewSectionProps {
   user: User
 }
 
-const FirstViewPage = ({ user }: FirstViewPageProps) => {
+const FirstViewSection = ({ user }: FirstViewSectionProps) => {
   const profileEditModal = useProfileEditModal()
 
   return (
@@ -30,11 +30,12 @@ const FirstViewPage = ({ user }: FirstViewPageProps) => {
           <p className="text-white text-xl">{user.email}</p>
         </div>
       </div>
-      <Button className="absolute z-20 bottom-4 right-40 " variant="outline" onClick={() => profileEditModal.onOpen()}>
-        プロフィールを編集
-      </Button>
+      <ImageIcon
+        className="absolute z-20 bottom-4 right-40 stroke-white cursor-pointer hover:opacity-80"
+        onClick={() => profileEditModal.onOpen()}
+      />
     </section>
   )
 }
 
-export default FirstViewPage
+export default FirstViewSection

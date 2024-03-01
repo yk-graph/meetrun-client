@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { redirect } from 'next/navigation'
 
 import { auth } from '@/lib/auth'
@@ -11,9 +12,10 @@ export default async function AccountLayout({ children }: { children: React.Reac
   }
 
   return (
-    <div className="relative px-16">
+    <>
       <ProfileEditModal />
-      {children}
-    </div>
+      <div className="h-80 w-full mb-10" />
+      <div className="px-4 md:px-40">{children}</div>
+    </>
   )
 }

@@ -1,4 +1,4 @@
-import { FirstViewPage } from './_sections'
+import { FirstViewSection, UserDataSection } from './_sections'
 
 import { auth } from '@/lib/auth'
 import { getUserById } from '@/services/user'
@@ -13,7 +13,8 @@ export default async function ProfilePage() {
 
   return (
     <>
-      <FirstViewPage user={user} />
+      <FirstViewSection user={user} />
+      <UserDataSection user={user} />
     </>
   )
 }
