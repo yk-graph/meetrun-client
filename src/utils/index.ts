@@ -1,1 +1,1 @@
-export { default as gerenateNanoId } from './gerenateNanoId'
+export { default as gerenateNanoId } from './gerenate-nano-id'

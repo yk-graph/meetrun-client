@@ -1,4 +1,8 @@
-// 引数に指定した長さのNanoIdを生成する関数
+/**
+ * 引数に指定した長さのNanoIdを生成する関数
+ * @type {number}
+ * @returns {string}
+ */
 
 import { customAlphabet } from 'nanoid'
 
