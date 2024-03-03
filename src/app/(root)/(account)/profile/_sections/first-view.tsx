@@ -1,10 +1,11 @@
 'use client'
 
 import Image from 'next/image'
-import { User } from '@prisma/client'
-
-import { useProfileEditModal } from '@/stores'
+import type { User } from '@prisma/client'
 import { Image as ImageIcon } from 'lucide-react'
+
+import { CoverImageForm } from '@/components/profile'
+import { useProfileEditModal } from '@/stores'
 
 interface FirstViewSectionProps {
   user: User
@@ -13,13 +14,18 @@ interface FirstViewSectionProps {
 const FirstViewSection = ({ user }: FirstViewSectionProps) => {
   const profileEditModal = useProfileEditModal()
 
+  const handleEditCoverImage = () => {
+    profileEditModal.onOpen()
+    profileEditModal.setContent(<CoverImageForm user={user} />)
+  }
+
   return (
     <section className="absolute top-0 left-0 h-80 w-full">
       <div className="absolute z-10 h-full w-full bg-black/25" />
-      <Image src="/images/user-cover_001.jpg" alt="cover-image" layout="fill" objectFit="cover" />
+      <Image src={`/images/cover/${user.coverImage}`} alt="cover-image" fill objectFit="cover" />
       <div className="absolute z-20 -bottom-[100px] left-40 flex items-start gap-10">
         <Image
-          src={user.avatarUrl || '/images/default-user.png'}
+          src={user.avatar || '/images/default-user.png'}
           alt="ユーザー画像"
           width={200}
           height={200}
@@ -32,7 +38,7 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
       </div>
       <ImageIcon
         className="absolute z-20 bottom-4 right-40 stroke-white cursor-pointer hover:opacity-80"
-        onClick={() => profileEditModal.onOpen()}
+        onClick={handleEditCoverImage}
       />
     </section>
   )
