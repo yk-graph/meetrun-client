@@ -1,19 +1,18 @@
 'use client'
 
-import { useTransition } from 'react'
-import Image from 'next/image'
-import { useRouter } from 'next/navigation'
 import type { User } from '@prisma/client'
+import { useRouter } from 'next/navigation'
+import { useTransition } from 'react'
 import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { updateCoverImage } from '@/actions/profile'
-import { cn } from '@/lib/utils'
+import { updateGender } from '@/actions/profile'
+import { GENDER } from '@/constants'
 import { useProfileEditModal } from '@/stores'
-import { CoverImageSchema } from '@/validations'
+import { GenderSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'
 import { Button } from '@/components/ui/button'
@@ -24,23 +23,22 @@ interface GenderFormProps {
   user: User
 }
 
-const COVER_IMAGE_LENGTH = 12
-
 const GenderForm = ({ user }: GenderFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
 
-  const form = useForm<z.infer<typeof CoverImageSchema>>({
-    resolver: zodResolver(CoverImageSchema),
+  const form = useForm<z.infer<typeof GenderSchema>>({
+    resolver: zodResolver(GenderSchema),
     defaultValues: {
-      coverImage: user.coverImage || '',
+      gender: user.gender?.toString() || '',
     },
   })
 
-  const onSubmit = (values: z.infer<typeof CoverImageSchema>) => {
+  const onSubmit = (values: z.infer<typeof GenderSchema>) => {
+    console.log(values)
     startTransition(() => {
-      updateCoverImage(values)
+      updateGender(values)
         .then((data) => {
           if (data.error) {
             toast.error(data.error)
@@ -56,52 +54,35 @@ const GenderForm = ({ user }: GenderFormProps) => {
   }
 
   return (
-    <FormWrapper headerLabel="カバー画像を変更する">
+    <FormWrapper headerLabel="性別を変更する">
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-          <div className="h-4/5 max-h-[480px] overflow-y-auto py-2">
-            <FormField
-              control={form.control}
-              name="coverImage"
-              render={({ field }) => (
-                <FormItem>
-                  <FormControl>
-                    <RadioGroup
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                      className="flex flex-wrap justify-center gap-4"
-                    >
-                      {[...Array(COVER_IMAGE_LENGTH)].map((_, index) => (
-                        <FormItem
-                          key={index}
-                          className={cn(
-                            'relative w-1/3 max-w-48 min-w-40 rounded-md aspect-4/3 overflow-hidden',
-                            form.getValues('coverImage') === `image-${index}.jpg`
-                              ? 'ring-4 ring-amber-700 ring-offset-4'
-                              : ''
-                          )}
-                        >
-                          <FormControl>
-                            <RadioGroupItem value={`image-${index}.jpg`} />
-                          </FormControl>
-                          <FormLabel>
-                            <Image
-                              src={`/images/cover/image-${index}.jpg`}
-                              fill
-                              alt="カバー画像"
-                              className="cursor-pointer duration-200 hover:scale-110"
-                            />
-                            {`image-${index}`}
-                          </FormLabel>
-                        </FormItem>
-                      ))}
-                    </RadioGroup>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <FormField
+            control={form.control}
+            name="gender"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <RadioGroup
+                    onValueChange={field.onChange}
+                    defaultValue={field.value.toString()}
+                    className="flex flex-col space-y-2"
+                  >
+                    {GENDER.map((item) => (
+                      <FormItem key={item.value} className="flex items-center space-x-4 space-y-0">
+                        <FormControl>
+                          <RadioGroupItem value={item.value.toString()} />
+                        </FormControl>
+                        <FormLabel className="text-lg">{item.label}</FormLabel>
+                      </FormItem>
+                    ))}
+                  </RadioGroup>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
           <div className="flex gap-x-4">
             <Button disabled={isPending} variant="outline" className="w-full" onClick={profileEditModal.onClose}>
               キャンセル
