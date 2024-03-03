@@ -4,6 +4,7 @@ import { User } from '@prisma/client'
 
 import { useProfileEditModal } from '@/stores'
 import { UserDataRow } from '@/components/profile'
+import { GenderForm } from '@/components/profile'
 
 interface UserDataSectionProps {
   user: User
@@ -14,27 +15,27 @@ const UserDataSection = ({ user }: UserDataSectionProps) => {
 
   const handleEditGender = () => {
     profileEditModal.onOpen()
-    profileEditModal.setContent(<div>性別編集フォーム</div>)
+    profileEditModal.setContent(<GenderForm user={user} />)
   }
 
   const handleEditAge = () => {
     profileEditModal.onOpen()
-    profileEditModal.setContent(<div>年齢編集フォーム</div>)
+    profileEditModal.setContent(<AgeForm user={user} />)
   }
 
   const handleEditJobs = () => {
     profileEditModal.onOpen()
-    profileEditModal.setContent(<div>職業編集フォーム</div>)
+    profileEditModal.setContent(<JobForm user={user} />)
   }
 
   const handleEditActiveAreas = () => {
     profileEditModal.onOpen()
-    profileEditModal.setContent(<div>活動エリア編集フォーム</div>)
+    profileEditModal.setContent(<ActiveAreaForm user={user} />)
   }
 
   const handleEditProfile = () => {
     profileEditModal.onOpen()
-    profileEditModal.setContent(<div>性別編集フォーム</div>)
+    profileEditModal.setContent(<ProfileForm user={user} />)
   }
 
   return (
@@ -43,11 +44,7 @@ const UserDataSection = ({ user }: UserDataSectionProps) => {
       <UserDataRow label="年齢" value="20代" onClick={handleEditAge} />
       <UserDataRow label="職業" value="会社員" onClick={handleEditJobs} />
       <UserDataRow label="活動エリア" value="東京都" onClick={handleEditActiveAreas} />
-      <UserDataRow
-        label="プロフィール"
-        value="ほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげほげ"
-        onClick={handleEditProfile}
-      />
+      <UserDataRow label="プロフィール" value="ほげほげ" onClick={handleEditProfile} />
     </section>
   )
 }
