@@ -75,7 +75,7 @@ const CoverImageForm = ({ user }: CoverImageFormProps) => {
                         <FormItem
                           key={index}
                           className={cn(
-                            'relative w-1/3 max-w-48 min-w-40 rounded-md aspect-4/3 overflow-hidden',
+                            'relative w-[120px] md:w-[135px] rounded-md aspect-4/3 overflow-hidden',
                             form.getValues('coverImage') === `image-${index}.jpg`
                               ? 'ring-4 ring-amber-700 ring-offset-4'
                               : ''
