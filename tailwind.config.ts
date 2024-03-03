@@ -71,6 +71,10 @@ const config = {
       clipPath: {
         'width-inset': 'inset(0 -100vmax)',
       },
+      // [Tips] cssのaspect-ratioで独自の比率を指定してtailwindで使えるようにするテクニック
+      aspectRatio: {
+        '4/3': '4 / 3',
+      },
     },
   },
   plugins: [
