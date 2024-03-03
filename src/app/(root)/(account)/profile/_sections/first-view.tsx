@@ -3,8 +3,9 @@
 import Image from 'next/image'
 import type { User } from '@prisma/client'
 import { Image as ImageIcon } from 'lucide-react'
+import { Pencil } from 'lucide-react'
 
-import { CoverImageForm } from '@/components/profile'
+import { CoverImageForm, NameForm } from '@/components/profile'
 import { useProfileEditModal } from '@/stores'
 
 interface FirstViewSectionProps {
@@ -13,6 +14,11 @@ interface FirstViewSectionProps {
 
 const FirstViewSection = ({ user }: FirstViewSectionProps) => {
   const profileEditModal = useProfileEditModal()
+
+  const handleEditName = () => {
+    profileEditModal.onOpen()
+    profileEditModal.setContent(<NameForm user={user} />)
+  }
 
   const handleEditCoverImage = () => {
     profileEditModal.onOpen()
@@ -32,7 +38,15 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
           className="rounded-full"
         />
         <div className="mt-4">
-          <h2 className="text-white text-3xl font-bold tracking-widest">{user.name}</h2>
+          <div className="flex items-center">
+            <h2 className="text-white text-3xl font-bold tracking-widest">{user.name}</h2>
+            <Pencil
+              height={20}
+              width={20}
+              className="stroke-white cursor-pointer hover:opacity-80 ml-8"
+              onClick={handleEditName}
+            />
+          </div>
           <p className="text-white text-xl">{user.email}</p>
         </div>
       </div>
