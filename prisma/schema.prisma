@@ -37,7 +37,8 @@ model User {
   password              String
   role                  UserRole      @default(USER)
   // --- 以下は追加情報項目 ---
-  avatarUrl             String?
+  avatar                String?
+  coverImage            String?
   gender                Int?
   age                   Int?
   profile               String?       @db.Text
