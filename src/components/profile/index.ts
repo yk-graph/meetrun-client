@@ -1,3 +1,4 @@
+export { default as AgeForm } from './age-form'
 export { default as CoverImageForm } from './cover-image-form'
 export { default as FormWrapper } from './form-wrapper'
 export { default as GenderForm } from './gender-form'

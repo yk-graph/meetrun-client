@@ -3,9 +3,9 @@
 import { User } from '@prisma/client'
 
 import { useProfileEditModal } from '@/stores'
-import { UserDataRow } from '@/components/profile'
+import { AgeForm, UserDataRow } from '@/components/profile'
 import { GenderForm } from '@/components/profile'
-import { Gender } from '@/enums'
+import { Age, Gender } from '@/enums'
 
 interface UserDataSectionProps {
   user: User
@@ -42,7 +42,7 @@ const UserDataSection = ({ user }: UserDataSectionProps) => {
   return (
     <section className="flex flex-col gap-y-4 pt-32">
       <UserDataRow label="性別" value={user.gender ? Gender[user.gender] : ''} onClick={handleEditGender} />
-      <UserDataRow label="年齢" value="20代" onClick={handleEditAge} />
+      <UserDataRow label="年齢" value={user.age ? Age[user.age] : ''} onClick={handleEditAge} />
       <UserDataRow label="職業" value="会社員" onClick={handleEditJobs} />
       <UserDataRow label="活動エリア" value="東京都" onClick={handleEditActiveAreas} />
       <UserDataRow label="プロフィール" value="ほげほげ" onClick={handleEditProfile} />
