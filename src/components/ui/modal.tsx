@@ -18,7 +18,7 @@ export const Modal = ({ isOpen, onClose, children }: MoldalProps) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onChange}>
-      <DialogContent className="max-h-[80%] overflow-y-auto">
+      <DialogContent className="max-h-[80%] overflow-y-auto w-1/2 min-w-72 max-w-[720px]">
         <div>{children}</div>
       </DialogContent>
     </Dialog>
