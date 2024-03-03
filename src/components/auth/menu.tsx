@@ -6,7 +6,7 @@ import type { User } from 'next-auth'
 import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
 
-import { logout } from '@/actions'
+import { logout } from '@/actions/auth'
 import { useLoginModal, useRegisterModal } from '@/stores'
 
 import {

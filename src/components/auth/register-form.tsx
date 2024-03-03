@@ -8,7 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { login, register } from '@/actions'
+import { login, register } from '@/actions/auth'
 import { RegisterSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/auth'

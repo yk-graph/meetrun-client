@@ -1,7 +1,5 @@
 'use client'
 
-import { User } from '@prisma/client'
-
 import { Button } from '@/components/ui/button'
 import { Pencil } from 'lucide-react'
 

@@ -41,7 +41,7 @@ export default async function UserDetailPage({ params }: { params: { id: string 
     name: user.name,
     email: user.email,
     role: UserRole[user.role],
-    avatarUrl: user.avatarUrl,
+    avatar: user.avatar,
     gender: user.gender ? Gender[user.gender] : '未設定',
     age: user.age ? Age[user.age] : '未設定',
     userJobs: user.userJobs.map((job) => job.job.label),
