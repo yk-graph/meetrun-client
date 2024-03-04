@@ -49,7 +49,7 @@ model User {
   // --- 以下はリレーション ---
   passwordResetToken    PasswordResetToken[]
   activeAreas           ActiveArea[]
-  userJobs              UserJob[]
+  jobs                  Job[]
   gyms                  Gym[] 
   gymMembers            GymMember[]
   programs              Program[]
@@ -110,20 +110,20 @@ model ActiveArea {
 }
 
 // 職業テーブル(マスタ)
-model Job {
+model MasterJob {
   id                    Int           @id @default(autoincrement())
   label                 String
 
-  userJobs              UserJob[]
+  jobs                  Job[]
 }
 
 // ユーザー職業テーブル
-model UserJob {
+model Job {
   userId                String
   jobId                 Int
 
   user                  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  job                   Job           @relation(fields: [jobId], references: [id])
+  masterJob             MasterJob     @relation(fields: [jobId], references: [id])
 
   @@id([userId, jobId])
 }
