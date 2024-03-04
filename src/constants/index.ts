@@ -8,4 +8,5 @@
 
 export { default as AGE } from './age'
 export { default as GENDER } from './gender'
+export { default as JOBS } from './jobs'
 export { default as SIZE } from './size'
