@@ -1,14 +1,14 @@
 'use client'
 
-import { User } from '@prisma/client'
-
 import { useProfileEditModal } from '@/stores'
-import { AgeForm, UserDataRow } from '@/components/profile'
+import { AgeForm, JobForm, UserDataRow } from '@/components/profile'
 import { GenderForm } from '@/components/profile'
-import { Age, Gender } from '@/enums'
+import { Age, Gender, Job } from '@/enums'
+import { SafeUser } from '@/types/safe-user'
+import { useMemo } from 'react'
 
 interface UserDataSectionProps {
-  user: User
+  user: SafeUser
 }
 
 const UserDataSection = ({ user }: UserDataSectionProps) => {
@@ -39,11 +39,15 @@ const UserDataSection = ({ user }: UserDataSectionProps) => {
     profileEditModal.setContent(<ProfileForm user={user} />)
   }
 
+  const displayJobs = useMemo(() => {
+    return user.jobs ? user.jobs.map((job) => Job[job.jobId]).join(', ') : ''
+  }, [user.jobs])
+
   return (
     <section className="flex flex-col gap-y-4 pt-32">
       <UserDataRow label="性別" value={user.gender ? Gender[user.gender] : ''} onClick={handleEditGender} />
       <UserDataRow label="年齢" value={user.age ? Age[user.age] : ''} onClick={handleEditAge} />
-      <UserDataRow label="職業" value="会社員" onClick={handleEditJobs} />
+      <UserDataRow label="職業" value={displayJobs} onClick={handleEditJobs} />
       <UserDataRow label="活動エリア" value="東京都" onClick={handleEditActiveAreas} />
       <UserDataRow label="プロフィール" value="ほげほげ" onClick={handleEditProfile} />
     </section>
