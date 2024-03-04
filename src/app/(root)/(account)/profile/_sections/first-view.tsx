@@ -28,7 +28,14 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
   return (
     <section className="absolute top-0 left-0 h-80 w-full">
       <div className="absolute z-10 h-full w-full bg-black/25" />
-      <Image src={`/images/cover/${user.coverImage}`} alt="cover-image" fill />
+      <Image
+        src={`/images/cover/${user.coverImage}`}
+        alt="cover-image"
+        fill
+        sizes="100%"
+        className="object-cover"
+        priority
+      />
       <div className="absolute z-20 -bottom-[100px] left-40 flex items-start gap-10">
         <Image
           src={user.avatar || '/images/default-user.png'}
