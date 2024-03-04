@@ -48,6 +48,7 @@ const Menu = ({ user }: MenuProps) => {
             className="rounded-full object-cover"
             alt={user.name || 'avatar'}
             fill
+            sizes="100%"
           />
         </div>
       </DropdownMenuTrigger>

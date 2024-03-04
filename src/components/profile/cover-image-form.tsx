@@ -84,14 +84,14 @@ const CoverImageForm = ({ user }: CoverImageFormProps) => {
                           <FormControl>
                             <RadioGroupItem value={`image-${index}.jpg`} />
                           </FormControl>
-                          <FormLabel>
+                          <FormLabel className="absolute -top-1 left-0 h-full w-full">
                             <Image
                               src={`/images/cover/image-${index}.jpg`}
                               fill
+                              sizes="100%"
                               alt="カバー画像"
                               className="cursor-pointer duration-200 hover:scale-110"
                             />
-                            {`image-${index}`}
                           </FormLabel>
                         </FormItem>
                       ))}

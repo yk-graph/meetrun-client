@@ -10,7 +10,7 @@ const Header = async () => {
   return (
     <header className="flex h-16 justify-between items-center px-4 md:px-16 fixed z-50 w-full bg-white">
       <Link href="/">
-        <Image src="/logos/main-logo.svg" height={120} width={120} alt="MeetRun" className="cursor-pointer" />
+        <Image src="/logos/main-logo.svg" width={160} height={28} alt="MeetRun" className="cursor-pointer h-7 w-auto" />
       </Link>
 
       <nav className="flex items-center gap-x-8">
