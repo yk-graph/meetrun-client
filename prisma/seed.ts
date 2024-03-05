@@ -29,7 +29,7 @@ async function createUsers() {
 // 都道府県マスタデータ
 async function createPrefectures() {
   for (const data of prefectureData) {
-    await prisma.prefecture.create({
+    await prisma.masterPrefecture.create({
       data,
     })
   }
@@ -38,7 +38,7 @@ async function createPrefectures() {
 // 市区町村マスタデータ
 async function createCities() {
   for (const data of cityData) {
-    await prisma.city.create({
+    await prisma.masterCity.create({
       data,
     })
   }

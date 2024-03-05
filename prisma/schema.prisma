@@ -70,24 +70,24 @@ model PasswordResetToken {
 }
 
 // 都道府県テーブル(マスタ)
-model Prefecture {
+model MasterPrefecture {
   id                    Int           @id @default(autoincrement())
   name                  String
 
   activeAreas           ActiveArea[]
-  cities                City[]
+  cities                MasterCity[]
   gyms                  Gym[]
   programs              Program[]
   events                Event[]
 }
 
 // 市区町村テーブル(マスタ)
-model City {
-  id                    Int           @id @default(autoincrement())
+model MasterCity {
+  id                    Int                 @id @default(autoincrement())
   prefectureId          Int
   name                  String
 
-  prefecture            Prefecture    @relation(fields: [prefectureId], references: [id])
+  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
 
   activeAreas           ActiveArea[]
   gyms                  Gym[]
@@ -101,9 +101,9 @@ model ActiveArea {
   prefectureId          Int
   cityId                Int
 
-  user                  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  prefecture            Prefecture    @relation(fields: [prefectureId], references: [id])
-  city                  City          @relation(fields: [cityId], references: [id])
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
+  city                  MasterCity          @relation(fields: [cityId], references: [id])
 
   @@id([userId, prefectureId, cityId]) // 複合主キーとして定義する意味で @@id としている (指定されたフィールドの組み合わせがテーブル内で一意かつその組み合わせがテーブルの主キーとなることを意味している)
   @@unique([userId, prefectureId, cityId]) // 複合ユニークキーとして定義する意味で @@unique としている (指指定されたフィールドの組み合わせがテーブル内で一意であることを保証するための記述)
@@ -130,28 +130,28 @@ model Job {
 
 // ジムテーブル
 model Gym {
-  id                    String        @id @default(cuid())
-  userId                String        // ジムのオーナー
-  name                  String        // ジム名
-  copy                  String        @db.Text // ジムのキャッチコピー文
-  imageUrl              String        // キービジュアル画像パス
-  concept               String        // ジムのコンセプト（タイトル）
-  description           String        @db.Text // ジムの説明文
-  message               String?       @db.Text // ジムオーナーからのメッセージ
-  prefectureId          Int
-  cityId                Int
-  place                 String?       // ジムの活動拠点の場所名
-  access                String?       @db.Text // アクセス情報
-  lat                   Float         // 緯度
-  lng                   Float         // 緯度
-  isOfficial            Boolean       @default(false) // 会社が運営しているかどうかのフラグ
-  isActive              Boolean       @default(true) // ジムとして活動しているかどうかのフラグ -> false の場合はジムに紐づく プログラム, イベント は作成できない仕様とする
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
+  id                    String              @id @default(cuid())
+  userId                String              // ジムのオーナー
+  name                  String              // ジム名
+  copy                  String              @db.Text // ジムのキャッチコピー文
+  imageUrl              String              // キービジュアル画像パス
+  concept               String              // ジムのコンセプト（タイトル）
+  description           String              @db.Text // ジムの説明文
+  message               String?             @db.Text // ジムオーナーからのメッセージ
+  prefectureId          Int     
+  cityId                Int     
+  place                 String?             // ジムの活動拠点の場所名
+  access                String?             @db.Text // アクセス情報
+  lat                   Float               // 緯度
+  lng                   Float               // 緯度
+  isOfficial            Boolean             @default(false) // 会社が運営しているかどうかのフラグ
+  isActive              Boolean             @default(true) // ジムとして活動しているかどうかのフラグ -> false の場合はジムに紐づく プログラム, イベント は作成できない仕様とする
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
 
-  prefecture            Prefecture    @relation(fields: [prefectureId], references: [id])
-  city                  City          @relation(fields: [cityId], references: [id])
-  user                  User          @relation(fields: [userId], references: [id])
+  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
+  city                  MasterCity          @relation(fields: [cityId], references: [id])
+  user                  User                @relation(fields: [userId], references: [id])
 
   gymImages             GymImage[]
   gymMembers            GymMember[]
@@ -187,35 +187,35 @@ model GymMember {
 
 // プログラムテーブル
 model Program {
-  id                    String        @id @default(cuid())
-  gymId                 String        // プログラムが紐づくジムID
-  userId                String        // プログラムの主催者
-  title                 String        // プログラム名
-  copy                  String        @db.Text // プログラムのキャッチコピー文
-  imageUrl              String        // キービジュアル画像パス
-  concept               String        // プログラムのコンセプト（タイトル）
-  description           String        @db.Text // プログラムの説明文
-  status                ProgramStatus @default(OPEN) // プログラムのステータス
+  id                    String              @id @default(cuid())
+  gymId                 String              // プログラムが紐づくジムID
+  userId                String              // プログラムの主催者
+  title                 String              // プログラム名
+  copy                  String              @db.Text // プログラムのキャッチコピー文
+  imageUrl              String              // キービジュアル画像パス
+  concept               String              // プログラムのコンセプト（タイトル）
+  description           String              @db.Text // プログラムの説明文
+  status                ProgramStatus       @default(OPEN) // プログラムのステータス
   prefectureId          Int
   cityId                Int
-  place                 String?       // 集合場所
-  point                 Int           // 消費ポイント
-  access                String?       @db.Text // アクセス情報
-  belongings            String?       @db.Text // 持ち物
-  contact               String?       @db.Text // 連絡方法・連絡手段
-  notice                String?       @db.Text // 参加者に対して表示する案内文
-  startDate             DateTime      // プログラム開始日時
-  endDate               DateTime      // プログラム終了日時
-  recruitLimitDate      DateTime      // 募集締め切り日時
-  cancelLimitDate       DateTime      // キャンセル締め切り日時
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
-  publishedAt           DateTime?     // プログラム公開日時 -> null: 未公開, not null: 公開済み
+  place                 String?             // 集合場所
+  point                 Int                 // 消費ポイント
+  access                String?             @db.Text // アクセス情報
+  belongings            String?             @db.Text // 持ち物
+  contact               String?             @db.Text // 連絡方法・連絡手段
+  notice                String?             @db.Text // 参加者に対して表示する案内文
+  startDate             DateTime            // プログラム開始日時
+  endDate               DateTime            // プログラム終了日時
+  recruitLimitDate      DateTime            // 募集締め切り日時
+  cancelLimitDate       DateTime            // キャンセル締め切り日時
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  publishedAt           DateTime?           // プログラム公開日時 -> null: 未公開, not null: 公開済み
 
-  prefecture            Prefecture    @relation(fields: [prefectureId], references: [id])
-  city                  City          @relation(fields: [cityId], references: [id])
-  gym                   Gym           @relation(fields: [gymId], references: [id])
-  user                  User          @relation(fields: [userId], references: [id])
+  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
+  city                  MasterCity          @relation(fields: [cityId], references: [id])
+  gym                   Gym                 @relation(fields: [gymId], references: [id])
+  user                  User                @relation(fields: [userId], references: [id])
 
   programEntries        ProgramEntry[]
   programSchedules      ProgramSchedule[]
@@ -259,33 +259,33 @@ model ProgramAttention {
 
 // イベントテーブル
 model Event {
-  id                    String        @id @default(cuid())
-  gymId                 String        // イベントが紐づくジムID
-  userId                String        // イベントの主催者
-  title                 String        // イベント名
-  copy                  String        @db.Text // イベントのキャッチコピー文
-  imageUrl              String        // キービジュアル画像パス
-  message               String?       @db.Text // イベント主催者からのメッセージ
-  description           String        @db.Text // イベントの説明文
-  status                EventStatus   @default(OPEN) // イベントのステータス
+  id                    String              @id @default(cuid())
+  gymId                 String              // イベントが紐づくジムID
+  userId                String              // イベントの主催者
+  title                 String              // イベント名
+  copy                  String              @db.Text // イベントのキャッチコピー文
+  imageUrl              String              // キービジュアル画像パス
+  message               String?             @db.Text // イベント主催者からのメッセージ
+  description           String              @db.Text // イベントの説明文
+  status                EventStatus         @default(OPEN) // イベントのステータス
   prefectureId          Int
   cityId                Int
-  place                 String?       // 集合場所
-  access                String?       @db.Text // アクセス情報
-  belongings            String?       @db.Text // 持ち物
-  contact               String?       @db.Text // 連絡方法・連絡手段
-  notice                String?       @db.Text // 参加者に対して表示する案内文
-  startDate             DateTime      // イベント開始日時
-  endDate               DateTime      // イベント終了日時
-  recruitLimitDate      DateTime      // 募集締め切り日時
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
-  publishedAt           DateTime?     // イベント公開日時 -> null: 未公開, not null: 公開済み
+  place                 String?             // 集合場所
+  access                String?             @db.Text // アクセス情報
+  belongings            String?             @db.Text // 持ち物
+  contact               String?             @db.Text // 連絡方法・連絡手段
+  notice                String?             @db.Text // 参加者に対して表示する案内文
+  startDate             DateTime            // イベント開始日時
+  endDate               DateTime            // イベント終了日時
+  recruitLimitDate      DateTime            // 募集締め切り日時
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  publishedAt           DateTime?           // イベント公開日時 -> null: 未公開, not null: 公開済み
 
-  prefecture            Prefecture    @relation(fields: [prefectureId], references: [id])
-  city                  City          @relation(fields: [cityId], references: [id])
-  gym                   Gym           @relation(fields: [gymId], references: [id])
-  user                  User          @relation(fields: [userId], references: [id])
+  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
+  city                  MasterCity          @relation(fields: [cityId], references: [id])
+  gym                   Gym                 @relation(fields: [gymId], references: [id])
+  user                  User                @relation(fields: [userId], references: [id])
 
   eventEntries          EventEntry[]
   eventSchedules        EventSchedule[]
