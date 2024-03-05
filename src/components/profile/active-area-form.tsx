@@ -141,12 +141,8 @@ const ActiveAreaForm = ({ user }: ActiveAreaFormProps) => {
             <Button disabled={isPending} variant="outline" className="w-full" onClick={profileEditModal.onClose}>
               キャンセル
             </Button>
-            <Button
-              disabled={!form.getValues('prefectures').length || !form.getValues('cities').length || isPending}
-              variant="default"
-              className="w-full"
-              type="submit"
-            >
+            {/* [Tips] 定義したバリデーションSchemaに従ってformの状態がバリデーションの条件を満たしているかどうかの真偽値を取得する方法 -> form.formState.isValid */}
+            <Button disabled={!form.formState.isValid || isPending} variant="default" className="w-full" type="submit">
               更新
             </Button>
           </div>
