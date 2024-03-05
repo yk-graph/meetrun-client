@@ -8,7 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { updateGender } from '@/actions/profile'
+import { updateJobs } from '@/actions/profile'
 import { JOBS } from '@/constants'
 import { useProfileEditModal } from '@/stores'
 import type { SafeUser } from '@/types/safe-user'
@@ -19,11 +19,11 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 
-interface GenderFormProps {
+interface JobFormProps {
   user: SafeUser
 }
 
-const GenderForm = ({ user }: GenderFormProps) => {
+const JobForm = ({ user }: JobFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
@@ -36,21 +36,20 @@ const GenderForm = ({ user }: GenderFormProps) => {
   })
 
   const onSubmit = (values: z.infer<typeof JobSchema>) => {
-    console.log(values)
-    // startTransition(() => {
-    //   updateGender(values)
-    //     .then((data) => {
-    //       if (data.error) {
-    //         toast.error(data.error)
-    //       }
-    //       if (data.success) {
-    //         toast.success(data.success)
-    //         profileEditModal.onClose()
-    //         router.refresh()
-    //       }
-    //     })
-    //     .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
-    // })
+    startTransition(() => {
+      updateJobs(values)
+        .then((data) => {
+          if (data.error) {
+            toast.error(data.error)
+          }
+          if (data.success) {
+            toast.success(data.success)
+            profileEditModal.onClose()
+            router.refresh()
+          }
+        })
+        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+    })
   }
 
   return (
@@ -105,4 +104,4 @@ const GenderForm = ({ user }: GenderFormProps) => {
   )
 }
 
-export default GenderForm
+export default JobForm
