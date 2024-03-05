@@ -1,3 +1,4 @@
+export { default as ActiveAreaForm } from './active-area-form'
 export { default as AgeForm } from './age-form'
 export { default as CoverImageForm } from './cover-image-form'
 export { default as FormWrapper } from './form-wrapper'

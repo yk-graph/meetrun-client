@@ -1,7 +1,7 @@
 'use client'
 
 import { useProfileEditModal } from '@/stores'
-import { AgeForm, JobForm, UserDataRow } from '@/components/profile'
+import { ActiveAreaForm, AgeForm, JobForm, UserDataRow } from '@/components/profile'
 import { GenderForm } from '@/components/profile'
 import { Age, Gender, Job } from '@/enums'
 import { SafeUser } from '@/types/safe-user'

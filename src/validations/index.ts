@@ -1,5 +1,6 @@
+export { default as ActiveAreaSchema } from './active-area'
 export { default as AgeSchema } from './age'
-export { default as CoverImageSchema } from './coverImage'
+export { default as CoverImageSchema } from './cover-image'
 export { default as GenderSchema } from './gender'
 export { default as JobSchema } from './job'
 export { default as LoginSchema } from './login'

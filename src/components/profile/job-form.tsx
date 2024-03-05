@@ -9,7 +9,7 @@ import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
 import { updateJobs } from '@/actions/profile'
-import { JOBS } from '@/constants'
+import { JOB } from '@/constants'
 import { useProfileEditModal } from '@/stores'
 import type { SafeUser } from '@/types/safe-user'
 import { JobSchema } from '@/validations'
@@ -61,7 +61,7 @@ const JobForm = ({ user }: JobFormProps) => {
             name="jobs"
             render={() => (
               <FormItem className="flex flex-wrap">
-                {JOBS.map((item) => (
+                {JOB.map((item) => (
                   <FormField
                     key={item.value}
                     control={form.control}
