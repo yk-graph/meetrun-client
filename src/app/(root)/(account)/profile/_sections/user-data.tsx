@@ -1,11 +1,11 @@
 'use client'
 
-import { useProfileEditModal } from '@/stores'
-import { ActiveAreaForm, AgeForm, JobForm, UserDataRow } from '@/components/profile'
-import { GenderForm } from '@/components/profile'
-import { Age, Gender, Job } from '@/enums'
-import { SafeUser } from '@/types/safe-user'
 import { useMemo } from 'react'
+
+import { ActiveAreaForm, AgeForm, GenderForm, JobForm, UserDataRow } from '@/components/profile'
+import { Age, City, Gender, Job } from '@/enums'
+import { useProfileEditModal } from '@/stores'
+import { SafeUser } from '@/types/safe-user'
 
 interface UserDataSectionProps {
   user: SafeUser
@@ -43,12 +43,16 @@ const UserDataSection = ({ user }: UserDataSectionProps) => {
     return user.jobs ? user.jobs.map((job) => Job[job.jobId]).join(', ') : ''
   }, [user.jobs])
 
+  const displayActiveAreas = useMemo(() => {
+    return user.activeAreas ? user.activeAreas.map((area) => City[area.cityId]).join(', ') : ''
+  }, [user.activeAreas])
+
   return (
     <section className="flex flex-col gap-y-4 pt-32">
       <UserDataRow label="性別" value={user.gender ? Gender[user.gender] : ''} onClick={handleEditGender} />
       <UserDataRow label="年齢" value={user.age ? Age[user.age] : ''} onClick={handleEditAge} />
       <UserDataRow label="職業" value={displayJobs} onClick={handleEditJobs} />
-      <UserDataRow label="活動エリア" value="東京都" onClick={handleEditActiveAreas} />
+      <UserDataRow label="活動エリア" value={displayActiveAreas} onClick={handleEditActiveAreas} />
       <UserDataRow label="プロフィール" value="ほげほげ" onClick={handleEditProfile} />
     </section>
   )
