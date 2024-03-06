@@ -1,6 +1,5 @@
 'use client'
 
-import type { User } from '@prisma/client'
 import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 import { toast } from 'react-hot-toast'
@@ -12,6 +11,7 @@ import * as z from 'zod'
 import { updateAge } from '@/actions/profile'
 import { AGE } from '@/constants'
 import { useProfileEditModal } from '@/stores'
+import type { SafeUser } from '@/types/safe-user'
 import { AgeSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'
@@ -20,7 +20,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
 interface AgeFormProps {
-  user: User
+  user: SafeUser
 }
 
 const AgeForm = ({ user }: AgeFormProps) => {

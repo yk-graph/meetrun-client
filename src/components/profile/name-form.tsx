@@ -2,7 +2,6 @@
 
 import { useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import type { User } from '@prisma/client'
 import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -11,6 +10,7 @@ import * as z from 'zod'
 
 import { updateName } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
+import type { SafeUser } from '@/types/safe-user'
 import { NameSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'
@@ -19,7 +19,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input'
 
 interface NameFormFormProps {
-  user: User
+  user: SafeUser
 }
 
 const COVER_IMAGE_LENGTH = 12

@@ -3,7 +3,6 @@
 import { useTransition } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import type { User } from '@prisma/client'
 import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -13,6 +12,7 @@ import * as z from 'zod'
 import { updateCoverImage } from '@/actions/profile'
 import { cn } from '@/lib/utils'
 import { useProfileEditModal } from '@/stores'
+import type { SafeUser } from '@/types/safe-user'
 import { CoverImageSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'
@@ -21,7 +21,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
 interface CoverImageFormProps {
-  user: User
+  user: SafeUser
 }
 
 const COVER_IMAGE_LENGTH = 12
