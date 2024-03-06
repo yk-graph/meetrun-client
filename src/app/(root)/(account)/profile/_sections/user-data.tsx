@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react'
 
-import { ActiveAreaForm, AgeForm, GenderForm, JobForm, UserDataRow } from '@/components/profile'
+import { ActiveAreaForm, AgeForm, GenderForm, JobForm, ProfileForm, UserDataRow } from '@/components/profile'
 import { Age, City, Gender, Job } from '@/enums'
 import { useProfileEditModal } from '@/stores'
 import { SafeUser } from '@/types/safe-user'
@@ -53,7 +53,7 @@ const UserDataSection = ({ user }: UserDataSectionProps) => {
       <UserDataRow label="年齢" value={user.age ? Age[user.age] : ''} onClick={handleEditAge} />
       <UserDataRow label="職業" value={displayJobs} onClick={handleEditJobs} />
       <UserDataRow label="活動エリア" value={displayActiveAreas} onClick={handleEditActiveAreas} />
-      <UserDataRow label="プロフィール" value="ほげほげ" onClick={handleEditProfile} />
+      <UserDataRow label="プロフィール" value={user.profile || ''} onClick={handleEditProfile} />
     </section>
   )
 }
