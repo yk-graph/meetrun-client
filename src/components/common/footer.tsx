@@ -5,7 +5,7 @@ import Image from 'next/image'
 
 const Footer = () => {
   return (
-    <footer className="hidden md:flex flex-col gap-4 items-center w-full bg-white px-4 md:px-16 pt-8 border-t border-slate-100">
+    <footer className="hidden md:flex flex-col gap-4 mt-20 items-center w-full bg-white px-4 md:px-16 pt-8 border-t border-slate-200">
       <div className="flex justify-between items-center w-full">
         <Link href="/">
           <Image src="/logos/main-logo.svg" alt="MeetRun" width={160} height={160} />

@@ -1,13 +1,14 @@
-import { Header } from '@/components/common'
+import { Footer, Header } from '@/components/common'
 import { LoginModal, RegisterModal } from '@/components/modal'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-full w-full">
+    <div className="flex flex-col min-h-screen w-full">
       <LoginModal />
       <RegisterModal />
       <Header />
-      {children}
+      <div className="flex-1">{children}</div>
+      <Footer />
     </div>
   )
 }
