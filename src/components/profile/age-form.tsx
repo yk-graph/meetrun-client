@@ -65,10 +65,10 @@ const AgeForm = ({ user }: AgeFormProps) => {
                   <RadioGroup
                     onValueChange={field.onChange}
                     defaultValue={field.value.toString()}
-                    className="flex flex-wrap gap-0"
+                    className="grid grid-cols-3 gap-4"
                   >
                     {AGE.map((item) => (
-                      <FormItem key={item.value} className="flex items-center w-1/2 space-x-4 space-y-0 mb-4">
+                      <FormItem key={item.value} className="flex items-center space-x-4">
                         <FormControl>
                           <RadioGroupItem value={item.value.toString()} />
                         </FormControl>

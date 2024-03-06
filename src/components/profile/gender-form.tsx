@@ -36,7 +36,6 @@ const GenderForm = ({ user }: GenderFormProps) => {
   })
 
   const onSubmit = (values: z.infer<typeof GenderSchema>) => {
-    console.log(values)
     startTransition(() => {
       updateGender(values)
         .then((data) => {
@@ -66,10 +65,10 @@ const GenderForm = ({ user }: GenderFormProps) => {
                   <RadioGroup
                     onValueChange={field.onChange}
                     defaultValue={field.value.toString()}
-                    className="flex flex-col space-y-2"
+                    className="grid grid-cols-3 gap-4"
                   >
                     {GENDER.map((item) => (
-                      <FormItem key={item.value} className="flex items-center space-x-4 space-y-0">
+                      <FormItem key={item.value} className="flex items-center space-x-4">
                         <FormControl>
                           <RadioGroupItem value={item.value.toString()} />
                         </FormControl>

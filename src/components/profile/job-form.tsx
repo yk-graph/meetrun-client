@@ -60,7 +60,7 @@ const JobForm = ({ user }: JobFormProps) => {
             control={form.control}
             name="jobs"
             render={() => (
-              <FormItem className="flex flex-wrap">
+              <FormItem className="grid grid-cols-2 gap-4">
                 {JOB.map((item) => (
                   <FormField
                     key={item.value}
@@ -68,7 +68,7 @@ const JobForm = ({ user }: JobFormProps) => {
                     name="jobs"
                     render={({ field }) => {
                       return (
-                        <FormItem key={item.value} className="flex items-center w-1/2 space-x-4 space-y-0 mb-4">
+                        <FormItem key={item.value} className="flex items-center space-x-4">
                           <FormControl>
                             <Checkbox
                               checked={field.value?.includes(item.value.toString())}

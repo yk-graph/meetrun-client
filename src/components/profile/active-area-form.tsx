@@ -74,7 +74,7 @@ const ActiveAreaForm = ({ user }: ActiveAreaFormProps) => {
                   {/* 都道府県のチェックボックス */}
                   <TabsContent
                     value="prefecture"
-                    className="flex flex-wrap gap-y-4 h-4/5 max-h-[480px] overflow-y-auto"
+                    className="grid grid-cols-3 gap-4 h-4/5 max-h-[480px] overflow-y-auto"
                   >
                     {PREFECTURE.map((item) => (
                       <FormField
@@ -83,7 +83,7 @@ const ActiveAreaForm = ({ user }: ActiveAreaFormProps) => {
                         name="prefectures"
                         render={({ field }) => {
                           return (
-                            <FormItem key={item.id} className="flex items-center w-1/3 space-x-4 space-y-0">
+                            <FormItem key={item.id} className="flex items-center space-x-4">
                               <FormControl>
                                 <Checkbox
                                   checked={field.value?.includes(item.id.toString())}
@@ -103,7 +103,7 @@ const ActiveAreaForm = ({ user }: ActiveAreaFormProps) => {
                   </TabsContent>
 
                   {/* 市区町村のチェックボックス */}
-                  <TabsContent value="city" className="flex flex-wrap gap-y-4 h-4/5 max-h-[480px] overflow-y-auto">
+                  <TabsContent value="city" className="grid grid-cols-3 gap-4 h-4/5 max-h-[480px] overflow-y-auto">
                     {CITY.filter((item) => form.getValues('prefectures').includes(item.prefectureId.toString())).map(
                       (item) => (
                         <FormField
@@ -112,7 +112,7 @@ const ActiveAreaForm = ({ user }: ActiveAreaFormProps) => {
                           name="cities"
                           render={({ field }) => {
                             return (
-                              <FormItem key={item.id} className="flex items-center w-1/3 space-x-4 space-y-0">
+                              <FormItem key={item.id} className="flex items-center space-x-4">
                                 <FormControl>
                                   <Checkbox
                                     checked={field.value?.includes(item.id.toString())}
