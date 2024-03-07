@@ -1,3 +1,10 @@
+import { FirstSection } from '@/components/common'
+
 export default function ContentsLayout({ children }: { children: React.ReactNode }) {
-  return <div className="pt-24 px-16 relative">{children}</div>
+  return (
+    <>
+      <FirstSection title="MeetRun恵比寿" imageUrl="/images/cover/image-2.jpg" />
+      <div className="pt-24 px-16 relative">{children}</div>
+    </>
+  )
 }
