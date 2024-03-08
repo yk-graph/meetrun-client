@@ -9,7 +9,7 @@ import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader } from '@/components/ui/card'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { MailSchema } from '@/validations'
@@ -71,6 +71,11 @@ const PasswordResetForm = () => {
           </form>
         </Form>
       </CardContent>
+      <CardFooter className="justify-center">
+        <Button variant="link" onClick={() => router.back()}>
+          戻る
+        </Button>
+      </CardFooter>
     </Card>
   )
 }
