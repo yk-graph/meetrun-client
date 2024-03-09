@@ -11,7 +11,7 @@ import * as z from 'zod'
 import { updateJobs } from '@/actions/profile'
 import { JOB } from '@/constants'
 import { useProfileEditModal } from '@/stores'
-import type { SafeUser } from '@/types/safe-user'
+import type { SafeUser } from '@/types/profile'
 import { JobSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'

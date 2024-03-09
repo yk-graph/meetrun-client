@@ -1,43 +1,43 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { updateGender } from '@/actions/profile'
-import { GENDER } from '@/constants'
+import { updateAge } from '@/actions/profile'
+import { AGE } from '@/constants'
 import { useProfileEditModal } from '@/stores'
-import type { SafeUser } from '@/types/safe-user'
-import { GenderSchema } from '@/validations'
+import type { Profile } from '@/types/profile'
+import { AgeSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
-interface GenderFormProps {
-  user: SafeUser
+interface AgeFormProps {
+  user: Profile
 }
 
-const GenderForm = ({ user }: GenderFormProps) => {
+const AgeForm = ({ user }: AgeFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
 
-  const form = useForm<z.infer<typeof GenderSchema>>({
-    resolver: zodResolver(GenderSchema),
+  const form = useForm<z.infer<typeof AgeSchema>>({
+    resolver: zodResolver(AgeSchema),
     defaultValues: {
-      gender: user.gender?.toString() || '',
+      age: user.age?.toString() || '',
     },
   })
 
-  const onSubmit = (values: z.infer<typeof GenderSchema>) => {
+  const onSubmit = (values: z.infer<typeof AgeSchema>) => {
     startTransition(() => {
-      updateGender(values)
+      updateAge(values)
         .then((data) => {
           if (data.error) {
             toast.error(data.error)
@@ -53,12 +53,12 @@ const GenderForm = ({ user }: GenderFormProps) => {
   }
 
   return (
-    <FormWrapper headerLabel="性別を変更する">
+    <FormWrapper headerLabel="年齢を変更する">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <FormField
             control={form.control}
-            name="gender"
+            name="age"
             render={({ field }) => (
               <FormItem>
                 <FormControl>
@@ -67,7 +67,7 @@ const GenderForm = ({ user }: GenderFormProps) => {
                     defaultValue={field.value.toString()}
                     className="grid grid-cols-3 gap-4"
                   >
-                    {GENDER.map((item) => (
+                    {AGE.map((item) => (
                       <FormItem key={item.value} className="flex items-center space-x-4">
                         <FormControl>
                           <RadioGroupItem value={item.value.toString()} />
@@ -96,4 +96,4 @@ const GenderForm = ({ user }: GenderFormProps) => {
   )
 }
 
-export default GenderForm
+export default AgeForm

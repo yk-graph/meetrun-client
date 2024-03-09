@@ -4,13 +4,13 @@ import { Pencil } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 
-interface UserDataSectionProps {
+interface UserDataRowProps {
   label: string
   value: string
   onClick: () => void
 }
 
-const UserDataSection = ({ label, value, onClick }: UserDataSectionProps) => {
+const UserDataRow = ({ label, value, onClick }: UserDataRowProps) => {
   return (
     <div className="flex items-start border-b border-slate-300 px-8 py-2">
       <h2 className="text-xl font-bold w-40">{label}</h2>
@@ -26,4 +26,4 @@ const UserDataSection = ({ label, value, onClick }: UserDataSectionProps) => {
   )
 }
 
-export default UserDataSection
+export default UserDataRow

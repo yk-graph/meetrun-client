@@ -1,7 +1,7 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -11,7 +11,7 @@ import * as z from 'zod'
 import { updateActiveAreas } from '@/actions/profile'
 import { CITY, PREFECTURE } from '@/constants'
 import { useProfileEditModal } from '@/stores'
-import type { SafeUser } from '@/types/safe-user'
+import type { Profile } from '@/types/profile'
 import { ActiveAreaSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'
@@ -21,7 +21,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 interface ActiveAreaFormProps {
-  user: SafeUser
+  user: Profile
 }
 
 const ActiveAreaForm = ({ user }: ActiveAreaFormProps) => {

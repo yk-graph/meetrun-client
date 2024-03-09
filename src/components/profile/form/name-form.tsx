@@ -10,7 +10,7 @@ import * as z from 'zod'
 
 import { updateName } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
-import type { SafeUser } from '@/types/safe-user'
+import type { Profile } from '@/types/profile'
 import { NameSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'
@@ -18,13 +18,11 @@ import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 
-interface NameFormFormProps {
-  user: SafeUser
+interface NameFormProps {
+  user: Profile
 }
 
-const COVER_IMAGE_LENGTH = 12
-
-const NameFormForm = ({ user }: NameFormFormProps) => {
+const NameForm = ({ user }: NameFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
@@ -85,4 +83,4 @@ const NameFormForm = ({ user }: NameFormFormProps) => {
   )
 }
 
-export default NameFormForm
+export default NameForm

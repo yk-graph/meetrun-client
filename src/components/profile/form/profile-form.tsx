@@ -1,7 +1,7 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -10,7 +10,7 @@ import * as z from 'zod'
 
 import { updateProfile } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
-import type { SafeUser } from '@/types/safe-user'
+import type { Profile } from '@/types/profile'
 import { ProfileSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'
@@ -19,7 +19,7 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/component
 import { Textarea } from '@/components/ui/textarea'
 
 interface ProfileFormProps {
-  user: SafeUser
+  user: Profile
 }
 
 const ProfileForm = ({ user }: ProfileFormProps) => {
