@@ -2,15 +2,15 @@
 
 import type { Session } from 'next-auth'
 
-import { useLoginModal, useRegisterModal } from '@/stores'
-import { Menu } from '@/components/auth'
+import { Menu } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
+import { useLoginModal, useRegisterModal } from '@/stores'
 
-interface NavigationProps {
+interface UserNavProps {
   session: Session | null
 }
 
-const Navigation = ({ session }: NavigationProps) => {
+const UserNav = ({ session }: UserNavProps) => {
   const loginModal = useLoginModal()
   const registerModal = useRegisterModal()
 
@@ -33,4 +33,4 @@ const Navigation = ({ session }: NavigationProps) => {
   }
 }
 
-export default Navigation
+export default UserNav
