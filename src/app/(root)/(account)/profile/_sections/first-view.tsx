@@ -2,11 +2,11 @@
 
 import Image from 'next/image'
 import type { User } from '@prisma/client'
-import { Image as ImageIcon } from 'lucide-react'
-import { Pencil } from 'lucide-react'
+import { Image as ImageIcon, MessageCircleWarning, Pencil } from 'lucide-react'
 
 import { CoverImageForm, NameForm } from '@/components/profile'
 import { useProfileEditModal } from '@/stores'
+import { Tooltip } from '@/components/common'
 
 interface FirstViewSectionProps {
   user: User
@@ -54,7 +54,10 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
               onClick={handleEditName}
             />
           </div>
-          <p className="text-white text-xl">{user.email}</p>
+          <div className="flex items-center">
+            <p className="text-white text-xl">{user.email}</p>
+            <Tooltip message="メールアドレスを変更する場合はお問い合わせフォームから運営へご連絡ください" />
+          </div>
         </div>
       </div>
       <ImageIcon

@@ -1,4 +1,4 @@
-import { FirstSection } from '@/components/common'
+import { FirstSection } from '@/components/section'
 
 export default function ContentsLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -1,4 +1,4 @@
-import { Footer, Header } from '@/components/common'
+import { Footer, Header } from '@/components/section'
 import { LoginModal, RegisterModal } from '@/components/modal'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
