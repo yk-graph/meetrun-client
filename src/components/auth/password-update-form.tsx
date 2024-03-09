@@ -12,21 +12,21 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { PasswordInput } from '@/components/ui/password-input'
-import { PasswordSchema } from '@/validations'
+import { PasswordResetSchema } from '@/validations'
 
 const PasswordUpdateForm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
 
-  const form = useForm<z.infer<typeof PasswordSchema>>({
-    resolver: zodResolver(PasswordSchema),
+  const form = useForm<z.infer<typeof PasswordResetSchema>>({
+    resolver: zodResolver(PasswordResetSchema),
     defaultValues: {
       password: '',
       confirmPassword: '',
     },
   })
 
-  const onSubmit = (values: z.infer<typeof PasswordSchema>) => {
+  const onSubmit = (values: z.infer<typeof PasswordResetSchema>) => {
     alert('send email')
     // startTransition(() => {
     //   login(values)

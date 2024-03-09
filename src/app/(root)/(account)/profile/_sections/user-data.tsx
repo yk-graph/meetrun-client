@@ -2,13 +2,22 @@
 
 import { useMemo } from 'react'
 
-import { ActiveAreaForm, AgeForm, GenderForm, JobForm, ProfileForm, UserDataRow } from '@/components/profile'
+import {
+  ActiveAreaForm,
+  AgeForm,
+  GenderForm,
+  JobForm,
+  PasswordForm,
+  ProfileForm,
+  UserDataRow,
+} from '@/components/profile'
 import { Age, City, Gender, Job } from '@/enums'
 import { useProfileEditModal } from '@/stores'
-import { SafeUser } from '@/types/safe-user'
+import type { Profile } from '@/types/profile'
+import PasswordRow from '@/components/profile/base/password-row'
 
 interface UserDataSectionProps {
-  user: SafeUser
+  user: Profile
 }
 
 const UserDataSection = ({ user }: UserDataSectionProps) => {
@@ -39,6 +48,11 @@ const UserDataSection = ({ user }: UserDataSectionProps) => {
     profileEditModal.setContent(<ProfileForm user={user} />)
   }
 
+  const handleEditPassword = () => {
+    profileEditModal.onOpen()
+    profileEditModal.setContent(<PasswordForm user={user} />)
+  }
+
   const displayJobs = useMemo(() => {
     return user.jobs ? user.jobs.map((job) => Job[job.jobId]).join(', ') : ''
   }, [user.jobs])
@@ -54,6 +68,7 @@ const UserDataSection = ({ user }: UserDataSectionProps) => {
       <UserDataRow label="職業" value={displayJobs} onClick={handleEditJobs} />
       <UserDataRow label="活動エリア" value={displayActiveAreas} onClick={handleEditActiveAreas} />
       <UserDataRow label="プロフィール" value={user.profile || ''} onClick={handleEditProfile} />
+      <PasswordRow label="パスワード" onClick={handleEditPassword} />
     </section>
   )
 }

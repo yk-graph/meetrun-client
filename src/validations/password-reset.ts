@@ -6,7 +6,7 @@
 
 import * as z from 'zod'
 
-const PasswordSchema = z
+const PasswordResetSchema = z
   .object({
     password: z.string().min(8, { message: '8文字以上で入力してください' }),
     confirmPassword: z.string().min(1, { message: '確認用のパスワードを入力してください' }),
@@ -21,4 +21,4 @@ const PasswordSchema = z
     }
   })
 
-export default PasswordSchema
+export default PasswordResetSchema
