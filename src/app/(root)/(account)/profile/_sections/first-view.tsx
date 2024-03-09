@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import type { User } from '@prisma/client'
-import { Image as ImageIcon, MessageCircleWarning, Pencil } from 'lucide-react'
+import { Image as ImageIcon, ImageUp, Pencil } from 'lucide-react'
 
 import { CoverImageForm, NameForm } from '@/components/profile'
 import { useProfileEditModal } from '@/stores'
@@ -37,13 +37,17 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
         priority
       />
       <div className="absolute z-20 -bottom-[100px] left-40 flex items-start gap-10">
-        <Image
-          src={user.avatar || '/images/default-user.png'}
-          alt="ユーザー画像"
-          width={200}
-          height={200}
-          className="rounded-full"
-        />
+        <div className="flex items-end">
+          <Image
+            src={user.avatar || '/images/default-user.png'}
+            alt="ユーザー画像"
+            width={200}
+            height={200}
+            className="rounded-full"
+          />
+          <ImageUp className="stroke-slate-500 cursor-pointer hover:opacity-80" />
+        </div>
+
         <div className="mt-4">
           <div className="flex items-center">
             <h2 className="text-white text-3xl font-bold tracking-widest">{user.name}</h2>
