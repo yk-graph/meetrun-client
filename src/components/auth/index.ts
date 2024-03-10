@@ -1,5 +1,5 @@
 export { default as FormWrapper } from './base/form-wrapper'
 export { default as LoginForm } from './form/login-form'
+export { default as PasswordForgetForm } from './form/password-forget-form'
 export { default as PasswordResetForm } from './form/password-reset-form'
-export { default as PasswordUpdateForm } from './form/password-update-form'
 export { default as RegisterForm } from './form/register-form'

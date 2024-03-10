@@ -9,23 +9,24 @@ import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { MailSchema } from '@/validations'
+import { PasswordInput } from '@/components/ui/password-input'
+import { PasswordResetSchema } from '@/validations'
 
 const PasswordResetForm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
 
-  const form = useForm<z.infer<typeof MailSchema>>({
-    resolver: zodResolver(MailSchema),
+  const form = useForm<z.infer<typeof PasswordResetSchema>>({
+    resolver: zodResolver(PasswordResetSchema),
     defaultValues: {
-      email: '',
+      password: '',
+      confirmPassword: '',
     },
   })
 
-  const onSubmit = (values: z.infer<typeof MailSchema>) => {
+  const onSubmit = (values: z.infer<typeof PasswordResetSchema>) => {
     alert('send email')
     // startTransition(() => {
     //   login(values)
@@ -45,20 +46,33 @@ const PasswordResetForm = () => {
 
   return (
     <Card className="rounded shadow-md w-80 md:w-[480px]">
-      <CardHeader className="text-2xl text-center font-bold">パスワードリセット</CardHeader>
-      <CardDescription className="text-center">登録済みのアドレスを入力してください</CardDescription>
+      <CardHeader className="text-2xl text-center font-bold">パスワード更新</CardHeader>
+      <CardDescription className="text-center">半角英数字8文字以上で設定してください</CardDescription>
       <CardContent className="mt-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             <div className="space-y-4">
               <FormField
                 control={form.control}
-                name="email"
+                name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>メールアドレス</FormLabel>
+                    <FormLabel>パスワード</FormLabel>
                     <FormControl>
-                      <Input {...field} disabled={isPending} placeholder="tanaka@example.com" type="email" />
+                      <PasswordInput {...field} disabled={isPending} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="confirmPassword"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>パスワード*確認用</FormLabel>
+                    <FormControl>
+                      <PasswordInput {...field} disabled={isPending} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -66,16 +80,11 @@ const PasswordResetForm = () => {
               />
             </div>
             <Button disabled={isPending} type="submit" className="w-full">
-              送信する
+              更新する
             </Button>
           </form>
         </Form>
       </CardContent>
-      <CardFooter className="justify-center">
-        <Button variant="link" onClick={() => router.back()}>
-          戻る
-        </Button>
-      </CardFooter>
     </Card>
   )
 }

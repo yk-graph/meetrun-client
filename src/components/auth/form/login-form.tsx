@@ -82,7 +82,7 @@ const LoginForm = () => {
             />
             <div className="text-right">
               <Button size="sm" variant="link" onClick={() => loginModal.onClose()}>
-                <Link href="/password-reset">パスワード再設定</Link>
+                <Link href="/password-forget">パスワード再設定</Link>
               </Button>
             </div>
           </div>
