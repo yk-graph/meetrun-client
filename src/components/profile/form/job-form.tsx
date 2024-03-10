@@ -11,7 +11,7 @@ import * as z from 'zod'
 import { updateJobs } from '@/actions/profile'
 import { JOB } from '@/constants'
 import { useProfileEditModal } from '@/stores'
-import type { SafeUser } from '@/types/profile'
+import type { Profile } from '@/types/profile'
 import { JobSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'
@@ -20,7 +20,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 
 interface JobFormProps {
-  user: SafeUser
+  user: Profile
 }
 
 const JobForm = ({ user }: JobFormProps) => {

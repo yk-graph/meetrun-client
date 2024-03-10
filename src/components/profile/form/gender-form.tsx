@@ -11,7 +11,7 @@ import * as z from 'zod'
 import { updateGender } from '@/actions/profile'
 import { GENDER } from '@/constants'
 import { useProfileEditModal } from '@/stores'
-import type { SafeUser } from '@/types/profile'
+import type { Profile } from '@/types/profile'
 import { GenderSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/profile'
@@ -20,7 +20,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
 interface GenderFormProps {
-  user: SafeUser
+  user: Profile
 }
 
 const GenderForm = ({ user }: GenderFormProps) => {
