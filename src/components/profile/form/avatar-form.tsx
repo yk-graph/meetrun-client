@@ -24,7 +24,7 @@ const AvatarForm = ({ user }: AvatarFormProps) => {
 
   const inputRef = useRef<HTMLInputElement | null>(null) // [Tips] inputタグを非表示にする + 別の要素からクリックイベントを発火させる時のテクニック
   const [avatarPreviewUrl, setAvatarPreviewUrl] = useState<string | null>(user.avatar || null)
-  const [file, setFile] = useState<File | null | undefined>(undefined) // fileが存在する:Fileデータを登録 | fileがnull:nullをDBに登録 | fileがundefined:初期値のままのため更新させない
+  const [avatarFile, setAvatarFile] = useState<File | null | undefined>(undefined) // fileが存在する:Fileデータを登録 | fileがnull:nullをDBに登録 | fileがundefined:初期値のままのため更新させない
 
   const profileEditModal = useProfileEditModal()
   const { getPreviewUrl } = useImagePreview()
@@ -32,11 +32,11 @@ const AvatarForm = ({ user }: AvatarFormProps) => {
 
   const onSubmit = () => {
     startTransition(() => {
-      if (file === undefined) {
+      if (avatarFile === undefined) {
         return
       }
 
-      if (file === null) {
+      if (avatarFile === null) {
         updateAvatar(null)
         toast.success('画像のアップロードに成功しました')
         router.refresh()
@@ -44,7 +44,7 @@ const AvatarForm = ({ user }: AvatarFormProps) => {
         return
       }
 
-      uploadImage({ file, dirName: 'users' })
+      uploadImage({ file: avatarFile, dirName: 'users' })
         .then((imageUrl) => {
           updateAvatar(imageUrl)
           toast.success('画像のアップロードに成功しました')
@@ -68,7 +68,7 @@ const AvatarForm = ({ user }: AvatarFormProps) => {
     setAvatarPreviewUrl(previewUrl)
 
     // 送信するFileデータをセットする処理
-    setFile(file)
+    setAvatarFile(file)
   }
 
   const handleClickFileUpload = () => {
@@ -81,13 +81,17 @@ const AvatarForm = ({ user }: AvatarFormProps) => {
 
   // リセットの場合は初期値のままでデータの更新は行わない -> 更新ボタンは非活性
   const handleClickResetFile = () => {
+    if (user.avatar === avatarPreviewUrl) {
+      return
+    }
+
     setAvatarPreviewUrl(user.avatar)
-    setFile(undefined)
+    setAvatarFile(undefined)
   }
 
   const handleClickRemoveFile = () => {
     setAvatarPreviewUrl(null)
-    setFile(null)
+    setAvatarFile(null)
   }
 
   return (
@@ -121,7 +125,12 @@ const AvatarForm = ({ user }: AvatarFormProps) => {
         <Button disabled={isPending} variant="outline" className="w-full" onClick={profileEditModal.onClose}>
           キャンセル
         </Button>
-        <Button disabled={file === undefined || isPending} variant="default" className="w-full" onClick={onSubmit}>
+        <Button
+          disabled={avatarFile === undefined || isPending}
+          variant="default"
+          className="w-full"
+          onClick={onSubmit}
+        >
           更新
         </Button>
       </div>

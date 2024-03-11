@@ -1,16 +1,11 @@
 'use client'
 
-import { ChangeEvent } from 'react'
-import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-import toast from 'react-hot-toast'
 import type { User } from '@prisma/client'
 import { Image as ImageIcon, ImageUp, Pencil } from 'lucide-react'
 
-import { updateAvatar } from '@/actions/profile'
 import { Tooltip } from '@/components/common'
 import { AvatarForm, CoverImageForm, NameForm } from '@/components/profile'
-import { useUpload } from '@/hooks'
 import { useProfileEditModal } from '@/stores'
 
 interface FirstViewSectionProps {
@@ -18,9 +13,7 @@ interface FirstViewSectionProps {
 }
 
 const FirstViewSection = ({ user }: FirstViewSectionProps) => {
-  const router = useRouter()
   const profileEditModal = useProfileEditModal()
-  const { uploadImage } = useUpload()
 
   const handleEditName = () => {
     profileEditModal.onOpen()
@@ -35,25 +28,6 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
   const handleEditCoverImage = () => {
     profileEditModal.onOpen()
     profileEditModal.setContent(<CoverImageForm user={user} />)
-  }
-
-  const handleChangeImage = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-
-    if (!file) {
-      toast.error('ファイルが選択されていません')
-      return
-    }
-
-    try {
-      await uploadImage({ file, dirName: 'users' }).then((imageUrl) => {
-        updateAvatar(imageUrl)
-      })
-      toast.success('画像のアップロードに成功しました')
-      router.refresh()
-    } catch (error) {
-      toast.error('画像のアップロードに失敗しました')
-    }
   }
 
   return (
