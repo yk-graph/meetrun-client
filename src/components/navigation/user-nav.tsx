@@ -1,16 +1,15 @@
 'use client'
 
-import type { Session } from 'next-auth'
-
 import { Menu } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { useLoginModal, useRegisterModal } from '@/stores'
+import { SafeUser } from '@/types/safe-user'
 
 interface UserNavProps {
-  session: Session | null
+  user: SafeUser | null
 }
 
-const UserNav = ({ session }: UserNavProps) => {
+const UserNav = ({ user }: UserNavProps) => {
   const loginModal = useLoginModal()
   const registerModal = useRegisterModal()
 
@@ -22,8 +21,8 @@ const UserNav = ({ session }: UserNavProps) => {
     loginModal.onOpen()
   }
 
-  if (session) {
-    return <Menu user={session.user} />
+  if (user) {
+    return <Menu user={user} />
   } else {
     return (
       <Button onClick={handleLogin} variant="outline">

@@ -1,12 +1,11 @@
 'use client'
 
 import Image from 'next/image'
-import type { UserRole } from '@prisma/client'
-import type { User } from 'next-auth'
 import { useRouter } from 'next/navigation'
 import toast from 'react-hot-toast'
 
 import { logout } from '@/actions/auth'
+import { SafeUser } from '@/types/safe-user'
 
 import {
   DropdownMenu,
@@ -18,9 +17,7 @@ import {
 import Link from 'next/link'
 
 interface MenuProps {
-  user: User & {
-    role: UserRole
-  }
+  user: SafeUser
 }
 
 const Menu = ({ user }: MenuProps) => {
@@ -44,8 +41,8 @@ const Menu = ({ user }: MenuProps) => {
       <DropdownMenuTrigger asChild>
         <div className="relative w-10 h-10 flex-shrink-0">
           <Image
-            src={user.image || '/images/default-user.png'}
-            className="rounded-full object-cover"
+            src={user.avatar || '/images/default-user.png'}
+            className="rounded-full object-cover cursor-pointer"
             alt={user.name || 'avatar'}
             fill
             sizes="100%"
