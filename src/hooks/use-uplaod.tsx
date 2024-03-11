@@ -1,4 +1,3 @@
-import { upToCloudStorage } from '@/actions/upload'
 import { v4 as uuidv4 } from 'uuid'
 
 const useUpload = () => {
@@ -31,7 +30,7 @@ const useUpload = () => {
     })
 
     // [Tips] cloudStorageで用意されたアップロードの際に使用するエンドポイントを指定してファイルをアップロードする
-    const uploaderResponse = await upToCloudStorage({ url, body })
+    const uploaderResponse = await fetch(url, { method: 'POST', body })
 
     if (!uploaderResponse.ok) {
       throw new Error()
