@@ -9,7 +9,7 @@ import { Image as ImageIcon, ImageUp, Pencil } from 'lucide-react'
 
 import { updateAvatar } from '@/actions/profile'
 import { Tooltip } from '@/components/common'
-import { CoverImageForm, NameForm } from '@/components/profile'
+import { AvatarForm, CoverImageForm, NameForm } from '@/components/profile'
 import { useUpload } from '@/hooks'
 import { useProfileEditModal } from '@/stores'
 
@@ -25,6 +25,11 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
   const handleEditName = () => {
     profileEditModal.onOpen()
     profileEditModal.setContent(<NameForm user={user} />)
+  }
+
+  const handleEditAvatarImage = () => {
+    profileEditModal.onOpen()
+    profileEditModal.setContent(<AvatarForm user={user} />)
   }
 
   const handleEditCoverImage = () => {
@@ -54,14 +59,7 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
   return (
     <section className="absolute top-0 left-0 h-80 w-full">
       <div className="absolute z-10 h-full w-full bg-black/25" />
-      <Image
-        src={`/images/cover/${user.coverImage}`}
-        alt="cover-image"
-        fill
-        sizes="100%"
-        className="object-cover"
-        priority
-      />
+      <Image src={`/images/cover/${user.coverImage}`} alt="cover-image" fill sizes="100%" className="object-cover" />
       <div className="absolute z-20 -bottom-[100px] left-40 flex items-start gap-10">
         <div className="flex items-end">
           <div className="relative w-[200px] h-[200px]">
@@ -74,9 +72,7 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
               priority
             />
           </div>
-
-          <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" onChange={handleChangeImage} />
-          <ImageUp className="stroke-slate-500 cursor-pointer hover:opacity-80" />
+          <ImageUp className="stroke-slate-500 cursor-pointer hover:opacity-80" onClick={handleEditAvatarImage} />
         </div>
 
         <div className="mt-4">
