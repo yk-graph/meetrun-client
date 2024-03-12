@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
+import { forget } from '@/actions/auth'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader } from '@/components/ui/card'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
@@ -26,21 +27,19 @@ const PasswordForgetForm = () => {
   })
 
   const onSubmit = (values: z.infer<typeof MailSchema>) => {
-    alert('send email')
-    // startTransition(() => {
-    //   login(values)
-    //     .then((data) => {
-    //       if (data.error) {
-    //         toast.error(data.error)
-    //       }
-    //       if (data.success) {
-    //         toast.success(data.success)
-    //         loginModal.onClose()
-    //         router.refresh()
-    //       }
-    //     })
-    //     .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
-    // })
+    startTransition(() => {
+      forget(values)
+        .then((data) => {
+          if (data.error) {
+            toast.error(data.error)
+          }
+          if (data.success) {
+            toast.success(data.success)
+            router.refresh()
+          }
+        })
+        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+    })
   }
 
   return (

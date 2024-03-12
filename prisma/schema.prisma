@@ -62,7 +62,7 @@ model PasswordResetToken {
   id                    String        @id @default(cuid())
   email                 String
   token                 String        @unique
-  expiresAt             DateTime      // トークンの有効期限 
+  expires               DateTime      // トークンの有効期限
 
   @@unique([email, token])
 }
