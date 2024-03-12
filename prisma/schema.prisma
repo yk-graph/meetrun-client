@@ -47,7 +47,6 @@ model User {
   updatedAt             DateTime      @updatedAt
   deletedAt             DateTime?
   // --- 以下はリレーション ---
-  passwordResetToken    PasswordResetToken[]
   activeAreas           ActiveArea[]
   jobs                  Job[]
   gyms                  Gym[] 
@@ -60,13 +59,12 @@ model User {
 
 // パスワードリセットトークンテーブル
 model PasswordResetToken {
-  id                    Int           @id @default(autoincrement())
-  userId                String
+  id                    String        @id @default(cuid())
+  email                 String
   token                 String        @unique
-  createdAt             DateTime      @default(now())
-  resetedAt             DateTime?     // パスワードリセット日時 -> null: 未リセット, not null: リセット済み (パスワードリセット時にはnullで作成される)
+  expiresAt             DateTime      // トークンの有効期限 
 
-  user                  User          @relation(fields: [userId], references: [id])
+  @@unique([email, token])
 }
 
 // 都道府県テーブル(マスタ)
