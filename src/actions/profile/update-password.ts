@@ -1,12 +1,12 @@
 'use server'
 
+import bcrypt from 'bcryptjs'
 import * as z from 'zod'
 
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
-import { PasswordUpdateSchema } from '@/validations'
 import { getUserById } from '@/services/user'
-import bcrypt from 'bcryptjs'
+import { PasswordUpdateSchema } from '@/validations'
 
 const updatePassword = async (values: z.infer<typeof PasswordUpdateSchema>) => {
   const session = await auth()
