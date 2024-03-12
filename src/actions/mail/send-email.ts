@@ -18,7 +18,7 @@ const transporter = nodemailer.createTransport({
 const sendEmail = async (subject: string, body: string, sendTo: string) => {
   const mailOptions = {
     // 送信元
-    from: `フルスタックチャンネル <${process.env.EMAIL}>`,
+    from: `MeetRun運営 <${process.env.EMAIL}>`,
     // 送信先
     to: sendTo,
     // 件名
