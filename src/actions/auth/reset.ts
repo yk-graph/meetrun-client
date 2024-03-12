@@ -8,7 +8,12 @@ import { getPasswordResetTokenByToken } from '@/services/token'
 import { getUserByEmail } from '@/services/user'
 import { PasswordResetSchema } from '@/validations'
 
-const reset = async (values: z.infer<typeof PasswordResetSchema>, token: string) => {
+const reset = async (values: z.infer<typeof PasswordResetSchema>, token?: string) => {
+  // middlewareでtokenが存在しない場合はエラーを返しているが、ここでもtokenが存在しない場合はエラーを返す
+  if (!token) {
+    return { error: 'トークンが無効です' }
+  }
+
   const validatedFields = PasswordResetSchema.safeParse(values)
 
   if (!validatedFields.success) {

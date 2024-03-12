@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useTransition } from 'react'
+import { useTransition } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
@@ -18,19 +18,9 @@ import { PasswordResetSchema } from '@/validations'
 const PasswordResetForm = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const [token, setToken] = useState('')
   const [isPending, startTransition] = useTransition()
 
-  useEffect(() => {
-    const queryParams = searchParams.get('token')
-
-    if (!queryParams) {
-      router.push('/')
-      return
-    }
-
-    setToken(queryParams)
-  }, [router, searchParams])
+  const token = searchParams.get('token') || undefined
 
   const form = useForm<z.infer<typeof PasswordResetSchema>>({
     resolver: zodResolver(PasswordResetSchema),
