@@ -12,22 +12,6 @@ enum UserRole {
   USER
 }
 
-enum ProgramStatus {
-  DRAFT
-  OPEN
-  FIX
-  CLOSE
-  DONE
-}
-
-enum EventStatus {
-  DRAFT
-  OPEN
-  FIX
-  CLOSE
-  DONE
-}
-
 // ユーザーテーブル
 model User {
   // --- 以下はアカウント作成時の必須項目 ---
@@ -49,12 +33,6 @@ model User {
   // --- 以下はリレーション ---
   activeAreas           ActiveArea[]
   jobs                  Job[]
-  gyms                  Gym[] 
-  gymMembers            GymMember[]
-  programs              Program[]
-  programEntries        ProgramEntry[]
-  events                Event[]
-  eventEntries          EventEntry[]
 }
 
 // パスワードリセットトークンテーブル
@@ -74,9 +52,6 @@ model MasterPrefecture {
 
   activeAreas           ActiveArea[]
   cities                MasterCity[]
-  gyms                  Gym[]
-  programs              Program[]
-  events                Event[]
 }
 
 // 市区町村テーブル(マスタ)
@@ -88,9 +63,6 @@ model MasterCity {
   prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
 
   activeAreas           ActiveArea[]
-  gyms                  Gym[]
-  programs              Program[]
-  events                Event[]
 }
 
 // 活動エリアテーブル
@@ -124,203 +96,4 @@ model Job {
   masterJob             MasterJob     @relation(fields: [jobId], references: [id])
 
   @@id([userId, jobId])
-}
-
-// ジムテーブル
-model Gym {
-  id                    String              @id @default(cuid())
-  userId                String              // ジムのオーナー
-  name                  String              // ジム名
-  copy                  String              @db.Text // ジムのキャッチコピー文
-  imageUrl              String              // キービジュアル画像パス
-  concept               String              // ジムのコンセプト（タイトル）
-  description           String              @db.Text // ジムの説明文
-  message               String?             @db.Text // ジムオーナーからのメッセージ
-  prefectureId          Int     
-  cityId                Int     
-  place                 String?             // ジムの活動拠点の場所名
-  access                String?             @db.Text // アクセス情報
-  lat                   Float               // 緯度
-  lng                   Float               // 緯度
-  isOfficial            Boolean             @default(false) // 会社が運営しているかどうかのフラグ
-  isActive              Boolean             @default(true) // ジムとして活動しているかどうかのフラグ -> false の場合はジムに紐づく プログラム, イベント は作成できない仕様とする
-  createdAt             DateTime            @default(now())
-  updatedAt             DateTime            @updatedAt
-
-  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
-  city                  MasterCity          @relation(fields: [cityId], references: [id])
-  user                  User                @relation(fields: [userId], references: [id])
-
-  gymImages             GymImage[]
-  gymMembers            GymMember[]
-  programs              Program[]
-  events                Event[]
-}
-
-// ジムに紐づく画像データテーブル
-model GymImage {
-  id                    String        @id @default(cuid())
-  gymId                 String
-  imageUrl              String        // 画像パス
-  imageText             String        // 画像の説明文
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
-
-  gym                   Gym           @relation(fields: [gymId], references: [id])
-}
-
-// ジムの参加者を管理する中間テーブル
-model GymMember {
-  gymId                 String
-  userId                String
-  isMember              Boolean       @default(true) // ジムに参加しているかどうかのフラグ -> false の場合、updatedAt の日付が退会した日付となる
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
-
-  gym                   Gym           @relation(fields: [gymId], references: [id])
-  user                  User          @relation(fields: [userId], references: [id])
-
-  @@id([gymId, userId])
-}
-
-// プログラムテーブル
-model Program {
-  id                    String              @id @default(cuid())
-  gymId                 String              // プログラムが紐づくジムID
-  userId                String              // プログラムの主催者
-  title                 String              // プログラム名
-  copy                  String              @db.Text // プログラムのキャッチコピー文
-  imageUrl              String              // キービジュアル画像パス
-  concept               String              // プログラムのコンセプト（タイトル）
-  description           String              @db.Text // プログラムの説明文
-  status                ProgramStatus       @default(OPEN) // プログラムのステータス
-  prefectureId          Int
-  cityId                Int
-  place                 String?             // 集合場所
-  point                 Int                 // 消費ポイント
-  access                String?             @db.Text // アクセス情報
-  belongings            String?             @db.Text // 持ち物
-  contact               String?             @db.Text // 連絡方法・連絡手段
-  notice                String?             @db.Text // 参加者に対して表示する案内文
-  startDate             DateTime            // プログラム開始日時
-  endDate               DateTime            // プログラム終了日時
-  recruitLimitDate      DateTime            // 募集締め切り日時
-  cancelLimitDate       DateTime            // キャンセル締め切り日時
-  createdAt             DateTime            @default(now())
-  updatedAt             DateTime            @updatedAt
-  publishedAt           DateTime?           // プログラム公開日時 -> null: 未公開, not null: 公開済み
-
-  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
-  city                  MasterCity          @relation(fields: [cityId], references: [id])
-  gym                   Gym                 @relation(fields: [gymId], references: [id])
-  user                  User                @relation(fields: [userId], references: [id])
-
-  programEntries        ProgramEntry[]
-  programSchedules      ProgramSchedule[]
-  programAttentions     ProgramAttention[]
-}
-
-// プログラムの参加者を管理する中間テーブル
-model ProgramEntry {
-  programId             String
-  userId                String
-  isEntry               Boolean       @default(true) // プログラムに参加しているかどうかのフラグ -> false の場合、updatedAt の日付がキャンセルした日付となる
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
-  canceledAt            DateTime?     // プログラム参加キャンセル日時 -> null: 未キャンセル, not null: キャンセル済み
-
-  program               Program       @relation(fields: [programId], references: [id])
-  user                  User          @relation(fields: [userId], references: [id])
-
-  @@id([programId, userId])
-}
-
-// プログラムのスケジュール管理テーブル
-model ProgramSchedule {
-  id                    Int           @id @default(autoincrement())
-  programId             String
-  time                  DateTime      // スケジュールの日時
-  body                  String        // スケジュールの内容
-
-  program               Program       @relation(fields: [programId], references: [id])
-}
-
-// プログラムの注意事項管理テーブル
-model ProgramAttention {
-  id                    Int           @id @default(autoincrement())
-  programId             String
-  title                 String        // 注意事項見出し
-  body                  String        // 注意事項本文
-
-  program               Program       @relation(fields: [programId], references: [id])
-}
-
-// イベントテーブル
-model Event {
-  id                    String              @id @default(cuid())
-  gymId                 String              // イベントが紐づくジムID
-  userId                String              // イベントの主催者
-  title                 String              // イベント名
-  copy                  String              @db.Text // イベントのキャッチコピー文
-  imageUrl              String              // キービジュアル画像パス
-  message               String?             @db.Text // イベント主催者からのメッセージ
-  description           String              @db.Text // イベントの説明文
-  status                EventStatus         @default(OPEN) // イベントのステータス
-  prefectureId          Int
-  cityId                Int
-  place                 String?             // 集合場所
-  access                String?             @db.Text // アクセス情報
-  belongings            String?             @db.Text // 持ち物
-  contact               String?             @db.Text // 連絡方法・連絡手段
-  notice                String?             @db.Text // 参加者に対して表示する案内文
-  startDate             DateTime            // イベント開始日時
-  endDate               DateTime            // イベント終了日時
-  recruitLimitDate      DateTime            // 募集締め切り日時
-  createdAt             DateTime            @default(now())
-  updatedAt             DateTime            @updatedAt
-  publishedAt           DateTime?           // イベント公開日時 -> null: 未公開, not null: 公開済み
-
-  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
-  city                  MasterCity          @relation(fields: [cityId], references: [id])
-  gym                   Gym                 @relation(fields: [gymId], references: [id])
-  user                  User                @relation(fields: [userId], references: [id])
-
-  eventEntries          EventEntry[]
-  eventSchedules        EventSchedule[]
-  eventAttentions       EventAttention[]
-}
-
-// イベントの参加者を管理する中間テーブル
-model EventEntry {
-  eventId               String
-  userId                String
-  isEntry               Boolean       @default(true) // イベントに参加しているかどうかのフラグ -> false の場合、updatedAt の日付がキャンセルした日付となる
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
-  canceledAt            DateTime?     // イベント参加キャンセル日時 -> null: 未キャンセル, not null: キャンセル済み
-
-  event                 Event         @relation(fields: [eventId], references: [id])
-  user                  User          @relation(fields: [userId], references: [id])
-
-  @@id([eventId, userId])
-}
-
-// イベントのスケジュール管理テーブル
-model EventSchedule {
-  id                    Int           @id @default(autoincrement())
-  eventId               String
-  time                  DateTime      // スケジュールの日時
-  body                  String        // スケジュールの内容
-
-  event                 Event         @relation(fields: [eventId], references: [id])
-}
-
-// イベントの注意事項管理テーブル
-model EventAttention {
-  id                    Int           @id @default(autoincrement())
-  eventId               String
-  title                 String        // 注意事項見出し
-  body                  String        // 注意事項本文
-
-  event                 Event         @relation(fields: [eventId], references: [id])
 }
