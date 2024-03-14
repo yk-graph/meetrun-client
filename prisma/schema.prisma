@@ -12,46 +12,65 @@ enum UserRole {
   USER
 }
 
+enum PostStatus {
+  OPEN    // 募集中
+  DRAFT   // 保留中
+  FIX     // 開催決定
+  DONE    // 開催済み
+  CANCEL  // キャンセル
+}
+
+enum EntryStatus {
+  ENTRY   // 参加申請中
+  APPROVE // 参加承認済み
+  FIX     // 参加決定
+  CANCEL  // キャンセル
+}
+
 // ユーザーテーブル
 model User {
   // --- 以下はアカウント作成時の必須項目 ---
-  id                    String        @unique // nanoId で生成したユニークID
-  email                 String        @unique
+  id                    String             @unique // nanoId で生成したユニークID
+  email                 String             @unique
   name                  String
   password              String
-  role                  UserRole      @default(USER)
+  role                  UserRole           @default(USER)
   // --- 以下は追加情報項目 ---
   avatar                String?
   coverImage            String?
   gender                Int?
   age                   Int?
-  profile               String?       @db.Text
+  profile               String?            @db.Text
   // --- 以下はタイムスタンプ ---
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
   deletedAt             DateTime?
   // --- 以下はリレーション ---
   activeAreas           ActiveArea[]
   jobs                  Job[]
+  posts                 Post[]
+  meets                 Meet[]
+  comments              Comment[]
 }
 
 // パスワードリセットトークンテーブル
 model PasswordResetToken {
-  id                    String        @id @default(cuid())
+  id                    String             @id @default(cuid())
   email                 String
-  token                 String        @unique
-  expires               DateTime      // トークンの有効期限
+  token                 String             @unique
+  expires               DateTime           // トークンの有効期限
 
   @@unique([email, token])
 }
 
 // 都道府県テーブル(マスタ)
 model MasterPrefecture {
-  id                    Int           @id @default(autoincrement())
+  id                    Int                @id @default(autoincrement())
   name                  String
 
   activeAreas           ActiveArea[]
   cities                MasterCity[]
+  post                  Post[]
 }
 
 // 市区町村テーブル(マスタ)
@@ -63,6 +82,7 @@ model MasterCity {
   prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
 
   activeAreas           ActiveArea[]
+  post                  Post[]
 }
 
 // 活動エリアテーブル
@@ -76,12 +96,12 @@ model ActiveArea {
   city                  MasterCity          @relation(fields: [cityId], references: [id])
 
   @@id([userId, prefectureId, cityId]) // 複合主キーとして定義する意味で @@id としている (指定されたフィールドの組み合わせがテーブル内で一意かつその組み合わせがテーブルの主キーとなることを意味している)
-  @@unique([userId, prefectureId, cityId]) // 複合ユニークキーとして定義する意味で @@unique としている (指指定されたフィールドの組み合わせがテーブル内で一意であることを保証するための記述)
+  @@unique([userId, prefectureId, cityId]) // 複合ユニークキーとして定義する意味で @@unique としている (指定されたフィールドの組み合わせがテーブル内で一意であることを保証するための記述)
 }
 
 // 職業テーブル(マスタ)
 model MasterJob {
-  id                    Int           @id @default(autoincrement())
+  id                    Int                 @id @default(autoincrement())
   label                 String
 
   jobs                  Job[]
@@ -92,8 +112,91 @@ model Job {
   userId                String
   jobId                 Int
 
-  user                  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  masterJob             MasterJob     @relation(fields: [jobId], references: [id])
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  masterJob             MasterJob           @relation(fields: [jobId], references: [id])
 
   @@id([userId, jobId])
+}
+
+
+// 運動カテゴリーテーブル(マスタ)
+model MasterCategory {
+  id                    Int                 @id @default(autoincrement())
+  label                 String
+
+  postCategories        PostCategory[]
+}
+
+// 投稿テーブル
+model Post {
+  id                    String              @unique // nanoId で生成したユニークID
+  userId                String
+  prefectureId          Int        
+  cityId                Int
+
+  title                 String
+  description           String
+  place                 String        
+  lat                   Float               // 緯度
+  lng                   Float               // 緯度
+  image                 String
+  status                PostStatus          @default(OPEN)
+  // --- 以下はタイムスタンプ ---
+  startDate             DateTime            // 開始日時
+  endDate               DateTime            // 終了日時
+  limitDate             DateTime            // 受付終了・締め切り日時
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  deletedAt             DateTime?
+  // --- 以下はリレーション ---
+  user                  User                @relation(fields: [userId], references: [id])
+  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
+  city                  MasterCity          @relation(fields: [cityId], references: [id])
+  postCategories        PostCategory[]
+  meets                 Meet[]
+  comments              Comment[]
+}
+
+// ポストに紐づくカテゴリーテーブル
+model PostCategory {
+  postId                String
+  categoryId            Int
+
+  post                  Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+  category              MasterCategory      @relation(fields: [categoryId], references: [id])
+
+  @@id([postId, categoryId]) // 複合主キーとして定義する意味で @@id としている (指定されたフィールドの組み合わせがテーブル内で一意かつその組み合わせがテーブルの主キーとなることを意味している)
+  @@unique([postId, categoryId]) // 複合ユニークキーとして定義する意味で @@unique としている (指定されたフィールドの組み合わせがテーブル内で一意であることを保証するための記述)
+}
+
+// ポストに紐づく参加者テーブル
+model Meet {
+  postId                String
+  userId                String
+
+  status                EntryStatus         @default(FIX) // Meetに関してはエントリーした時点で参加決定とする
+  // --- 以下はタイムスタンプ ---
+  entryAt               DateTime            @default(now())
+  cancelAt              DateTime?
+  // --- 以下はリレーション ---
+  post                  Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([postId, userId]) // 複合主キーとして定義する意味で @@id としている (指定されたフィールドの組み合わせがテーブル内で一意かつその組み合わせがテーブルの主キーとなることを意味している)
+  @@unique([postId, userId]) // 複合ユニークキーとして定義する意味で @@unique としている (指定されたフィールドの組み合わせがテーブル内で一意であることを保証するための記述)
+}
+
+// ポストに紐づくコメントテーブル
+model Comment {
+  id                    Int                 @id @default(autoincrement())
+  postId                String
+  userId                String
+  text                  String
+  // --- 以下はタイムスタンプ ---
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  deletedAt             DateTime?
+  // --- 以下はリレーション ---
+  post                  Post                @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
