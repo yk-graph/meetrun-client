@@ -1,19 +1,19 @@
 import Link from 'next/link'
-import type { Gym, Program, User } from '@prisma/client'
+import type { Post } from '@prisma/client'
 import { PrismaClientInitializationError, PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
 import { db } from '@/lib/db'
+import { SafeUser } from '@/types/safe-user'
 
-type ProgramIndex = Program & { gym: Gym; user: User }
+type PostIndex = Post & { user: SafeUser }
 
-export default async function ProgramsPage() {
-  let programs: ProgramIndex[]
+export default async function PostsPage() {
+  let posts: PostIndex[]
 
   try {
-    programs = await db.program.findMany({
+    posts = await db.post.findMany({
       include: {
         user: true,
-        gym: true,
       },
     })
   } catch (error: unknown) {
@@ -32,14 +32,16 @@ export default async function ProgramsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold mb-8">Programs Page</h1>
+      <h1 className="text-2xl font-semibold mb-8">Post Page</h1>
       <ul>
-        {programs.map((program: ProgramIndex) => (
-          <Link key={program.id} href={`/gyms/${program.gymId}/programs/${program.id}`}>
+        {posts.map((post: PostIndex) => (
+          <Link key={post.id} href={`/posts/${post.id}`}>
             <li>
-              <p>presented by MeetRun{program.gym.name}</p>
-              <h2 className="font-bold">{program.title}</h2>
-              <p>organizer is... {program.user.name}さん</p>
+              <h2 className="font-bold">
+                {post.title}
+                <br />@{post.place}
+              </h2>
+              <p>owner is... {post.user.name}さん</p>
             </li>
             <hr className="my-2" />
           </Link>
