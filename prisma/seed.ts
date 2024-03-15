@@ -1,11 +1,13 @@
 import { PrismaClient } from '@prisma/client'
 
-import userData from './data/usersData'
+import userData from './data/userData'
 import prefectureData from './data/prefectureData'
 import cityData from './data/cityData'
 import masterJobData from './data/masterJobData'
+import masterCategoryData from './data/masterCategoryData'
 import userJobData from './data/userJobData'
 import activeAreaData from './data/activeAreaData'
+import postData from './data/postData'
 
 const prisma = new PrismaClient()
 
@@ -49,6 +51,15 @@ async function createMasterJobs() {
   }
 }
 
+// カテゴリーマスタデータ
+async function createMasterCategories() {
+  for (const data of masterCategoryData) {
+    await prisma.masterCategory.create({
+      data,
+    })
+  }
+}
+
 // ユーザーの職業データ
 async function createUserJobs() {
   for (const data of userJobData) {
@@ -67,14 +78,25 @@ async function createActiveAreas() {
   }
 }
 
+// ポストデータ
+async function createPosts() {
+  for (const data of postData) {
+    await prisma.post.create({
+      data,
+    })
+  }
+}
+
 // [Tips] ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
   // await createUsers()
   // await createPrefectures()
   // await createCities()
   // await createMasterJobs()
+  // await createMasterCategories()
   // await createUserJobs()
   // await createActiveAreas()
+  // await createPosts()
 }
 
 main()
