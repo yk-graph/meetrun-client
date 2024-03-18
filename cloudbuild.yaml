@@ -10,6 +10,8 @@ steps:
       - DATABASE_URL=${_DATABASE_URL}
       - --build-arg
       - NEXTAUTH_URL=${_NEXTAUTH_URL}
+      - --build-arg
+      - NEXTAUTH_SECRET=${_NEXTAUTH_SECRET}
       - .
 
   # Push the container image to Container Registry
