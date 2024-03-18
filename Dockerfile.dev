@@ -6,15 +6,19 @@ WORKDIR /app
 COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
 RUN \
   if [ -f package-lock.json ]; then npm ci; \
-  else echo "Warning: Lockfile not found. It is recommended to commit lockfiles to version control." && npm install; \
+  else echo "Warning: Lockfile not found" && npm install; \
   fi
 
+COPY prisma ./prisma
 COPY public ./public
 COPY src ./src
-COPY next.config.js .
-COPY postcss.config.js .
-COPY tailwind.config.ts .
-COPY tsconfig.json .
+COPY components.json ./
+COPY gcp-storage-dev.json ./
+COPY next-auth.d.ts ./
+COPY next.config.js ./
+COPY postcss.config.js ./
+COPY tailwind.config.ts ./
+COPY tsconfig.json ./
 
 CMD npx prisma generate && \
     npm run dev

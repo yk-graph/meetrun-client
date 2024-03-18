@@ -6,9 +6,9 @@ import { UserNav } from '@/components/navigation'
 import { getUserById } from '@/services/user'
 
 const Header = async () => {
-  const sesstion = await auth()
+  const session = await auth()
 
-  const user = sesstion && (await getUserById(sesstion.user.id))
+  const user = session && (await getUserById(session.user.id))
 
   return (
     <header className="flex h-16 justify-between items-center px-4 md:px-16 fixed z-50 w-full bg-white">

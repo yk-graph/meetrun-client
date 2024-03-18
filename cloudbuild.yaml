@@ -8,6 +8,8 @@ steps:
       - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA
       - --build-arg
       - DATABASE_URL=${_DATABASE_URL}
+      - --build-arg
+      - NEXTAUTH_URL=${_NEXTAUTH_URL}
       - .
 
   # Push the container image to Container Registry

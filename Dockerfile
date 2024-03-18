@@ -19,9 +19,11 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# buildするタイミングでCloudRunの環境変数で定義しているDATABASE_URLの値を渡す
+# buildするタイミングでCloudRunの環境変数で定義しているDATABASE_URLとNEXTAUTH_URLの値を渡す
 ARG DATABASE_URL
 ENV DATABASE_URL ${DATABASE_URL}
+ARG NEXTAUTH_URL
+ENV NEXTAUTH_URL ${NEXTAUTH_URL}
 
 RUN npx prisma generate && \
     npm run build
