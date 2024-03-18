@@ -105,3 +105,12 @@
 | overview                        | hints       |
 | :------------------------------ | :---------- |
 | tailwind でベースの設定をしたい | @layer base |
+
+## Error
+
+Error: 'sharp' is required to be installed in standalone mode for the image optimization to function correctly. Read more at: https://nextjs.org/docs/messages/sharp-missing-in-production
+
+→https://nextjs.org/docs/messages/sharp-missing-in-production
+→ ネクストスタートを使用する本番環境では、シャープをインストールすることを強く推奨する。
+
+`$ npm install sharp`
