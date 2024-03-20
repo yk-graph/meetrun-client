@@ -19,8 +19,8 @@
 .DS_Store
 *.pem
 
-# gcp
-gcp-storage*.json
+# conf
+conf
 
 # debug
 npm-debug.log*
