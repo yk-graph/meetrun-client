@@ -38,7 +38,7 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
         <div className="flex items-end">
           <div className="relative w-[200px] h-[200px]">
             <Image
-              src={user.avatar || '/images/default-user.png'}
+              src={user.avatar || '/images/common/default-user.png'}
               alt="ユーザー画像"
               fill
               sizes="100%"

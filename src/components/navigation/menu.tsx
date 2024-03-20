@@ -41,7 +41,7 @@ const Menu = ({ user }: MenuProps) => {
       <DropdownMenuTrigger asChild>
         <div className="relative w-10 h-10 flex-shrink-0">
           <Image
-            src={user.avatar || '/images/default-user.png'}
+            src={user.avatar || '/images/common/default-user.png'}
             className="rounded-full object-cover cursor-pointer"
             alt={user.name || 'avatar'}
             fill

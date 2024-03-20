@@ -109,7 +109,7 @@ const AvatarForm = ({ user }: AvatarFormProps) => {
 
       <div className="relative w-[200px] h-[200px] m-auto">
         <Image
-          src={avatarPreviewUrl || '/images/default-user.png'}
+          src={avatarPreviewUrl || '/images/common/default-user.png'}
           alt="ユーザー画像"
           fill
           sizes="100%"
