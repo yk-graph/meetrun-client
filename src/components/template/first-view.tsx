@@ -1,15 +1,16 @@
 import Image from 'next/image'
 
-interface FirstSectionProps {
-  title: string
+interface FirstViewProps {
   imageUrl: string
+  children?: React.ReactNode
 }
 
-const FirstSection = ({ title, imageUrl }: FirstSectionProps) => {
+const FirstView = ({ imageUrl, children }: FirstViewProps) => {
   return (
-    <div className="relative flex justify-center items-center h-[480px] md:h-[400px]">
+    <div className="absolute top-0 left-0 flex justify-center items-center h-[480px] md:h-[400px] w-full">
       <Image src={`${imageUrl}`} alt="cover-image" fill sizes="100%" className="object-cover" priority />
-      <h1 className="z-10 text-white text-5xl font-bold tracking-widest">{title}</h1>
+
+      {children}
 
       {/* svg画像の上部分のhight...section全体の高さ - svg画像の下部分の高さ の値 */}
       <div className="absolute top-0 h-[400px] md:h-[320px] w-full bg-black/25" />
@@ -19,4 +20,4 @@ const FirstSection = ({ title, imageUrl }: FirstSectionProps) => {
   )
 }
 
-export default FirstSection
+export default FirstView

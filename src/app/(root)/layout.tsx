@@ -1,5 +1,5 @@
 import { LoginModal, RegisterModal } from '@/components/modal'
-import { Footer, Header } from '@/components/section'
+import { Footer, Header } from '@/components/template'
 import { auth } from '@/lib/auth'
 import { getUserById } from '@/services/user'
 
