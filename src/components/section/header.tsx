@@ -1,33 +1,43 @@
+'use client'
+
+import { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { auth } from '@/lib/auth'
 import { UserNav } from '@/components/navigation'
-import { getUserById } from '@/services/user'
+import { useOffsetTop } from '@/hooks'
+import { SafeUser } from '@/types/safe-user'
+import { cn } from '@/lib/utils'
 
-const Header = async () => {
-  const session = await auth()
+interface HeaderProps {
+  user: SafeUser | null
+}
 
-  const user = session && (await getUserById(session.user.id))
+const Header = ({ user }: HeaderProps) => {
+  const headerRef = useRef(null)
+  const { pageOffsetTop } = useOffsetTop(headerRef)
+
+  const SWITCH_OFFSET = 400
 
   return (
-    <header className="flex h-16 justify-between items-center px-4 md:px-16 fixed z-50 w-full bg-white">
+    <header
+      className={cn(
+        'flex h-16 justify-between items-center px-4 md:px-16 fixed z-50 w-full',
+        pageOffsetTop > SWITCH_OFFSET && 'bg-white'
+      )}
+      ref={headerRef}
+    >
       <Link href="/">
-        <Image src="/logos/main-logo.svg" width={160} height={28} alt="MeetRun" className="cursor-pointer h-7 w-auto" />
+        <Image
+          src={pageOffsetTop > SWITCH_OFFSET ? '/logos/main-logo.svg' : '/logos/main-logo-white.svg'}
+          width={160}
+          height={28}
+          alt="MeetRun"
+          className="cursor-pointer h-7 w-auto"
+        />
       </Link>
 
-      <nav className="flex items-center gap-x-8">
-        <Link className="cursor-pointer" href="/programs">
-          Programs
-        </Link>
-        <Link className="cursor-pointer" href="/events">
-          Events
-        </Link>
-        <Link className="cursor-pointer" href="/users">
-          Users
-        </Link>
-        <UserNav user={user} />
-      </nav>
+      <UserNav user={user} />
     </header>
   )
 }
