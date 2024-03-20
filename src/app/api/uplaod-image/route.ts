@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
 
     const storage = new Storage({
       projectId: process.env.PROJECT_ID!,
-      keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS!,
+      keyFilename: `conf/credentials/${process.env.GOOGLE_APPLICATION_CREDENTIALS!}`,
     })
 
     const bucket = storage.bucket(process.env.BUCKET_NAME!)
