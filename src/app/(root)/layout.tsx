@@ -12,8 +12,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <LoginModal />
       <RegisterModal />
       <Header user={user} />
-      <div className="flex-1">{children}</div>
-      <Footer />
+      {children}
     </div>
   )
 }
