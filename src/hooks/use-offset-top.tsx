@@ -7,8 +7,8 @@
 import React, { useEffect, useState, useCallback } from 'react'
 
 const useOffsetTop = (ref: React.RefObject<HTMLElement>) => {
-  const [viewportTop, setViewportTop] = useState<number>(0)
-  const [pageOffsetTop, setPageOffsetTop] = useState<number>(0)
+  const [viewportTop, setViewportTop] = useState<number | 0>(0)
+  const [pageOffsetTop, setPageOffsetTop] = useState<number | 0>(0)
 
   const handler = useCallback(() => {
     if (!ref?.current) return
@@ -29,7 +29,7 @@ const useOffsetTop = (ref: React.RefObject<HTMLElement>) => {
 
     // アンマウント時にイベントリスナーを解除
     return () => window.removeEventListener('scroll', handler)
-  }, [handler])
+  }, [ref, handler])
 
   return { viewportTop, pageOffsetTop }
 }
