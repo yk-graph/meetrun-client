@@ -29,17 +29,17 @@ const PostCard = ({ post }: PostCardProps) => {
             <div className="absolute z-10 h-full w-full bg-black/25 rounded-t-md" />
             <div
               className={cn(
-                'absolute z-20 h-full w-full flex flex-col justify-center items-center text-white text-lg font-bold',
+                'absolute z-20 h-full w-full flex flex-col justify-center items-center text-white font-bold',
                 post.postCategories.length !== 0 && 'pb-2'
               )}
             >
               <p>{exchangeJaDate(post.startDate)}~</p>
               <p>@{post.place}</p>
             </div>
-            <div className="absolute bottom-1 right-1 z-20 flex flex-wrap justify-end gap-1">
+            <div className="absolute bottom-1 right-1 z-20 flex flex-wrap justify-end gap-2">
               {post.postCategories.map((category) => (
-                <div key={category.categoryId} className="bg-white px-2 text-xs rounded-full">
-                  {Category[category.categoryId]}
+                <div key={category.categoryId} className="text-xs text-white font-bold">
+                  #{Category[category.categoryId]}
                 </div>
               ))}
             </div>
