@@ -1,12 +1,15 @@
+export const revalidate = 0
+
+import { getAllPosts } from '@/services/post'
 import { FirstViewSection, PostIndexSection } from './_sections'
 
 export default async function TopPage() {
+  const posts = await getAllPosts()
+
   return (
     <>
       <FirstViewSection />
-      <div className="relative top-[440px] md:top-[360px]">
-        <PostIndexSection />
-      </div>
+      <PostIndexSection posts={posts} />
     </>
   )
 }
