@@ -8,6 +8,7 @@ import masterCategoryData from './data/masterCategoryData'
 import userJobData from './data/userJobData'
 import activeAreaData from './data/activeAreaData'
 import postData from './data/postData'
+import postCategoryData from './data/postCategoryData'
 
 const prisma = new PrismaClient()
 
@@ -87,6 +88,15 @@ async function createPosts() {
   }
 }
 
+// ポストのカテゴリーデータ
+async function createPostCategories() {
+  for (const data of postCategoryData) {
+    await prisma.postCategory.create({
+      data,
+    })
+  }
+}
+
 // [Tips] ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
   // await createUsers()
@@ -97,6 +107,7 @@ async function main() {
   // await createUserJobs()
   // await createActiveAreas()
   // await createPosts()
+  // await createPostCategories()
 }
 
 main()
