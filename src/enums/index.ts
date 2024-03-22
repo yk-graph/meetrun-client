@@ -1,4 +1,5 @@
 export { default as Age } from './age'
+export { default as Category } from './category'
 export { default as City } from './city'
 export { default as Gender } from './gender'
 export { default as Job } from './job'
