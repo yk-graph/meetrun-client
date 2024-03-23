@@ -5,7 +5,7 @@ import bcrypt from 'bcryptjs'
 
 import { db } from '@/lib/db'
 import { RegisterSchema } from '@/validations'
-import { gerenateNanoId } from '@/utils'
+import { generateNanoId } from '@/utils'
 
 const register = async (values: z.infer<typeof RegisterSchema>) => {
   const validatedFields = RegisterSchema.safeParse(values) // [Tips] valuesがRegisterSchemaに適合しているかをチェックする
@@ -32,7 +32,7 @@ const register = async (values: z.infer<typeof RegisterSchema>) => {
   // ユーザー登録処理
   await db.user.create({
     data: {
-      id: gerenateNanoId(),
+      id: generateNanoId(),
       name,
       email,
       password: hashedPassword,
