@@ -1,0 +1,33 @@
+'use client'
+
+import { Calender, SelectTime } from '@/components/input'
+import { PostFormHeading, PostFormStep2 } from '@/components/post'
+import { Button } from '@/components/ui/button'
+import { usePostEditModal } from '@/stores'
+
+const PostFormStep1 = () => {
+  const postEditModal = usePostEditModal()
+
+  const handleClickNext = () => {
+    postEditModal.setStep(2)
+    postEditModal.setContent(<PostFormStep2 />)
+  }
+
+  return (
+    <div className="flex flex-col items-center gap-8">
+      <PostFormHeading
+        title="Step 1 - いつ運動しますか？"
+        description={<p className="text-slate-500 text-center">運動する日付と開始時間を入力してください</p>}
+      />
+      <div className="flex justify-center items-center gap-4">
+        <Calender date={postEditModal.date} setDate={postEditModal.setDate} />
+        <SelectTime time={postEditModal.time} setTime={postEditModal.setTime} />
+      </div>
+      <div className="flex justify-center">
+        <Button onClick={handleClickNext}>次へ</Button>
+      </div>
+    </div>
+  )
+}
+
+export default PostFormStep1

@@ -4,15 +4,17 @@ import Image from 'next/image'
 
 import { Button } from '@/components/ui/button'
 import { Category } from '@/enums'
-import { Post } from '@/types/post'
-import { exchangeJaDate } from '@/utils'
+import { useDateTime } from '@/hooks'
 import { cn } from '@/lib/utils'
+import { Post } from '@/types/post'
 
 interface PostCardProps {
   post: Post
 }
 
 const PostCard = ({ post }: PostCardProps) => {
+  const { exchangeJaDate } = useDateTime()
+
   return (
     <div key={post.id} className="bg-white shadow-md rounded-md">
       {/* Post上部 */}
@@ -33,7 +35,7 @@ const PostCard = ({ post }: PostCardProps) => {
                 post.postCategories.length !== 0 && 'pb-2'
               )}
             >
-              <p>{exchangeJaDate(post.startDate)}~</p>
+              <p>{exchangeJaDate({ date: post.startDate })}~</p>
               <p>@{post.place}</p>
             </div>
             <div className="absolute bottom-1 right-1 z-20 flex flex-wrap justify-end gap-2">
