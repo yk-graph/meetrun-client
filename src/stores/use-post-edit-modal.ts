@@ -9,11 +9,17 @@ type PostEditModal = {
   step: number
   setStep: (step: number) => void
 
-  // 入力値を保持するためのstateを追加
+  // step1の入力値を保持するためのstateを追加
   date: Date | undefined
   setDate: (date: Date | undefined) => void
   time: string | undefined
   setTime: (time: string | undefined) => void
+
+  // step2の入力値を保持するためのstateを追加 ※DBに格納するのはnumber型だがSelectフォームで渡ってくるのはstring型なのでstring型で定義
+  prefectureId: string | undefined
+  setPrefectureId: (prefectureId: string | undefined) => void
+  cityId: string | undefined
+  setCityId: (cityId: string | undefined) => void
 }
 
 const usePostEditModal = create<PostEditModal>((set, get) => ({
@@ -32,11 +38,17 @@ const usePostEditModal = create<PostEditModal>((set, get) => ({
   step: 1,
   setStep: (step: number) => set({ step }),
 
-  // 入力値を保持するためのstateを追加
+  // step1の入力値を保持するためのstateを追加
   date: undefined,
   setDate: (date: Date | undefined) => set({ date }),
   time: undefined,
   setTime: (time: string | undefined) => set({ time }),
+
+  // step２の入力値を保持するためのstateを追加 ※DBに格納するのはnumber型だがSelectフォームで渡ってくるのはstring型なのでstring型で定義
+  prefectureId: undefined,
+  setPrefectureId: (prefectureId: string | undefined) => set({ prefectureId }),
+  cityId: undefined,
+  setCityId: (cityId: string | undefined) => set({ cityId }),
 }))
 
 export default usePostEditModal

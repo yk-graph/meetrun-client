@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useMemo } from 'react'
 
 import { Calender, SelectTime } from '@/components/input'
 import { PostFormHeading, PostFormStep2 } from '@/components/post'
@@ -12,11 +12,9 @@ const PostFormStep1 = () => {
   const postEditModal = usePostEditModal()
   const { exchangeStringToDate } = useDateTime()
 
-  const [error, setError] = useState('')
-
-  const handleClickNext = () => {
+  const isDisabled = useMemo(() => {
     if (!postEditModal.date || !postEditModal.time) {
-      return
+      return true
     }
 
     const selectedDate = exchangeStringToDate({
@@ -25,8 +23,11 @@ const PostFormStep1 = () => {
     })
     const currentDate = new Date()
 
-    if (selectedDate < currentDate) {
-      setError('過去の日付は選択できません')
+    return selectedDate < currentDate
+  }, [postEditModal.date, postEditModal.time])
+
+  const handleClickNext = () => {
+    if (!postEditModal.date || !postEditModal.time) {
       return
     }
 
@@ -40,16 +41,16 @@ const PostFormStep1 = () => {
         title="Step 1 - いつ運動しますか？"
         description={<p className="text-slate-500 text-center">運動する日付と開始時間を入力してください</p>}
       />
+
       <div className="flex flex-col items-center gap-1">
         <div className="flex justify-center items-center gap-4">
           <Calender date={postEditModal.date} setDate={postEditModal.setDate} />
           <SelectTime time={postEditModal.time} setTime={postEditModal.setTime} />
         </div>
-        {error && <p className="text-red-500 text-sm">{error}</p>}
       </div>
 
       <div className="flex justify-center">
-        <Button onClick={handleClickNext} disabled={!postEditModal.date || !postEditModal.time}>
+        <Button onClick={handleClickNext} disabled={isDisabled}>
           次へ
         </Button>
       </div>
