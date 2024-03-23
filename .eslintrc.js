@@ -6,4 +6,7 @@ module.exports = {
       presets: [require.resolve('next/babel')], // Parsing error: Cannot find module 'next/babel'の解決
     },
   },
+  rules: {
+    'react-hooks/exhaustive-deps': 'off',
+  },
 }
