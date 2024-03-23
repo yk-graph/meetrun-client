@@ -8,12 +8,6 @@ const useDateTime = () => {
     hour12?: boolean
     weekday?: boolean
   }
-
-  interface GetTargetTimeOptions {
-    currentDate: Date
-    addHour: number
-  }
-
   // 日本時間に変換する関数
   const exchangeJaDate = ({
     date,
@@ -34,6 +28,10 @@ const useDateTime = () => {
     })
   }
 
+  interface GetTargetTimeOptions {
+    currentDate: Date
+    addHour: number
+  }
   // 現在時刻から起算して指定した時間後の時刻を取得する関数
   const getTargetTime = ({ currentDate, addHour }: GetTargetTimeOptions): string => {
     const newDate = new Date(currentDate.getTime() + addHour * 60 * 60 * 1000)
@@ -53,7 +51,18 @@ const useDateTime = () => {
     }
   }
 
-  return { exchangeJaDate, getTargetTime }
+  interface ExchangeStringToDateOptions {
+    date: Date
+    stringTime: string
+  }
+  // 文字列の時刻をDate型に変換する関数
+  const exchangeStringToDate = ({ date, stringTime }: ExchangeStringToDateOptions): Date => {
+    const [hour, minute] = stringTime.split(':')
+    date.setHours(Number(hour), Number(minute), 0, 0)
+    return date
+  }
+
+  return { exchangeJaDate, getTargetTime, exchangeStringToDate }
 }
 
 export default useDateTime

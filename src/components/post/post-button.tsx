@@ -23,9 +23,8 @@ const PostButton = () => {
 
   const handleClickPostEditButton = () => {
     postEditModal.onOpen()
-    const step = postEditModal.step
 
-    switch (step) {
+    switch (postEditModal.step) {
       case 1:
         postEditModal.setContent(<PostFormStep1 />)
         break
