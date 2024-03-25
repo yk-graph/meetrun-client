@@ -42,11 +42,9 @@ const PostFormStep1 = () => {
         description={<p className="text-slate-500 text-center">運動する日付と開始時間を入力してください</p>}
       />
 
-      <div className="flex flex-col items-center gap-1">
-        <div className="flex justify-center items-center gap-4">
-          <Calender date={postEditModal.date} setDate={postEditModal.setDate} />
-          <SelectTime time={postEditModal.time} setTime={postEditModal.setTime} />
-        </div>
+      <div className="flex justify-center items-center gap-4">
+        <Calender date={postEditModal.date} setDate={postEditModal.setDate} />
+        <SelectTime time={postEditModal.time} setTime={postEditModal.setTime} />
       </div>
 
       <div className="flex justify-center">

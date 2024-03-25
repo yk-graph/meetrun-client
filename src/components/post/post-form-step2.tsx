@@ -37,15 +37,13 @@ const PostFormStep2 = () => {
         description={<p className="text-slate-500 text-center">運動する場所を入力してください</p>}
       />
 
-      <div className="flex flex-col items-center gap-1">
-        <div className="flex justify-center items-center gap-4">
-          <SelectPrefecture prefectureId={postEditModal.prefectureId} setPrefectureId={postEditModal.setPrefectureId} />
-          <SelectCity
-            prefectureId={postEditModal.prefectureId}
-            cityId={postEditModal.cityId}
-            setCityId={postEditModal.setCityId}
-          />
-        </div>
+      <div className="flex justify-center items-center gap-4">
+        <SelectPrefecture prefectureId={postEditModal.prefectureId} setPrefectureId={postEditModal.setPrefectureId} />
+        <SelectCity
+          prefectureId={postEditModal.prefectureId}
+          cityId={postEditModal.cityId}
+          setCityId={postEditModal.setCityId}
+        />
       </div>
 
       <div className="flex justify-center gap-4">
