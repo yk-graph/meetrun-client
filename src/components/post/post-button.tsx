@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import { Plus } from 'lucide-react'
 
-import { PostFormStep1, PostFormStep2, PostFormStep3 } from '@/components/post'
+import { PostFormIsContinue, PostFormStep1, PostFormStep2, PostFormStep3 } from '@/components/post'
 import { useDateTime } from '@/hooks'
 import { usePostEditModal } from '@/stores'
 
@@ -23,6 +23,19 @@ const PostButton = () => {
 
   const handleClickPostEditButton = () => {
     postEditModal.onOpen()
+
+    // 入力されている内容がある場合（zustandに値がある場合）は確認ダイアログを表示する
+
+    const isInputted =
+      postEditModal.prefectureId ||
+      postEditModal.cityId ||
+      postEditModal.title ||
+      postEditModal.place ||
+      postEditModal.postCategories
+    if (isInputted) {
+      postEditModal.setContent(<PostFormIsContinue />)
+      return
+    }
 
     switch (postEditModal.step) {
       case 1:

@@ -1,6 +1,7 @@
 export { default as PostButton } from './post-button'
 export { default as PostCard } from './post-card'
 export { default as PostFormHeading } from './post-form-heading'
+export { default as PostFormIsContinue } from './post-form-is-continue'
 export { default as PostFormStep1 } from './post-form-step1'
 export { default as PostFormStep2 } from './post-form-step2'
 export { default as PostFormStep3 } from './post-form-step3'
