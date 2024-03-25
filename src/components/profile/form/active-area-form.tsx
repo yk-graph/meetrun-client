@@ -83,9 +83,10 @@ const ActiveAreaForm = ({ user }: ActiveAreaFormProps) => {
                         name="prefectures"
                         render={({ field }) => {
                           return (
-                            <FormItem key={item.id} className="flex items-center space-x-4">
+                            <FormItem key={item.id} className="flex items-center space-x-2">
                               <FormControl>
                                 <Checkbox
+                                  className="h-4 w-4"
                                   checked={field.value?.includes(item.id.toString())}
                                   onCheckedChange={(checked) => {
                                     return checked
@@ -112,9 +113,10 @@ const ActiveAreaForm = ({ user }: ActiveAreaFormProps) => {
                           name="cities"
                           render={({ field }) => {
                             return (
-                              <FormItem key={item.id} className="flex items-center space-x-4">
+                              <FormItem key={item.id} className="flex items-center space-x-2">
                                 <FormControl>
                                   <Checkbox
+                                    className="h-4 w-4"
                                     checked={field.value?.includes(item.id.toString())}
                                     onCheckedChange={(checked) => {
                                       return checked
