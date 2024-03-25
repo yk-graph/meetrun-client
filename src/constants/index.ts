@@ -7,6 +7,7 @@
 */
 
 export { default as AGE } from './age'
+export { default as CATEGORY } from './category'
 export { default as CITY } from './city'
 export { default as GENDER } from './gender'
 export { default as JOB } from './job'
