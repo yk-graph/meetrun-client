@@ -52,8 +52,8 @@ const PostCard = ({ post }: PostCardProps) => {
       </div>
 
       {/* Post下部 */}
-      <div className="h-48 p-4 flex flex-col">
-        <div className="flex-1 text-ellipsis line-clamp-2">{post.title}</div>
+      <div className="h-48 p-4 flex flex-col gap-4">
+        <div className="flex-1 text-ellipsis line-clamp-2 leading-normal">{post.title}</div>
 
         {/* 投稿者情報 + EntryButton */}
         <div className="flex flex-col gap-4">
@@ -63,12 +63,12 @@ const PostCard = ({ post }: PostCardProps) => {
               <Image
                 src={post.user.avatar || '/images/common/default-user.png'}
                 alt={post.user.name}
-                sizes="100%"
                 fill
+                sizes="100%"
                 className="rounded-full object-cover cursor-pointer"
               />
             </div>
-            <div>{post.user.name} さん</div>
+            <div className="flex-1">{post.user.name} さん</div>
           </div>
           {/* EntryButton */}
           <Button size="sm">参加する</Button>
