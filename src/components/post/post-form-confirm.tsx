@@ -62,11 +62,12 @@ const PostFormConfirm = () => {
           }
           if (data.success) {
             toast.success(data.success)
-            onClose()
+            reset()
             router.refresh()
           }
         })
         .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+        .finally(() => onClose())
     })
   }
 
