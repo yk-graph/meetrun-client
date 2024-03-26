@@ -7,24 +7,15 @@ import { usePostEditModal } from '@/stores'
 
 const PostFormIsContinue = () => {
   const postEditModal = usePostEditModal()
-  const { exchangeStringToDate, getTargetTime } = useDateTime()
+  const { exchangeJaDate, exchangeStringToDate, getTargetTime } = useDateTime()
 
   const handleClickReStart = () => {
-    const currentDate = new Date()
-
-    postEditModal.setStep(1)
-    postEditModal.setDate(currentDate)
-    postEditModal.setTime(
-      getTargetTime({
-        currentDate,
-        addHour: 1,
-      })
-    )
     postEditModal.setPrefectureId(undefined)
     postEditModal.setCityId(undefined)
-    postEditModal.setTitle('')
-    postEditModal.setPlace('')
-    postEditModal.setPostCategories([])
+    postEditModal.setTitle(undefined)
+    postEditModal.setPlace(undefined)
+    postEditModal.setPostCategories(undefined)
+    postEditModal.setStep(1)
     postEditModal.setContent(<PostFormStep1 />)
   }
 
@@ -39,11 +30,30 @@ const PostFormIsContinue = () => {
 
       if (selectedDate < currentDate) {
         alert('前回入力した開始時刻が現在時刻より以前の時刻であったため、設定可能時刻に変更しました')
-        postEditModal.setDate(currentDate)
+
+        // デフォルトで生じする際に加算する時間を設定
+        const addHour = 1
+
+        // 現在時刻にaddHourを加算した時刻が24時を超える場合は翌日に設定する
+        const currentJaHour = exchangeJaDate({
+          date: currentDate,
+          month: false,
+          day: false,
+          minute: false,
+          weekday: false,
+        })
+
+        if (Number(currentJaHour) + addHour >= 24) {
+          currentDate.setDate(currentDate.getDate() + 1)
+        } else {
+          postEditModal.setDate(currentDate)
+        }
+
+        // 開始時刻を設定する
         postEditModal.setTime(
           getTargetTime({
             currentDate,
-            addHour: 1,
+            addHour,
           })
         )
       }

@@ -41,13 +41,13 @@ const useDateTime = () => {
     const targetJaMinuteNumber = Number(targetJaMinute)
 
     if (targetJaMinute === '00') {
-      return `${targetJaHourNumber + addHour}:00`
+      return `${(targetJaHourNumber + addHour) % 24}:00`
     } else if (targetJaMinute === '30') {
-      return `${targetJaHourNumber + addHour}:30`
+      return `${(targetJaHourNumber + addHour) % 24}:30`
     } else if (targetJaMinuteNumber < 30) {
-      return `${targetJaHourNumber + addHour}:30`
+      return `${(targetJaHourNumber + addHour) % 24}:30`
     } else {
-      return `${targetJaHourNumber + 1 + addHour}:00`
+      return `${(targetJaHourNumber + 1 + addHour) % 24}:00`
     }
   }
 

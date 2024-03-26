@@ -1,7 +1,7 @@
 'use client'
 
 import { CategoryCheckbox, TextInput } from '@/components/input'
-import { PostFormHeading, PostFormStep2 } from '@/components/post'
+import { PostFormConfirm, PostFormHeading, PostFormStep2 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { usePostEditModal } from '@/stores'
 
@@ -16,6 +16,10 @@ const PostFormStep3 = () => {
   const handleClickback = () => {
     postEditModal.setStep(2)
     postEditModal.setContent(<PostFormStep2 />)
+  }
+
+  const handleClickNext = () => {
+    postEditModal.setContent(<PostFormConfirm />)
   }
 
   const isDisabled =
@@ -65,7 +69,7 @@ const PostFormStep3 = () => {
 
       <div className="flex justify-center gap-4">
         <Button onClick={handleClickback}>戻る</Button>
-        <Button disabled={isDisabled} onClick={() => console.log(postEditModal)}>
+        <Button disabled={isDisabled} onClick={handleClickNext}>
           確定する
         </Button>
       </div>

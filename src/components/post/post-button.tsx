@@ -9,45 +9,46 @@ import { usePostEditModal } from '@/stores'
 
 const PostButton = () => {
   const postEditModal = usePostEditModal()
-  const { getTargetTime } = useDateTime()
+  const { exchangeJaDate, getTargetTime } = useDateTime()
 
   useEffect(() => {
     const currentDate = new Date()
-    postEditModal.setDate(currentDate)
+
+    // デフォルトで生じする際に加算する時間を設定
+    const addHour = 1
+
+    // 現在時刻にaddHourを加算した時刻が24時を超える場合は翌日に設定する
+    const currentJaHour = exchangeJaDate({ date: currentDate, month: false, day: false, minute: false, weekday: false })
+
+    if (Number(currentJaHour) + addHour >= 24) {
+      currentDate.setDate(currentDate.getDate() + 1)
+    } else {
+      postEditModal.setDate(currentDate)
+    }
+
+    // 開始時刻を設定する
     postEditModal.setTime(
       getTargetTime({
         currentDate,
-        addHour: 1,
+        addHour,
       })
     )
+    return () => {
+      postEditModal.setDate(undefined)
+      postEditModal.setTime(undefined)
+    }
   }, [])
 
   const handleClickPostEditButton = () => {
     postEditModal.onOpen()
 
-    // 入力されている内容がある場合（zustandに値がある場合）は確認ダイアログを表示する
-    const isInputted =
-      postEditModal.prefectureId ||
-      postEditModal.cityId ||
-      postEditModal.title ||
-      postEditModal.place ||
-      postEditModal.postCategories
-    if (isInputted) {
+    // 都道府県を含むそれ以降の入力がある場合は「入力途中」と判定する
+    if (postEditModal.prefectureId) {
       postEditModal.setContent(<PostFormIsContinue />)
       return
     }
 
-    switch (postEditModal.step) {
-      case 1:
-        postEditModal.setContent(<PostFormStep1 />)
-        break
-      case 2:
-        postEditModal.setContent(<PostFormStep2 />)
-        break
-      case 3:
-        postEditModal.setContent(<PostFormStep3 />)
-        break
-    }
+    postEditModal.setContent(<PostFormStep1 />)
   }
 
   return (
