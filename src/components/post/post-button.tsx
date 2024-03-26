@@ -12,10 +12,11 @@ const PostButton = () => {
   const { getTargetTime } = useDateTime()
 
   useEffect(() => {
-    postEditModal.setDate(new Date())
+    const currentDate = new Date()
+    postEditModal.setDate(currentDate)
     postEditModal.setTime(
       getTargetTime({
-        currentDate: new Date(),
+        currentDate,
         addHour: 1,
       })
     )
@@ -25,7 +26,6 @@ const PostButton = () => {
     postEditModal.onOpen()
 
     // 入力されている内容がある場合（zustandに値がある場合）は確認ダイアログを表示する
-
     const isInputted =
       postEditModal.prefectureId ||
       postEditModal.cityId ||

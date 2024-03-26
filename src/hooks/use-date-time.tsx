@@ -34,20 +34,20 @@ const useDateTime = () => {
   }
   // 現在時刻から起算して指定した時間後の時刻を取得する関数
   const getTargetTime = ({ currentDate, addHour }: GetTargetTimeOptions): string => {
-    const newDate = new Date(currentDate.getTime() + addHour * 60 * 60 * 1000)
-
     // 日本時刻に変換して分の部分を00もしくは30にする ex: 18:09 -> 18:30 / 18:46 -> 19:00
-    const targetJaTime = exchangeJaDate({ date: newDate, month: false, day: false, weekday: false })
+    const targetJaTime = exchangeJaDate({ date: currentDate, month: false, day: false, weekday: false })
     const [targetJaHour, targetJaMinute] = targetJaTime.split(':')
+    const targetJaHourNumber = Number(targetJaHour)
+    const targetJaMinuteNumber = Number(targetJaMinute)
 
     if (targetJaMinute === '00') {
-      return `${targetJaHour}:00`
+      return `${targetJaHourNumber + addHour}:00`
     } else if (targetJaMinute === '30') {
-      return `${targetJaHour}:30`
-    } else if (Number(targetJaMinute) < 30) {
-      return `${targetJaHour}:30`
+      return `${targetJaHourNumber + addHour}:30`
+    } else if (targetJaMinuteNumber < 30) {
+      return `${targetJaHourNumber + addHour}:30`
     } else {
-      return `${Number(targetJaHour) + 1}:00`
+      return `${targetJaHourNumber + 1 + addHour}:00`
     }
   }
 

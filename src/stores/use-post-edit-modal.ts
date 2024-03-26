@@ -24,13 +24,13 @@ type PostEditModal = {
   cityId: string | undefined
   setCityId: (cityId: string | undefined) => void
 
-  // step3の入力値を保持するためのstateを追加 ※カテゴリーの値をDBに格納するのはnumber型だがSelectフォームで渡ってくるのはstring型なのでstring型で定義
+  // step3の入力値を保持するためのstateを追加
   title: string
   setTitle: (prefectureId: string) => void
   place: string
   setPlace: (prefectureId: string) => void
-  postCategories: string[] | undefined
-  setPostCategories: (postCategories: string[] | undefined) => void
+  postCategories: number[]
+  setPostCategories: (postCategories: number[]) => void
 }
 
 const usePostEditModal = create<PostEditModal>((set, get) => ({
@@ -64,13 +64,13 @@ const usePostEditModal = create<PostEditModal>((set, get) => ({
   cityId: undefined,
   setCityId: (cityId: string | undefined) => set({ cityId }),
 
-  // step3の入力値を保持するためのstateを追加 ※カテゴリーの値をDBに格納するのはnumber型だがSelectフォームで渡ってくるのはstring型なのでstring型で定義
+  // step3の入力値を保持するためのstateを追加
   title: '',
   setTitle: (title: string) => set({ title }),
   place: '',
   setPlace: (place: string) => set({ place }),
-  postCategories: undefined,
-  setPostCategories: (postCategories: string[] | undefined) => set({ postCategories }),
+  postCategories: [],
+  setPostCategories: (postCategories: number[]) => set({ postCategories }),
 }))
 
 export default usePostEditModal

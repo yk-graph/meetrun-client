@@ -10,19 +10,21 @@ const PostFormIsContinue = () => {
   const { exchangeStringToDate, getTargetTime } = useDateTime()
 
   const handleClickReStart = () => {
+    const currentDate = new Date()
+
     postEditModal.setStep(1)
-    postEditModal.setDate(new Date())
+    postEditModal.setDate(currentDate)
     postEditModal.setTime(
       getTargetTime({
-        currentDate: new Date(),
+        currentDate,
         addHour: 1,
       })
     )
     postEditModal.setPrefectureId(undefined)
     postEditModal.setCityId(undefined)
-    postEditModal.setTitle(undefined)
-    postEditModal.setPlace(undefined)
-    postEditModal.setPostCategories(undefined)
+    postEditModal.setTitle('')
+    postEditModal.setPlace('')
+    postEditModal.setPostCategories([])
     postEditModal.setContent(<PostFormStep1 />)
   }
 
@@ -40,7 +42,7 @@ const PostFormIsContinue = () => {
         postEditModal.setDate(currentDate)
         postEditModal.setTime(
           getTargetTime({
-            currentDate: new Date(),
+            currentDate,
             addHour: 1,
           })
         )
