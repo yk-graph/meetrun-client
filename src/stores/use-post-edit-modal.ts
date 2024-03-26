@@ -29,8 +29,8 @@ type PostEditModal = {
   setTitle: (prefectureId: string | undefined) => void
   place: string | undefined
   setPlace: (prefectureId: string | undefined) => void
-  postCategories: number[] | undefined
-  setPostCategories: (postCategories: number[] | undefined) => void
+  postCategories: number[]
+  setPostCategories: (postCategories: number[]) => void
 }
 
 const usePostEditModal = create<PostEditModal>((set, get) => ({
@@ -70,7 +70,7 @@ const usePostEditModal = create<PostEditModal>((set, get) => ({
   place: undefined,
   setPlace: (place: string | undefined) => set({ place }),
   postCategories: [],
-  setPostCategories: (postCategories: number[] | undefined) => set({ postCategories }),
+  setPostCategories: (postCategories: number[]) => set({ postCategories }),
 }))
 
 export default usePostEditModal

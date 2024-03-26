@@ -14,7 +14,7 @@ const PostFormIsContinue = () => {
     postEditModal.setCityId(undefined)
     postEditModal.setTitle(undefined)
     postEditModal.setPlace(undefined)
-    postEditModal.setPostCategories(undefined)
+    postEditModal.setPostCategories([])
     postEditModal.setStep(1)
     postEditModal.setContent(<PostFormStep1 />)
   }

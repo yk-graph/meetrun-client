@@ -23,6 +23,8 @@ const PostFormStep3 = () => {
   }
 
   const isDisabled =
+    !postEditModal.title ||
+    !postEditModal.place ||
     postEditModal.title.length === 0 ||
     postEditModal.place.length === 0 ||
     postEditModal.title.length < TITLE_MIN_LENGTH ||

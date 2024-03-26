@@ -5,9 +5,9 @@ import { useCallback, useState } from 'react'
 import { Input } from '@/components/ui/input'
 
 interface TextInputProps {
-  input: string
-  setInput: (input: string) => void
-  placeholder: string
+  input: string | undefined
+  setInput: (input: string | undefined) => void
+  placeholder: string | undefined
   minLength: number
   maxLength: number
   prefix?: string
@@ -18,10 +18,14 @@ const TextInput = ({ input, setInput, placeholder, minLength, maxLength, prefix 
 
   const handleChangeInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInput(e.target.value)
+
+    if (errorMessage) {
+      setErrorMessage('')
+    }
   }
 
-  const handleCheckInput = () => {
-    if (input.length === 0) {
+  const handleBlurValidation = () => {
+    if (!input) {
       setErrorMessage('入力必須です')
     } else if (isInvalid()) {
       setErrorMessage('入力文字数が不正です')
@@ -31,7 +35,7 @@ const TextInput = ({ input, setInput, placeholder, minLength, maxLength, prefix 
   }
 
   const isInvalid = useCallback(() => {
-    return input.length < minLength || input.length > maxLength
+    return input && (input.length < minLength || input.length > maxLength)
   }, [errorMessage, input, minLength, maxLength])
 
   return (
@@ -44,7 +48,7 @@ const TextInput = ({ input, setInput, placeholder, minLength, maxLength, prefix 
           placeholder={placeholder}
           minLength={minLength}
           maxLength={maxLength}
-          onBlur={handleCheckInput}
+          onBlur={handleBlurValidation}
         />
       </div>
       {errorMessage && <p className="text-red-500 text-xs">{errorMessage}</p>}
