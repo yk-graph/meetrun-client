@@ -14,9 +14,6 @@ type PostEditModal = {
   setDate: (date: Date | undefined) => void
   time: string | undefined
   setTime: (time: string | undefined) => void
-  // DBに格納する時はDate型の値を格納するのでDate型で定義
-  startDate: Date | undefined
-  setStartDate: (startDate: Date | undefined) => void
 
   // step2の入力値を保持するためのstateを追加 ※DBに格納するのはnumber型だがSelectフォームで渡ってくるのはstring型なのでstring型で定義
   prefectureId: string | undefined
@@ -31,6 +28,9 @@ type PostEditModal = {
   setPlace: (prefectureId: string | undefined) => void
   postCategories: number[]
   setPostCategories: (postCategories: number[]) => void
+
+  // 入力値の初期化
+  reset: () => void
 }
 
 const usePostEditModal = create<PostEditModal>((set, get) => ({
@@ -54,9 +54,6 @@ const usePostEditModal = create<PostEditModal>((set, get) => ({
   setDate: (date: Date | undefined) => set({ date }),
   time: undefined,
   setTime: (time: string | undefined) => set({ time }),
-  // DBに格納する時はDate型の値を格納するのでDate型で定義
-  startDate: undefined,
-  setStartDate: (startDate: Date | undefined) => set({ startDate }),
 
   // step２の入力値を保持するためのstateを追加 ※DBに格納するのはnumber型だがSelectフォームで渡ってくるのはstring型なのでstring型で定義
   prefectureId: undefined,
@@ -71,6 +68,19 @@ const usePostEditModal = create<PostEditModal>((set, get) => ({
   setPlace: (place: string | undefined) => set({ place }),
   postCategories: [],
   setPostCategories: (postCategories: number[]) => set({ postCategories }),
+
+  // 入力値の初期化
+  reset: () => {
+    set({
+      date: undefined,
+      time: undefined,
+      prefectureId: undefined,
+      cityId: undefined,
+      title: undefined,
+      place: undefined,
+      postCategories: [],
+    })
+  },
 }))
 
 export default usePostEditModal

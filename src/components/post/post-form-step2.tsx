@@ -16,7 +16,7 @@ const PostFormStep2 = () => {
     }
   }, [postEditModal.prefectureId, postEditModal.cityId])
 
-  const handleClickback = () => {
+  const handleClickBack = () => {
     postEditModal.setStep(1)
     postEditModal.setContent(<PostFormStep1 />)
   }
@@ -47,7 +47,7 @@ const PostFormStep2 = () => {
       </div>
 
       <div className="flex justify-center gap-4">
-        <Button onClick={handleClickback}>戻る</Button>
+        <Button onClick={handleClickBack}>戻る</Button>
         <Button onClick={handleClickNext} disabled={isDisabled}>
           次へ
         </Button>

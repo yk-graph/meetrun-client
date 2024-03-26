@@ -13,7 +13,7 @@ const PLACE_MAX_LENGTH = 8
 const PostFormStep3 = () => {
   const postEditModal = usePostEditModal()
 
-  const handleClickback = () => {
+  const handleClickBack = () => {
     postEditModal.setStep(2)
     postEditModal.setContent(<PostFormStep2 />)
   }
@@ -70,7 +70,7 @@ const PostFormStep3 = () => {
       </div>
 
       <div className="flex justify-center gap-4">
-        <Button onClick={handleClickback}>戻る</Button>
+        <Button onClick={handleClickBack}>戻る</Button>
         <Button disabled={isDisabled} onClick={handleClickNext}>
           確定する
         </Button>
