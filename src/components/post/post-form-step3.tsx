@@ -1,8 +1,14 @@
 'use client'
 
+import { CategoryCheckbox, TextInput } from '@/components/input'
 import { PostFormHeading, PostFormStep2 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { usePostEditModal } from '@/stores'
+
+const TITLE_MIN_LENGTH = 4
+const TITLE_MAX_LENGTH = 30
+const PLACE_MIN_LENGTH = 1
+const PLACE_MAX_LENGTH = 8
 
 const PostFormStep3 = () => {
   const postEditModal = usePostEditModal()
@@ -12,13 +18,21 @@ const PostFormStep3 = () => {
     postEditModal.setContent(<PostFormStep2 />)
   }
 
+  const isDisabled =
+    postEditModal.title.length === 0 ||
+    postEditModal.place.length === 0 ||
+    postEditModal.title.length < TITLE_MIN_LENGTH ||
+    postEditModal.title.length > TITLE_MAX_LENGTH ||
+    postEditModal.place.length < PLACE_MIN_LENGTH ||
+    postEditModal.place.length > PLACE_MAX_LENGTH
+
   return (
     <div className="flex flex-col items-center gap-8">
       <PostFormHeading
         title="Step 3 - どんな運動をしますか？"
         description={
           <p className="text-slate-500 text-center">
-            運動の内容を伝える文章（30文字以内）と
+            キャッチコピー（4文字以上30文字以内）と
             <br />
             場所の概要（8文字以内）と
             <br />
@@ -26,12 +40,34 @@ const PostFormStep3 = () => {
           </p>
         }
       />
-      <div>ここにフォーム</div>
+
+      <div className="flex flex-col gap-4">
+        <TextInput
+          input={postEditModal.title}
+          setInput={postEditModal.setTitle}
+          placeholder="例）仕事終わりに都内の公園でランニング！"
+          minLength={TITLE_MIN_LENGTH}
+          maxLength={TITLE_MAX_LENGTH}
+        />
+        <TextInput
+          input={postEditModal.place}
+          setInput={postEditModal.setPlace}
+          placeholder="例）代々木公園"
+          minLength={PLACE_MIN_LENGTH}
+          maxLength={PLACE_MAX_LENGTH}
+          prefix="@"
+        />
+        <CategoryCheckbox
+          postCategories={postEditModal.postCategories}
+          setPostCategories={postEditModal.setPostCategories}
+        />
+      </div>
+
       <div className="flex justify-center gap-4">
-        <Button variant="outline" onClick={handleClickback}>
-          次へ
+        <Button onClick={handleClickback}>戻る</Button>
+        <Button disabled={isDisabled} onClick={() => console.log(postEditModal)}>
+          確定する
         </Button>
-        <Button onClick={() => alert('todo: submit')}>確定する</Button>
       </div>
     </div>
   )
