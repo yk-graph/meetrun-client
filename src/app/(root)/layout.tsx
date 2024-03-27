@@ -1,4 +1,4 @@
-import { LoginModal, PostEditModal, RegisterModal } from '@/components/modal'
+import { LoginModal, PostModal, RegisterModal } from '@/components/modal'
 import { PostButton } from '@/components/post'
 import { Header } from '@/components/template'
 import { getAuthUser } from '@/services/user'
@@ -10,7 +10,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <div className="flex flex-col min-h-screen w-full">
       <LoginModal />
       <RegisterModal />
-      <PostEditModal />
+      <PostModal />
       <Header user={user} />
       {children}
       <PostButton user={user} />

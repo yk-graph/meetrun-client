@@ -5,29 +5,29 @@ import { useMemo } from 'react'
 import { SelectCity, SelectPrefecture } from '@/components/input'
 import { PostFormHeading, PostFormStep1, PostFormStep3 } from '@/components/post'
 import { Button } from '@/components/ui/button'
-import { usePostEditModal } from '@/stores'
+import { usePostModal } from '@/stores'
 
 const PostFormStep2 = () => {
-  const postEditModal = usePostEditModal()
+  const postModal = usePostModal()
 
   const isDisabled = useMemo(() => {
-    if (!postEditModal.prefectureId || !postEditModal.cityId) {
+    if (!postModal.prefectureId || !postModal.cityId) {
       return true
     }
-  }, [postEditModal.prefectureId, postEditModal.cityId])
+  }, [postModal.prefectureId, postModal.cityId])
 
   const handleClickBack = () => {
-    postEditModal.setStep(1)
-    postEditModal.setContent(<PostFormStep1 />)
+    postModal.setStep(1)
+    postModal.setContent(<PostFormStep1 />)
   }
 
   const handleClickNext = () => {
-    if (!postEditModal.prefectureId || !postEditModal.cityId) {
+    if (!postModal.prefectureId || !postModal.cityId) {
       return
     }
 
-    postEditModal.setStep(3)
-    postEditModal.setContent(<PostFormStep3 />)
+    postModal.setStep(3)
+    postModal.setContent(<PostFormStep3 />)
   }
 
   return (
@@ -38,12 +38,8 @@ const PostFormStep2 = () => {
       />
 
       <div className="flex justify-center items-center gap-4">
-        <SelectPrefecture prefectureId={postEditModal.prefectureId} setPrefectureId={postEditModal.setPrefectureId} />
-        <SelectCity
-          prefectureId={postEditModal.prefectureId}
-          cityId={postEditModal.cityId}
-          setCityId={postEditModal.setCityId}
-        />
+        <SelectPrefecture prefectureId={postModal.prefectureId} setPrefectureId={postModal.setPrefectureId} />
+        <SelectCity prefectureId={postModal.prefectureId} cityId={postModal.cityId} setCityId={postModal.setCityId} />
       </div>
 
       <div className="flex justify-center gap-4">

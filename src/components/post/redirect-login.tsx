@@ -2,14 +2,14 @@
 
 import { PostFormHeading } from '@/components/post'
 import { Button } from '@/components/ui/button'
-import { useLoginModal, usePostEditModal } from '@/stores'
+import { useLoginModal, usePostModal } from '@/stores'
 
 const RedirectLogin = () => {
-  const postEditModal = usePostEditModal()
+  const postModal = usePostModal()
   const loginModal = useLoginModal()
 
   const handleClickLogin = () => {
-    postEditModal.onClose()
+    postModal.onClose()
     loginModal.onOpen()
   }
 

@@ -4,18 +4,18 @@ import { useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
+import { createPost } from '@/actions/post'
 import { PostFormHeading, PostFormStep3 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { useDateTime } from '@/hooks'
-import { usePostEditModal } from '@/stores'
-import { createPost } from '@/actions/post'
+import { usePostModal } from '@/stores'
 import { generateNanoId } from '@/utils'
 
 const PostFormConfirm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const { setStep, setContent, reset, date, time, prefectureId, cityId, title, place, postCategories, onClose } =
-    usePostEditModal()
+    usePostModal()
   const { exchangeStringToDate } = useDateTime()
 
   const handleClickBack = () => {

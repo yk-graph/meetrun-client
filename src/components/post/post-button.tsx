@@ -6,7 +6,7 @@ import { useEffect } from 'react'
 import { PostFormIsContinue, PostFormStep1, RedirectLogin } from '@/components/post'
 import { ADD_HOUR } from '@/constants'
 import { useDateTime } from '@/hooks'
-import { usePostEditModal } from '@/stores'
+import { usePostModal } from '@/stores'
 import { SafeUser } from '@/types/safe-user'
 
 interface PostButtonProps {
@@ -14,7 +14,7 @@ interface PostButtonProps {
 }
 
 const PostButton = ({ user }: PostButtonProps) => {
-  const postEditModal = usePostEditModal()
+  const postModal = usePostModal()
   const { exchangeJaDate, getTargetTime } = useDateTime()
 
   useEffect(() => {
@@ -26,37 +26,37 @@ const PostButton = ({ user }: PostButtonProps) => {
     if (Number(currentJaHour) + ADD_HOUR >= 24) {
       currentDate.setDate(currentDate.getDate() + 1)
     } else {
-      postEditModal.setDate(currentDate)
+      postModal.setDate(currentDate)
     }
 
     // 開始時刻を設定する
-    postEditModal.setTime(
+    postModal.setTime(
       getTargetTime({
         currentDate,
         addHour: ADD_HOUR,
       })
     )
     return () => {
-      postEditModal.setDate(undefined)
-      postEditModal.setTime(undefined)
+      postModal.setDate(undefined)
+      postModal.setTime(undefined)
     }
   }, [])
 
   const handleClickPostEditButton = () => {
-    postEditModal.onOpen()
+    postModal.onOpen()
 
     if (!user) {
-      postEditModal.setContent(<RedirectLogin />)
+      postModal.setContent(<RedirectLogin />)
       return
     }
 
     // 都道府県を含むそれ以降の入力がある場合は「入力途中」と判定する
-    if (postEditModal.prefectureId) {
-      postEditModal.setContent(<PostFormIsContinue />)
+    if (postModal.prefectureId) {
+      postModal.setContent(<PostFormIsContinue />)
       return
     }
 
-    postEditModal.setContent(<PostFormStep1 />)
+    postModal.setContent(<PostFormStep1 />)
   }
 
   return (

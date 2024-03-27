@@ -4,28 +4,28 @@ import { PostFormHeading, PostFormStep1, PostFormStep2, PostFormStep3 } from '@/
 import { Button } from '@/components/ui/button'
 import { ADD_HOUR } from '@/constants'
 import { useDateTime } from '@/hooks'
-import { usePostEditModal } from '@/stores'
+import { usePostModal } from '@/stores'
 
 const PostFormIsContinue = () => {
-  const postEditModal = usePostEditModal()
+  const postModal = usePostModal()
   const { exchangeJaDate, exchangeStringToDate, getTargetTime } = useDateTime()
 
   const handleClickReStart = () => {
-    postEditModal.setPrefectureId(undefined)
-    postEditModal.setCityId(undefined)
-    postEditModal.setTitle(undefined)
-    postEditModal.setPlace(undefined)
-    postEditModal.setPostCategories([])
-    postEditModal.setStep(1)
-    postEditModal.setContent(<PostFormStep1 />)
+    postModal.setPrefectureId(undefined)
+    postModal.setCityId(undefined)
+    postModal.setTitle(undefined)
+    postModal.setPlace(undefined)
+    postModal.setPostCategories([])
+    postModal.setStep(1)
+    postModal.setContent(<PostFormStep1 />)
   }
 
   const handleClickContinue = () => {
     // 前回入力されていた時間が現在時刻より前の場合は現在時刻に変更する
-    if (postEditModal.date && postEditModal.time) {
+    if (postModal.date && postModal.time) {
       const selectedDate = exchangeStringToDate({
-        date: postEditModal.date,
-        stringTime: postEditModal.time,
+        date: postModal.date,
+        stringTime: postModal.time,
       })
       const currentDate = new Date()
 
@@ -44,11 +44,11 @@ const PostFormIsContinue = () => {
         if (Number(currentJaHour) + ADD_HOUR >= 24) {
           currentDate.setDate(currentDate.getDate() + 1)
         } else {
-          postEditModal.setDate(currentDate)
+          postModal.setDate(currentDate)
         }
 
         // 開始時刻を設定する
-        postEditModal.setTime(
+        postModal.setTime(
           getTargetTime({
             currentDate,
             addHour: ADD_HOUR,
@@ -57,15 +57,15 @@ const PostFormIsContinue = () => {
       }
     }
 
-    switch (postEditModal.step) {
+    switch (postModal.step) {
       case 1:
-        postEditModal.setContent(<PostFormStep1 />)
+        postModal.setContent(<PostFormStep1 />)
         break
       case 2:
-        postEditModal.setContent(<PostFormStep2 />)
+        postModal.setContent(<PostFormStep2 />)
         break
       case 3:
-        postEditModal.setContent(<PostFormStep3 />)
+        postModal.setContent(<PostFormStep3 />)
         break
     }
   }

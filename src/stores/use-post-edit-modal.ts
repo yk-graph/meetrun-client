@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-type PostEditModal = {
+type PostModal = {
   isOpen: boolean
   onOpen: () => void
   onClose: () => void
@@ -33,7 +33,7 @@ type PostEditModal = {
   reset: () => void
 }
 
-const usePostEditModal = create<PostEditModal>((set, get) => ({
+const usePostModal = create<PostModal>((set, get) => ({
   isOpen: false,
   onOpen: () => set({ isOpen: true }),
   onClose: () => {
@@ -83,4 +83,4 @@ const usePostEditModal = create<PostEditModal>((set, get) => ({
   },
 }))
 
-export default usePostEditModal
+export default usePostModal

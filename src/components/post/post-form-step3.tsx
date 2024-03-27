@@ -4,29 +4,29 @@ import { CategoryCheckbox, TextInput } from '@/components/input'
 import { PostFormConfirm, PostFormHeading, PostFormStep2 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { PLACE_MAX_LENGTH, PLACE_MIN_LENGTH, TITLE_MAX_LENGTH, TITLE_MIN_LENGTH } from '@/constants'
-import { usePostEditModal } from '@/stores'
+import { usePostModal } from '@/stores'
 
 const PostFormStep3 = () => {
-  const postEditModal = usePostEditModal()
+  const postModal = usePostModal()
 
   const handleClickBack = () => {
-    postEditModal.setStep(2)
-    postEditModal.setContent(<PostFormStep2 />)
+    postModal.setStep(2)
+    postModal.setContent(<PostFormStep2 />)
   }
 
   const handleClickNext = () => {
-    postEditModal.setContent(<PostFormConfirm />)
+    postModal.setContent(<PostFormConfirm />)
   }
 
   const isDisabled =
-    !postEditModal.title ||
-    !postEditModal.place ||
-    postEditModal.title.length === 0 ||
-    postEditModal.place.length === 0 ||
-    postEditModal.title.length < TITLE_MIN_LENGTH ||
-    postEditModal.title.length > TITLE_MAX_LENGTH ||
-    postEditModal.place.length < PLACE_MIN_LENGTH ||
-    postEditModal.place.length > PLACE_MAX_LENGTH
+    !postModal.title ||
+    !postModal.place ||
+    postModal.title.length === 0 ||
+    postModal.place.length === 0 ||
+    postModal.title.length < TITLE_MIN_LENGTH ||
+    postModal.title.length > TITLE_MAX_LENGTH ||
+    postModal.place.length < PLACE_MIN_LENGTH ||
+    postModal.place.length > PLACE_MAX_LENGTH
 
   return (
     <div className="flex flex-col items-center gap-8">
@@ -45,24 +45,21 @@ const PostFormStep3 = () => {
 
       <div className="flex flex-col gap-4">
         <TextInput
-          input={postEditModal.title}
-          setInput={postEditModal.setTitle}
+          input={postModal.title}
+          setInput={postModal.setTitle}
           placeholder="例）仕事終わりに都内の公園でランニング！"
           minLength={TITLE_MIN_LENGTH}
           maxLength={TITLE_MAX_LENGTH}
         />
         <TextInput
-          input={postEditModal.place}
-          setInput={postEditModal.setPlace}
+          input={postModal.place}
+          setInput={postModal.setPlace}
           placeholder="例）代々木公園"
           minLength={PLACE_MIN_LENGTH}
           maxLength={PLACE_MAX_LENGTH}
           prefix="@"
         />
-        <CategoryCheckbox
-          postCategories={postEditModal.postCategories}
-          setPostCategories={postEditModal.setPostCategories}
-        />
+        <CategoryCheckbox postCategories={postModal.postCategories} setPostCategories={postModal.setPostCategories} />
       </div>
 
       <div className="flex justify-center gap-4">

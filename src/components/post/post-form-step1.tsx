@@ -6,33 +6,33 @@ import { Calender, SelectTime } from '@/components/input'
 import { PostFormHeading, PostFormStep2 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { useDateTime } from '@/hooks'
-import { usePostEditModal } from '@/stores'
+import { usePostModal } from '@/stores'
 
 const PostFormStep1 = () => {
-  const postEditModal = usePostEditModal()
+  const postModal = usePostModal()
   const { exchangeStringToDate } = useDateTime()
 
   const isDisabled = useMemo(() => {
-    if (!postEditModal.date || !postEditModal.time) {
+    if (!postModal.date || !postModal.time) {
       return true
     }
 
     const selectedDate = exchangeStringToDate({
-      date: postEditModal.date,
-      stringTime: postEditModal.time,
+      date: postModal.date,
+      stringTime: postModal.time,
     })
     const currentDate = new Date()
 
     return selectedDate < currentDate
-  }, [postEditModal.date, postEditModal.time])
+  }, [postModal.date, postModal.time])
 
   const handleClickNext = () => {
-    if (!postEditModal.date || !postEditModal.time) {
+    if (!postModal.date || !postModal.time) {
       return
     }
 
-    postEditModal.setStep(2)
-    postEditModal.setContent(<PostFormStep2 />)
+    postModal.setStep(2)
+    postModal.setContent(<PostFormStep2 />)
   }
 
   return (
@@ -43,8 +43,8 @@ const PostFormStep1 = () => {
       />
 
       <div className="flex justify-center items-center gap-4">
-        <Calender date={postEditModal.date} setDate={postEditModal.setDate} />
-        <SelectTime time={postEditModal.time} setTime={postEditModal.setTime} />
+        <Calender date={postModal.date} setDate={postModal.setDate} />
+        <SelectTime time={postModal.time} setTime={postModal.setTime} />
       </div>
 
       <div className="flex justify-center">
