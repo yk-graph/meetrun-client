@@ -94,8 +94,12 @@ const PostFormConfirm = () => {
       />
 
       <div className="flex justify-center items-center gap-4">
-        <Button onClick={handleClickBack}>戻る</Button>
-        <Button onClick={handleClickSubmit}>公開する</Button>
+        <Button disabled={isPending} onClick={handleClickBack}>
+          戻る
+        </Button>
+        <Button disabled={isPending} onClick={handleClickSubmit}>
+          公開する
+        </Button>
       </div>
     </div>
   )

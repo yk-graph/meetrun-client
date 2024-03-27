@@ -42,7 +42,7 @@ const Menu = ({ user }: MenuProps) => {
         <div className="relative w-10 h-10 flex-shrink-0">
           <Image
             src={user.avatar || '/images/common/default-user.png'}
-            className="rounded-full object-cover cursor-pointer"
+            className="rounded-full object-cover cursor-pointer border border-white/25"
             alt={user.name || 'avatar'}
             fill
             sizes="100%"
@@ -56,17 +56,20 @@ const Menu = ({ user }: MenuProps) => {
         <DropdownMenuSeparator />
 
         <div className="flex flex-col gap-y-1">
-          <Link href="/profile">
-            <DropdownMenuItem className="cursor-pointer">プロフィール</DropdownMenuItem>
+          <Link href="/mypage">
+            <DropdownMenuItem className="cursor-pointer">マイページ</DropdownMenuItem>
           </Link>
-          <Link href="/calendar">
+          <Link href="/mypage/post">
+            <DropdownMenuItem className="cursor-pointer">投稿した運動</DropdownMenuItem>
+          </Link>
+          <Link href="/mypage/meet">
+            <DropdownMenuItem className="cursor-pointer">エントリーした運動</DropdownMenuItem>
+          </Link>
+          <Link href="/mypage/calendar">
             <DropdownMenuItem className="cursor-pointer">カレンダー</DropdownMenuItem>
           </Link>
-          <Link href="/event-manage">
-            <DropdownMenuItem className="cursor-pointer">イベント管理</DropdownMenuItem>
-          </Link>
-          <Link href="/point-manage">
-            <DropdownMenuItem className="cursor-pointer">ポイント管理</DropdownMenuItem>
+          <Link href="/mypage/settings">
+            <DropdownMenuItem className="cursor-pointer">設定</DropdownMenuItem>
           </Link>
 
           <DropdownMenuItem onSelect={(event) => handleLogout(event)} className="cursor-pointer">
