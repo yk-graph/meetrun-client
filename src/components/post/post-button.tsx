@@ -7,10 +7,10 @@ import { PostFormIsContinue, PostFormStep1, RedirectLogin } from '@/components/p
 import { ADD_HOUR } from '@/constants'
 import { useDateTime } from '@/hooks'
 import { usePostEditModal } from '@/stores'
-import { User } from '@prisma/client'
+import { SafeUser } from '@/types/safe-user'
 
 interface PostButtonProps {
-  user: User | null
+  user: SafeUser | null
 }
 
 const PostButton = ({ user }: PostButtonProps) => {

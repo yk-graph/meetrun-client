@@ -5,12 +5,14 @@ import { useCallback, useState } from 'react'
 import { HeadingWithSubtitle, SwitchButton } from '@/components/common'
 import { PostCard, PostWrapper } from '@/components/post'
 import { Post } from '@/types/post'
+import { SafeUser } from '@/types/safe-user'
 
 interface PostIndexProps {
+  user: SafeUser | null
   posts: Post[] | null
 }
 
-const PostIndexSection = ({ posts }: PostIndexProps) => {
+const PostIndexSection = ({ user, posts }: PostIndexProps) => {
   const [viewType, setViewType] = useState<'list' | 'map'>('list')
 
   const handleClickViewType = useCallback(() => {
@@ -26,7 +28,7 @@ const PostIndexSection = ({ posts }: PostIndexProps) => {
         {posts ? (
           <PostWrapper>
             {posts.map((post) => (
-              <PostCard key={post.id} post={post} />
+              <PostCard key={post.id} user={user} post={post} />
             ))}
           </PostWrapper>
         ) : (
