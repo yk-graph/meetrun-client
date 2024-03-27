@@ -3,12 +3,8 @@
 import { CategoryCheckbox, TextInput } from '@/components/input'
 import { PostFormConfirm, PostFormHeading, PostFormStep2 } from '@/components/post'
 import { Button } from '@/components/ui/button'
+import { PLACE_MAX_LENGTH, PLACE_MIN_LENGTH, TITLE_MAX_LENGTH, TITLE_MIN_LENGTH } from '@/constants'
 import { usePostEditModal } from '@/stores'
-
-const TITLE_MIN_LENGTH = 4
-const TITLE_MAX_LENGTH = 30
-const PLACE_MIN_LENGTH = 1
-const PLACE_MAX_LENGTH = 8
 
 const PostFormStep3 = () => {
   const postEditModal = usePostEditModal()

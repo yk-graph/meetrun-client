@@ -12,4 +12,10 @@ export { default as CITY } from './city'
 export { default as GENDER } from './gender'
 export { default as JOB } from './job'
 export { default as PREFECTURE } from './prefecture'
-export { default as SIZE } from './size'
+
+export const SWITCH_OFFSET_HEIGHT = 400 // ヘッダーの色を切り替えるスクロール量
+export const ADD_HOUR = 1 // Postの開始時刻を設定する時に現在時刻 + n時間 を設定する際のn時間
+export const TITLE_MIN_LENGTH = 4 // Postのタイトルの最小文字数
+export const TITLE_MAX_LENGTH = 30 // Postのタイトルの最大文字数
+export const PLACE_MIN_LENGTH = 1 // Postの場所の最小文字数
+export const PLACE_MAX_LENGTH = 8 // Postの場所の最大文字数

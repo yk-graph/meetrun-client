@@ -2,6 +2,7 @@
 
 import { PostFormHeading, PostFormStep1, PostFormStep2, PostFormStep3 } from '@/components/post'
 import { Button } from '@/components/ui/button'
+import { ADD_HOUR } from '@/constants'
 import { useDateTime } from '@/hooks'
 import { usePostEditModal } from '@/stores'
 
@@ -31,9 +32,6 @@ const PostFormIsContinue = () => {
       if (selectedDate < currentDate) {
         alert('前回入力した開始時刻が現在時刻より以前の時刻であったため、設定可能時刻に変更しました')
 
-        // デフォルトで生じする際に加算する時間を設定
-        const addHour = 1
-
         // 現在時刻にaddHourを加算した時刻が24時を超える場合は翌日に設定する
         const currentJaHour = exchangeJaDate({
           date: currentDate,
@@ -43,7 +41,7 @@ const PostFormIsContinue = () => {
           weekday: false,
         })
 
-        if (Number(currentJaHour) + addHour >= 24) {
+        if (Number(currentJaHour) + ADD_HOUR >= 24) {
           currentDate.setDate(currentDate.getDate() + 1)
         } else {
           postEditModal.setDate(currentDate)
@@ -53,7 +51,7 @@ const PostFormIsContinue = () => {
         postEditModal.setTime(
           getTargetTime({
             currentDate,
-            addHour,
+            addHour: ADD_HOUR,
           })
         )
       }

@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react'
 import { useEffect } from 'react'
 
 import { PostFormIsContinue, PostFormStep1, RedirectLogin } from '@/components/post'
+import { ADD_HOUR } from '@/constants'
 import { useDateTime } from '@/hooks'
 import { usePostEditModal } from '@/stores'
 import { User } from '@prisma/client'
@@ -19,13 +20,10 @@ const PostButton = ({ user }: PostButtonProps) => {
   useEffect(() => {
     const currentDate = new Date()
 
-    // デフォルトで生じする際に加算する時間を設定
-    const addHour = 1
-
     // 現在時刻にaddHourを加算した時刻が24時を超える場合は翌日に設定する
     const currentJaHour = exchangeJaDate({ date: currentDate, month: false, day: false, minute: false, weekday: false })
 
-    if (Number(currentJaHour) + addHour >= 24) {
+    if (Number(currentJaHour) + ADD_HOUR >= 24) {
       currentDate.setDate(currentDate.getDate() + 1)
     } else {
       postEditModal.setDate(currentDate)
@@ -35,7 +33,7 @@ const PostButton = ({ user }: PostButtonProps) => {
     postEditModal.setTime(
       getTargetTime({
         currentDate,
-        addHour,
+        addHour: ADD_HOUR,
       })
     )
     return () => {
