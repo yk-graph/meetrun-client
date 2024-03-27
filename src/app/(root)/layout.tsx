@@ -15,7 +15,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <PostEditModal />
       <Header user={user} />
       {children}
-      <PostButton />
+      <PostButton user={user} />
     </div>
   )
 }

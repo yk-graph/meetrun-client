@@ -1,13 +1,18 @@
 'use client'
 
-import { useEffect } from 'react'
 import { Plus } from 'lucide-react'
+import { useEffect } from 'react'
 
-import { PostFormIsContinue, PostFormStep1, PostFormStep2, PostFormStep3 } from '@/components/post'
+import { PostFormIsContinue, PostFormStep1, RedirectLogin } from '@/components/post'
 import { useDateTime } from '@/hooks'
 import { usePostEditModal } from '@/stores'
+import { User } from '@prisma/client'
 
-const PostButton = () => {
+interface PostButtonProps {
+  user: User | null
+}
+
+const PostButton = ({ user }: PostButtonProps) => {
   const postEditModal = usePostEditModal()
   const { exchangeJaDate, getTargetTime } = useDateTime()
 
@@ -41,6 +46,11 @@ const PostButton = () => {
 
   const handleClickPostEditButton = () => {
     postEditModal.onOpen()
+
+    if (!user) {
+      postEditModal.setContent(<RedirectLogin />)
+      return
+    }
 
     // 都道府県を含むそれ以降の入力がある場合は「入力途中」と判定する
     if (postEditModal.prefectureId) {
