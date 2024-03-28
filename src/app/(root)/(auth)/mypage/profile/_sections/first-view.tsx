@@ -3,12 +3,19 @@
 import Image from 'next/image'
 import type { User } from '@prisma/client'
 import { Image as ImageIcon, ImageUp, Pencil } from 'lucide-react'
-
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa'
 import { FaThreads } from 'react-icons/fa6'
 
 import { Tooltip } from '@/components/common'
-import { AvatarForm, CoverImageForm, NameForm } from '@/components/profile'
+import {
+  AvatarForm,
+  CoverImageForm,
+  FacebookForm,
+  InstagramForm,
+  NameForm,
+  ThreadsForm,
+  TwitterForm,
+} from '@/components/profile'
 import { useProfileEditModal } from '@/stores'
 
 interface FirstViewSectionProps {
@@ -33,7 +40,25 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
     profileEditModal.setContent(<CoverImageForm user={user} />)
   }
 
-  const hasSns = user.twitter || user.facebook || user.instagram || user.threads
+  const handleEditTwitter = () => {
+    profileEditModal.onOpen()
+    profileEditModal.setContent(<TwitterForm user={user} />)
+  }
+
+  const handleEditFacebook = () => {
+    profileEditModal.onOpen()
+    profileEditModal.setContent(<FacebookForm user={user} />)
+  }
+
+  const handleEditInstagram = () => {
+    profileEditModal.onOpen()
+    profileEditModal.setContent(<InstagramForm user={user} />)
+  }
+
+  const handleEditThreads = () => {
+    profileEditModal.onOpen()
+    profileEditModal.setContent(<ThreadsForm user={user} />)
+  }
 
   return (
     <section className="absolute top-0 left-0 h-80 w-full">
@@ -76,13 +101,33 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
             <Tooltip message="メールアドレスを変更する場合はお問い合わせフォームから運営へご連絡ください" />
           </div>
 
-          {hasSns && <div className="h-[1px] w-40 bg-white my-1.5" />}
+          <div className="h-[1px] w-40 bg-white my-1.5" />
 
           <div className="flex items-center gap-4">
-            {user.twitter && <FaTwitter size={20} color={'white'} className="cursor-pointer hover:opacity-80" />}
-            {user.facebook && <FaFacebook size={20} color={'white'} className="cursor-pointer hover:opacity-80" />}
-            {user.instagram && <FaInstagram size={20} color={'white'} className="cursor-pointer hover:opacity-80" />}
-            {user.threads && <FaThreads size={20} color={'white'} className="cursor-pointer hover:opacity-80" />}
+            <FaTwitter
+              size={20}
+              color={user.twitter ? '#fff' : '#cbd5e1'}
+              className="cursor-pointer hover:opacity-80"
+              onClick={handleEditTwitter}
+            />
+            <FaFacebook
+              size={20}
+              color={user.facebook ? '#fff' : '#cbd5e1'}
+              className="cursor-pointer hover:opacity-80"
+              onClick={handleEditFacebook}
+            />
+            <FaInstagram
+              size={20}
+              color={user.instagram ? '#fff' : '#cbd5e1'}
+              className="cursor-pointer hover:opacity-80"
+              onClick={handleEditInstagram}
+            />
+            <FaThreads
+              size={20}
+              color={user.threads ? '#fff' : '#cbd5e1'}
+              className="cursor-pointer hover:opacity-80"
+              onClick={handleEditThreads}
+            />
           </div>
         </div>
       </div>
