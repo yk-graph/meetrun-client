@@ -44,8 +44,7 @@ model User {
   facebook              String?
   twitter               String?
   instagram             String?
-  youtube               String?
-  linkedin              String?
+  threads               String?
   // --- 以下はタイムスタンプ ---
   createdAt             DateTime           @default(now())
   updatedAt             DateTime           @updatedAt
