@@ -1,8 +1,8 @@
 'use client'
 
-import { startTransition } from 'react'
-import { useRouter } from 'next/navigation'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
+import { startTransition } from 'react'
 import { toast } from 'react-hot-toast'
 
 import { createMeet } from '@/actions/meet'
@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Category } from '@/enums'
 import { useDateTime } from '@/hooks'
 import { cn } from '@/lib/utils'
+import { useMeetModal } from '@/stores'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
 
@@ -20,6 +21,7 @@ interface PostCardProps {
 
 const PostCard = ({ user, post }: PostCardProps) => {
   const router = useRouter()
+  const meetModal = useMeetModal()
   const { exchangeJaDate } = useDateTime()
 
   const handleClickEntry = () => {
@@ -32,22 +34,24 @@ const PostCard = ({ user, post }: PostCardProps) => {
       return
     }
 
-    startTransition(() => {
-      createMeet({
-        userId: user.id,
-        postId: post.id,
-      })
-        .then((data) => {
-          if (data.error) {
-            toast.error(data.error)
-          }
-          if (data.success) {
-            toast.success(data.success)
-            router.refresh()
-          }
-        })
-        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
-    })
+    meetModal.onOpen()
+
+    // startTransition(() => {
+    //   createMeet({
+    //     userId: user.id,
+    //     postId: post.id,
+    //   })
+    //     .then((data) => {
+    //       if (data.error) {
+    //         toast.error(data.error)
+    //       }
+    //       if (data.success) {
+    //         toast.success(data.success)
+    //         router.refresh()
+    //       }
+    //     })
+    //     .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+    // })
   }
 
   return (
