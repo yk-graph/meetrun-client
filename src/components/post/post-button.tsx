@@ -42,7 +42,7 @@ const PostButton = ({ user }: PostButtonProps) => {
     }
   }, [])
 
-  const handleClickPostEditButton = () => {
+  const handleClickPostButton = () => {
     postModal.onOpen()
 
     if (!user) {
@@ -62,7 +62,7 @@ const PostButton = ({ user }: PostButtonProps) => {
   return (
     <div
       className="fixed z-50 bottom-10 right-16 h-16 w-16 bg-primary rounded-full flex justify-center items-center cursor-pointer shadow-md shadow-slate-500"
-      onClick={handleClickPostEditButton}
+      onClick={handleClickPostButton}
     >
       <Plus height={32} width={32} className="stroke-white" />
     </div>
