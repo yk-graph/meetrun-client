@@ -56,7 +56,7 @@ const Menu = ({ user }: MenuProps) => {
         <DropdownMenuSeparator />
 
         <div className="flex flex-col gap-y-1">
-          <Link href="/mypage">
+          <Link href="/mypage/profile">
             <DropdownMenuItem className="cursor-pointer">マイページ</DropdownMenuItem>
           </Link>
           <Link href="/mypage/post">
