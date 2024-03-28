@@ -4,6 +4,9 @@ import Image from 'next/image'
 import type { User } from '@prisma/client'
 import { Image as ImageIcon, ImageUp, Pencil } from 'lucide-react'
 
+import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa'
+import { FaThreads } from 'react-icons/fa6'
+
 import { Tooltip } from '@/components/common'
 import { AvatarForm, CoverImageForm, NameForm } from '@/components/profile'
 import { useProfileEditModal } from '@/stores'
@@ -30,11 +33,14 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
     profileEditModal.setContent(<CoverImageForm user={user} />)
   }
 
+  const hasSns = user.twitter || user.facebook || user.instagram || user.threads
+
   return (
     <section className="absolute top-0 left-0 h-80 w-full">
       <div className="absolute z-10 h-full w-full bg-black/25" />
       <Image src={`/images/cover/${user.coverImage}`} alt="cover-image" fill sizes="100%" className="object-cover" />
       <div className="absolute z-20 -bottom-[100px] left-40 flex items-start gap-10">
+        {/* アバター */}
         <div className="flex items-end">
           <div className="relative w-[200px] h-[200px]">
             <Image
@@ -46,12 +52,18 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
               priority
             />
           </div>
-          <ImageUp className="stroke-slate-500 cursor-pointer hover:opacity-80" onClick={handleEditAvatarImage} />
+          <ImageUp
+            height={20}
+            width={20}
+            className="stroke-slate-500 cursor-pointer hover:opacity-80"
+            onClick={handleEditAvatarImage}
+          />
         </div>
 
-        <div className="mt-4">
+        {/* ユーザー名・アドレス・SNS */}
+        <div className="flex flex-col justify-end h-[100px] pb-2">
           <div className="flex items-center">
-            <h2 className="text-white text-3xl font-bold tracking-widest">{user.name}</h2>
+            <h2 className="text-white text-2xl font-bold tracking-widest">{user.name}</h2>
             <Pencil
               height={20}
               width={20}
@@ -60,13 +72,26 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
             />
           </div>
           <div className="flex items-center">
-            <p className="text-white text-xl">{user.email}</p>
+            <p className="text-white">{user.email}</p>
             <Tooltip message="メールアドレスを変更する場合はお問い合わせフォームから運営へご連絡ください" />
+          </div>
+
+          {hasSns && <div className="h-[1px] w-40 bg-white my-1.5" />}
+
+          <div className="flex items-center gap-4">
+            {user.twitter && <FaTwitter size={20} color={'white'} className="cursor-pointer hover:opacity-80" />}
+            {user.facebook && <FaFacebook size={20} color={'white'} className="cursor-pointer hover:opacity-80" />}
+            {user.instagram && <FaInstagram size={20} color={'white'} className="cursor-pointer hover:opacity-80" />}
+            {user.threads && <FaThreads size={20} color={'white'} className="cursor-pointer hover:opacity-80" />}
           </div>
         </div>
       </div>
+
+      {/* カバー画像変更ボタン */}
       <ImageIcon
-        className="absolute z-20 bottom-4 right-40 stroke-white cursor-pointer hover:opacity-80"
+        height={20}
+        width={20}
+        className="absolute z-20 bottom-2 right-40 stroke-white cursor-pointer hover:opacity-80"
         onClick={handleEditCoverImage}
       />
     </section>

@@ -14,7 +14,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
     <>
       <ProfileEditModal />
       <div className="h-80 w-full mb-10" />
-      <div className="px-4 md:px-40">{children}</div>
+      <div className="px-4 md:px-40 pb-16 md:pb-20">{children}</div>
     </>
   )
 }
