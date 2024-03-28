@@ -6,7 +6,7 @@ import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
 
 interface PostData {
-  postData: Omit<Post, 'userId' | 'createdAt' | 'updatedAt' | 'description' | 'image' | 'status' | 'deletedAt'>
+  postData: Omit<Post, 'userId' | 'createdAt' | 'updatedAt' | 'description' | 'status' | 'deletedAt'>
   postCategories: number[]
 }
 

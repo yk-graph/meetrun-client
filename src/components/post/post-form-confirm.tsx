@@ -40,6 +40,9 @@ const PostFormConfirm = () => {
     // 募集締め切りデフォルトで30分前に設定
     const limitDate = new Date(startDate.setMinutes(startDate.getMinutes() - 30))
 
+    // categoryからサンプルの画像パスをランダムで取得
+    const image = `/images/sample-post/${postCategories[0]}/image-${Math.floor(Math.random() * 10) % 3}.jpg`
+
     startTransition(() => {
       createPost({
         postData: {
@@ -50,6 +53,7 @@ const PostFormConfirm = () => {
           cityId: Number(cityId),
           lat: 0,
           lng: 0,
+          image,
           startDate,
           endDate,
           limitDate,

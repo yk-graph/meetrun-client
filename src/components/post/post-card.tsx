@@ -41,7 +41,7 @@ const PostCard = ({ user, post }: PostCardProps) => {
         {post.image ? (
           <>
             <Image
-              src={`/images/cover/${post.image}`}
+              src={post.image || `/images/sample-post/${post.postCategories[0].categoryId}/image-0.jpg`}
               alt={post.title}
               fill
               sizes="100%"
