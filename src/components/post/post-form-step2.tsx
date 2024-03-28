@@ -3,7 +3,7 @@
 import { useMemo } from 'react'
 
 import { SelectCity, SelectPrefecture } from '@/components/input'
-import { PostFormHeading, PostFormStep1, PostFormStep3 } from '@/components/post'
+import { ModalFormHeading, PostFormStep1, PostFormStep3 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { usePostModal } from '@/stores'
 
@@ -32,7 +32,7 @@ const PostFormStep2 = () => {
 
   return (
     <div className="flex flex-col items-center gap-8">
-      <PostFormHeading
+      <ModalFormHeading
         title="Step 2 - どこで運動しますか？"
         description={<p className="text-slate-500 text-center">運動する場所を入力してください</p>}
       />

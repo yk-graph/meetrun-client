@@ -1,7 +1,7 @@
 'use client'
 
 import { CategoryCheckbox, TextInput } from '@/components/input'
-import { PostFormConfirm, PostFormHeading, PostFormStep2 } from '@/components/post'
+import { PostFormConfirm, ModalFormHeading, PostFormStep2 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { PLACE_MAX_LENGTH, PLACE_MIN_LENGTH, TITLE_MAX_LENGTH, TITLE_MIN_LENGTH } from '@/constants'
 import { usePostModal } from '@/stores'
@@ -30,7 +30,7 @@ const PostFormStep3 = () => {
 
   return (
     <div className="flex flex-col items-center gap-8">
-      <PostFormHeading
+      <ModalFormHeading
         title="Step 3 - どんな運動をしますか？"
         description={
           <p className="text-slate-500 text-center">

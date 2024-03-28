@@ -1,6 +1,6 @@
 'use client'
 
-import { PostFormHeading } from '@/components/post'
+import { ModalFormHeading } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { useLoginModal, usePostModal } from '@/stores'
 
@@ -15,7 +15,7 @@ const RedirectLogin = () => {
 
   return (
     <div className="flex flex-col items-center gap-8">
-      <PostFormHeading
+      <ModalFormHeading
         label=""
         title="ログインしてください"
         description={

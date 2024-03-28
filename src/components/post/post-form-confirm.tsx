@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
 import { createPost } from '@/actions/post'
-import { PostFormHeading, PostFormStep3 } from '@/components/post'
+import { ModalFormHeading, PostFormStep3 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { useDateTime } from '@/hooks'
 import { usePostModal } from '@/stores'
@@ -73,7 +73,7 @@ const PostFormConfirm = () => {
 
   return (
     <div className="flex flex-col items-center gap-8">
-      <PostFormHeading
+      <ModalFormHeading
         label=""
         title="入力お疲れ様でした！"
         description={

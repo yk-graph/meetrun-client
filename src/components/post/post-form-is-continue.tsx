@@ -1,6 +1,6 @@
 'use client'
 
-import { PostFormHeading, PostFormStep1, PostFormStep2, PostFormStep3 } from '@/components/post'
+import { ModalFormHeading, PostFormStep1, PostFormStep2, PostFormStep3 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { ADD_HOUR } from '@/constants'
 import { useDateTime } from '@/hooks'
@@ -72,7 +72,7 @@ const PostFormIsContinue = () => {
 
   return (
     <div className="flex flex-col items-center gap-8">
-      <PostFormHeading
+      <ModalFormHeading
         label=""
         title="入力途中の内容があります"
         description={

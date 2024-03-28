@@ -3,7 +3,7 @@
 import { useMemo } from 'react'
 
 import { Calender, SelectTime } from '@/components/input'
-import { PostFormHeading, PostFormStep2 } from '@/components/post'
+import { ModalFormHeading, PostFormStep2 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { useDateTime } from '@/hooks'
 import { usePostModal } from '@/stores'
@@ -37,7 +37,7 @@ const PostFormStep1 = () => {
 
   return (
     <div className="flex flex-col items-center gap-8">
-      <PostFormHeading
+      <ModalFormHeading
         title="Step 1 - いつ運動しますか？"
         description={<p className="text-slate-500 text-center">運動する日付と開始時間を入力してください</p>}
       />
