@@ -61,7 +61,7 @@ const PostButton = ({ user }: PostButtonProps) => {
 
   return (
     <div
-      className="fixed z-50 bottom-10 right-16 h-16 w-16 bg-primary rounded-full flex justify-center items-center cursor-pointer shadow-md shadow-slate-500"
+      className="fixed z-50 bottom-4 right-4 md:bottom-10 md:right-16 h-16 w-16 bg-primary rounded-full flex justify-center items-center cursor-pointer shadow-md shadow-slate-500"
       onClick={handleClickPostButton}
     >
       <Plus height={32} width={32} className="stroke-white" />

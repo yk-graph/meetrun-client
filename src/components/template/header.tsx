@@ -22,7 +22,7 @@ const Header = ({ user }: HeaderProps) => {
     <header
       className={cn(
         'flex h-16 justify-between items-center px-4 md:px-16 fixed z-50 w-full',
-        pageOffsetTop > SWITCH_OFFSET_HEIGHT && 'bg-white'
+        pageOffsetTop > SWITCH_OFFSET_HEIGHT && 'bg-white shadow-md'
       )}
       ref={headerRef}
     >
