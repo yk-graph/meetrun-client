@@ -9,11 +9,16 @@ RUN \
   else echo "Warning: Lockfile not found" && npm install; \
   fi
 
+# Set timezone to JST -> https://qiita.com/y_i1029/items/07f179c758857b78edd4 の記事になっている症状と同じだったため↓を追記
+RUN apk --no-cache add tzdata && \
+  cp /usr/share/zoneinfo/Asia/Tokyo /etc/localtime && \
+  apk del tzdata
+
+COPY conf ./conf
 COPY prisma ./prisma
 COPY public ./public
 COPY src ./src
 COPY components.json ./
-COPY gcp-storage-dev.json ./
 COPY next-auth.d.ts ./
 COPY next.config.js ./
 COPY postcss.config.js ./
