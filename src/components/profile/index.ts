@@ -1,6 +1,7 @@
 export { default as FormWrapper } from './base/form-wrapper'
 export { default as PasswordRow } from './base/password-row'
 export { default as UserDataRow } from './base/user-data-row'
+export { default as FirstView } from './common/first-view'
 export { default as MypageTab } from './common/mypage-tab'
 export { default as ActiveAreaForm } from './form/active-area-form'
 export { default as AgeForm } from './form/age-form'
