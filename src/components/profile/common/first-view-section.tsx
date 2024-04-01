@@ -7,11 +7,11 @@ import { FaThreads } from 'react-icons/fa6'
 
 import { MypageTab } from '@/components/profile'
 
-interface FirstViewProps {
+interface FirstViewSectionProps {
   user: User
 }
 
-const FirstView = ({ user }: FirstViewProps) => {
+const FirstViewSection = ({ user }: FirstViewSectionProps) => {
   return (
     <section className="absolute top-0 left-0 h-80 w-full">
       <div className="absolute z-10 h-full w-full bg-black/25" />
@@ -61,4 +61,4 @@ const FirstView = ({ user }: FirstViewProps) => {
   )
 }
 
-export default FirstView
+export default FirstViewSection

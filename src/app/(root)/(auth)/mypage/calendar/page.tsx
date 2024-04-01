@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 
-import { FirstView } from '@/components/profile'
+import { FirstViewSection } from '@/components/profile'
 import { auth } from '@/lib/auth'
 import { getUserById } from '@/services/user'
 
@@ -14,7 +14,7 @@ export default async function CalendarPage() {
 
   return (
     <>
-      <FirstView user={user!} />
+      <FirstViewSection user={user!} />
     </>
   )
 }
