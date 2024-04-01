@@ -57,7 +57,7 @@ const PostCard = ({ user, post }: PostCardProps) => {
               <p>{exchangeJaDate({ date: post.startDate })}~</p>
               <p>@{post.place}</p>
             </div>
-            <div className="absolute bottom-1 right-1 z-20 flex flex-wrap justify-end gap-2">
+            <div className="absolute bottom-1 right-1 z-20 flex flex-wrap justify-end gap-x-2">
               {post.postCategories.map((category) => (
                 <div key={category.categoryId} className="text-xs text-white font-bold">
                   #{Category[category.categoryId]}

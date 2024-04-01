@@ -14,3 +14,19 @@ export const getAllPosts = async () => {
     return null
   }
 }
+
+export const getEntryPostsByUser = async (userId: string) => {
+  try {
+    const posts = await db.post.findMany({
+      where: { meets: { some: { userId } } },
+      include: {
+        user: true,
+        postCategories: true,
+      },
+    })
+
+    return posts
+  } catch {
+    return null
+  }
+}

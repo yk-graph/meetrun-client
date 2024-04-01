@@ -1,7 +1,8 @@
 import { redirect } from 'next/navigation'
 
-import { FirstView } from '@/components/profile'
+import { FirstViewSection, PostIndexSection } from '@/components/profile'
 import { auth } from '@/lib/auth'
+import { getAllPosts, getEntryPostsByUser } from '@/services/post'
 import { getUserById } from '@/services/user'
 
 export default async function MeetPage() {
@@ -12,9 +13,12 @@ export default async function MeetPage() {
     redirect('/')
   }
 
+  const posts = await getEntryPostsByUser(user.id)
+
   return (
     <>
-      <FirstView user={user!} />
+      <FirstViewSection user={user!} />
+      <PostIndexSection title="エントリーした運動" subTitle="my entry meet" user={user!} posts={posts} />
     </>
   )
 }
