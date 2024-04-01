@@ -8,6 +8,7 @@
 4. ルール
 5. Prisma
 6. Tips
+7. local By Docker
 
 ## 1. 構成
 
@@ -114,3 +115,18 @@ Error: 'sharp' is required to be installed in standalone mode for the image opti
 → ネクストスタートを使用する本番環境では、シャープをインストールすることを強く推奨する。
 
 `$ npm install sharp`
+
+## 7. local By Docker
+
+- `docker-compose.yml` の階層まで移動する
+- 同じ階層に `.env` ファイルがあるか確認（下記の項目で値が入っていれば OK）
+  - DATABASE_URL
+  - CLIENT_URL
+  - NEXTAUTH_SECRET
+  - NEXTAUTH_URL
+  - AUTH_URL
+- `$ docker compose up --build -d db client` image を build してから docker のコンテナを起動するコマンド
+  - `db` `admin` `client` のコンテナが起動していれば OK
+  - admin も起動しているのは `docker-compose.yml` で `depends_on: - admin` を指定しているため
+  - client 側のアプリは `localhost://3000` でアクセス
+- `$ npx prisma db seed` local の db の中身が消えていたら seed データをインサートする
