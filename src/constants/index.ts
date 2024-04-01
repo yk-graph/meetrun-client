@@ -11,6 +11,7 @@ export { default as CATEGORY } from './category'
 export { default as CITY } from './city'
 export { default as GENDER } from './gender'
 export { default as JOB } from './job'
+export { default as MENU } from './menu'
 export { default as PREFECTURE } from './prefecture'
 
 export const SWITCH_OFFSET_HEIGHT = 400 // ヘッダーの色を切り替えるスクロール量

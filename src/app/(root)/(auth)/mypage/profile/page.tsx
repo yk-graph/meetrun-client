@@ -1,5 +1,6 @@
-import { FirstViewSection, UserDataSection } from './_sections'
+import { redirect } from 'next/navigation'
 
+import { FirstViewSection, UserDataSection } from './_sections'
 import { auth } from '@/lib/auth'
 import { getUserById } from '@/services/user'
 
@@ -8,7 +9,7 @@ export default async function MyPage() {
   const user = session && (await getUserById(session.user.id)) // AccountLayoutでsessionがnullの場合はリダイレクトされるため、ここでsessionがundefinedの場合は考慮しなくて良い
 
   if (!user) {
-    throw new Error('ユーザーの情報が取得できませんでした')
+    redirect('/')
   }
 
   return (

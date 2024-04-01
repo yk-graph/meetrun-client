@@ -12,6 +12,7 @@ import {
   CoverImageForm,
   FacebookForm,
   InstagramForm,
+  MypageTab,
   NameForm,
   ThreadsForm,
   TwitterForm,
@@ -85,49 +86,56 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
           />
         </div>
 
-        {/* ユーザー名・アドレス・SNS */}
-        <div className="flex flex-col justify-end h-[100px] pb-2">
-          <div className="flex items-center">
-            <h2 className="text-white text-2xl font-bold tracking-widest">{user.name}</h2>
-            <Pencil
-              height={20}
-              width={20}
-              className="stroke-white cursor-pointer hover:opacity-80 ml-8"
-              onClick={handleEditName}
-            />
-          </div>
-          <div className="flex items-center">
-            <p className="text-white">{user.email}</p>
-            <Tooltip message="メールアドレスを変更する場合はお問い合わせフォームから運営へご連絡ください" />
-          </div>
+        {/* ユーザー情報 */}
+        <div className="flex flex-col h-[200px]">
+          {/* 名前・アドレス・SNS */}
+          <div className="flex flex-col justify-end h-[100px] pb-2">
+            <div className="flex items-center">
+              <h2 className="text-white text-2xl font-bold tracking-widest">{user.name}</h2>
+              <Pencil
+                height={20}
+                width={20}
+                className="stroke-white cursor-pointer hover:opacity-80 ml-8"
+                onClick={handleEditName}
+              />
+            </div>
+            <div className="flex items-center">
+              <p className="text-white">{user.email}</p>
+              <Tooltip message="メールアドレスを変更する場合はお問い合わせフォームから運営へご連絡ください" />
+            </div>
 
-          <div className="h-[1px] w-40 bg-white my-1.5" />
+            <div className="h-[1px] w-40 bg-white my-1.5" />
 
-          <div className="flex items-center gap-4">
-            <FaTwitter
-              size={20}
-              color={user.twitter ? '#fff' : '#cbd5e1'}
-              className="cursor-pointer hover:opacity-80"
-              onClick={handleEditTwitter}
-            />
-            <FaFacebook
-              size={20}
-              color={user.facebook ? '#fff' : '#cbd5e1'}
-              className="cursor-pointer hover:opacity-80"
-              onClick={handleEditFacebook}
-            />
-            <FaInstagram
-              size={20}
-              color={user.instagram ? '#fff' : '#cbd5e1'}
-              className="cursor-pointer hover:opacity-80"
-              onClick={handleEditInstagram}
-            />
-            <FaThreads
-              size={20}
-              color={user.threads ? '#fff' : '#cbd5e1'}
-              className="cursor-pointer hover:opacity-80"
-              onClick={handleEditThreads}
-            />
+            <div className="flex items-center gap-4">
+              <FaTwitter
+                size={20}
+                color={user.twitter ? '#fff' : '#cbd5e1'}
+                className="cursor-pointer hover:opacity-80"
+                onClick={handleEditTwitter}
+              />
+              <FaFacebook
+                size={20}
+                color={user.facebook ? '#fff' : '#cbd5e1'}
+                className="cursor-pointer hover:opacity-80"
+                onClick={handleEditFacebook}
+              />
+              <FaInstagram
+                size={20}
+                color={user.instagram ? '#fff' : '#cbd5e1'}
+                className="cursor-pointer hover:opacity-80"
+                onClick={handleEditInstagram}
+              />
+              <FaThreads
+                size={20}
+                color={user.threads ? '#fff' : '#cbd5e1'}
+                className="cursor-pointer hover:opacity-80"
+                onClick={handleEditThreads}
+              />
+            </div>
+          </div>
+          {/* タブ */}
+          <div className="flex flex-col justify-end h-[100px]">
+            <MypageTab />
           </div>
         </div>
       </div>

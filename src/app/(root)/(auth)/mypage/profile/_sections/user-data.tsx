@@ -8,13 +8,13 @@ import {
   GenderForm,
   JobForm,
   PasswordForm,
+  PasswordRow,
   ProfileForm,
   UserDataRow,
 } from '@/components/profile'
 import { Age, City, Gender, Job } from '@/enums'
 import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'
-import PasswordRow from '@/components/profile/base/password-row'
 
 interface UserDataSectionProps {
   user: Profile

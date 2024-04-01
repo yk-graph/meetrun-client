@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import Link from 'next/link'
+import { MENU } from '@/constants'
 
 interface MenuProps {
   user: SafeUser
@@ -56,22 +57,11 @@ const Menu = ({ user }: MenuProps) => {
         <DropdownMenuSeparator />
 
         <div className="flex flex-col gap-y-1">
-          <Link href="/mypage/profile">
-            <DropdownMenuItem className="cursor-pointer">マイページ</DropdownMenuItem>
-          </Link>
-          <Link href="/mypage/post">
-            <DropdownMenuItem className="cursor-pointer">投稿した運動</DropdownMenuItem>
-          </Link>
-          <Link href="/mypage/meet">
-            <DropdownMenuItem className="cursor-pointer">エントリーした運動</DropdownMenuItem>
-          </Link>
-          <Link href="/mypage/calendar">
-            <DropdownMenuItem className="cursor-pointer">カレンダー</DropdownMenuItem>
-          </Link>
-          <Link href="/mypage/settings">
-            <DropdownMenuItem className="cursor-pointer">設定</DropdownMenuItem>
-          </Link>
-
+          {MENU.map((item, i) => (
+            <Link key={i} href={item.path}>
+              <DropdownMenuItem className="cursor-pointer">{item.menuLabel}</DropdownMenuItem>
+            </Link>
+          ))}
           <DropdownMenuItem onSelect={(event) => handleLogout(event)} className="cursor-pointer">
             ログアウト
           </DropdownMenuItem>
