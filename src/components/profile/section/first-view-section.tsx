@@ -1,14 +1,14 @@
 'use client'
 
-import type { User } from '@prisma/client'
 import Image from 'next/image'
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa'
 import { FaThreads } from 'react-icons/fa6'
 
 import { MypageTab } from '@/components/profile'
+import { SafeUser } from '@/types/safe-user'
 
 interface FirstViewSectionProps {
-  user: User
+  user: SafeUser
 }
 
 const FirstViewSection = ({ user }: FirstViewSectionProps) => {

@@ -3,29 +3,35 @@
 import { useCallback, useState } from 'react'
 
 import { HeadingWithSubtitle } from '@/components/common'
-import { PostCard, PostWrapper } from '@/components/post'
+import { PostCarForOrganizer, PostCard } from '@/components/post'
+import { MypagePostWrapper } from '@/components/profile'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
 
 interface PostIndexProps {
   title: string
   subTitle: string
+  type: 'post' | 'meet'
   user: SafeUser
   posts: Post[] | null
 }
 
-const PostIndexSection = ({ title, subTitle, user, posts }: PostIndexProps) => {
+const PostIndexSection = ({ title, subTitle, type, user, posts }: PostIndexProps) => {
   return (
     <div className="pt-32 pb-10">
       <HeadingWithSubtitle title={subTitle} subtitle={title} />
 
       <div className="w-full">
         {posts ? (
-          <PostWrapper>
-            {posts.map((post) => (
-              <PostCard key={post.id} user={user} post={post} />
-            ))}
-          </PostWrapper>
+          <MypagePostWrapper>
+            {posts.map((post) =>
+              type === 'post' ? (
+                <PostCarForOrganizer key={post.id} user={user} post={post} />
+              ) : (
+                <PostCard key={post.id} user={user} post={post} />
+              )
+            )}
+          </MypagePostWrapper>
         ) : (
           <p className="text-lg text-center font-bold">検索にヒットしたポストがありません</p>
         )}

@@ -18,7 +18,7 @@ export default async function MeetPage() {
   return (
     <>
       <FirstViewSection user={user!} />
-      <PostIndexSection title="エントリーした運動" subTitle="my entry meet" user={user!} posts={posts} />
+      <PostIndexSection title="エントリーした運動" subTitle="my entry meet" type="meet" user={user!} posts={posts} />
     </>
   )
 }

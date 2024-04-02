@@ -6,6 +6,7 @@ export const getAllPosts = async () => {
       include: {
         user: true,
         postCategories: true,
+        meets: true,
       },
     })
 
@@ -22,6 +23,7 @@ export const getEntryPostsByUser = async (userId: string) => {
       include: {
         user: true,
         postCategories: true,
+        meets: true,
       },
     })
 
