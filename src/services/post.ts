@@ -32,3 +32,24 @@ export const getEntryPostsByUser = async (userId: string) => {
     return null
   }
 }
+
+export const getPostById = async (id: string) => {
+  try {
+    const post = await db.post.findUnique({
+      where: { id },
+      include: {
+        user: true,
+        postCategories: true,
+        meets: true,
+      },
+    })
+
+    if (!post) {
+      throw new Error('投稿が見つかりませんでした')
+    }
+
+    return post
+  } catch {
+    throw new Error('投稿が見つかりませんでした')
+  }
+}
