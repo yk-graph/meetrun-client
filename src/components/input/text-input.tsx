@@ -16,8 +16,8 @@ interface TextInputProps {
 const TextInput = ({ input, setInput, placeholder, minLength, maxLength, prefix }: TextInputProps) => {
   const [errorMessage, setErrorMessage] = useState('')
 
-  const handleChangeInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setInput(e.target.value)
+  const handleChangeInput = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setInput(event.target.value)
 
     if (errorMessage) {
       setErrorMessage('')
@@ -44,7 +44,7 @@ const TextInput = ({ input, setInput, placeholder, minLength, maxLength, prefix 
         {prefix && <span>{prefix}</span>}
         <Input
           value={input}
-          onChange={(e) => handleChangeInput(e)}
+          onChange={(event) => handleChangeInput(event)}
           placeholder={placeholder}
           minLength={minLength}
           maxLength={maxLength}
