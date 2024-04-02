@@ -1,6 +1,8 @@
 'use client'
 
+import { MouseEventHandler } from 'react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 
 import { MeetConfirm } from '@/components/meet'
 import { Button } from '@/components/ui/button'
@@ -17,10 +19,18 @@ interface PostCarForOrganizerProps {
 }
 
 const PostCarForOrganizer = ({ user, post }: PostCarForOrganizerProps) => {
+  const router = useRouter()
   const meetModal = useMeetModal()
   const { exchangeJaDate } = useDateTime()
 
-  const handleClickEntry = () => {
+  // POST詳細ページへ遷移
+  const handleClickPost = () => {
+    router.push(`/posts/${post.id}`)
+  }
+
+  // 参加ボタンクリック時
+  const handleClickEntry: MouseEventHandler<HTMLButtonElement> = (event) => {
+    event.stopPropagation()
     if (!user) {
       return
     }
@@ -35,7 +45,11 @@ const PostCarForOrganizer = ({ user, post }: PostCarForOrganizerProps) => {
   }
 
   return (
-    <div key={post.id} className="bg-white shadow-md rounded-md">
+    <div
+      key={post.id}
+      className="bg-white shadow-md rounded-md cursor-pointer transition hover:-translate-y-0.5 duration-300 ease-in-out"
+      onClick={handleClickPost}
+    >
       {/* Post上部 */}
       <div className="relative w-full h-32">
         {post.image ? (

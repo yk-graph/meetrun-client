@@ -3,7 +3,7 @@
 import { useCallback, useState } from 'react'
 
 import { HeadingWithSubtitle } from '@/components/common'
-import { PostCarForOrganizer, PostCard } from '@/components/post'
+import { PostCarForOrganizer, PostCarForUser } from '@/components/post'
 import { MypagePostWrapper } from '@/components/profile'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
@@ -28,7 +28,7 @@ const PostIndexSection = ({ title, subTitle, type, user, posts }: PostIndexProps
               type === 'post' ? (
                 <PostCarForOrganizer key={post.id} user={user} post={post} />
               ) : (
-                <PostCard key={post.id} user={user} post={post} />
+                <PostCarForUser key={post.id} user={user} post={post} />
               )
             )}
           </MypagePostWrapper>

@@ -1,6 +1,8 @@
 'use client'
 
+import { MouseEventHandler } from 'react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 
 import { MeetConfirm } from '@/components/meet'
 import { Button } from '@/components/ui/button'
@@ -17,25 +19,39 @@ interface PostCardProps {
 }
 
 const PostCard = ({ user, post }: PostCardProps) => {
+  const router = useRouter()
   const meetModal = useMeetModal()
   const { exchangeJaDate } = useDateTime()
 
-  const handleClickEntry = () => {
-    if (!user) {
-      return
-    }
+  // POST詳細ページへ遷移
+  const handleClickPost = () => {
+    router.push(`/posts/${post.id}`)
+  }
 
-    if (user.id === post.userId) {
-      alert('自分の投稿には参加できません')
-      return
-    }
+  // 参加ボタンクリック時
+  const handleClickEntry: MouseEventHandler<HTMLButtonElement> = (event) => {
+    event.stopPropagation()
 
-    meetModal.onOpen()
-    meetModal.setContent(<MeetConfirm userId={user.id} post={post} />)
+    alert('参加ボタンがクリックされました!')
+    // if (!user) {
+    //   return
+    // }
+
+    // if (user.id === post.userId) {
+    //   alert('自分の投稿には参加できません')
+    //   return
+    // }
+
+    // meetModal.onOpen()
+    // meetModal.setContent(<MeetConfirm userId={user.id} post={post} />)
   }
 
   return (
-    <div key={post.id} className="bg-white shadow-md rounded-md">
+    <div
+      key={post.id}
+      className="bg-white shadow-md rounded-md cursor-pointer transition hover:-translate-y-0.5 duration-300 ease-in-out"
+      onClick={handleClickPost}
+    >
       {/* Post上部 */}
       <div className="relative w-full h-32">
         {post.image ? (
