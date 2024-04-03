@@ -32,18 +32,17 @@ const PostCard = ({ user, post }: PostCardProps) => {
   const handleClickEntry: MouseEventHandler<HTMLButtonElement> = (event) => {
     event.stopPropagation()
 
-    alert('参加ボタンがクリックされました!')
-    // if (!user) {
-    //   return
-    // }
+    if (!user) {
+      return
+    }
 
-    // if (user.id === post.userId) {
-    //   alert('自分の投稿には参加できません')
-    //   return
-    // }
+    if (user.id === post.userId) {
+      alert('自分の投稿には参加できません')
+      return
+    }
 
-    // meetModal.onOpen()
-    // meetModal.setContent(<MeetConfirm userId={user.id} post={post} />)
+    meetModal.onOpen()
+    meetModal.setContent(<MeetConfirm userId={user.id} post={post} />)
   }
 
   return (

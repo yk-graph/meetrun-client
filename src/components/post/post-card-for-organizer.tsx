@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 
 import { MeetConfirm } from '@/components/meet'
+import { PostAttendees } from '@/components/profile'
 import { Button } from '@/components/ui/button'
 import { Category } from '@/enums'
 import { useDateTime } from '@/hooks'
@@ -28,18 +29,16 @@ const PostCarForOrganizer = ({ user, post }: PostCarForOrganizerProps) => {
     router.push(`/posts/${post.id}`)
   }
 
-  // 参加ボタンクリック時
-  const handleClickEntry: MouseEventHandler<HTMLButtonElement> = (event) => {
+  // 参加者を表示するモーダルを開く
+  const handleClickAttendees: MouseEventHandler<HTMLButtonElement> = (event) => {
     event.stopPropagation()
-    if (!user) {
-      return
-    }
+    meetModal.onOpen()
+    meetModal.setContent(<PostAttendees post={post} />)
+  }
 
-    if (user.id === post.userId) {
-      alert('自分の投稿には参加できません')
-      return
-    }
-
+  // ステータスを変更するモーダルを開く
+  const handleClickStatus: MouseEventHandler<HTMLButtonElement> = (event) => {
+    event.stopPropagation()
     meetModal.onOpen()
     meetModal.setContent(<MeetConfirm userId={user.id} post={post} />)
   }
@@ -91,11 +90,15 @@ const PostCarForOrganizer = ({ user, post }: PostCarForOrganizerProps) => {
         {/* 投稿者情報 + EntryButton */}
         <div className="flex flex-col gap-4">
           {/* 参加者情報 */}
-          <Button size="sm" variant="ghost" onClick={handleClickEntry}>
-            {post.meets.length !== 0 ? `${post.meets.length}人 が参加中！` : 'まだ参加者はいません'}
-          </Button>
+          {post.meets.length !== 0 ? (
+            <Button size="sm" variant="ghost" onClick={handleClickAttendees}>
+              <span className="font-bold">{post.meets.length}人 が参加！</span>
+            </Button>
+          ) : (
+            <p className="text-sm text-center leading-9 h-9">参加者はいません</p>
+          )}
           {/* EntryButton */}
-          <Button size="sm" onClick={handleClickEntry}>
+          <Button size="sm" onClick={handleClickStatus}>
             ステータスを変更
           </Button>
         </div>

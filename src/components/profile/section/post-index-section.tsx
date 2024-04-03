@@ -33,7 +33,7 @@ const PostIndexSection = ({ title, subTitle, type, user, posts }: PostIndexProps
             )}
           </MypagePostWrapper>
         ) : (
-          <p className="text-lg text-center font-bold">検索にヒットしたポストがありません</p>
+          <p className="text-lg text-center font-bold">該当するポストはありません</p>
         )}
       </div>
     </div>
