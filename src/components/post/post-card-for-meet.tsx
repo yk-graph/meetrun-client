@@ -4,7 +4,7 @@ import { MouseEventHandler } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 
-import { MeetConfirm } from '@/components/meet'
+import { MeetStatusForm } from '@/components/profile'
 import { Button } from '@/components/ui/button'
 import { Category } from '@/enums'
 import { useDateTime } from '@/hooks'
@@ -41,7 +41,7 @@ const PostCarForMeet = ({ user, post }: PostCarForMeetProps) => {
     }
 
     meetModal.onOpen()
-    meetModal.setContent(<MeetConfirm userId={user.id} post={post} />)
+    meetModal.setContent(<MeetStatusForm />)
   }
 
   return (

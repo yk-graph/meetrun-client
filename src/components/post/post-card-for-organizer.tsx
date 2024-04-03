@@ -4,13 +4,12 @@ import { MouseEventHandler } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 
-import { MeetConfirm } from '@/components/meet'
-import { PostAttendees } from '@/components/profile'
+import { PostStatusForm, PostAttendees } from '@/components/profile'
 import { Button } from '@/components/ui/button'
 import { Category } from '@/enums'
 import { useDateTime } from '@/hooks'
 import { cn } from '@/lib/utils'
-import { useMeetModal } from '@/stores'
+import { usePostModal } from '@/stores'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
 
@@ -21,7 +20,7 @@ interface PostCarForOrganizerProps {
 
 const PostCarForOrganizer = ({ user, post }: PostCarForOrganizerProps) => {
   const router = useRouter()
-  const meetModal = useMeetModal()
+  const postModal = usePostModal()
   const { exchangeJaDate } = useDateTime()
 
   // POST詳細ページへ遷移
@@ -32,15 +31,15 @@ const PostCarForOrganizer = ({ user, post }: PostCarForOrganizerProps) => {
   // 参加者を表示するモーダルを開く
   const handleClickAttendees: MouseEventHandler<HTMLButtonElement> = (event) => {
     event.stopPropagation()
-    meetModal.onOpen()
-    meetModal.setContent(<PostAttendees post={post} />)
+    postModal.onOpen()
+    postModal.setContent(<PostAttendees post={post} />)
   }
 
   // ステータスを変更するモーダルを開く
   const handleClickStatus: MouseEventHandler<HTMLButtonElement> = (event) => {
     event.stopPropagation()
-    meetModal.onOpen()
-    meetModal.setContent(<MeetConfirm userId={user.id} post={post} />)
+    postModal.onOpen()
+    postModal.setContent(<PostStatusForm postId={post.id} status={post.status} />)
   }
 
   return (
