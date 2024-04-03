@@ -1,7 +1,7 @@
 export { default as PostButton } from './post-button'
 export { default as PostCard } from './post-card'
+export { default as PostCarForMeet } from './post-card-for-meet'
 export { default as PostCarForOrganizer } from './post-card-for-organizer'
-export { default as PostCarForUser } from './post-card-for-user'
 export { default as PostFormConfirm } from './post-form-confirm'
 export { default as ModalFormHeading } from './post-form-heading'
 export { default as PostFormIsContinue } from './post-form-is-continue'

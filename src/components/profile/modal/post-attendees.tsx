@@ -4,9 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { FormWrapper } from '@/components/profile'
-import { getSafeUserById } from '@/services/user'
 import { Post } from '@/types/post'
-import { SafeUser } from '@/types/safe-user'
 
 interface PostAttendeesProps {
   post: Post

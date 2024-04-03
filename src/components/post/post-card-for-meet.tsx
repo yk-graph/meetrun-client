@@ -13,12 +13,12 @@ import { useMeetModal } from '@/stores'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
 
-interface PostCarForUserProps {
+interface PostCarForMeetProps {
   user: SafeUser
   post: Post
 }
 
-const PostCarForUser = ({ user, post }: PostCarForUserProps) => {
+const PostCarForMeet = ({ user, post }: PostCarForMeetProps) => {
   const router = useRouter()
   const meetModal = useMeetModal()
   const { exchangeJaDate } = useDateTime()
@@ -90,10 +90,19 @@ const PostCarForUser = ({ user, post }: PostCarForUserProps) => {
 
         {/* 投稿者情報 + EntryButton */}
         <div className="flex flex-col gap-4">
-          {/* 参加者情報 */}
-          <Button size="sm" variant="ghost" onClick={handleClickEntry}>
-            {post.meets.length !== 0 ? `${post.meets.length}人 が参加中！` : 'まだ参加者はいません'}
-          </Button>
+          {/* 投稿者情報 */}
+          <div className="flex items-center gap-4">
+            <div className="relative w-10 h-10">
+              <Image
+                src={post.user.avatar || '/images/common/default-user.png'}
+                alt={post.user.name}
+                fill
+                sizes="100%"
+                className="rounded-full object-cover cursor-pointer"
+              />
+            </div>
+            <div className="flex-1">{post.user.name} さん</div>
+          </div>
           {/* EntryButton */}
           <Button size="sm" onClick={handleClickEntry}>
             ステータスを変更
@@ -104,4 +113,4 @@ const PostCarForUser = ({ user, post }: PostCarForUserProps) => {
   )
 }
 
-export default PostCarForUser
+export default PostCarForMeet

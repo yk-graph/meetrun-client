@@ -1,13 +1,11 @@
 import { redirect } from 'next/navigation'
 
 import { FirstViewSection, PostIndexSection } from '@/components/profile'
-import { auth } from '@/lib/auth'
-import { getAllPosts, getEntryPostsByUser } from '@/services/post'
-import { getUserById } from '@/services/user'
+import { getEntryPostsByUser } from '@/services/post'
+import { getAuthUser } from '@/services/user'
 
 export default async function MeetPage() {
-  const session = await auth()
-  const user = session && (await getUserById(session.user.id)) // AccountLayoutでsessionがnullの場合はリダイレクトされるため、ここでsessionがundefinedの場合は考慮しなくて良い
+  const user = await getAuthUser() // AccountLayoutでsessionがnullの場合はリダイレクトされるため、ここでsessionがundefinedの場合は考慮しなくて良い
 
   if (!user) {
     redirect('/')

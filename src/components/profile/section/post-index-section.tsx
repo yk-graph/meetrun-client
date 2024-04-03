@@ -1,9 +1,7 @@
 'use client'
 
-import { useCallback, useState } from 'react'
-
 import { HeadingWithSubtitle } from '@/components/common'
-import { PostCarForOrganizer, PostCarForUser } from '@/components/post'
+import { PostCarForMeet, PostCarForOrganizer } from '@/components/post'
 import { MypagePostWrapper } from '@/components/profile'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
@@ -11,7 +9,7 @@ import { SafeUser } from '@/types/safe-user'
 interface PostIndexProps {
   title: string
   subTitle: string
-  type: 'post' | 'meet'
+  type: 'post' | 'meet' // post: 投稿した運動, meet: エントリーした運動
   user: SafeUser
   posts: Post[] | null
 }
@@ -26,9 +24,11 @@ const PostIndexSection = ({ title, subTitle, type, user, posts }: PostIndexProps
           <MypagePostWrapper>
             {posts.map((post) =>
               type === 'post' ? (
+                // typeがpost -> 自分が投稿した運動のPOSTカードを表示したい = 自分がオーナーのPOSTカードを表示する
                 <PostCarForOrganizer key={post.id} user={user} post={post} />
               ) : (
-                <PostCarForUser key={post.id} user={user} post={post} />
+                // typeがmeet -> 自分がエントリーした運動のPOSTカードを表示したい = MeetのPOSTカードを表示する
+                <PostCarForMeet key={post.id} user={user} post={post} />
               )
             )}
           </MypagePostWrapper>
