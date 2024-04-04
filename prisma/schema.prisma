@@ -20,10 +20,8 @@ enum PostStatus {
   CANCEL  // キャンセル
 }
 
-enum EntryStatus {
-  ENTRY   // 参加申請中
-  APPROVE // 参加承認済み
-  FIX     // 参加決定
+enum MeetStatus  {
+  ENTRY   // 参加
   CANCEL  // キャンセル
 }
 
@@ -178,7 +176,7 @@ model Meet {
   postId                String
   userId                String
 
-  status                EntryStatus         @default(FIX) // Meetに関してはエントリーした時点で参加決定とする
+  status                MeetStatus          @default(ENTRY) // Meetに関してはエントリーした時点で参加決定とする
   // --- 以下はタイムスタンプ ---
   entryAt               DateTime            @default(now())
   cancelAt              DateTime?
