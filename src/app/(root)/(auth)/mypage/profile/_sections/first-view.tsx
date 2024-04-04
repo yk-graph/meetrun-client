@@ -16,7 +16,7 @@ import {
   NameForm,
   ThreadsForm,
   TwitterForm,
-} from '@/components/profile'
+} from '@/components/mypage'
 import { useProfileEditModal } from '@/stores'
 
 interface FirstViewSectionProps {

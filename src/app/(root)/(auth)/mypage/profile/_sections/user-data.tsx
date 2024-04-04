@@ -11,7 +11,7 @@ import {
   PasswordRow,
   ProfileForm,
   UserDataRow,
-} from '@/components/profile'
+} from '@/components/mypage'
 import { Age, City, Gender, Job } from '@/enums'
 import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'

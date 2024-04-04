@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 
-import { FirstViewSection, PostIndexSection } from '@/components/profile'
+import { FirstViewSection, PostIndexSection } from '@/components/mypage'
 import { getAllPosts } from '@/services/post'
 import { getAuthUser } from '@/services/user'
 
