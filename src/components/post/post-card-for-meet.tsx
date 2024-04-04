@@ -13,12 +13,12 @@ import { useMeetModal } from '@/stores'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
 
-interface PostCarForMeetProps {
+interface PostCardForMeetProps {
   user: SafeUser
   post: Post
 }
 
-const PostCarForMeet = ({ user, post }: PostCarForMeetProps) => {
+const PostCardForMeet = ({ user, post }: PostCardForMeetProps) => {
   const router = useRouter()
   const meetModal = useMeetModal()
   const { exchangeJaDate } = useDateTime()
@@ -28,20 +28,12 @@ const PostCarForMeet = ({ user, post }: PostCarForMeetProps) => {
     router.push(`/posts/${post.id}`)
   }
 
-  // 参加ボタンクリック時
-  const handleClickEntry: MouseEventHandler<HTMLButtonElement> = (event) => {
+  // キャンセルボタンクリック時
+  const handleClickCancel: MouseEventHandler<HTMLButtonElement> = (event) => {
     event.stopPropagation()
-    if (!user) {
-      return
-    }
-
-    if (user.id === post.userId) {
-      alert('自分の投稿には参加できません')
-      return
-    }
 
     meetModal.onOpen()
-    meetModal.setContent(<MeetStatusForm />)
+    meetModal.setContent(<MeetStatusForm postId={post.id} />)
   }
 
   return (
@@ -104,7 +96,7 @@ const PostCarForMeet = ({ user, post }: PostCarForMeetProps) => {
             <div className="flex-1">{post.user.name} さん</div>
           </div>
           {/* EntryButton */}
-          <Button size="sm" variant="outline" onClick={handleClickEntry}>
+          <Button size="sm" variant="outline" onClick={handleClickCancel}>
             キャンセルする
           </Button>
         </div>
@@ -113,4 +105,4 @@ const PostCarForMeet = ({ user, post }: PostCarForMeetProps) => {
   )
 }
 
-export default PostCarForMeet
+export default PostCardForMeet

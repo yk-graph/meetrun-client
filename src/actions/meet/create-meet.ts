@@ -1,7 +1,5 @@
 'use server'
 
-import { Post } from '@prisma/client'
-
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
 

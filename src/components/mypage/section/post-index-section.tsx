@@ -1,7 +1,7 @@
 'use client'
 
 import { HeadingWithSubtitle } from '@/components/common'
-import { PostCarForMeet, PostCarForOrganizer } from '@/components/post'
+import { PostCardForMeet, PostCarForOrganizer } from '@/components/post'
 import { MypagePostWrapper } from '@/components/mypage'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
@@ -28,7 +28,7 @@ const PostIndexSection = ({ title, subTitle, type, user, posts }: PostIndexProps
                 <PostCarForOrganizer key={post.id} user={user} post={post} />
               ) : (
                 // typeがmeet -> 自分がエントリーした運動のPOSTカードを表示したい = MeetのPOSTカードを表示する
-                <PostCarForMeet key={post.id} user={user} post={post} />
+                <PostCardForMeet key={post.id} user={user} post={post} />
               )
             )}
           </MypagePostWrapper>
