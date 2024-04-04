@@ -1,43 +1,44 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { updateGender } from '@/actions/profile'
-import { GENDER } from '@/constants'
+import { updatePassword } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'
-import { GenderSchema } from '@/validations'
+import { PasswordUpdateSchema } from '@/validations'
 
-import { FormWrapper } from '@/components/profile'
+import { FormWrapper } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { PasswordInput } from '@/components/ui/password-input'
 
-interface GenderFormProps {
+interface PasswordFormProps {
   user: Profile
 }
 
-const GenderForm = ({ user }: GenderFormProps) => {
+const PasswordForm = ({ user }: PasswordFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
 
-  const form = useForm<z.infer<typeof GenderSchema>>({
-    resolver: zodResolver(GenderSchema),
+  const form = useForm<z.infer<typeof PasswordUpdateSchema>>({
+    resolver: zodResolver(PasswordUpdateSchema),
     defaultValues: {
-      gender: user.gender?.toString() || '',
+      currentPassword: '',
+      password: '',
+      confirmPassword: '',
     },
   })
 
-  const onSubmit = (values: z.infer<typeof GenderSchema>) => {
+  const onSubmit = (values: z.infer<typeof PasswordUpdateSchema>) => {
     startTransition(() => {
-      updateGender(values)
+      updatePassword(values)
         .then((data) => {
           if (data.error) {
             toast.error(data.error)
@@ -53,29 +54,45 @@ const GenderForm = ({ user }: GenderFormProps) => {
   }
 
   return (
-    <FormWrapper headerLabel="性別を変更する">
+    <FormWrapper headerLabel="パスワードを変更する">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <FormField
             control={form.control}
-            name="gender"
+            name="currentPassword"
             render={({ field }) => (
               <FormItem>
+                <FormLabel>現在のパスワード</FormLabel>
                 <FormControl>
-                  <RadioGroup
-                    onValueChange={field.onChange}
-                    defaultValue={field.value.toString()}
-                    className="grid grid-cols-3 gap-4"
-                  >
-                    {GENDER.map((item) => (
-                      <FormItem key={item.value} className="flex items-center space-x-4">
-                        <FormControl>
-                          <RadioGroupItem value={item.value.toString()} />
-                        </FormControl>
-                        <FormLabel className="text-lg">{item.label}</FormLabel>
-                      </FormItem>
-                    ))}
-                  </RadioGroup>
+                  <PasswordInput {...field} disabled={isPending} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="password"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>新しいパスワード</FormLabel>
+                <FormControl>
+                  <PasswordInput {...field} disabled={isPending} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name="confirmPassword"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>新しいパスワード*確認用</FormLabel>
+                <FormControl>
+                  <PasswordInput {...field} disabled={isPending} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -96,4 +113,4 @@ const GenderForm = ({ user }: GenderFormProps) => {
   )
 }
 
-export default GenderForm
+export default PasswordForm

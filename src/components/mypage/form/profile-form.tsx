@@ -8,35 +8,35 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { updateName } from '@/actions/profile'
+import { updateProfile } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'
-import { NameSchema } from '@/validations'
+import { ProfileSchema } from '@/validations'
 
-import { FormWrapper } from '@/components/profile'
+import { FormWrapper } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
+import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form'
+import { Textarea } from '@/components/ui/textarea'
 
-interface NameFormProps {
+interface ProfileFormProps {
   user: Profile
 }
 
-const NameForm = ({ user }: NameFormProps) => {
+const ProfileForm = ({ user }: ProfileFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
 
-  const form = useForm<z.infer<typeof NameSchema>>({
-    resolver: zodResolver(NameSchema),
+  const form = useForm<z.infer<typeof ProfileSchema>>({
+    resolver: zodResolver(ProfileSchema),
     defaultValues: {
-      name: user.name,
+      profile: user.profile?.toString() || '',
     },
   })
 
-  const onSubmit = (values: z.infer<typeof NameSchema>) => {
+  const onSubmit = (values: z.infer<typeof ProfileSchema>) => {
     startTransition(() => {
-      updateName(values)
+      updateProfile(values)
         .then((data) => {
           if (data.error) {
             toast.error(data.error)
@@ -52,17 +52,16 @@ const NameForm = ({ user }: NameFormProps) => {
   }
 
   return (
-    <FormWrapper headerLabel="名前を変更する">
+    <FormWrapper headerLabel="プロフィールを変更する">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <FormField
             control={form.control}
-            name="name"
+            name="profile"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>名前</FormLabel>
                 <FormControl>
-                  <Input {...field} disabled={isPending} placeholder="田中 太郎" type="text" />
+                  <Textarea placeholder="Tell us a little bit about yourself" className="resize-none" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -83,4 +82,4 @@ const NameForm = ({ user }: NameFormProps) => {
   )
 }
 
-export default NameForm
+export default ProfileForm

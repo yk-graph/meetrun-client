@@ -8,21 +8,21 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { updateFacebook } from '@/actions/profile'
+import { updateInstagram } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'
 import { SnsSchema } from '@/validations'
 
-import { FormWrapper } from '@/components/profile'
+import { FormWrapper } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 
-interface FacebookFormProps {
+interface InstagramFormProps {
   user: Profile
 }
 
-const FacebookForm = ({ user }: FacebookFormProps) => {
+const InstagramForm = ({ user }: InstagramFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
@@ -30,13 +30,13 @@ const FacebookForm = ({ user }: FacebookFormProps) => {
   const form = useForm<z.infer<typeof SnsSchema>>({
     resolver: zodResolver(SnsSchema),
     defaultValues: {
-      facebook: user.facebook,
+      instagram: user.instagram,
     },
   })
 
   const onSubmit = (values: z.infer<typeof SnsSchema>) => {
     startTransition(() => {
-      updateFacebook(values)
+      updateInstagram(values)
         .then((data) => {
           if (data.error) {
             toast.error(data.error)
@@ -57,15 +57,15 @@ const FacebookForm = ({ user }: FacebookFormProps) => {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <FormField
             control={form.control}
-            name="facebook"
+            name="instagram"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>facebook URL</FormLabel>
+                <FormLabel>instagram URL</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     disabled={isPending}
-                    placeholder="https://facebook.com/****"
+                    placeholder="https://instagram.com/****"
                     type="text"
                     value={field.value ?? undefined}
                   />
@@ -89,4 +89,4 @@ const FacebookForm = ({ user }: FacebookFormProps) => {
   )
 }
 
-export default FacebookForm
+export default InstagramForm

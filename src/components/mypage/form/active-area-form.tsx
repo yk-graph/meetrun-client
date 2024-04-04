@@ -14,7 +14,7 @@ import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'
 import { ActiveAreaSchema } from '@/validations'
 
-import { FormWrapper } from '@/components/profile'
+import { FormWrapper } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'

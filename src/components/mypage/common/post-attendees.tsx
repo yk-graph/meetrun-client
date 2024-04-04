@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { FormWrapper } from '@/components/profile'
+import { FormWrapper } from '@/components/mypage'
 import { Post } from '@/types/post'
 
 interface PostAttendeesProps {

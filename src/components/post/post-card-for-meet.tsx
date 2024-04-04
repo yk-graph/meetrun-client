@@ -4,7 +4,7 @@ import { MouseEventHandler } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 
-import { MeetStatusForm } from '@/components/profile'
+import { MeetStatusForm } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
 import { Category } from '@/enums'
 import { useDateTime } from '@/hooks'
@@ -104,8 +104,8 @@ const PostCarForMeet = ({ user, post }: PostCarForMeetProps) => {
             <div className="flex-1">{post.user.name} さん</div>
           </div>
           {/* EntryButton */}
-          <Button size="sm" onClick={handleClickEntry}>
-            ステータスを変更
+          <Button size="sm" variant="outline" onClick={handleClickEntry}>
+            キャンセルする
           </Button>
         </div>
       </div>

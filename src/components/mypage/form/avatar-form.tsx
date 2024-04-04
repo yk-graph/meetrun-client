@@ -11,7 +11,7 @@ import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'
 import { useImagePreview, useUpload } from '@/hooks'
 
-import { FormWrapper } from '@/components/profile'
+import { FormWrapper } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
 
 interface AvatarFormProps {

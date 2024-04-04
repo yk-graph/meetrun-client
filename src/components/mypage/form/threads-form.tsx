@@ -8,21 +8,21 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { updateTwitter } from '@/actions/profile'
+import { updateThreads } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'
 import { SnsSchema } from '@/validations'
 
-import { FormWrapper } from '@/components/profile'
+import { FormWrapper } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 
-interface TwitterFormProps {
+interface ThreadsFormProps {
   user: Profile
 }
 
-const TwitterForm = ({ user }: TwitterFormProps) => {
+const ThreadsForm = ({ user }: ThreadsFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
@@ -30,13 +30,13 @@ const TwitterForm = ({ user }: TwitterFormProps) => {
   const form = useForm<z.infer<typeof SnsSchema>>({
     resolver: zodResolver(SnsSchema),
     defaultValues: {
-      twitter: user.twitter,
+      threads: user.threads,
     },
   })
 
   const onSubmit = (values: z.infer<typeof SnsSchema>) => {
     startTransition(() => {
-      updateTwitter(values)
+      updateThreads(values)
         .then((data) => {
           if (data.error) {
             toast.error(data.error)
@@ -57,15 +57,15 @@ const TwitterForm = ({ user }: TwitterFormProps) => {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <FormField
             control={form.control}
-            name="twitter"
+            name="threads"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>X *twitter URL</FormLabel>
+                <FormLabel>threads URL</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     disabled={isPending}
-                    placeholder="https://twitter.com/****"
+                    placeholder="https://threads.com/****"
                     type="text"
                     value={field.value ?? undefined}
                   />
@@ -89,4 +89,4 @@ const TwitterForm = ({ user }: TwitterFormProps) => {
   )
 }
 
-export default TwitterForm
+export default ThreadsForm

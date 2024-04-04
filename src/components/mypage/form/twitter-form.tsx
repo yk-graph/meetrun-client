@@ -8,35 +8,35 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { updateProfile } from '@/actions/profile'
+import { updateTwitter } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'
-import { ProfileSchema } from '@/validations'
+import { SnsSchema } from '@/validations'
 
-import { FormWrapper } from '@/components/profile'
+import { FormWrapper } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
-import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form'
-import { Textarea } from '@/components/ui/textarea'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import { Input } from '@/components/ui/input'
 
-interface ProfileFormProps {
+interface TwitterFormProps {
   user: Profile
 }
 
-const ProfileForm = ({ user }: ProfileFormProps) => {
+const TwitterForm = ({ user }: TwitterFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
 
-  const form = useForm<z.infer<typeof ProfileSchema>>({
-    resolver: zodResolver(ProfileSchema),
+  const form = useForm<z.infer<typeof SnsSchema>>({
+    resolver: zodResolver(SnsSchema),
     defaultValues: {
-      profile: user.profile?.toString() || '',
+      twitter: user.twitter,
     },
   })
 
-  const onSubmit = (values: z.infer<typeof ProfileSchema>) => {
+  const onSubmit = (values: z.infer<typeof SnsSchema>) => {
     startTransition(() => {
-      updateProfile(values)
+      updateTwitter(values)
         .then((data) => {
           if (data.error) {
             toast.error(data.error)
@@ -52,16 +52,23 @@ const ProfileForm = ({ user }: ProfileFormProps) => {
   }
 
   return (
-    <FormWrapper headerLabel="プロフィールを変更する">
+    <FormWrapper headerLabel="URLを変更する">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <FormField
             control={form.control}
-            name="profile"
+            name="twitter"
             render={({ field }) => (
               <FormItem>
+                <FormLabel>X *twitter URL</FormLabel>
                 <FormControl>
-                  <Textarea placeholder="Tell us a little bit about yourself" className="resize-none" {...field} />
+                  <Input
+                    {...field}
+                    disabled={isPending}
+                    placeholder="https://twitter.com/****"
+                    type="text"
+                    value={field.value ?? undefined}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -82,4 +89,4 @@ const ProfileForm = ({ user }: ProfileFormProps) => {
   )
 }
 
-export default ProfileForm
+export default TwitterForm

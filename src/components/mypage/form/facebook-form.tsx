@@ -8,21 +8,21 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { updateThreads } from '@/actions/profile'
+import { updateFacebook } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'
 import { SnsSchema } from '@/validations'
 
-import { FormWrapper } from '@/components/profile'
+import { FormWrapper } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 
-interface ThreadsFormProps {
+interface FacebookFormProps {
   user: Profile
 }
 
-const ThreadsForm = ({ user }: ThreadsFormProps) => {
+const FacebookForm = ({ user }: FacebookFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
@@ -30,13 +30,13 @@ const ThreadsForm = ({ user }: ThreadsFormProps) => {
   const form = useForm<z.infer<typeof SnsSchema>>({
     resolver: zodResolver(SnsSchema),
     defaultValues: {
-      threads: user.threads,
+      facebook: user.facebook,
     },
   })
 
   const onSubmit = (values: z.infer<typeof SnsSchema>) => {
     startTransition(() => {
-      updateThreads(values)
+      updateFacebook(values)
         .then((data) => {
           if (data.error) {
             toast.error(data.error)
@@ -57,15 +57,15 @@ const ThreadsForm = ({ user }: ThreadsFormProps) => {
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <FormField
             control={form.control}
-            name="threads"
+            name="facebook"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>threads URL</FormLabel>
+                <FormLabel>facebook URL</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     disabled={isPending}
-                    placeholder="https://threads.com/****"
+                    placeholder="https://facebook.com/****"
                     type="text"
                     value={field.value ?? undefined}
                   />
@@ -89,4 +89,4 @@ const ThreadsForm = ({ user }: ThreadsFormProps) => {
   )
 }
 
-export default ThreadsForm
+export default FacebookForm

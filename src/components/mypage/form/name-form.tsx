@@ -8,37 +8,35 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { updatePassword } from '@/actions/profile'
+import { updateName } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
 import type { Profile } from '@/types/profile'
-import { PasswordUpdateSchema } from '@/validations'
+import { NameSchema } from '@/validations'
 
-import { FormWrapper } from '@/components/profile'
+import { FormWrapper } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { PasswordInput } from '@/components/ui/password-input'
+import { Input } from '@/components/ui/input'
 
-interface PasswordFormProps {
+interface NameFormProps {
   user: Profile
 }
 
-const PasswordForm = ({ user }: PasswordFormProps) => {
+const NameForm = ({ user }: NameFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const profileEditModal = useProfileEditModal()
 
-  const form = useForm<z.infer<typeof PasswordUpdateSchema>>({
-    resolver: zodResolver(PasswordUpdateSchema),
+  const form = useForm<z.infer<typeof NameSchema>>({
+    resolver: zodResolver(NameSchema),
     defaultValues: {
-      currentPassword: '',
-      password: '',
-      confirmPassword: '',
+      name: user.name,
     },
   })
 
-  const onSubmit = (values: z.infer<typeof PasswordUpdateSchema>) => {
+  const onSubmit = (values: z.infer<typeof NameSchema>) => {
     startTransition(() => {
-      updatePassword(values)
+      updateName(values)
         .then((data) => {
           if (data.error) {
             toast.error(data.error)
@@ -54,45 +52,17 @@ const PasswordForm = ({ user }: PasswordFormProps) => {
   }
 
   return (
-    <FormWrapper headerLabel="パスワードを変更する">
+    <FormWrapper headerLabel="名前を変更する">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
           <FormField
             control={form.control}
-            name="currentPassword"
+            name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>現在のパスワード</FormLabel>
+                <FormLabel>名前</FormLabel>
                 <FormControl>
-                  <PasswordInput {...field} disabled={isPending} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="password"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>新しいパスワード</FormLabel>
-                <FormControl>
-                  <PasswordInput {...field} disabled={isPending} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="confirmPassword"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>新しいパスワード*確認用</FormLabel>
-                <FormControl>
-                  <PasswordInput {...field} disabled={isPending} />
+                  <Input {...field} disabled={isPending} placeholder="田中 太郎" type="text" />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -113,4 +83,4 @@ const PasswordForm = ({ user }: PasswordFormProps) => {
   )
 }
 
-export default PasswordForm
+export default NameForm

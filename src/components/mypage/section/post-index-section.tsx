@@ -2,7 +2,7 @@
 
 import { HeadingWithSubtitle } from '@/components/common'
 import { PostCarForMeet, PostCarForOrganizer } from '@/components/post'
-import { MypagePostWrapper } from '@/components/profile'
+import { MypagePostWrapper } from '@/components/mypage'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
 

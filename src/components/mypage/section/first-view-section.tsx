@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa'
 import { FaThreads } from 'react-icons/fa6'
 
-import { MypageTab } from '@/components/profile'
+import { MypageTab } from '@/components/mypage'
 import { SafeUser } from '@/types/safe-user'
 
 interface FirstViewSectionProps {

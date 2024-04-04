@@ -4,7 +4,7 @@ import { MouseEventHandler } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 
-import { PostStatusForm, PostAttendees } from '@/components/profile'
+import { PostStatusForm, PostAttendees } from '@/components/mypage'
 import { Button } from '@/components/ui/button'
 import { Category } from '@/enums'
 import { useDateTime } from '@/hooks'
