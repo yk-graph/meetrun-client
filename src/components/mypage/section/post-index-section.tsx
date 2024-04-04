@@ -2,7 +2,7 @@
 
 import { HeadingWithSubtitle } from '@/components/common'
 import { PostCardForMeet, PostCarForOrganizer } from '@/components/post'
-import { MypagePostWrapper } from '@/components/mypage'
+import { MypagePostWrapper, PostSearchRequirements } from '@/components/mypage'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
 
@@ -21,17 +21,23 @@ const PostIndexSection = ({ title, subTitle, type, user, posts }: PostIndexProps
 
       <div className="w-full">
         {posts ? (
-          <MypagePostWrapper>
-            {posts.map((post) =>
-              type === 'post' ? (
-                // typeがpost -> 自分が投稿した運動のPOSTカードを表示したい = 自分がオーナーのPOSTカードを表示する
-                <PostCarForOrganizer key={post.id} user={user} post={post} />
-              ) : (
-                // typeがmeet -> 自分がエントリーした運動のPOSTカードを表示したい = MeetのPOSTカードを表示する
-                <PostCardForMeet key={post.id} user={user} post={post} />
-              )
-            )}
-          </MypagePostWrapper>
+          <div className="flex flex-col gap-y-8">
+            {/* 検索条件ボタンと条件chips */}
+            <PostSearchRequirements />
+
+            {/* POSTカード */}
+            <MypagePostWrapper>
+              {posts.map((post) =>
+                type === 'post' ? (
+                  // typeがpost -> 自分が投稿した運動のPOSTカードを表示したい = 自分がオーナーのPOSTカードを表示する
+                  <PostCarForOrganizer key={post.id} user={user} post={post} />
+                ) : (
+                  // typeがmeet -> 自分がエントリーした運動のPOSTカードを表示したい = MeetのPOSTカードを表示する
+                  <PostCardForMeet key={post.id} user={user} post={post} />
+                )
+              )}
+            </MypagePostWrapper>
+          </div>
         ) : (
           <p className="text-lg text-center font-bold">該当するポストはありません</p>
         )}

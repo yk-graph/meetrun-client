@@ -31,6 +31,12 @@ type PostModal = {
 
   // 入力値の初期化
   reset: () => void
+
+  // 絞り込み
+  dateTerm: 'today' | 'tomorrow' | 'week' | 'month' | 'all'
+  setDateTerm: (dateTerm: 'today' | 'tomorrow' | 'week' | 'month' | 'all') => void
+  statusTerm: 'OPEN' | 'DONE' | 'CANCEL' | 'ALL'
+  setStatusTerm: (statusTerm: 'OPEN' | 'DONE' | 'CANCEL' | 'ALL') => void
 }
 
 const usePostModal = create<PostModal>((set, get) => ({
@@ -81,6 +87,12 @@ const usePostModal = create<PostModal>((set, get) => ({
       postCategories: [],
     })
   },
+
+  // 絞り込み
+  dateTerm: 'today',
+  setDateTerm: (dateTerm: 'today' | 'tomorrow' | 'week' | 'month' | 'all') => set({ dateTerm }),
+  statusTerm: 'OPEN',
+  setStatusTerm: (statusTerm: 'OPEN' | 'DONE' | 'CANCEL' | 'ALL') => set({ statusTerm }),
 }))
 
 export default usePostModal
