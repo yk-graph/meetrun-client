@@ -7,7 +7,6 @@ import { toast } from 'react-hot-toast'
 import { createPost } from '@/actions/post'
 import { ModalFormHeading, PostFormStep3 } from '@/components/post'
 import { Button } from '@/components/ui/button'
-import { useDateTime } from '@/hooks'
 import { usePostModal } from '@/stores'
 import { generateNanoId } from '@/utils'
 
@@ -16,7 +15,6 @@ const PostFormConfirm = () => {
   const [isPending, startTransition] = useTransition()
   const { setStep, setContent, reset, date, time, prefectureId, cityId, title, place, postCategories, onClose } =
     usePostModal()
-  const { exchangeStringToDate } = useDateTime()
 
   const handleClickBack = () => {
     setStep(3)
@@ -28,17 +26,13 @@ const PostFormConfirm = () => {
       return
     }
 
-    // 開始時刻をDate型に変換
-    const startDate = exchangeStringToDate({
-      date,
-      stringTime: time,
-    })
-
     // 終了時刻はデフォルトで2時間後に設定
-    const endDate = new Date(startDate.setHours(startDate.getHours() + 2))
+    const endDate = new Date(date)
+    endDate.setHours(date.getHours() + 2)
 
     // 募集締め切りデフォルトで30分前に設定
-    const limitDate = new Date(startDate.setMinutes(startDate.getMinutes() - 30))
+    const limitDate = new Date(date)
+    limitDate.setMinutes(date.getMinutes() - 30)
 
     // categoryからサンプルの画像パスをランダムで取得
     const image = `/images/sample-post/${postCategories[0]}/image-${Math.floor(Math.random() * 10) % 3}.jpg`
@@ -54,7 +48,7 @@ const PostFormConfirm = () => {
           lat: 0,
           lng: 0,
           image,
-          startDate,
+          startDate: date,
           endDate,
           limitDate,
         },
