@@ -1,8 +1,39 @@
 import { db } from '@/lib/db'
+import { getUTCdate } from '@/utils'
 
-export const getAllPosts = async () => {
+interface SearchParams {
+  dateTerm?: 'today' | 'tomorrow' | 'week' | 'month' | 'all'
+  statusTerm?: 'OPEN' | 'DONE' | 'CANCEL' | 'ALL'
+}
+
+// [Tips] デフォルト引数を使って引数が指定されなかった場合のデフォルト値を設定するテクニック -> `SearchParams = {}` でデフォルト値を設定できる
+export const getAllPosts = async ({ dateTerm = 'all', statusTerm = 'ALL' }: SearchParams = {}) => {
   try {
+    // UTC の現在の時刻
+    const nowDate = getUTCdate('now')
+
+    // UTC の当日の23時59分59秒
+    const limitToday = getUTCdate('today')
+
+    // UTC の翌日の23時59分59秒
+    const limitTomorrow = getUTCdate('tomorrow')
+
+    // UTC の1週間後の23時59分59秒
+    const limitWeek = getUTCdate('week')
+
+    // UTC の1ヶ月後の23時59分59秒
+    const limitMonth = getUTCdate('month')
+
     const posts = await db.post.findMany({
+      where: {
+        AND: [
+          statusTerm === 'ALL' ? {} : { status: statusTerm },
+          dateTerm === 'today' ? { startDate: { lte: limitToday }, limitDate: { gte: nowDate } } : {},
+          dateTerm === 'tomorrow' ? { startDate: { lte: limitTomorrow }, limitDate: { gte: nowDate } } : {},
+          dateTerm === 'week' ? { startDate: { lte: limitWeek }, limitDate: { gte: nowDate } } : {},
+          dateTerm === 'month' ? { startDate: { lte: limitMonth }, limitDate: { gte: nowDate } } : {},
+        ],
+      },
       include: {
         user: true,
         postCategories: true,
