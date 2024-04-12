@@ -5,7 +5,7 @@ import { getAuthUser } from '@/services/user'
 import { FirstViewSection, PostIndexSection } from './_sections'
 
 export default async function TopPage() {
-  const posts = await getAllPosts()
+  const posts = await getAllPosts({ dateTerm: 'all' })
   const user = await getAuthUser()
 
   return (

@@ -10,6 +10,7 @@ const updateMeetStatusToCancel = async (postId: string) => {
     return { error: 'ログインしてください' }
   }
 
+  // [Tips] サーバー側での日本時間取得方法
   const nowDate = new Date()
   const offset = 9 * 60 * 60 * 1000 // JST +9:00
   const jaDate = new Date(nowDate.getTime() + offset)
