@@ -1,5 +1,5 @@
 import { db } from '@/lib/db'
-import { getJSTdate, getUTCdate } from '@/utils'
+import { getUTCdate } from '@/utils'
 
 interface SearchParams {
   dateTerm?: 'today' | 'tomorrow' | 'week' | 'month' | 'all'
@@ -24,7 +24,7 @@ export const getAllPosts = async ({ dateTerm = 'all', statusTerm = 'ALL' }: Sear
     // UTC の1ヶ月後の23時59分59秒
     const limitMonth = getUTCdate('month')
 
-    const res = await db.post.findMany({
+    const posts = await db.post.findMany({
       where: {
         AND: [
           statusTerm === 'ALL' ? {} : { status: statusTerm },
@@ -42,16 +42,6 @@ export const getAllPosts = async ({ dateTerm = 'all', statusTerm = 'ALL' }: Sear
         },
       },
     })
-
-    const posts = res.map((post) => ({
-      ...post,
-      startDate: getJSTdate(post.startDate),
-      endDate: getJSTdate(post.endDate),
-      limitDate: getJSTdate(post.limitDate),
-      createdAt: getJSTdate(post.createdAt),
-      updatedAt: getJSTdate(post.updatedAt),
-      deletedAt: post.deletedAt ? getJSTdate(post.deletedAt) : null,
-    }))
 
     return posts
   } catch {
