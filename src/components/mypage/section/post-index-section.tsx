@@ -1,10 +1,11 @@
 'use client'
 
-import { useLayoutEffect, useState } from 'react'
+import { useLayoutEffect } from 'react'
 
 import { HeadingWithSubtitle, Loading } from '@/components/common'
-import { PostCardForMeet, PostCarForOrganizer } from '@/components/post'
 import { MypagePostWrapper, PostSearchRequirements } from '@/components/mypage'
+import { PostCarForOrganizer, PostCardForMeet } from '@/components/post'
+import { useMypagePost } from '@/stores'
 import { Post } from '@/types/post'
 import { SafeUser } from '@/types/safe-user'
 
@@ -17,16 +18,20 @@ interface PostIndexProps {
 }
 
 const PostIndexSection = ({ title, subTitle, type, user, posts }: PostIndexProps) => {
-  const [initPost, setInitPost] = useState<Post[] | null>(null)
+  const { setInitialPosts, filteredPost, filterPost } = useMypagePost()
 
   useLayoutEffect(() => {
+    // POSTがない場合 -> 初期状態のnullのまま※何も処理しない | POSTがある場合 -> 本日以降のPOSTを表示するzustandの関数をcallする
     if (!posts) return
 
-    // デフォルトでは本日以降のPOSTを表示する
-    const now = new Date()
-    const initialData = posts.filter((post) => post.startDate >= now)
+    // fetchした全てのPOSTデータを保持する処理
+    setInitialPosts(posts)
 
-    setInitPost(initialData)
+    // デフォルトでは募集中の投稿ステータスの全てのPOSTを表示する
+    filterPost({
+      dateSearchTerm: 'afterNow',
+      statusSearchTerm: 'OPEN',
+    })
   }, [posts])
 
   return (
@@ -39,10 +44,10 @@ const PostIndexSection = ({ title, subTitle, type, user, posts }: PostIndexProps
           <PostSearchRequirements />
 
           {/* POSTカード */}
-          {initPost ? (
-            initPost.length !== 0 ? (
+          {filteredPost ? (
+            filteredPost.length !== 0 ? (
               <MypagePostWrapper>
-                {initPost.map((post) =>
+                {filteredPost.map((post) =>
                   type === 'post' ? (
                     // typeがpost -> 自分が投稿した運動のPOSTカードを表示したい = 自分がオーナーのPOSTカードを表示する
                     <PostCarForOrganizer key={post.id} user={user} post={post} />
