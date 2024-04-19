@@ -1,5 +1,7 @@
 import { create } from 'zustand'
 
+import { DateSearchItem, StatusSearchItem } from '@/components/mypage/common/post-search-requirements'
+
 type PostModal = {
   isOpen: boolean
   onOpen: () => void
@@ -31,12 +33,6 @@ type PostModal = {
 
   // 入力値の初期化
   reset: () => void
-
-  // 絞り込み
-  dateTerm: 'today' | 'tomorrow' | 'week' | 'month' | 'all'
-  setDateTerm: (dateTerm: 'today' | 'tomorrow' | 'week' | 'month' | 'all') => void
-  statusTerm: 'OPEN' | 'DONE' | 'CANCEL' | 'ALL'
-  setStatusTerm: (statusTerm: 'OPEN' | 'DONE' | 'CANCEL' | 'ALL') => void
 }
 
 const usePostModal = create<PostModal>((set, get) => ({
@@ -44,7 +40,9 @@ const usePostModal = create<PostModal>((set, get) => ({
   onOpen: () => set({ isOpen: true }),
   onClose: () => {
     // [Tips] zustandのget()メソッドを使って現在の状態の値を取得する -> Modalを閉じるときにcontentに何か値が入っていたらnullにする
-    if (get().content) {
+    const { content } = get()
+
+    if (content) {
       set({ content: null })
     }
 
@@ -87,12 +85,6 @@ const usePostModal = create<PostModal>((set, get) => ({
       postCategories: [],
     })
   },
-
-  // 絞り込み
-  dateTerm: 'today',
-  setDateTerm: (dateTerm: 'today' | 'tomorrow' | 'week' | 'month' | 'all') => set({ dateTerm }),
-  statusTerm: 'OPEN',
-  setStatusTerm: (statusTerm: 'OPEN' | 'DONE' | 'CANCEL' | 'ALL') => set({ statusTerm }),
 }))
 
 export default usePostModal

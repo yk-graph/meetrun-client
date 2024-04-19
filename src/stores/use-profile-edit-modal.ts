@@ -13,7 +13,9 @@ const useProfileEditModal = create<ProfileEditModal>((set, get) => ({
   onOpen: () => set({ isOpen: true }),
   onClose: () => {
     // [Tips] zustandのget()メソッドを使って現在の状態の値を取得する -> Modalを閉じるときにcontentに何か値が入っていたらnullにする
-    if (get().content) {
+    const { content } = get()
+
+    if (content) {
       set({ content: null })
     }
 
