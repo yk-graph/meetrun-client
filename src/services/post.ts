@@ -2,12 +2,12 @@ import { db } from '@/lib/db'
 import { getUTCdate } from '@/utils'
 
 interface SearchParams {
-  dateTerm?: 'today' | 'tomorrow' | 'week' | 'month' | 'all'
+  dateTerm?: 'afterNow' | 'today' | 'tomorrow' | 'week' | 'month' | 'all'
   statusTerm?: 'OPEN' | 'DONE' | 'CANCEL' | 'ALL'
 }
 
 // [Tips] デフォルト引数を使って引数が指定されなかった場合のデフォルト値を設定するテクニック -> `SearchParams = {}` でデフォルト値を設定できる
-export const getAllPosts = async ({ dateTerm = 'all', statusTerm = 'ALL' }: SearchParams = {}) => {
+export const getAllPosts = async ({ dateTerm = 'afterNow', statusTerm = 'ALL' }: SearchParams = {}) => {
   try {
     // UTC の現在の時刻
     const nowDate = getUTCdate('now')
@@ -28,12 +28,15 @@ export const getAllPosts = async ({ dateTerm = 'all', statusTerm = 'ALL' }: Sear
       where: {
         AND: [
           statusTerm === 'ALL' ? {} : { status: statusTerm },
+          dateTerm === 'all' ? {} : {},
+          dateTerm === 'afterNow' ? { limitDate: { gte: nowDate } } : {},
           dateTerm === 'today' ? { startDate: { lte: limitToday }, limitDate: { gte: nowDate } } : {},
           dateTerm === 'tomorrow' ? { startDate: { lte: limitTomorrow }, limitDate: { gte: nowDate } } : {},
           dateTerm === 'week' ? { startDate: { lte: limitWeek }, limitDate: { gte: nowDate } } : {},
           dateTerm === 'month' ? { startDate: { lte: limitMonth }, limitDate: { gte: nowDate } } : {},
         ],
       },
+      orderBy: { startDate: 'asc' },
       include: {
         user: true,
         postCategories: true,
