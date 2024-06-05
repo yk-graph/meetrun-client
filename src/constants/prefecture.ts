@@ -1,5 +1,21 @@
 const PREFECTURE = [
   {
+    id: 13,
+    name: '東京都',
+  },
+  {
+    id: 14,
+    name: '神奈川県',
+  },
+  {
+    id: 11,
+    name: '埼玉県',
+  },
+  {
+    id: 12,
+    name: '千葉県',
+  },
+  {
     id: 1,
     name: '北海道',
   },
@@ -39,22 +55,7 @@ const PREFECTURE = [
     id: 10,
     name: '群馬県',
   },
-  {
-    id: 11,
-    name: '埼玉県',
-  },
-  {
-    id: 12,
-    name: '千葉県',
-  },
-  {
-    id: 13,
-    name: '東京都',
-  },
-  {
-    id: 14,
-    name: '神奈川県',
-  },
+
   {
     id: 15,
     name: '新潟県',

@@ -19,19 +19,23 @@ video {
   }
 }
 
+/*
+  [Tips] tailwindのbaseカラーコードはHSLで表している※小数点まで含めてコンバートしてくれるサイト↓
+  https://colordesigner.io/convert/hextohsl
+*/
 @layer base {
   :root {
     --background: 0 0% 100%;
-    /* --foreground: 222.2 84% 4.9%; -> tailwindcss slate-700のcolorに変更 */
-    --foreground: 215 25% 27%;
+    /* --foreground: 222.2 84% 4.9%; -> tailwindcss slate-800のcolorに変更 */
+    --foreground: 217.24, 32.58%, 17.45%;
 
     --card: 0 0% 100%;
-    /* --card-foreground: 222.2 84% 4.9%; -> tailwindcss slate-700のcolorに変更 */
-    --card-foreground: 215 25% 27%;
+    /* --card-foreground: 222.2 84% 4.9%; -> tailwindcss slate-800のcolorに変更 */
+    --card-foreground: 217.24, 32.58%, 17.45%;
 
     --popover: 0 0% 100%;
-    /* --popover-foreground: 222.2 84% 4.9%; -> tailwindcss slate-700のcolorに変更 */
-    --popover-foreground: 215 25% 27%;
+    /* --popover-foreground: 222.2 84% 4.9%; -> tailwindcss slate-800のcolorに変更 */
+    --popover-foreground: 217.24, 32.58%, 17.45%;
 
     /* --primary: 222.2 47.4% 11.2%; -> tailwindcss cyan-900のcolorに変更 */
     --primary: 196 64% 24%;
@@ -56,23 +60,23 @@ video {
     --border: 213 27% 84%;
     /* --input: 214.3 31.8% 91.4%; -> tailwindcss slate-300のcolorに変更 */
     --input: 213 27% 84%;
-    /* --ring: 222.2 84% 4.9%; -> tailwindcss slate-700のcolorに変更 */
-    --ring: 215 25% 27%;
+    /* --ring: 222.2 84% 4.9%; -> tailwindcss slate-800のcolorに変更 */
+    --ring: 217.24, 32.58%, 17.45%;
 
     --radius: 0.5rem;
   }
 
   .dark {
-    /* --background: 222.2 84% 4.9%; -> tailwindcss slate-700のcolorに変更 */
-    --background: 215 25% 27%;
+    /* --background: 222.2 84% 4.9%; -> tailwindcss slate-800のcolorに変更 */
+    --background: 217.24, 32.58%, 17.45%;
     --foreground: 210 40% 98%;
 
-    /* --card: 222.2 84% 4.9%; -> tailwindcss slate-700のcolorに変更 */
-    --card: 215 25% 27%;
+    /* --card: 222.2 84% 4.9%; -> tailwindcss slate-800のcolorに変更 */
+    --card: 217.24, 32.58%, 17.45%;
     --card-foreground: 210 40% 98%;
 
-    /* --popover: 222.2 84% 4.9%; -> tailwindcss slate-700のcolorに変更 */
-    --popover: 215 25% 27%;
+    /* --popover: 222.2 84% 4.9%; -> tailwindcss slate-800のcolorに変更 */
+    --popover: 217.24, 32.58%, 17.45%;
     --popover-foreground: 210 40% 98%;
 
     /* --secondary: 35 92% 33%; -> tailwindcss yellow-700のcolorに変更 */

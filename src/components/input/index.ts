@@ -1,5 +1,6 @@
 export { default as Calender } from './calendar'
 export { default as CategoryCheckbox } from './category-checkbox'
+export { default as DateCalendar } from './date-calender'
 export { default as SelectCity } from './select-city'
 export { default as SelectPrefecture } from './select-prefecture'
 export { default as SelectTime } from './select-time'
