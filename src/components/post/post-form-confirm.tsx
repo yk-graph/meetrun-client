@@ -13,8 +13,21 @@ import { generateNanoId } from '@/utils'
 const PostFormConfirm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const { setStep, setContent, reset, date, time, prefectureId, cityId, title, place, postCategories, onClose } =
-    usePostModal()
+  const {
+    setStep,
+    setContent,
+    reset,
+    date,
+    time,
+    prefectureId,
+    cityId,
+    lat,
+    lng,
+    title,
+    place,
+    postCategories,
+    onClose,
+  } = usePostModal()
 
   const handleClickBack = () => {
     setStep(3)
@@ -22,7 +35,7 @@ const PostFormConfirm = () => {
   }
 
   const handleClickSubmit = () => {
-    if (!date || !time || !prefectureId || !cityId || !title || !place) {
+    if (!date || !time || !prefectureId || !lat || !lng || !cityId || !title || !place) {
       return
     }
 
@@ -45,8 +58,8 @@ const PostFormConfirm = () => {
           place,
           prefectureId: Number(prefectureId),
           cityId: Number(cityId),
-          lat: 0,
-          lng: 0,
+          lat,
+          lng,
           image,
           startDate: date,
           endDate,

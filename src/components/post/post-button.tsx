@@ -1,12 +1,12 @@
 'use client'
 
-import { Plus } from 'lucide-react'
 import { useEffect } from 'react'
+import { Plus } from 'lucide-react'
 
 import { PostFormIsContinue, PostFormStep1, RedirectLogin } from '@/components/post'
 import { ADD_HOUR } from '@/constants'
 import { useDateTime } from '@/hooks'
-import { usePostModal } from '@/stores'
+import { useLocation, usePostModal } from '@/stores'
 import { SafeUser } from '@/types/safe-user'
 
 interface PostButtonProps {
@@ -16,6 +16,7 @@ interface PostButtonProps {
 const PostButton = ({ user }: PostButtonProps) => {
   const postModal = usePostModal()
   const { exchangeJaDate, getTargetTime } = useDateTime()
+  const { setLocation } = useLocation()
 
   useEffect(() => {
     const currentDate = new Date()
@@ -48,6 +49,20 @@ const PostButton = ({ user }: PostButtonProps) => {
       postModal.setDate(undefined)
       postModal.setTime(undefined)
     }
+  }, [])
+
+  useEffect(() => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        })
+      },
+      (error) => {
+        console.error('位置情報の取得に失敗しました', error)
+      }
+    )
   }, [])
 
   const handleClickPostButton = () => {

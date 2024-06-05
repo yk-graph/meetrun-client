@@ -18,10 +18,14 @@ type PostModal = {
   setTime: (time: string | undefined) => void
 
   // step2の入力値を保持するためのstateを追加 ※DBに格納するのはnumber型だがSelectフォームで渡ってくるのはstring型なのでstring型で定義
-  prefectureId: string | undefined
-  setPrefectureId: (prefectureId: string | undefined) => void
-  cityId: string | undefined
-  setCityId: (cityId: string | undefined) => void
+  prefectureId: number | undefined
+  setPrefectureId: (prefectureId: number | undefined) => void
+  cityId: number | undefined
+  setCityId: (cityId: number | undefined) => void
+  lat: number | undefined
+  setLat: (selectedLat: number | undefined) => void
+  lng: number | undefined
+  setLng: (selectedLng: number | undefined) => void
 
   // step3の入力値を保持するためのstateを追加
   title: string | undefined
@@ -61,9 +65,13 @@ const usePostModal = create<PostModal>((set, get) => ({
 
   // step２の入力値を保持するためのstateを追加 ※DBに格納するのはnumber型だがSelectフォームで渡ってくるのはstring型なのでstring型で定義
   prefectureId: undefined,
-  setPrefectureId: (prefectureId: string | undefined) => set({ prefectureId }),
+  setPrefectureId: (prefectureId: number | undefined) => set({ prefectureId }),
   cityId: undefined,
-  setCityId: (cityId: string | undefined) => set({ cityId }),
+  setCityId: (cityId: number | undefined) => set({ cityId }),
+  lat: undefined,
+  setLat: (lat: number | undefined) => set({ lat }),
+  lng: undefined,
+  setLng: (lng: number | undefined) => set({ lng }),
 
   // step3の入力値を保持するためのstateを追加
   title: undefined,

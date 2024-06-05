@@ -1,11 +1,15 @@
 'use client'
 
 import { useMemo } from 'react'
+import dynamic from 'next/dynamic'
 
-import { SelectCity, SelectPrefecture } from '@/components/input'
 import { ModalFormHeading, PostFormStep1, PostFormStep3 } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { usePostModal } from '@/stores'
+
+const Map = dynamic(() => import('./map'), {
+  ssr: false,
+})
 
 const PostFormStep2 = () => {
   const postModal = usePostModal()
@@ -34,13 +38,15 @@ const PostFormStep2 = () => {
     <div className="flex flex-col items-center gap-8">
       <ModalFormHeading
         title="Step 2 - どこで運動しますか？"
-        description={<p className="text-slate-500 text-center">運動する場所を入力してください</p>}
+        description={<p className="text-slate-500 text-center">運動を開始する場所を地図上でクリックしてください</p>}
       />
 
-      <div className="flex justify-center items-center gap-4">
+      {/* <div className="flex justify-center items-center gap-4">
         <SelectPrefecture prefectureId={postModal.prefectureId} setPrefectureId={postModal.setPrefectureId} />
         <SelectCity prefectureId={postModal.prefectureId} cityId={postModal.cityId} setCityId={postModal.setCityId} />
-      </div>
+      </div> */}
+
+      <Map />
 
       <div className="flex justify-center gap-4">
         <Button onClick={handleClickBack}>戻る</Button>

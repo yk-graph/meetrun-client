@@ -1,4 +1,5 @@
 export { default as useConfetti } from './use-confetti-modal'
+export { default as useLocation } from './use-location'
 export { default as useLoginModal } from './use-login-modal'
 export { default as useMeetModal } from './use-meet-modal'
 export { default as useMypagePost } from './use-mypage-post'

@@ -1,3 +1,5 @@
+export { default as Map } from './map'
+export { default as Marker } from './marker'
 export { default as PostButton } from './post-button'
 export { default as PostCard } from './post-card'
 export { default as PostCardForMeet } from './post-card-for-meet'
