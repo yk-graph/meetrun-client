@@ -42,7 +42,7 @@ const FirstViewSection = () => {
       <FirstViewTemplate imageUrl="/images/common/top-main.jpg">
         <div className="w-auto flex flex-col items-center space-y-4 z-10">
           <h2 className="text-xl font-bold text-white tracking-wider">一緒に運動できる人を見つけよう！</h2>
-          <div className="h-12 flex items-center justify-center gap-x-4 px-2 bg-white rounded-md">
+          <div className="h-12 hidden md:flex items-center justify-center gap-x-4 px-2 bg-white rounded-md ">
             {/* 日程選択 */}
             <DateCalendar date={date} setDate={setDate} />
 

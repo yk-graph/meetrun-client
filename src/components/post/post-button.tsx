@@ -7,7 +7,7 @@ import { PostFormIsContinue, PostFormStep1, RedirectLogin } from '@/components/p
 import { ADD_HOUR } from '@/constants'
 import { useDateTime } from '@/hooks'
 import { useLocation, usePostModal } from '@/stores'
-import { SafeUser } from '@/types/safe-user'
+import { SafeUser } from '@/types'
 
 interface PostButtonProps {
   user: SafeUser | null

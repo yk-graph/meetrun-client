@@ -10,8 +10,7 @@ import { Category } from '@/enums'
 import { useDateTime } from '@/hooks'
 import { cn } from '@/lib/utils'
 import { useMeetModal } from '@/stores'
-import { Post } from '@/types/post'
-import { SafeUser } from '@/types/safe-user'
+import { Post, SafeUser } from '@/types'
 
 interface PostCardForMeetProps {
   user: SafeUser

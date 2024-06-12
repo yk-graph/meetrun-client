@@ -8,7 +8,7 @@ import { UserNav } from '@/components/navigation'
 import { SWITCH_OFFSET_HEIGHT } from '@/constants'
 import { useOffsetTop } from '@/hooks'
 import { cn } from '@/lib/utils'
-import { SafeUser } from '@/types/safe-user'
+import { SafeUser } from '@/types'
 
 interface HeaderProps {
   user: SafeUser | null
@@ -26,13 +26,12 @@ const Header = ({ user }: HeaderProps) => {
       )}
       ref={headerRef}
     >
-      <Link href="/">
+      <Link href="/" className="relative w-32 md:w-40 h-5 md:h-7">
         <Image
           src={pageOffsetTop > SWITCH_OFFSET_HEIGHT ? '/logos/main-logo.svg' : '/logos/main-logo-white.svg'}
-          width={160}
-          height={28}
+          fill
           alt="MeetRun"
-          className="cursor-pointer h-7 w-auto"
+          className="cursor-pointer object-contain"
         />
       </Link>
 

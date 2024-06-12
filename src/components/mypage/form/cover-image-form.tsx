@@ -12,7 +12,7 @@ import * as z from 'zod'
 import { updateCoverImage } from '@/actions/profile'
 import { cn } from '@/lib/utils'
 import { useProfileEditModal } from '@/stores'
-import type { Profile } from '@/types/profile'
+import type { Profile } from '@/types'
 import { CoverImageSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/mypage'

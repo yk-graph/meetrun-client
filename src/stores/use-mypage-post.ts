@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-import { Post } from '@/types/post'
+import { Post } from '@/types'
 import { DateSearchItem, StatusSearchItem } from '@/components/mypage/common/post-search-requirements'
 
 type MypagePost = {

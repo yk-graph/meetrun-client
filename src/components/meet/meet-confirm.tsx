@@ -1,7 +1,7 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
 import { createMeet } from '@/actions/meet'
@@ -9,7 +9,7 @@ import { ModalFormHeading } from '@/components/post'
 import { Button } from '@/components/ui/button'
 import { useDateTime } from '@/hooks'
 import { useMeetModal } from '@/stores'
-import { Post } from '@/types/post'
+import { Post } from '@/types'
 
 interface MeetConfirmProps {
   userId: string

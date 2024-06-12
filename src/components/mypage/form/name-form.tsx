@@ -10,7 +10,7 @@ import * as z from 'zod'
 
 import { updateName } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
-import type { Profile } from '@/types/profile'
+import type { Profile } from '@/types'
 import { NameSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/mypage'

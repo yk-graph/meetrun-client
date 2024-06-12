@@ -11,7 +11,7 @@ import * as z from 'zod'
 import { updateAge } from '@/actions/profile'
 import { AGE } from '@/constants'
 import { useProfileEditModal } from '@/stores'
-import type { Profile } from '@/types/profile'
+import type { Profile } from '@/types'
 import { AgeSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/mypage'

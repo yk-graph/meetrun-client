@@ -8,7 +8,7 @@ import { ImageOff } from 'lucide-react'
 
 import { updateAvatar } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
-import type { Profile } from '@/types/profile'
+import type { Profile } from '@/types'
 import { useImagePreview, useUpload } from '@/hooks'
 
 import { FormWrapper } from '@/components/mypage'

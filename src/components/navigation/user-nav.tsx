@@ -4,7 +4,7 @@ import { Menu } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useLoginModal, useRegisterModal } from '@/stores'
-import { SafeUser } from '@/types/safe-user'
+import { SafeUser } from '@/types'
 interface UserNavProps {
   user: SafeUser | null
   isOffset: boolean

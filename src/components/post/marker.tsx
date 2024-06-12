@@ -2,7 +2,7 @@
 import { useRef, useEffect, ReactNode } from 'react'
 import { createRoot, Root } from 'react-dom/client'
 
-import { LatLngLiteralType, MapType, MarkerType } from '@/types/google-map'
+import { LatLngLiteralType, MapType, MarkerType } from '@/types'
 
 interface MarkerProps {
   map: MapType | null

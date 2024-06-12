@@ -5,7 +5,7 @@ import { GoogleMap, Marker, useJsApiLoader } from '@react-google-maps/api'
 
 import { useReverseGeocode } from '@/hooks'
 import { useLocation, usePostModal } from '@/stores'
-import { MapType } from '@/types/google-map'
+import { MapType } from '@/types'
 
 const containerStyle = {
   width: '100%',

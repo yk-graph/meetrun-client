@@ -14,7 +14,7 @@ import {
 } from '@/components/mypage'
 import { Age, City, Gender, Job } from '@/enums'
 import { useProfileEditModal } from '@/stores'
-import type { Profile } from '@/types/profile'
+import type { Profile } from '@/types'
 
 interface UserDataSectionProps {
   user: Profile

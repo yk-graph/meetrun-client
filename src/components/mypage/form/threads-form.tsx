@@ -10,7 +10,7 @@ import * as z from 'zod'
 
 import { updateThreads } from '@/actions/profile'
 import { useProfileEditModal } from '@/stores'
-import type { Profile } from '@/types/profile'
+import type { Profile } from '@/types'
 import { SnsSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/mypage'

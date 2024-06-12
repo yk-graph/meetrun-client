@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
 import { logout } from '@/actions/auth'
-import { SafeUser } from '@/types/safe-user'
+import { SafeUser } from '@/types'
 
 import {
   DropdownMenu,

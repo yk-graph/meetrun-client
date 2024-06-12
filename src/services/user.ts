@@ -1,6 +1,6 @@
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
-import { SafeUser } from '@/types/safe-user'
+import { SafeUser } from '@/types'
 
 export const getUserByEmail = async (email: string) => {
   try {

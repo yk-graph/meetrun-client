@@ -5,7 +5,7 @@ import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa'
 import { FaThreads } from 'react-icons/fa6'
 
 import { MypageTab } from '@/components/mypage'
-import { SafeUser } from '@/types/safe-user'
+import { SafeUser } from '@/types'
 
 interface FirstViewSectionProps {
   user: SafeUser

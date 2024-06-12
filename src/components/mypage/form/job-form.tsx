@@ -11,7 +11,7 @@ import * as z from 'zod'
 import { updateJobs } from '@/actions/profile'
 import { JOB } from '@/constants'
 import { useProfileEditModal } from '@/stores'
-import type { Profile } from '@/types/profile'
+import type { Profile } from '@/types'
 import { JobSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/mypage'

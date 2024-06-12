@@ -3,7 +3,7 @@ import type { Post } from '@prisma/client'
 import { PrismaClientInitializationError, PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
 
 import { db } from '@/lib/db'
-import { SafeUser } from '@/types/safe-user'
+import { SafeUser } from '@/types'
 
 type PostIndex = Post & { user: SafeUser }
 

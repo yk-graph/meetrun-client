@@ -41,11 +41,6 @@ const PostFormStep2 = () => {
         description={<p className="text-slate-500 text-center">運動を開始する場所を地図上でクリックしてください</p>}
       />
 
-      {/* <div className="flex justify-center items-center gap-4">
-        <SelectPrefecture prefectureId={postModal.prefectureId} setPrefectureId={postModal.setPrefectureId} />
-        <SelectCity prefectureId={postModal.prefectureId} cityId={postModal.cityId} setCityId={postModal.setCityId} />
-      </div> */}
-
       <Map />
 
       <div className="flex justify-center gap-4">

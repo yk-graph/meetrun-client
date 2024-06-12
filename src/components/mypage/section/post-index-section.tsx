@@ -6,8 +6,7 @@ import { HeadingWithSubtitle, Loading } from '@/components/common'
 import { MypagePostWrapper, PostSearchRequirements } from '@/components/mypage'
 import { PostCarForOrganizer, PostCardForMeet } from '@/components/post'
 import { useMypagePost } from '@/stores'
-import { Post } from '@/types/post'
-import { SafeUser } from '@/types/safe-user'
+import { Post, SafeUser } from '@/types'
 
 interface PostIndexProps {
   title: string

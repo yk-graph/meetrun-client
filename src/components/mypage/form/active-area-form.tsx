@@ -11,7 +11,7 @@ import * as z from 'zod'
 import { updateActiveAreas } from '@/actions/profile'
 import { CITY, PREFECTURE } from '@/constants'
 import { useProfileEditModal } from '@/stores'
-import type { Profile } from '@/types/profile'
+import type { Profile } from '@/types'
 import { ActiveAreaSchema } from '@/validations'
 
 import { FormWrapper } from '@/components/mypage'

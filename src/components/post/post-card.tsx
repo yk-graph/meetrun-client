@@ -10,8 +10,7 @@ import { Category } from '@/enums'
 import { useDateTime } from '@/hooks'
 import { cn } from '@/lib/utils'
 import { useMeetModal } from '@/stores'
-import { Post } from '@/types/post'
-import { SafeUser } from '@/types/safe-user'
+import { Post, SafeUser } from '@/types'
 
 interface PostCardProps {
   user: SafeUser | null
@@ -46,13 +45,9 @@ const PostCard = ({ user, post }: PostCardProps) => {
   }
 
   return (
-    <div
-      key={post.id}
-      className="bg-white shadow-md rounded-md cursor-pointer transition hover:-translate-y-0.5 duration-300 ease-in-out"
-      onClick={handleClickPost}
-    >
+    <div className="bg-white min-w-56 shadow-md rounded-md cursor-pointer" onClick={handleClickPost}>
       {/* Post上部 */}
-      <div className="relative w-full h-32">
+      <div className="relative w-full h-28">
         {post.image ? (
           <>
             <Image
@@ -65,7 +60,7 @@ const PostCard = ({ user, post }: PostCardProps) => {
             <div className="absolute z-10 h-full w-full bg-black/25 rounded-t-md" />
             <div
               className={cn(
-                'absolute z-20 h-full w-full flex flex-col justify-center items-center text-white font-bold',
+                'absolute z-20 h-full w-full flex flex-col justify-center items-center text-white font-bold text-base',
                 post.postCategories.length !== 0 && 'pb-2'
               )}
             >
@@ -86,8 +81,8 @@ const PostCard = ({ user, post }: PostCardProps) => {
       </div>
 
       {/* Post下部 */}
-      <div className="h-48 p-4 flex flex-col gap-4">
-        <div className="flex-1 text-ellipsis line-clamp-2 leading-normal">{post.title}</div>
+      <div className="h-40 p-4 flex flex-col gap-4">
+        <div className="flex-1 text-ellipsis line-clamp-2 leading-normal text-base font-bold">{post.title}</div>
 
         {/* 投稿者情報 + EntryButton */}
         <div className="flex flex-col gap-4">
@@ -102,7 +97,7 @@ const PostCard = ({ user, post }: PostCardProps) => {
                 className="rounded-full object-cover cursor-pointer"
               />
             </div>
-            <div className="flex-1">{post.user.name} さん</div>
+            <div className="flex-1 text-base">{post.user.name} さん</div>
           </div>
           {/* EntryButton */}
           {user ? (
