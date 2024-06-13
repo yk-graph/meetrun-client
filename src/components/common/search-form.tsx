@@ -1,7 +1,8 @@
 'use client'
 
-import { useMemo } from 'react'
-import { Search } from 'lucide-react'
+import { MouseEventHandler, useMemo } from 'react'
+import { useRouter } from 'next/navigation'
+import { Search, X } from 'lucide-react'
 
 import { SearchPostTerms } from '@/components/common'
 import { City, Prefecture } from '@/enums'
@@ -14,12 +15,35 @@ interface SearchFormProps {
 }
 
 const SearchForm = ({ isScroll = false }: SearchFormProps) => {
-  const { onOpen, setContent, date, selectedPrefecture, selectedCity } = usePostSearchModal()
+  const router = useRouter()
+  const {
+    onOpen,
+    setContent,
+    date,
+    setDate,
+    selectedPrefecture,
+    setPrefecture,
+    selectedCity,
+    setCity,
+    setPrefectureKey,
+    setCityKey,
+  } = usePostSearchModal()
   const { exchangeJaDate } = useDateTime()
 
   const handleOpen = () => {
     onOpen()
     setContent(<SearchPostTerms />)
+  }
+
+  const handleCancel: MouseEventHandler<SVGSVGElement> = (event) => {
+    event.stopPropagation()
+
+    setDate(undefined)
+    setPrefecture(undefined)
+    setCity(undefined)
+    setPrefectureKey(+new Date())
+    setCityKey(+new Date())
+    router.push('/')
   }
 
   const displaySearchTerm = useMemo(() => {
@@ -35,12 +59,17 @@ const SearchForm = ({ isScroll = false }: SearchFormProps) => {
   return (
     <div
       className={cn(
-        'h-10 w-80 flex items-center gap-x-4 px-4 bg-white rounded-md',
+        'h-10 w-80 flex items-center gap-x-4 px-4 bg-white rounded-md cursor-pointer',
         isScroll && 'border border-slate-300 w-auto min-w-40 md:w-80'
       )}
+      onClick={handleOpen}
     >
       <p className="flex-1 text-sm line-clamp-1">{displaySearchTerm}</p>
-      <Search className="stroke-slate-500" width={20} height={20} onClick={handleOpen} />
+      {date || selectedPrefecture || selectedCity ? (
+        <X className="stroke-slate-500 cursor-pointer z-50" width={16} height={16} onClick={handleCancel} />
+      ) : (
+        <Search className="stroke-slate-500 cursor-pointer z-50" width={20} height={20} />
+      )}
     </div>
   )
 }

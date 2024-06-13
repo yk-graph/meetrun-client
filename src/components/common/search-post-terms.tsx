@@ -1,15 +1,19 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 import { CitySelect, PrefectureSelect } from '@/components/common'
 import { DateCalendar } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { PREFECTURE } from '@/constants'
+import { useDateTime } from '@/hooks'
 import { usePostSearchModal } from '@/stores'
+import { useLayoutEffect } from 'react'
 
 const SearchPostTerms = () => {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const { exchangeDateToParams } = useDateTime()
   const {
     onClose,
     date,
@@ -24,10 +28,20 @@ const SearchPostTerms = () => {
     cityKey,
   } = usePostSearchModal()
 
+  useLayoutEffect(() => {
+    const date = searchParams.get('date')
+    const pref = searchParams.get('pref')
+    const city = searchParams.get('city')
+
+    if (date) setDate(new Date(date))
+    if (pref) setPrefecture(pref)
+    if (city) setCity(city)
+  }, [])
+
   const handleSearch = () => {
     const query = new URLSearchParams()
 
-    if (date) query.set('date', date.toISOString().substring(0, 10))
+    if (date) query.set('date', exchangeDateToParams(date))
     if (selectedPrefecture) query.set('pref', selectedPrefecture)
     if (selectedCity) query.set('city', selectedCity)
 
@@ -41,7 +55,6 @@ const SearchPostTerms = () => {
     setCity(undefined)
     setPrefectureKey(+new Date())
     setCityKey(+new Date())
-    router.push('/')
   }
 
   return (

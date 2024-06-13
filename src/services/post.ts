@@ -4,10 +4,19 @@ import { getUTCdate } from '@/utils'
 interface SearchParams {
   dateTerm?: 'afterNow' | 'today' | 'tomorrow' | 'week' | 'month' | 'all'
   statusTerm?: 'OPEN' | 'DONE' | 'CANCEL' | 'ALL'
+  date?: string
+  pref?: number
+  city?: number
 }
 
 // [Tips] デフォルト引数を使って引数が指定されなかった場合のデフォルト値を設定するテクニック -> `SearchParams = {}` でデフォルト値を設定できる
-export const getAllPosts = async ({ dateTerm = 'afterNow', statusTerm = 'ALL' }: SearchParams = {}) => {
+export const getAllPosts = async ({
+  dateTerm = 'afterNow',
+  statusTerm = 'ALL',
+  date,
+  pref,
+  city,
+}: SearchParams = {}) => {
   try {
     // UTC の現在の時刻
     const nowDate = getUTCdate('now')
@@ -24,17 +33,31 @@ export const getAllPosts = async ({ dateTerm = 'afterNow', statusTerm = 'ALL' }:
     // UTC の1ヶ月後の23時59分59秒
     const limitMonth = getUTCdate('month')
 
+    // UTC の指定日時
+    const targetStartDate = date ? new Date(date) : undefined
+    targetStartDate?.setHours(0, 0, 0, 0)
+
+    const targetEndDate = date ? new Date(date) : undefined
+    targetEndDate?.setHours(23, 59, 59, 999)
+
+    const query = {
+      AND: [
+        statusTerm === 'ALL' ? {} : { status: statusTerm },
+        dateTerm === 'all' ? {} : {},
+        dateTerm === 'afterNow' ? { limitDate: { gte: nowDate } } : {},
+        dateTerm === 'today' ? { startDate: { lte: limitToday }, limitDate: { gte: nowDate } } : {},
+        dateTerm === 'tomorrow' ? { startDate: { lte: limitTomorrow }, limitDate: { gte: nowDate } } : {},
+        dateTerm === 'week' ? { startDate: { lte: limitWeek }, limitDate: { gte: nowDate } } : {},
+        dateTerm === 'month' ? { startDate: { lte: limitMonth }, limitDate: { gte: nowDate } } : {},
+        date ? { startDate: { lte: targetEndDate }, limitDate: { gte: targetStartDate } } : {},
+        pref ? { prefectureId: Number(pref) } : {},
+        city ? { cityId: Number(city) } : {},
+      ],
+    }
+
     const posts = await db.post.findMany({
       where: {
-        AND: [
-          statusTerm === 'ALL' ? {} : { status: statusTerm },
-          dateTerm === 'all' ? {} : {},
-          dateTerm === 'afterNow' ? { limitDate: { gte: nowDate } } : {},
-          dateTerm === 'today' ? { startDate: { lte: limitToday }, limitDate: { gte: nowDate } } : {},
-          dateTerm === 'tomorrow' ? { startDate: { lte: limitTomorrow }, limitDate: { gte: nowDate } } : {},
-          dateTerm === 'week' ? { startDate: { lte: limitWeek }, limitDate: { gte: nowDate } } : {},
-          dateTerm === 'month' ? { startDate: { lte: limitMonth }, limitDate: { gte: nowDate } } : {},
-        ],
+        ...query,
       },
       orderBy: { startDate: 'asc' },
       include: {

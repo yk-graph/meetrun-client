@@ -1,4 +1,7 @@
 const useDateTime = () => {
+  /*
+    Date型の値を指定した形式の日本時間に変換する関数 -> 例: 2022/01/01 12:00:00 -> 1/1(土) 12:00
+  */
   interface ExchangeJaDateOptions {
     date: Date
     month?: boolean
@@ -8,7 +11,7 @@ const useDateTime = () => {
     hour12?: boolean
     weekday?: boolean
   }
-  // 日本時間に変換する関数
+
   const exchangeJaDate = ({
     date,
     month = true,
@@ -28,11 +31,14 @@ const useDateTime = () => {
     })
   }
 
+  /*
+    現在時刻から起算して指定した時間後の時刻を取得する関数
+  */
   interface GetTargetTimeOptions {
     currentDate: Date
     addHour: number
   }
-  // 現在時刻から起算して指定した時間後の時刻を取得する関数
+
   const getTargetTime = ({ currentDate, addHour }: GetTargetTimeOptions): string => {
     // 日本時刻に変換して分の部分を00もしくは30にする ex: 18:09 -> 18:30 / 18:46 -> 19:00
     const targetJaTime = exchangeJaDate({ date: currentDate, month: false, day: false, weekday: false })
@@ -62,7 +68,19 @@ const useDateTime = () => {
     return date
   }
 
-  return { exchangeJaDate, getTargetTime, exchangeStringToDate }
+  /*
+    Date型の値を yyyy-mm-dd に変換する関数 -> 例: 2022/01/01 12:00:00 -> 2022-01-01
+  */
+  const exchangeDateToParams = (date: Date): string => {
+    // [Tips] padStartメソッドを使用して、月と日が一桁の場合でも二桁になるようにゼロで埋める
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0') // 月は0から始まるので+1する
+    const day = String(date.getDate()).padStart(2, '0')
+
+    return `${year}-${month}-${day}`
+  }
+
+  return { exchangeJaDate, getTargetTime, exchangeStringToDate, exchangeDateToParams }
 }
 
 export default useDateTime
