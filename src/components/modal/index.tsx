@@ -1,6 +1,7 @@
 export { default as LoginModal } from './base/login-modal'
 export { default as MeetModal } from './base/meet-modal'
 export { default as PostModal } from './base/post-modal'
+export { default as PostSearchModal } from './base/post-search-modal'
 export { default as ProfileEditModal } from './base/profile-edit-modal'
 export { default as RegisterModal } from './base/register-modal'
 export { default as ModalFormHeading } from './form/modal-form-heading'

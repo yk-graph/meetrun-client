@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { SearchForm } from '@/components/common'
 import { UserNav } from '@/components/navigation'
 import { SWITCH_OFFSET_HEIGHT } from '@/constants'
 import { useOffsetTop } from '@/hooks'
@@ -21,12 +22,12 @@ const Header = ({ user }: HeaderProps) => {
   return (
     <header
       className={cn(
-        'flex h-16 justify-between items-center px-4 md:px-16 fixed z-50 w-full',
+        'flex h-16 justify-between items-center gap-x-2 px-4 md:px-16 fixed z-50 w-full',
         pageOffsetTop > SWITCH_OFFSET_HEIGHT && 'bg-white shadow-md'
       )}
       ref={headerRef}
     >
-      <Link href="/" className="relative w-32 md:w-40 h-5 md:h-7">
+      <Link href="/" className="relative w-28 md:w-32 h-5 md:h-6">
         <Image
           src={pageOffsetTop > SWITCH_OFFSET_HEIGHT ? '/logos/main-logo.svg' : '/logos/main-logo-white.svg'}
           fill
@@ -34,7 +35,9 @@ const Header = ({ user }: HeaderProps) => {
           className="cursor-pointer object-contain"
         />
       </Link>
-
+      <div className={cn('hidden', pageOffsetTop > SWITCH_OFFSET_HEIGHT && 'block')}>
+        <SearchForm isScroll={pageOffsetTop > SWITCH_OFFSET_HEIGHT} />
+      </div>
       <UserNav user={user} isOffset={pageOffsetTop > SWITCH_OFFSET_HEIGHT} />
     </header>
   )

@@ -1,8 +1,6 @@
-import { redirect } from 'next/navigation'
-
-import { FirstViewSection, UserDataSection } from './_sections'
 import { auth } from '@/lib/auth'
 import { getUserById } from '@/services/user'
+import { FirstViewSection, UserDataSection } from './_sections'
 
 export default async function MyPage() {
   const session = await auth()
