@@ -8,10 +8,15 @@ import { Post } from '@/types'
 interface FirstViewProps {
   post: Post
   isLogin: boolean
+  isOrganizer: boolean
 }
 
-const FirstViewSection = ({ post, isLogin }: FirstViewProps) => {
+const FirstViewSection = ({ post, isLogin, isOrganizer }: FirstViewProps) => {
   const { exchangeJaDate } = useDateTime()
+
+  const handleClickEdit = () => {
+    alert('編集画面に遷移します')
+  }
 
   const handleClickRequest = () => {
     if (!isLogin) {
@@ -30,9 +35,15 @@ const FirstViewSection = ({ post, isLogin }: FirstViewProps) => {
           </p>
           <h2 className="text-3xl font-bold text-white tracking-wider">{post.title}</h2>
           <p className="text-xl md:text-2xl font-bold text-white tracking-wider">@{post.place}</p>
-          <Button variant={'outline'} className="mt-4" onClick={handleClickRequest}>
-            一緒に走る
-          </Button>
+          {isOrganizer ? (
+            <Button variant={'outline'} className="mt-4" onClick={handleClickEdit}>
+              編集する
+            </Button>
+          ) : (
+            <Button variant={'outline'} className="mt-4" onClick={handleClickRequest}>
+              一緒に走る
+            </Button>
+          )}
         </div>
       </FirstViewTemplate>
     </>

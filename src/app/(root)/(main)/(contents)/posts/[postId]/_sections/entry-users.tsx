@@ -1,12 +1,12 @@
 'use client'
 
 import Image from 'next/image'
-import { User } from '@prisma/client'
 
 import { HeadingWithSubtitle, UserInfo } from '@/components/common'
+import { SafeUser } from '@/types'
 
 interface EntryUsersProps {
-  users?: User[]
+  users?: SafeUser[]
 }
 
 const USERS = [

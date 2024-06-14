@@ -1,6 +1,6 @@
 'use client'
 
-import { MouseEventHandler } from 'react'
+import { MouseEvent, MouseEventHandler } from 'react'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 
@@ -42,6 +42,12 @@ const PostCard = ({ user, post }: PostCardProps) => {
 
     meetModal.onOpen()
     meetModal.setContent(<MeetConfirm userId={user.id} post={post} />)
+  }
+
+  // 編集ボタンクリック時
+  const handleClickEdit = (event: MouseEvent<HTMLButtonElement>, postId: string) => {
+    event.stopPropagation()
+    router.push(`/posts/${postId}/edit`)
   }
 
   return (
@@ -100,10 +106,16 @@ const PostCard = ({ user, post }: PostCardProps) => {
             <div className="flex-1 text-base">{post.user.name} さん</div>
           </div>
           {/* EntryButton */}
-          {user ? (
-            <Button size="sm" onClick={handleClickEntry}>
-              参加する
-            </Button>
+          {user ? ( // ログインしている場合
+            user.id !== post.userId ? ( // かつ、自分の投稿でない場合
+              <Button size="sm" onClick={handleClickEntry}>
+                参加する
+              </Button>
+            ) : (
+              <Button size="sm" onClick={(event) => handleClickEdit(event, post.id)}>
+                編集する
+              </Button>
+            )
           ) : (
             <Button disabled size="sm" className="text-xs">
               参加にはログインが必要です
