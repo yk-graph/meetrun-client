@@ -107,10 +107,6 @@ export const getPostById = async (id: string) => {
       },
     })
 
-    if (!post) {
-      throw new Error('投稿が見つかりませんでした')
-    }
-
     return post
   } catch {
     throw new Error('投稿が見つかりませんでした')

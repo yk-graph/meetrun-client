@@ -13,9 +13,10 @@ import { SafeUser } from '@/types'
 
 interface HeaderProps {
   user: SafeUser | null
+  isTopPage?: boolean
 }
 
-const Header = ({ user }: HeaderProps) => {
+const Header = ({ user, isTopPage = false }: HeaderProps) => {
   const headerRef = useRef(null)
   const { pageOffsetTop } = useOffsetTop(headerRef)
 
@@ -35,9 +36,13 @@ const Header = ({ user }: HeaderProps) => {
           className="cursor-pointer object-contain"
         />
       </Link>
-      <div className={cn('hidden', pageOffsetTop > SWITCH_OFFSET_HEIGHT && 'block')}>
-        <SearchForm isScroll={pageOffsetTop > SWITCH_OFFSET_HEIGHT} />
-      </div>
+
+      {isTopPage && (
+        <div className={cn('hidden', pageOffsetTop > SWITCH_OFFSET_HEIGHT && 'block')}>
+          <SearchForm isScroll={pageOffsetTop > SWITCH_OFFSET_HEIGHT} />
+        </div>
+      )}
+
       <UserNav user={user} isOffset={pageOffsetTop > SWITCH_OFFSET_HEIGHT} />
     </header>
   )

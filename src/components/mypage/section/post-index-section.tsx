@@ -35,7 +35,7 @@ const PostIndexSection = ({ title, subTitle, type, user, posts }: PostIndexProps
 
   return (
     <div className="pt-32 pb-10">
-      <HeadingWithSubtitle title={subTitle} subtitle={title} />
+      <HeadingWithSubtitle title={title} subtitle={subTitle} />
 
       <div className="w-full">
         <div className="flex flex-col gap-y-8">
