@@ -11,7 +11,7 @@ interface OrganizerSectionProps {
 
 const OrganizerSection = ({ post }: OrganizerSectionProps) => {
   return (
-    <div className="pt-[520px] md:pt-[480px] pb-10">
+    <div className="pt-[520px] md:pt-[480px] pb-10 w-full md:w-[600px] mx-auto">
       <HeadingWithSubtitle title="募集した人" subtitle="organizer" center />
 
       {/* アバター */}
@@ -41,7 +41,7 @@ const OrganizerSection = ({ post }: OrganizerSectionProps) => {
         />
 
         {/* プロフィール */}
-        <div className="mt-8 text-center">
+        <div className="text-center">
           <h3 className="font-bold">プロフィール</h3>
           <div className="h-[1px] w-10 bg-slate-300 my-1.5 m-auto" />
           <div>{post.user.profile}</div>

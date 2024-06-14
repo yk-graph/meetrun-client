@@ -23,7 +23,7 @@ const FirstViewSection = ({ post, isLogin }: FirstViewProps) => {
 
   return (
     <>
-      <FirstViewTemplate imageUrl="/images/common/top-main.jpg">
+      <FirstViewTemplate imageUrl={post.image}>
         <div className="w-auto flex flex-col items-center gap-y-2 z-10">
           <p className="text-xl md:text-2xl font-bold text-white tracking-wider">
             {exchangeJaDate({ date: post.startDate })}~

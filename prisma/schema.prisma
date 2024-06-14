@@ -141,7 +141,7 @@ model Post {
   place                 String        
   lat                   Float               // 緯度
   lng                   Float               // 緯度
-  image                 String?
+  image                 String
   status                PostStatus          @default(OPEN)
   // --- 以下はタイムスタンプ ---
   startDate             DateTime            // 開始日時
