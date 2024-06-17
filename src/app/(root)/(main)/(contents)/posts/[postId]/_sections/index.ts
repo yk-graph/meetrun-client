@@ -1,3 +1,4 @@
+export { default as EditDetailSection } from './edit-detail'
 export { default as EntryUsersSection } from './entry-users'
 export { default as FirstViewSection } from './first-view'
 export { default as MapSection } from './map'

@@ -9,9 +9,10 @@ interface FirstViewProps {
   post: Post
   isLogin: boolean
   isOrganizer: boolean
+  type: 'new' | 'edit'
 }
 
-const FirstViewSection = ({ post, isLogin, isOrganizer }: FirstViewProps) => {
+const FirstViewSection = ({ post, isLogin, isOrganizer, type }: FirstViewProps) => {
   const { exchangeJaDate } = useDateTime()
 
   const handleClickEdit = () => {
@@ -35,15 +36,17 @@ const FirstViewSection = ({ post, isLogin, isOrganizer }: FirstViewProps) => {
           </p>
           <h2 className="text-3xl font-bold text-white tracking-wider">{post.title}</h2>
           <p className="text-xl md:text-2xl font-bold text-white tracking-wider">@{post.place}</p>
-          {isOrganizer ? (
-            <Button variant={'outline'} className="mt-4" onClick={handleClickEdit}>
-              編集する
-            </Button>
-          ) : (
-            <Button variant={'outline'} className="mt-4" onClick={handleClickRequest}>
-              一緒に走る
-            </Button>
-          )}
+
+          {type === 'new' &&
+            (isOrganizer ? (
+              <Button variant={'outline'} className="mt-4" onClick={handleClickEdit}>
+                編集する
+              </Button>
+            ) : (
+              <Button variant={'outline'} className="mt-4" onClick={handleClickRequest}>
+                一緒に走る
+              </Button>
+            ))}
         </div>
       </FirstViewTemplate>
     </>

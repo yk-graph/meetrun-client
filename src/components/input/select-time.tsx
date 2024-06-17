@@ -1,18 +1,21 @@
 'use client'
 
+import { memo } from 'react'
+
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { generateTimes } from '@/utils'
 
 interface SelectTimeProps {
   time: string | undefined
   setTime: (time: string | undefined) => void
+  disabled?: boolean
 }
 
-const SelectTime = ({ time, setTime }: SelectTimeProps) => {
+const SelectTime = ({ time, setTime, disabled = false }: SelectTimeProps) => {
   const timeOptions = generateTimes()
 
   return (
-    <Select onValueChange={setTime} defaultValue={time}>
+    <Select onValueChange={setTime} defaultValue={time} value={time} disabled={disabled}>
       <SelectTrigger className="w-40">
         <SelectValue placeholder="時間を選択" />
       </SelectTrigger>
@@ -27,4 +30,4 @@ const SelectTime = ({ time, setTime }: SelectTimeProps) => {
   )
 }
 
-export default SelectTime
+export default memo(SelectTime)

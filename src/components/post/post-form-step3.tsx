@@ -50,6 +50,7 @@ const PostFormStep3 = () => {
           placeholder="例）仕事終わりに都内の公園でランニング！"
           minLength={TITLE_MIN_LENGTH}
           maxLength={TITLE_MAX_LENGTH}
+          className="w-80"
         />
         <TextInput
           input={postModal.place}
@@ -58,6 +59,7 @@ const PostFormStep3 = () => {
           minLength={PLACE_MIN_LENGTH}
           maxLength={PLACE_MAX_LENGTH}
           prefix="@"
+          className="w-80"
         />
         <CategoryCheckbox postCategories={postModal.postCategories} setPostCategories={postModal.setPostCategories} />
       </div>

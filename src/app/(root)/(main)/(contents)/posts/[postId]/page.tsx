@@ -19,7 +19,7 @@ export default async function PostDetailPage({ params }: { params: { postId: str
 
   return (
     <>
-      <FirstViewSection post={post} isLogin={!!user} isOrganizer={post.userId === user?.id} />
+      <FirstViewSection type="new" post={post} isLogin={!!user} isOrganizer={post.userId === user?.id} />
       <OrganizerSection post={post} />
       <EntryUsersSection />
       <MapSection post={post} />

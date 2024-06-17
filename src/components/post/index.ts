@@ -1,3 +1,4 @@
+export { default as DataRow } from './edit/data-row'
 export { default as Map } from './map'
 export { default as Marker } from './marker'
 export { default as PostButton } from './post-button'
