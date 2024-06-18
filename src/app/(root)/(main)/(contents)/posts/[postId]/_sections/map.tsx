@@ -57,7 +57,7 @@ const MapSection = ({ post }: MapSectionProps) => {
             getPixelPositionOffset={() => ({ x: -80, y: -72 })}
           >
             <div className="absolute z-50 flex justify-center items-center w-40 h-8 bg-white rounded-md shadow-xl">
-              <p className="text-md font-bold">{exchangeJaDate({ date: post.startDate })}~ スタート!</p>
+              <p className="text-base	 font-bold">{exchangeJaDate({ date: post.startDate })}~ スタート!</p>
             </div>
           </OverlayView>
         </GoogleMap>

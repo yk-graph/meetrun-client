@@ -15,7 +15,7 @@ const MypageTab = () => {
   }
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-0 md:gap-4 overflow-x-scroll px-4">
       {MENU.map((item, i) => (
         <div key={i} className={cn(isCurrentPage(item.path) ? 'border-b-4 border-primary' : 'mb-1')}>
           <Button size="sm" variant="ghost">

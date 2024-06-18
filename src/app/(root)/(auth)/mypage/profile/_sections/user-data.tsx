@@ -62,7 +62,7 @@ const UserDataSection = ({ user }: UserDataSectionProps) => {
   }, [user.activeAreas])
 
   return (
-    <section className="flex flex-col gap-y-4 pt-32">
+    <section className="flex flex-col gap-y-4 md:pt-32">
       <UserDataRow label="性別" value={user.gender ? Gender[user.gender] : ''} onClick={handleEditGender} />
       <UserDataRow label="年齢" value={user.age ? Age[user.age] : ''} onClick={handleEditAge} />
       <UserDataRow label="職業" value={displayJobs} onClick={handleEditJobs} />
