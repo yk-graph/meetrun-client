@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 import { SafeUser } from '@/types'
 
 interface HeaderProps {
-  user: SafeUser | null
+  user?: SafeUser | null
   isTopPage?: boolean
 }
 
@@ -43,7 +43,7 @@ const Header = ({ user, isTopPage = false }: HeaderProps) => {
         </div>
       )}
 
-      <UserNav user={user} isOffset={pageOffsetTop > SWITCH_OFFSET_HEIGHT} />
+      {typeof user !== 'undefined' && <UserNav user={user} isOffset={pageOffsetTop > SWITCH_OFFSET_HEIGHT} />}
     </header>
   )
 }

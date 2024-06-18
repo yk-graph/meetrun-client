@@ -81,7 +81,7 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
           <ImageUp
             height={20}
             width={20}
-            className="stroke-slate-500 cursor-pointer hover:opacity-80 -mb-2 md:mb-0 -ml-5 md:ml-0"
+            className="stroke-slate-500 cursor-pointer hover:opacity-80 -mb-2 md:mb-0 -ml-2 md:ml-0"
             onClick={handleEditAvatarImage}
           />
         </div>
@@ -100,7 +100,7 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
               />
             </div>
             <div className="flex items-center">
-              <p className="text-white text-xs md:text-base">{user.email}</p>
+              <p className="text-white no-underline pointer-events-none text-xs md:text-base">{user.email}</p>
               <Tooltip
                 className="hidden md:block"
                 message="メールアドレスを変更する場合はお問い合わせフォームから運営へご連絡ください"
@@ -140,7 +140,7 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
       </div>
 
       {/* タブ */}
-      <div className="absolute z-30 top-60 md:top-96 md:left-[400px]">
+      <div className="absolute z-30 top-60 md:top-96 md:left-[400px] w-full">
         <MypageTab />
       </div>
 

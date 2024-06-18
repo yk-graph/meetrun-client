@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { useLoginModal, useRegisterModal } from '@/stores'
 import { SafeUser } from '@/types'
 interface UserNavProps {
-  user: SafeUser | null
+  user?: SafeUser | null
   isOffset: boolean
 }
 

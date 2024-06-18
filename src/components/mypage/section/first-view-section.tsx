@@ -55,7 +55,7 @@ const FirstViewSection = ({ user }: FirstViewSectionProps) => {
       </div>
 
       {/* タブ */}
-      <div className="absolute z-30 top-60 md:top-96 md:left-[400px]">
+      <div className="absolute z-30 top-60 md:top-96 md:left-[400px] w-full">
         <MypageTab />
       </div>
     </section>

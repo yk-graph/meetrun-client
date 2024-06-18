@@ -59,7 +59,7 @@ const CoverImageForm = ({ user }: CoverImageFormProps) => {
     <FormWrapper headerLabel="カバー画像を変更する">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-          <div className="h-4/5 max-h-[480px] overflow-y-auto py-2">
+          <div className="h-2/5 max-h-80 overflow-y-auto py-2">
             <FormField
               control={form.control}
               name="coverImage"
