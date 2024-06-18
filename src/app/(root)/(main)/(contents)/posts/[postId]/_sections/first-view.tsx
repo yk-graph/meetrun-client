@@ -1,5 +1,7 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
+
 import { FirstViewTemplate } from '@/components/template'
 import { Button } from '@/components/ui/button'
 import { useDateTime } from '@/hooks'
@@ -13,10 +15,11 @@ interface FirstViewProps {
 }
 
 const FirstViewSection = ({ post, isLogin, isOrganizer, type }: FirstViewProps) => {
+  const router = useRouter()
   const { exchangeJaDate } = useDateTime()
 
   const handleClickEdit = () => {
-    alert('編集画面に遷移します')
+    router.push(`/posts/${post.id}/edit`)
   }
 
   const handleClickRequest = () => {
