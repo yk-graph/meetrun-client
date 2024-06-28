@@ -4,17 +4,17 @@ import { MouseEventHandler, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search, X } from 'lucide-react'
 
-import { SearchPostTerms } from '@/components/common'
+import { SearchPostTerms } from '@/components/post'
 import { City, Prefecture } from '@/enums'
 import { useDateTime } from '@/hooks'
 import { cn } from '@/lib/utils'
 import { usePostSearchModal } from '@/stores'
 
-interface SearchFormProps {
+interface SearchPostBoxProps {
   isScroll?: boolean
 }
 
-const SearchForm = ({ isScroll = false }: SearchFormProps) => {
+const SearchPostBox = ({ isScroll = false }: SearchPostBoxProps) => {
   const router = useRouter()
   const {
     onOpen,
@@ -74,4 +74,4 @@ const SearchForm = ({ isScroll = false }: SearchFormProps) => {
   )
 }
 
-export default SearchForm
+export default SearchPostBox

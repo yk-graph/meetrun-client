@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { SearchForm } from '@/components/common'
+import { SearchPostBox } from '@/components/post'
 import { UserNav } from '@/components/navigation'
 import { SWITCH_OFFSET_HEIGHT } from '@/constants'
 import { useOffsetTop } from '@/hooks'
@@ -39,7 +39,7 @@ const Header = ({ user, isTopPage = false }: HeaderProps) => {
 
       {isTopPage && (
         <div className={cn('hidden', pageOffsetTop > SWITCH_OFFSET_HEIGHT && 'block')}>
-          <SearchForm isScroll={pageOffsetTop > SWITCH_OFFSET_HEIGHT} />
+          <SearchPostBox isScroll={pageOffsetTop > SWITCH_OFFSET_HEIGHT} />
         </div>
       )}
 

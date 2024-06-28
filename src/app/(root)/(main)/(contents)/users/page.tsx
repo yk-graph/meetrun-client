@@ -1,42 +1,54 @@
-import Link from 'next/link'
-import type { User } from '@prisma/client'
-import { PrismaClientInitializationError, PrismaClientKnownRequestError } from '@prisma/client/runtime/library'
+import { getAllUsers } from '@/actions/users'
+import { FirstViewSection } from './_sections'
 
-import { db } from '@/lib/db'
+interface SearchParams {
+  gender: string | string[]
+  age: string | string[]
+  job: string | string[]
+  prefecture: string | string[]
+  city: string | string[]
+  keyword: string
+}
 
-export default async function UsersPage() {
-  let users: User[]
+export default async function UsersPage({ searchParams }: { searchParams: SearchParams }) {
+  const { gender, age, job, prefecture, city, keyword } = searchParams
 
-  try {
-    users = await db.user.findMany()
-  } catch (error: unknown) {
-    let errorMessages
+  const hasParams = !!gender || !!age || !!job || !!prefecture || !!city || !!keyword
 
-    if (error instanceof PrismaClientInitializationError) {
-      errorMessages = 'データベースへの接続に失敗しました'
-    }
+  const users = await getAllUsers({
+    params: {
+      gender: Array.isArray(gender) ? gender.map((p) => Number(p)) : gender ? [Number(gender)] : undefined,
+      age: Array.isArray(age) ? age.map((p) => Number(p)) : age ? [Number(age)] : undefined,
+      job: Array.isArray(job) ? job.map((p) => Number(p)) : job ? [Number(job)] : undefined,
+      prefecture: Array.isArray(prefecture)
+        ? prefecture.map((p) => Number(p))
+        : prefecture
+        ? [Number(prefecture)]
+        : undefined,
+      city: Array.isArray(city) ? city.map((p) => Number(p)) : city ? [Number(city)] : undefined,
+      keyword,
+    },
+  })
 
-    if (error instanceof PrismaClientKnownRequestError) {
-      errorMessages = `何かしらのエラーが発生しました \n エラーコード : ${error.code}`
-    }
+  // return null
 
-    throw new Error(errorMessages)
+  if (!users) {
+    return <div>ユーザーが見つかりませんでした</div>
   }
 
   return (
-    <div>
-      <h1 className="text-2xl font-semibold mb-8">Users Page</h1>
-      <ul>
-        {users.map((user: User) => (
-          <Link key={user.id} href={`/users/${user.id}`}>
-            <li>
-              <span className="mr-2">{user.name}</span>
-              <span className="mr-2">{user.email}</span>
-              <span className="mr-2">{user.role}</span>
-            </li>
-          </Link>
-        ))}
-      </ul>
-    </div>
+    <>
+      <FirstViewSection />
+      <div className="container mx-auto pt-96">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {users.map((user) => (
+            <div key={user.id} className="bg-white p-4 rounded-md shadow-md">
+              <p>{user.name}</p>
+              <p>{user.profile}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
   )
 }

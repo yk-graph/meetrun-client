@@ -39,6 +39,7 @@ const SearchPostTerms = () => {
   }, [])
 
   const handleSearch = () => {
+    // [Tips] URLSearchParamsを使ってクエリパラメータを設定する方法
     const query = new URLSearchParams()
 
     if (date) query.set('date', exchangeDateToParams(date))
