@@ -1,5 +1,5 @@
 import { getAllUsers } from '@/actions/users'
-import { FirstViewSection } from './_sections'
+import { FirstViewSection, UserIndexSection } from './_sections'
 
 interface SearchParams {
   gender: string | string[]
@@ -30,8 +30,6 @@ export default async function UsersPage({ searchParams }: { searchParams: Search
     },
   })
 
-  // return null
-
   if (!users) {
     return <div>ユーザーが見つかりませんでした</div>
   }
@@ -39,16 +37,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Search
   return (
     <>
       <FirstViewSection />
-      <div className="container mx-auto pt-96">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {users.map((user) => (
-            <div key={user.id} className="bg-white p-4 rounded-md shadow-md">
-              <p>{user.name}</p>
-              <p>{user.profile}</p>
-            </div>
-          ))}
-        </div>
-      </div>
+      <UserIndexSection users={users} hasParams={hasParams} />
     </>
   )
 }

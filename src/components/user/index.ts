@@ -1,3 +1,5 @@
+export { default as SearchResult } from './search-result'
+export { default as SearchTermLabels } from './search-term-labels'
 export { default as SearchUserBox } from './search-user-box'
 export { default as SearchUserTerms } from './search-user-terms'
 export { default as UserCheckbox } from './user-checkbox'

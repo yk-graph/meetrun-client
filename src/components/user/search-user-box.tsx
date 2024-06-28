@@ -2,7 +2,7 @@
 
 import { Search } from 'lucide-react'
 
-import { SearchUserTerms } from '@/components/users'
+import { SearchUserTerms } from '@/components/user'
 import { useUserSearchModal } from '@/stores'
 
 const SearchUserBox = () => {

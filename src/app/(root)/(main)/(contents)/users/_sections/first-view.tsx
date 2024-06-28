@@ -1,6 +1,6 @@
 'use client'
 
-import { SearchUserBox } from '@/components/users'
+import { SearchUserBox } from '@/components/user'
 import { FirstViewTemplate } from '@/components/template'
 
 const FirstViewSection = () => {

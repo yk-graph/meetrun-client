@@ -18,8 +18,6 @@ interface Params {
 const getAllUsers = async ({ params }: Params): Promise<SafeUser[] | null> => {
   const { gender, age, job, prefecture, city, keyword } = params
 
-  console.log('params ---------->', params)
-
   try {
     const users = await db.user.findMany({
       where: {
@@ -52,6 +50,10 @@ const getAllUsers = async ({ params }: Params): Promise<SafeUser[] | null> => {
             ],
           },
         ],
+      },
+      include: {
+        activeAreas: true,
+        jobs: true,
       },
     })
 

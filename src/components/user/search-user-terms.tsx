@@ -4,13 +4,13 @@ import { useCallback, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 import { Button } from '@/components/ui/button'
-import { UserCheckbox, UserKeywordSearch, UserSelectbox } from '@/components/users'
+import { UserCheckbox, UserKeywordSearch, UserSelectbox } from '@/components/user'
 import { AGE, CITY, GENDER, JOB, PREFECTURE } from '@/constants'
 import { useUserSearchModal } from '@/stores'
 
 type Item = { id: number; name: string }
 
-const SearchPostTerms = () => {
+const SearchUserTerms = () => {
   const { onClose } = useUserSearchModal()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -69,7 +69,7 @@ const SearchPostTerms = () => {
     const queryString = queryParams.toString()
 
     // 検索条件をクエリパラメータにしてURLを変更する　→　ページが再読み込みされて検索結果が表示される
-    router.push(`/users?${queryString}`)
+    router.push(`/users?${queryString}`, { scroll: false })
     onClose()
   }
 
@@ -123,4 +123,4 @@ const SearchPostTerms = () => {
   )
 }
 
-export default SearchPostTerms
+export default SearchUserTerms

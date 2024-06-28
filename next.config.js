@@ -6,10 +6,14 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'storage.googleapis.com',
-        port: '',
+      },
+      {
+        protocol: 'https',
+        hostname: 'meetrun.s3.ap-northeast-1.amazonaws.com',
       },
     ],
   },
+  reactStrictMode: false,
 }
 
 module.exports = nextConfig
