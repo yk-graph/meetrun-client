@@ -3,11 +3,12 @@ import { SearchResult } from '@/components/user'
 import { SafeUser } from '@/types'
 
 interface UserIndexProps {
+  userCount: number
   users: SafeUser[] | null
   hasParams: boolean
 }
 
-const UserIndex = ({ users, hasParams }: UserIndexProps) => {
+const UserIndex = ({ userCount, users, hasParams }: UserIndexProps) => {
   if (!users) {
     if (!hasParams) {
       return (
@@ -29,7 +30,7 @@ const UserIndex = ({ users, hasParams }: UserIndexProps) => {
   return (
     <div className="pt-[520px] md:pt-[480px] pb-10">
       <HeadingWithSubtitle title="登録しているメンバー" subtitle="MeetRun members!" />
-      <SearchResult users={users} hasParams={hasParams} />
+      <SearchResult userCount={userCount} users={users} hasParams={hasParams} />
     </div>
   )
 }

@@ -20,3 +20,4 @@ export const TITLE_MIN_LENGTH = 4 // Postのタイトルの最小文字数
 export const TITLE_MAX_LENGTH = 30 // Postのタイトルの最大文字数
 export const PLACE_MIN_LENGTH = 1 // Postの場所の最小文字数
 export const PLACE_MAX_LENGTH = 8 // Postの場所の最大文字数
+export const FETCH_USER_LIMIT = 40 // 1ページあたりのユーザー取得数
