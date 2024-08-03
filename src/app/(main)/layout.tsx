@@ -1,14 +1,21 @@
 import { ReactNode } from 'react'
 
 import { Footer, Header } from '@/components/common'
+import { LoginModal } from '@/components/modal'
 
 const MainLayout = ({ children }: { children: ReactNode }) => {
   return (
-    <div className="h-full w-full relative flex flex-col">
-      <Header />
-      <main className="w-full flex-1">{children}</main>
-      <Footer />
-    </div>
+    <>
+      {/* modal */}
+      <LoginModal />
+
+      {/* contents */}
+      <div className="h-full w-full relative flex flex-col">
+        <Header />
+        <main className="w-full flex-1">{children}</main>
+        <Footer />
+      </div>
+    </>
   )
 }
 
