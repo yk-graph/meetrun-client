@@ -1,0 +1,216 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+// 都道府県(マスタ)
+model MasterPrefecture {
+  id                    Int                @id @default(autoincrement())
+  name                  String
+
+  activeAreas           ActiveArea[]
+  cities                MasterCity[]
+
+  @@map("master_prefectures")
+}
+
+// 市区町村(マスタ)
+model MasterCity {
+  id                    Int                 @id @default(autoincrement())
+  prefectureId          Int                 @map("prefecture_id")
+  name                  String
+
+  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
+
+  activeAreas           ActiveArea[]
+
+  @@map("master_cities")
+}
+
+// 職業(マスタ)
+model MasterJob {
+  id                    Int                 @id @default(autoincrement())
+  label                 String
+
+  jobs                  Job[]
+
+  @@map("master_jobs")
+}
+
+// ユーザー
+model User {
+  // --- 以下はアカウント作成時の必須項目 ---
+  id                    String             @unique // nanoId で生成したユニークID
+  email                 String             @unique
+  name                  String
+  password              String
+  role                  UserRole           @default(USER)
+  // --- 以下は追加情報項目 ---
+  avatarUrl             String?            @map("avatar_url")
+  coverImage            String?            @map("cover_image")
+  gender                Int?
+  age                   Int?
+  profile               String?            @db.Text
+  facebook              String?
+  twitter               String?
+  instagram             String?
+  threads               String?
+  // --- 以下はタイムスタンプ ---
+  createdAt             DateTime           @default(now()) @map("created_at")
+  updatedAt             DateTime           @updatedAt @map("updated_at")
+  deletedAt             DateTime?          @map("deleted_at")
+  // --- 以下はリレーション ---
+  activeAreas           ActiveArea[]
+  jobs                  Job[]
+  supervisors           Supervisor[]
+  owners                Owner[]
+  members               Member[]
+
+  @@map("users")
+}
+
+// ユーザー活動エリア
+model ActiveArea {
+  userId                String
+  prefectureId          Int                 @map("prefecture_id")
+  cityId                Int
+
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
+  city                  MasterCity          @relation(fields: [cityId], references: [id])
+
+  @@id([userId, prefectureId, cityId]) // 複合主キーとして定義する意味で @@id としている (指定されたフィールドの組み合わせがテーブル内で一意かつその組み合わせがテーブルの主キーとなることを意味している)
+  @@unique([userId, prefectureId, cityId]) // 複合ユニークキーとして定義する意味で @@unique としている (指定されたフィールドの組み合わせがテーブル内で一意であることを保証するための記述)
+  @@map("active_areas")
+}
+
+// ユーザー職業
+model Job {
+  userId                String
+  jobId                 Int
+
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  masterJob             MasterJob           @relation(fields: [jobId], references: [id])
+
+  @@id([userId, jobId])
+  @@map("jobs")
+}
+
+// プログラム
+model Program {
+  id                    String              @id @unique // runningやfitnessなどの文字列がユニークIDとして設定される想定
+  title                 String
+  tagline               String              // キャッチコピー
+  description           String
+  imageUrl              String              @map("image_url")
+  totalTime             String              @map("total_time") // プログラムの所要時間
+  belongings            String              // 持ち物
+  notes                 String              // 注意事項
+  // --- 以下はリレーション ---
+  supervisors           Supervisor[]
+  schedules             ProgramSchedule[]
+  gyms                  GymProgram[]
+  // --- 以下はタイムスタンプ ---
+  createdAt             DateTime            @default(now()) @map("created_at")
+  updatedAt             DateTime            @updatedAt @map("updated_at")
+
+  @@map("programs")
+}
+
+// プログラムの監修者
+model Supervisor {
+  programId             String
+  userId                String
+
+  program               Program             @relation(fields: [programId], references: [id], onDelete: Cascade)
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([programId, userId])
+  @@unique([programId, userId])
+}
+
+// プログラムのスケジュール
+model ProgramSchedule {
+  id                    Int                 @id @default(autoincrement())
+  order                 Int                 // 順番
+  programId             String              @map("program_id")
+  minute                Int                 // 所要時間
+  content               String              // 内容
+  // --- 以下はリレーション ---
+  program               Program             @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@map("program_schedules")
+}
+
+// ジム
+model Gym {
+  id                    String              @id @unique // nanoId で生成したユニークID
+  name                  String
+  description           String
+  address               String
+  lat                   Float
+  lng                   Float
+  imageUrl              String              @map("image_url")
+  // --- 以下はリレーション ---
+  owners                Owner[]
+  members               Member[]
+  programs              GymProgram[]
+  // --- 以下はタイムスタンプ ---
+  createdAt             DateTime            @default(now()) @map("created_at")
+  updatedAt             DateTime            @updatedAt @map("updated_at")
+
+  @@map("gyms")
+}
+
+// ジムのオーナー
+model Owner {
+  gymId                 String              @map("gym_id")
+  userId                String              @map("user_id")
+
+  gym                   Gym                 @relation(fields: [gymId], references: [id], onDelete: Cascade)
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([gymId, userId])
+  @@unique([gymId, userId])
+  @@map("owners")
+}
+
+// ジムのメンバー会員
+model Member {
+  gymId                 String              @map("gym_id")
+  userId                String              @map("user_id")
+
+  gym                   Gym                 @relation(fields: [gymId], references: [id], onDelete: Cascade)
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // --- 以下はタイムスタンプ ---
+  joinedAt              DateTime            @map("joined_at") // 入会日
+  deletedAt             DateTime?           @map("deleted_at") // 退会日
+
+  @@id([gymId, userId])
+  @@unique([gymId, userId])
+  @@map("members")
+}
+
+// ジムが実施するプログラム
+model GymProgram {
+  gymId                 String              @map("gym_id")
+  programId             String              @map("program_id")
+
+  gym                   Gym                 @relation(fields: [gymId], references: [id], onDelete: Cascade)
+  program               Program             @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@id([gymId, programId])
+  @@unique([gymId, programId])
+  @@map("gym_programs")
+}
+
