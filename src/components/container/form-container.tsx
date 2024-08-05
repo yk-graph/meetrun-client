@@ -1,14 +1,15 @@
 import { ReactNode } from 'react'
 
-import { DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
 interface FormContainerProps {
   title: string
   description?: string
+  footer?: ReactNode
   children: ReactNode
 }
 
-export const FormContainer = ({ title, description, children }: FormContainerProps) => {
+export const FormContainer = ({ title, description, footer, children }: FormContainerProps) => {
   return (
     <>
       {/* Form Head */}
@@ -19,6 +20,9 @@ export const FormContainer = ({ title, description, children }: FormContainerPro
 
       {/* Form Content */}
       <div className="grid gap-4 py-4">{children}</div>
+
+      {/* Form Footer */}
+      {footer && <DialogFooter>{footer}</DialogFooter>}
     </>
   )
 }

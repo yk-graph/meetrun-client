@@ -20,7 +20,7 @@ import { useRegisterModal } from '@/stores'
 export const RegisterForm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const registerModal = useRegisterModal()
+  const { onClose } = useRegisterModal()
 
   const form = useForm<z.infer<typeof RegisterSchema>>({
     resolver: zodResolver(RegisterSchema),
@@ -41,7 +41,7 @@ export const RegisterForm = () => {
                 throw Error
               }
 
-              registerModal.onClose()
+              onClose()
               router.refresh()
             })
           }
