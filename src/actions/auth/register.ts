@@ -5,7 +5,7 @@ import bcrypt from 'bcrypt'
 
 import { prisma } from '@/lib/prisma'
 import { RegisterSchema } from '@/validations'
-import { generateNanoId } from '@/utils'
+import { generateNanoId, utcToJst } from '@/utils'
 
 const register = async (values: z.infer<typeof RegisterSchema>) => {
   const validatedFields = RegisterSchema.safeParse(values) // [Tips] valuesがRegisterSchemaに適合しているかをチェックする
@@ -36,6 +36,8 @@ const register = async (values: z.infer<typeof RegisterSchema>) => {
       name,
       email,
       password: hashedPassword,
+      createdAt: utcToJst(new Date()),
+      updatedAt: utcToJst(new Date()),
     },
   })
 

@@ -12,6 +12,8 @@ enum UserRole {
   USER
 }
 
+// Timezoneの設定は UTC ではなく JST に設定するためPrismaが用意している設定 @default(now()) @updatedAt は使用していない
+
 // 都道府県(マスタ)
 model MasterPrefecture {
   id                    Int                @id @default(autoincrement())
@@ -65,8 +67,8 @@ model User {
   instagram             String?
   threads               String?
   // --- 以下はタイムスタンプ ---
-  createdAt             DateTime           @default(now()) @map("created_at")
-  updatedAt             DateTime           @updatedAt @map("updated_at")
+  createdAt             DateTime           @map("created_at")
+  updatedAt             DateTime           @map("updated_at")
   deletedAt             DateTime?          @map("deleted_at")
   // --- 以下はリレーション ---
   activeAreas           ActiveArea[]
@@ -120,8 +122,8 @@ model Program {
   schedules             ProgramSchedule[]
   gyms                  GymProgram[]
   // --- 以下はタイムスタンプ ---
-  createdAt             DateTime            @default(now()) @map("created_at")
-  updatedAt             DateTime            @updatedAt @map("updated_at")
+  createdAt             DateTime            @map("created_at")
+  updatedAt             DateTime            @map("updated_at")
 
   @@map("programs")
 }
@@ -166,8 +168,8 @@ model Gym {
   members               Member[]
   programs              GymProgram[]
   // --- 以下はタイムスタンプ ---
-  createdAt             DateTime            @default(now()) @map("created_at")
-  updatedAt             DateTime            @updatedAt @map("updated_at")
+  createdAt             DateTime            @map("created_at")
+  updatedAt             DateTime            @map("updated_at")
 
   @@map("gyms")
 }

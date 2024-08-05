@@ -1,15 +1,36 @@
 'use client'
 
+import { User } from '@prisma/client'
+import { useRouter } from 'next/navigation'
+
+import { logout } from '@/actions/auth'
 import { DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 
-export const MemberNavMenu = () => {
+interface MemberNavMenuProps {
+  currentUser: User
+}
+
+export const MemberNavMenu = ({ currentUser }: MemberNavMenuProps) => {
+  const router = useRouter()
+
+  const handleLogout = async () => {
+    await logout()
+      .then(() => {
+        router.refresh()
+      })
+      .catch(() => {
+        alert('ログアウトに失敗しました。時間をおいて再度お試しください。')
+      })
+  }
+
   return (
     <>
-      <DropdownMenuLabel>Appearance</DropdownMenuLabel>
+      <DropdownMenuLabel>{currentUser.name}</DropdownMenuLabel>
       <DropdownMenuSeparator />
-      <DropdownMenuCheckboxItem>ログイン</DropdownMenuCheckboxItem>
-      <DropdownMenuCheckboxItem>Activity Bar</DropdownMenuCheckboxItem>
-      <DropdownMenuCheckboxItem>Panel</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem>マイページ</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem>メンバー一覧</DropdownMenuCheckboxItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuCheckboxItem onClick={handleLogout}>ログアウト</DropdownMenuCheckboxItem>
     </>
   )
 }
