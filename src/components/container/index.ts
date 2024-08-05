@@ -1,1 +1,5 @@
+export { FormContainer } from './form-container'
 export { MainPageContainer } from './main-page-container'
+export { ModalContainer } from './modal-container'
+export { SubmitField } from './submit-field'
+export { VerticalFormContainer } from './vertical-form-container'

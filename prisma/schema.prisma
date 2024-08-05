@@ -49,7 +49,7 @@ model MasterJob {
 // ユーザー
 model User {
   // --- 以下はアカウント作成時の必須項目 ---
-  id                    String             @unique // nanoId で生成したユニークID
+  id                    String             @id @default(cuid()) // cuid で生成したユニークID
   email                 String             @unique
   name                  String
   password              String
@@ -136,6 +136,7 @@ model Supervisor {
 
   @@id([programId, userId])
   @@unique([programId, userId])
+  @@map("supervisors")
 }
 
 // プログラムのスケジュール

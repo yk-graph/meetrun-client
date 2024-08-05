@@ -20,9 +20,7 @@ export const ModalContainer = ({ isOpen, onClose, children }: ModalContainerProp
 
   return (
     <Dialog open={isOpen} onOpenChange={onChange}>
-      <DialogContent className="max-h-[80%] overflow-y-auto">
-        <div>{children}</div>
-      </DialogContent>
+      <DialogContent className="max-h-[80%] overflow-y-auto">{children}</DialogContent>
     </Dialog>
   )
 }

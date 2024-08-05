@@ -12,8 +12,9 @@ interface MainPageContainerProps {
 export const MainPageContainer = ({ coverImage, title, tagline, headContents, children }: MainPageContainerProps) => {
   return (
     <div className="flex flex-col gap-y-4 md:gap-y-10 pb-4 md:pb-10">
+      {/* FirstView */}
       <div className="h-96 w-full relative">
-        <Image src={`/images/${coverImage}.jpg`} alt="" layout="fill" objectFit="cover" className="absolute inset-0" />
+        <Image src={coverImage} alt="" layout="fill" objectFit="cover" className="absolute inset-0" />
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute z-10 inset-0 m-auto h-fit w-fit text-center">
           <p className="text-white">{title}</p>
@@ -22,7 +23,8 @@ export const MainPageContainer = ({ coverImage, title, tagline, headContents, ch
         </div>
       </div>
 
-      <div className="flex flex-col gap-y-4 md:gap-y-10 px-4 md:px-10">{children}</div>
+      {/* Contents */}
+      <main className="flex flex-col gap-y-4 md:gap-y-10 px-4 md:px-10">{children}</main>
     </div>
   )
 }

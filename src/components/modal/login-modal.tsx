@@ -1,7 +1,7 @@
 'use client'
 
+import { ModalContainer } from '@/components/container'
 import { useLoginModal } from '@/stores'
-import { ModalContainer } from '@/components/modal'
 
 export const LoginModal = () => {
   const { isOpen, onClose } = useLoginModal()

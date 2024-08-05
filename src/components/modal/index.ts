@@ -1,2 +1,2 @@
 export { LoginModal } from './login-modal'
-export { ModalContainer } from './modal-container'
+export { RegisterModal } from './register-modal'
