@@ -1,18 +1,22 @@
 'use server'
 
+import bcrypt from 'bcryptjs'
 import * as z from 'zod'
-import bcrypt from 'bcrypt'
 
 import { prisma } from '@/lib/prisma'
-import { RegisterSchema } from '@/validations'
+import { AuthActionsReturnType } from '@/types'
 import { generateNanoId, utcToJst } from '@/utils'
+import { RegisterSchema } from '@/validations'
 
-const register = async (values: z.infer<typeof RegisterSchema>) => {
+const register = async (values: z.infer<typeof RegisterSchema>): Promise<AuthActionsReturnType> => {
   const validatedFields = RegisterSchema.safeParse(values) // [Tips] valuesがRegisterSchemaに適合しているかをチェックする
 
   // [Tips] 入力された値が正しいかを success メソッドで判定し、正しくない場合はエラーメッセージを返す
   if (!validatedFields.success) {
-    return { error: '入力された値が正しくありません' }
+    return {
+      success: false,
+      message: '入力された値が正しくありません',
+    }
   }
 
   const { name, email, password } = validatedFields.data
@@ -26,7 +30,10 @@ const register = async (values: z.infer<typeof RegisterSchema>) => {
   })
 
   if (existingUser) {
-    return { error: '既に登録されているユーザーです' }
+    return {
+      success: false,
+      message: '既に登録されているユーザーです',
+    }
   }
 
   // ユーザー登録処理
@@ -41,7 +48,10 @@ const register = async (values: z.infer<typeof RegisterSchema>) => {
     },
   })
 
-  return { success: '会員登録しました！' }
+  return {
+    success: true,
+    message: '会員登録しました！',
+  }
 }
 
 export default register

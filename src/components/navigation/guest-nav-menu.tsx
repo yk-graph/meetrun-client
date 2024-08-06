@@ -1,9 +1,12 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
+
 import { DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
 import { useLoginModal, useRegisterModal } from '@/stores'
 
 export const GuestNavMenu = () => {
+  const router = useRouter()
   const loginModal = useLoginModal()
   const registerModal = useRegisterModal()
 

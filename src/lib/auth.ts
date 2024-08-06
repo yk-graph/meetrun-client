@@ -1,6 +1,6 @@
 import { PrismaAdapter } from '@auth/prisma-adapter'
 import { UserRole } from '@prisma/client'
-import bcrypt from 'bcrypt'
+import bcrypt from 'bcryptjs'
 import NextAuth from 'next-auth'
 import Credentials from 'next-auth/providers/credentials'
 
@@ -19,6 +19,10 @@ export const {
   session: { strategy: 'jwt' },
 
   callbacks: {
+    async authorized({ auth }) {
+      return !!auth
+    },
+
     async session({ token, session }) {
       // tokenの中身 ->　jwtでreturnしたtokenの情報がそのままtokenに入る
       // sessionの中身 ->　オブジェクトが返される(userオブジェクトの中に name, email, image というプロパティ + expiresのプロパティが含まる)

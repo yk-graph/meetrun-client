@@ -19,7 +19,7 @@ export const UserNav = async () => {
             currentUser.avatarUrl ? (
               <AvatarImage src={currentUser.avatarUrl} />
             ) : (
-              <AvatarImage src="https://github.com/shadcn.png" />
+              <AvatarImage src="/images/common/default-user.png" />
             )
           ) : (
             <AvatarImage src="/images/common/default-user.png" />

@@ -14,7 +14,7 @@ const GymDetailPage = ({ params }: GymDetailPageProps) => {
 
   return (
     <MainPageContainer
-      coverImage={gymId}
+      coverImage={'/images/common/top-main.jpg'}
       title={gymId}
       tagline={gymId}
       headContents={<div className="text-lg text-white">これはHeadContentsです</div>}

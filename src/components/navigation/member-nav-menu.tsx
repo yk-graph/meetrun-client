@@ -16,6 +16,7 @@ export const MemberNavMenu = ({ currentUser }: MemberNavMenuProps) => {
   const handleLogout = async () => {
     await logout()
       .then(() => {
+        alert('ログアウトしました')
         router.refresh()
       })
       .catch(() => {
@@ -25,7 +26,7 @@ export const MemberNavMenu = ({ currentUser }: MemberNavMenuProps) => {
 
   return (
     <>
-      <DropdownMenuLabel>{currentUser.name}</DropdownMenuLabel>
+      <DropdownMenuLabel>{currentUser.name} さん</DropdownMenuLabel>
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem>マイページ</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem>メンバー一覧</DropdownMenuCheckboxItem>

@@ -16,6 +16,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
 import { useLoginModal } from '@/stores'
+import { AuthActionsReturnType } from '@/types'
 
 export const LoginForm = () => {
   const router = useRouter()
@@ -33,10 +34,13 @@ export const LoginForm = () => {
   const onSubmit = (values: z.infer<typeof LoginSchema>) => {
     startTransition(() => {
       login(values)
-        .then((data) => {
-          if (data.success) {
+        .then((res: AuthActionsReturnType) => {
+          if (res.success) {
+            alert(res.message)
             onClose()
             router.refresh()
+          } else {
+            alert(res.message)
           }
         })
         .catch(() => alert('エラーが発生しました。時間をおいて再度お試しください'))

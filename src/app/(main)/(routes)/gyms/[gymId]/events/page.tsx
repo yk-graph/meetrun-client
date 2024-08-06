@@ -10,7 +10,7 @@ const EventsPage = ({ params }: EventsPageProps) => {
   const { gymId } = params
 
   return (
-    <MainPageContainer coverImage="Image here..." title="EventsPage">
+    <MainPageContainer coverImage={'/images/common/top-main.jpg'} title="EventsPage">
       <section>
         <h2>{gymId}のイベント一覧</h2>
         <div>abc</div>

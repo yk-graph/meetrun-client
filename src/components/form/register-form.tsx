@@ -16,6 +16,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
 import { useRegisterModal } from '@/stores'
+import { AuthActionsReturnType } from '@/types'
 
 export const RegisterForm = () => {
   const router = useRouter()
@@ -34,19 +35,22 @@ export const RegisterForm = () => {
   const onSubmit = (values: z.infer<typeof RegisterSchema>) => {
     startTransition(() => {
       register(values)
-        .then((data) => {
-          if (data.success) {
-            login({ email: values.email, password: values.password }).then((result) => {
+        .then((res: AuthActionsReturnType) => {
+          if (res.success) {
+            login({ email: values.email, password: values.password }).then((result: AuthActionsReturnType) => {
               if (!result.success) {
-                throw Error
+                alert(result.message)
+                return
               }
 
               onClose()
               router.refresh()
             })
+          } else {
+            alert(res.message)
           }
         })
-        .catch(() => alert('処理に失敗しました。時間をおいて再度お試しください。'))
+        .catch(() => alert('エラーが発生しました。時間をおいて再度お試しください'))
     })
   }
 

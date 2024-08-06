@@ -2,7 +2,7 @@
 
 import { signOut } from '@/lib/auth'
 
-const logout = async () => {
+const logout = async (): Promise<void> => {
   await signOut({
     redirect: false,
   })

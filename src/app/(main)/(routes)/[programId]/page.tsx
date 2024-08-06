@@ -10,7 +10,7 @@ const ProgramPage = ({ params }: ProgramPageProps) => {
   const { programId } = params
 
   return (
-    <MainPageContainer coverImage={programId} title={programId} tagline={programId}>
+    <MainPageContainer coverImage={'/images/common/top-main.jpg'} title={programId} tagline={programId}>
       <section>
         <h2>プログラムの説明文章</h2>
         <div>abc</div>
