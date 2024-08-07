@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 
-import { Footer, Header } from '@/components/common'
+import { Footer, Header } from '@/components/template'
 import { LoginModal, RegisterModal } from '@/components/modal'
 
 const MainLayout = ({ children }: { children: ReactNode }) => {
