@@ -1,6 +1,4 @@
-import { User } from '@prisma/client'
-
-export type AuthActionsReturnType = {
+export type ActionsReturnType = {
   success: boolean
   message: string
 }

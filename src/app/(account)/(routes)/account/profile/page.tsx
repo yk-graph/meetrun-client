@@ -4,7 +4,6 @@ import { getCurrentUser } from '@/actions/users'
 import { HeadingWithSubtitle } from '@/components/common'
 import { AccountPageContainer } from '@/components/container'
 import { ProfileEditRow, TextEditRow } from '@/components/row'
-import { Button } from '@/components/ui/button'
 import { Age, Gender, Job } from '@/enums'
 
 const ProfilePage = async () => {

@@ -4,10 +4,10 @@ import { AuthError } from 'next-auth'
 import * as z from 'zod'
 
 import { signIn } from '@/lib/auth'
-import { AuthActionsReturnType } from '@/types'
+import { ActionsReturnType } from '@/types'
 import { LoginSchema } from '@/validations'
 
-const login = async (values: z.infer<typeof LoginSchema>): Promise<AuthActionsReturnType> => {
+const login = async (values: z.infer<typeof LoginSchema>): Promise<ActionsReturnType> => {
   const validatedFields = LoginSchema.safeParse(values)
 
   // サーバーサイド側でエラーを検知してメッセージを返す処理

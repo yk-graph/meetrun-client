@@ -7,45 +7,38 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import * as z from 'zod'
 
-import { login, register } from '@/actions/auth'
-import { RegisterSchema } from '@/validations'
+import { login } from '@/actions/auth'
+import { LoginSchema } from '@/validations'
 
 import { SubmitField, VerticalFormContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
-import { useRegisterModal } from '@/stores'
-import { AuthActionsReturnType } from '@/types'
+import { useLoginModal } from '@/stores'
+import { ActionsReturnType } from '@/types'
 
-export const RegisterForm = () => {
+export const LoginForm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const { onClose } = useRegisterModal()
+  const { onClose } = useLoginModal()
 
-  const form = useForm<z.infer<typeof RegisterSchema>>({
-    resolver: zodResolver(RegisterSchema),
+  const form = useForm<z.infer<typeof LoginSchema>>({
+    resolver: zodResolver(LoginSchema),
     defaultValues: {
-      name: '',
       email: '',
       password: '',
     },
   })
 
-  const onSubmit = (values: z.infer<typeof RegisterSchema>) => {
+  const onSubmit = (values: z.infer<typeof LoginSchema>) => {
     startTransition(() => {
-      register(values)
-        .then((res: AuthActionsReturnType) => {
+      login(values)
+        .then((res: ActionsReturnType) => {
           if (res.success) {
-            login({ email: values.email, password: values.password }).then((result: AuthActionsReturnType) => {
-              if (!result.success) {
-                alert(result.message)
-                return
-              }
-
-              onClose()
-              router.refresh()
-            })
+            alert(res.message)
+            onClose()
+            router.refresh()
           } else {
             alert(res.message)
           }
@@ -58,19 +51,6 @@ export const RegisterForm = () => {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <VerticalFormContainer>
-          <FormField
-            control={form.control}
-            name="name"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>名前</FormLabel>
-                <FormControl>
-                  <Input {...field} disabled={isPending} placeholder="田中 太郎" type="text" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
           <FormField
             control={form.control}
             name="email"
@@ -99,7 +79,7 @@ export const RegisterForm = () => {
           />
           <SubmitField>
             <Button disabled={isPending} type="submit" className="w-full">
-              登録する
+              ログインする
             </Button>
           </SubmitField>
         </VerticalFormContainer>
