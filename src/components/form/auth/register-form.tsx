@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
+import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
@@ -15,12 +16,13 @@ import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
-import { useRegisterModal } from '@/stores'
+import { useConfetti, useRegisterModal } from '@/stores'
 import { ActionsReturnType } from '@/types'
 
 export const RegisterForm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
+  const confetti = useConfetti()
   const { onClose } = useRegisterModal()
 
   const form = useForm<z.infer<typeof RegisterSchema>>({
@@ -39,18 +41,20 @@ export const RegisterForm = () => {
           if (res.success) {
             login({ email: values.email, password: values.password }).then((result: ActionsReturnType) => {
               if (!result.success) {
-                alert(result.message)
+                toast.error(result.message)
                 return
               }
 
+              toast.success(res.message)
               onClose()
+              confetti.onOpen()
               router.refresh()
             })
           } else {
-            alert(res.message)
+            toast.error(res.message)
           }
         })
-        .catch(() => alert('エラーが発生しました。時間をおいて再度お試しください'))
+        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
     })
   }
 

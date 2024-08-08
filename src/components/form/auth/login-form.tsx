@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
+import { toast } from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
@@ -36,14 +37,14 @@ export const LoginForm = () => {
       login(values)
         .then((res: ActionsReturnType) => {
           if (res.success) {
-            alert(res.message)
+            toast.success(res.message)
             onClose()
             router.refresh()
           } else {
-            alert(res.message)
+            toast.error(res.message)
           }
         })
-        .catch(() => alert('エラーが発生しました。時間をおいて再度お試しください'))
+        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
     })
   }
 

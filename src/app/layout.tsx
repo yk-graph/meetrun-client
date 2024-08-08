@@ -4,6 +4,8 @@ import { ReactNode } from 'react'
 import { Inter } from 'next/font/google'
 import './globals.css'
 
+import { ConfettiProvider, ToastProvider } from '@/providers'
+
 const inter = Inter({ subsets: ['latin'] })
 
 // [Tips] HTMLのviewportを設定する方法
@@ -23,7 +25,11 @@ export const metadata: Metadata = {
 const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
   return (
     <html lang="ja">
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        <ConfettiProvider />
+        <ToastProvider />
+        {children}
+      </body>
     </html>
   )
 }

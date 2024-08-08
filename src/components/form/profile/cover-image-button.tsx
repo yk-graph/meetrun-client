@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
+import { toast } from 'react-hot-toast'
 
 import { updateCoverImage } from '@/actions/profile'
 import { Button } from '@/components/ui/button'
@@ -24,14 +25,14 @@ export const CoverImageButton = ({ coverImage }: CoverImageButtonProps) => {
       updateCoverImage(coverImage)
         .then((res: ActionsReturnType) => {
           if (res.success) {
-            alert(res.message)
+            toast.success(res.message)
             onClose()
             router.refresh()
           } else {
-            alert(res.message)
+            toast.error(res.message)
           }
         })
-        .catch(() => alert('エラーが発生しました。時間をおいて再度お試しください'))
+        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
     })
   }
 

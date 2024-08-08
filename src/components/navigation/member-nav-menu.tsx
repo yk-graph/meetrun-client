@@ -2,6 +2,7 @@
 
 import { User } from '@prisma/client'
 import { useRouter } from 'next/navigation'
+import { toast } from 'react-hot-toast'
 
 import { logout } from '@/actions/auth'
 import { DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
@@ -16,11 +17,11 @@ export const MemberNavMenu = ({ currentUser }: MemberNavMenuProps) => {
   const handleLogout = async () => {
     await logout()
       .then(() => {
-        alert('ログアウトしました')
+        toast.success('ログアウトしました')
         router.refresh()
       })
       .catch(() => {
-        alert('ログアウトに失敗しました。時間をおいて再度お試しください。')
+        toast.error('ログアウトに失敗しました。時間をおいて再度お試しください。')
       })
   }
 
