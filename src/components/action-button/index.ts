@@ -1,0 +1,6 @@
+export { FacebookIcon } from './icon/facebook-icon'
+export { ImageUpIcon } from './icon/image-up-icon'
+export { InstagramIcon } from './icon/instagram-icon'
+export { PencilIcon } from './icon/pencil-icon'
+export { ThreadsIcon } from './icon/threads-icon'
+export { TwitterIcon } from './icon/twitter-icon'

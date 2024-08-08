@@ -1,0 +1,1 @@
+export const ACCOUNT_CONTAINER_WIDTH = 640

@@ -19,10 +19,6 @@ export const {
   session: { strategy: 'jwt' },
 
   callbacks: {
-    async authorized({ auth }) {
-      return !!auth
-    },
-
     async session({ token, session }) {
       // tokenの中身 ->　jwtでreturnしたtokenの情報がそのままtokenに入る
       // sessionの中身 ->　オブジェクトが返される(userオブジェクトの中に name, email, image というプロパティ + expiresのプロパティが含まる)

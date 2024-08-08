@@ -16,6 +16,13 @@ export const getCurrentUser = async () => {
       where: {
         id: userId,
       },
+      include: {
+        activeAreas: true,
+        jobs: true,
+        supervisors: true,
+        owners: true,
+        members: true,
+      },
     })
 
     return user

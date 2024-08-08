@@ -1,5 +1,7 @@
 generator client {
   provider = "prisma-client-js"
+  // [Error] This happened because Prisma Client was generated for "darwin-arm64", but the actual deployment required "linux-musl-arm64-openssl-3.0.x". Add "linux-musl-arm64-openssl-3.0.x" to `binaryTargets` in the "schema.prisma" file and run `prisma generate` after saving it:
+  // [Tips] バイナリターゲットを指定することで、Prismaが生成するクライアントコードのバイナリが正しいものになるように指定するこのができる (https://www.wheatandcat.me/entry/2024/02/12/221520)
   binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
 }
 
