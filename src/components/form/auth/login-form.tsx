@@ -11,18 +11,19 @@ import * as z from 'zod'
 import { login } from '@/actions/auth'
 import { LoginSchema } from '@/validations'
 
-import { SubmitField, VerticalFormContainer } from '@/components/container'
+import { FormContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
-import { useLoginModal } from '@/stores'
+import { useLoginModal, useRegisterModal } from '@/stores'
 import { ActionsReturnType } from '@/types'
 
 export const LoginForm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const { onClose } = useLoginModal()
+  const loginModal = useLoginModal()
+  const registerModal = useRegisterModal()
 
   const form = useForm<z.infer<typeof LoginSchema>>({
     resolver: zodResolver(LoginSchema),
@@ -38,7 +39,7 @@ export const LoginForm = () => {
         .then((res: ActionsReturnType) => {
           if (res.success) {
             toast.success(res.message)
-            onClose()
+            loginModal.onClose()
             router.refresh()
           } else {
             toast.error(res.message)
@@ -48,10 +49,27 @@ export const LoginForm = () => {
     })
   }
 
+  const handleToggle = () => {
+    loginModal.onClose()
+    registerModal.onOpen()
+  }
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
-        <VerticalFormContainer>
+        <FormContainer
+          title="ログイン"
+          footer={
+            <div className="w-full text-end space-y-4">
+              <Button disabled={isPending} type="submit" className="w-full">
+                ログインする
+              </Button>
+              <button className="text-sm" onClick={handleToggle}>
+                メンバー登録はこちら
+              </button>
+            </div>
+          }
+        >
           <FormField
             control={form.control}
             name="email"
@@ -78,12 +96,7 @@ export const LoginForm = () => {
               </FormItem>
             )}
           />
-          <SubmitField>
-            <Button disabled={isPending} type="submit" className="w-full">
-              ログインする
-            </Button>
-          </SubmitField>
-        </VerticalFormContainer>
+        </FormContainer>
       </form>
     </Form>
   )

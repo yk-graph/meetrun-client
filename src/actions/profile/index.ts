@@ -1,1 +1,7 @@
+export { updateAge } from './update-age'
 export { updateCoverImage } from './update-cover-image'
+export { updateGender } from './update-gender'
+export { updateJob } from './update-job'
+export { updateName } from './update-name'
+export { updateProfile } from './update-profile'
+export { updateSns } from './update-sns'

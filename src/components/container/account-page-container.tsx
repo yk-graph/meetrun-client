@@ -10,7 +10,7 @@ import {
   ThreadsIcon,
   TwitterIcon,
 } from '@/components/action-button'
-import { CoverImageForm } from '@/components/form'
+import { UpdateCoverImageForm, UpdateNameForm, UpdateSnsForm } from '@/components/form'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 
 interface AccountPageContainerProps {
@@ -34,7 +34,7 @@ export const AccountPageContainer = ({ user, children }: AccountPageContainerPro
         <div className="absolute inset-0 bg-black/25" />
         <ImageUpIcon
           className="absolute right-4 md:right-10 bottom-4"
-          modalContent={<CoverImageForm title="カバー画像を変更する" coverImage={user.coverImage} />}
+          modalContent={<UpdateCoverImageForm coverImage={user.coverImage} />}
         />
 
         {/* コンテンツ */}
@@ -51,14 +51,14 @@ export const AccountPageContainer = ({ user, children }: AccountPageContainerPro
           <div className="flex flex-col gap-y-1 text-white">
             <div className="flex items-center gap-x-4">
               <p className="text-xl md:text-2xl font-bold">{user.name}</p>
-              <PencilIcon modalContent={<>aaaaaa</>} />
+              <PencilIcon modalContent={<UpdateNameForm name={user.name} />} />
             </div>
             <div className="h-[1px] w-20 bg-white my-1" />
             <div className="flex items-center gap-x-4">
-              <TwitterIcon />
-              <FacebookIcon />
-              <InstagramIcon />
-              <ThreadsIcon />
+              <TwitterIcon modalContent={<UpdateSnsForm twitter={user.twitter} />} />
+              <FacebookIcon modalContent={<UpdateSnsForm facebook={user.facebook} />} />
+              <InstagramIcon modalContent={<UpdateSnsForm instagram={user.instagram} />} />
+              <ThreadsIcon modalContent={<UpdateSnsForm threads={user.threads} />} />
             </div>
           </div>
         </div>

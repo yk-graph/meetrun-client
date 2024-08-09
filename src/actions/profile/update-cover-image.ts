@@ -1,10 +1,13 @@
 'use server'
 
+import * as z from 'zod'
+
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
+import { CoverImageSchema } from '@/validations'
 
-export const updateCoverImage = async (coverImage: string): Promise<ActionsReturnType> => {
+export const updateCoverImage = async (values: z.infer<typeof CoverImageSchema>): Promise<ActionsReturnType> => {
   const session = await auth()
 
   if (!session) {
@@ -13,6 +16,17 @@ export const updateCoverImage = async (coverImage: string): Promise<ActionsRetur
       message: 'ログインしてください',
     }
   }
+
+  const validatedFields = CoverImageSchema.safeParse(values)
+
+  if (!validatedFields.success) {
+    return {
+      success: false,
+      message: '入力された値が正しくありません',
+    }
+  }
+
+  const { coverImage } = validatedFields.data
 
   try {
     await prisma.user.update({

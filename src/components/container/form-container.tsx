@@ -22,7 +22,7 @@ export const FormContainer = ({ title, description, footer, children }: FormCont
       <div className="grid gap-4 py-4">{children}</div>
 
       {/* Form Footer */}
-      {footer && <DialogFooter>{footer}</DialogFooter>}
+      {footer && <DialogFooter className="mt-4">{footer}</DialogFooter>}
     </>
   )
 }

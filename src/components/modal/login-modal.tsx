@@ -1,30 +1,15 @@
 'use client'
 
-import { FormContainer, ModalContainer } from '@/components/container'
+import { ModalContainer } from '@/components/container'
 import { LoginForm } from '@/components/form'
-import { useLoginModal, useRegisterModal } from '@/stores'
+import { useLoginModal } from '@/stores'
 
 export const LoginModal = () => {
-  const loginModal = useLoginModal()
-  const registerModal = useRegisterModal()
-
-  const handleToggle = () => {
-    loginModal.onClose()
-    registerModal.onOpen()
-  }
+  const { isOpen, onClose } = useLoginModal()
 
   return (
-    <ModalContainer isOpen={loginModal.isOpen} onClose={loginModal.onClose}>
-      <FormContainer
-        title="ログイン"
-        footer={
-          <button className="text-sm" onClick={handleToggle}>
-            メンバー登録はこちら
-          </button>
-        }
-      >
-        <LoginForm />
-      </FormContainer>
+    <ModalContainer isOpen={isOpen} onClose={onClose}>
+      <LoginForm />
     </ModalContainer>
   )
 }

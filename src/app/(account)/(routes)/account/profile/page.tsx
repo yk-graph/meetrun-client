@@ -3,8 +3,11 @@ import { redirect } from 'next/navigation'
 import { getCurrentUser } from '@/actions/users'
 import { HeadingWithSubtitle } from '@/components/common'
 import { AccountPageContainer } from '@/components/container'
+import { UpdateGenderForm, UpdateJobForm, UpdateProfileForm } from '@/components/form'
 import { ProfileEditRow, TextEditRow } from '@/components/row'
 import { Age, Gender, Job } from '@/enums'
+import { UpdateAgeForm } from '@/components/form/profile/update-age-form'
+import { EnumToValue } from '@/utils'
 
 const ProfilePage = async () => {
   const currentUser = await getCurrentUser()
@@ -34,14 +37,29 @@ const ProfilePage = async () => {
       <section>
         <HeadingWithSubtitle heading="プロフィール" subTitle="Profie" />
         <div className="space-y-4">
-          <ProfileEditRow label="性別" value={currentUser.gender ? Gender[currentUser.gender] : '未設定'} />
-          <ProfileEditRow label="年齢" value={currentUser.age ? Age[currentUser.age] : '未設定'} />
+          <ProfileEditRow
+            label="性別"
+            value={currentUser.gender ? Gender[currentUser.gender] : '未設定'}
+            modalContent={<UpdateGenderForm gender={currentUser.gender ? Gender[currentUser.gender] : undefined} />}
+          />
+          <ProfileEditRow
+            label="年齢"
+            value={currentUser.age ? Age[currentUser.age] : '未設定'}
+            modalContent={<UpdateAgeForm age={currentUser.age ? Age[currentUser.age] : undefined} />}
+          />
           <ProfileEditRow
             label="職業"
             value={currentUser.jobs.length ? currentUser.jobs.map(({ jobId }) => Job[jobId]).join(', ') : '未設定'}
+            modalContent={
+              <UpdateJobForm jobs={currentUser.jobs ? currentUser.jobs.map((job) => Job[job.jobId]) : undefined} />
+            }
           />
           <ProfileEditRow label="活動エリア" value={currentUser.gender ? Gender[currentUser.gender] : '未設定'} />
-          <ProfileEditRow label="プロフィール" value={currentUser.profile || '未設定'} />
+          <ProfileEditRow
+            label="プロフィール"
+            value={currentUser.profile || '未設定'}
+            modalContent={<UpdateProfileForm profile={currentUser.profile || ''} />}
+          />
         </div>
       </section>
       <section>

@@ -1,0 +1,119 @@
+import { PrismaClient } from '@prisma/client'
+
+import userData from './data/userData'
+import prefectureData from './data/prefectureData'
+import cityData from './data/cityData'
+import masterJobData from './data/masterJobData'
+import masterCategoryData from './data/masterCategoryData'
+import userJobData from './data/userJobData'
+import activeAreaData from './data/activeAreaData'
+import postData from './data/postData'
+import postCategoryData from './data/postCategoryData'
+
+const prisma = new PrismaClient()
+
+// テストユーザーの作成
+async function createUsers() {
+  for (const user of userData) {
+    await prisma.user.create({
+      data: {
+        ...user,
+        createdAt: new Date(user.createdAt),
+        updatedAt: new Date(user.updatedAt),
+      },
+    })
+  }
+}
+
+// 都道府県マスタデータ
+async function createPrefectures() {
+  for (const data of prefectureData) {
+    await prisma.masterPrefecture.create({
+      data,
+    })
+  }
+}
+
+// 市区町村マスタデータ
+async function createCities() {
+  for (const data of cityData) {
+    await prisma.masterCity.create({
+      data,
+    })
+  }
+}
+
+// 職業マスタデータ
+async function createMasterJobs() {
+  for (const data of masterJobData) {
+    await prisma.masterJob.create({
+      data,
+    })
+  }
+}
+
+// カテゴリーマスタデータ
+// async function createMasterCategories() {
+//   for (const data of masterCategoryData) {
+//     await prisma.masterCategory.create({
+//       data,
+//     })
+//   }
+// }
+
+// ユーザーの職業データ
+async function createUserJobs() {
+  for (const data of userJobData) {
+    await prisma.job.create({
+      data,
+    })
+  }
+}
+
+// ユーザーの活動エリアデータ
+async function createActiveAreas() {
+  for (const data of activeAreaData) {
+    await prisma.activeArea.create({
+      data,
+    })
+  }
+}
+
+// ポストデータ
+// async function createPosts() {
+//   for (const data of postData) {
+//     await prisma.post.create({
+//       data,
+//     })
+//   }
+// }
+
+// ポストのカテゴリーデータ
+// async function createPostCategories() {
+//   for (const data of postCategoryData) {
+//     await prisma.postCategory.create({
+//       data,
+//     })
+//   }
+// }
+
+// [Tips] ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
+async function main() {
+  // await createUsers()
+  // await createPrefectures()
+  // await createCities()
+  // await createMasterJobs()
+  // await createMasterCategories()
+  // await createUserJobs()
+  // await createActiveAreas()
+  // await createPosts()
+  // await createPostCategories()
+}
+
+main()
+  .then(() => prisma.$disconnect())
+  .catch(async (e) => {
+    console.error(e)
+    await prisma.$disconnect()
+    process.exit(1)
+  })

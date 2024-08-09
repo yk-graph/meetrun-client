@@ -11,19 +11,20 @@ import * as z from 'zod'
 import { login, register } from '@/actions/auth'
 import { RegisterSchema } from '@/validations'
 
-import { SubmitField, VerticalFormContainer } from '@/components/container'
+import { FormContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/ui/password-input'
-import { useConfetti, useRegisterModal } from '@/stores'
+import { useConfetti, useLoginModal, useRegisterModal } from '@/stores'
 import { ActionsReturnType } from '@/types'
 
 export const RegisterForm = () => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const confetti = useConfetti()
-  const { onClose } = useRegisterModal()
+  const loginModal = useLoginModal()
+  const registerModal = useRegisterModal()
 
   const form = useForm<z.infer<typeof RegisterSchema>>({
     resolver: zodResolver(RegisterSchema),
@@ -46,7 +47,7 @@ export const RegisterForm = () => {
               }
 
               toast.success(res.message)
-              onClose()
+              registerModal.onClose()
               confetti.onOpen()
               router.refresh()
             })
@@ -58,10 +59,27 @@ export const RegisterForm = () => {
     })
   }
 
+  const handleToggle = () => {
+    registerModal.onClose()
+    loginModal.onOpen()
+  }
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
-        <VerticalFormContainer>
+        <FormContainer
+          title="メンバー登録"
+          footer={
+            <div className="w-full text-end space-y-4">
+              <Button disabled={isPending} type="submit" className="w-full">
+                登録する
+              </Button>
+              <button className="text-sm" onClick={handleToggle}>
+                アカウントをお持ちの方はこちら
+              </button>
+            </div>
+          }
+        >
           <FormField
             control={form.control}
             name="name"
@@ -101,12 +119,7 @@ export const RegisterForm = () => {
               </FormItem>
             )}
           />
-          <SubmitField>
-            <Button disabled={isPending} type="submit" className="w-full">
-              登録する
-            </Button>
-          </SubmitField>
-        </VerticalFormContainer>
+        </FormContainer>
       </form>
     </Form>
   )
