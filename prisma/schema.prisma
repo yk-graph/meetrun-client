@@ -85,9 +85,9 @@ model User {
 
 // ユーザー活動エリア
 model ActiveArea {
-  userId                String
+  userId                String              @map("user_id")
   prefectureId          Int                 @map("prefecture_id")
-  cityId                Int
+  cityId                Int                 @map("city_id")
 
   user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
@@ -100,8 +100,8 @@ model ActiveArea {
 
 // ユーザー職業
 model Job {
-  userId                String
-  jobId                 Int
+  userId                String              @map("user_id")
+  jobId                 Int                 @map("job_id")
 
   user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   masterJob             MasterJob           @relation(fields: [jobId], references: [id])
@@ -133,8 +133,8 @@ model Program {
 
 // プログラムの監修者
 model Supervisor {
-  programId             String
-  userId                String
+  programId             String              @map("program_id")
+  userId                String              @map("user_id")
 
   program               Program             @relation(fields: [programId], references: [id], onDelete: Cascade)
   user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)

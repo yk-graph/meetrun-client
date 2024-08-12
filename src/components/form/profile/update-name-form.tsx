@@ -70,7 +70,7 @@ export const UpdateNameForm = ({ name }: UpdateNameFormProps) => {
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>名前</FormLabel>
+                <FormLabel>フルネームで入力してください</FormLabel>
                 <FormControl>
                   <Input {...field} disabled={isPending} placeholder="田中 太郎" type="text" />
                 </FormControl>

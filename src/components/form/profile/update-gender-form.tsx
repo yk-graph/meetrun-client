@@ -55,7 +55,7 @@ export const UpdateGenderForm = ({ gender }: UpdateGenderFormProps) => {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <FormContainer
-          title="名前を変更する"
+          title="性別を変更する"
           footer={
             <div className="flex gap-4">
               <Button variant={'secondary'} type={'reset'} onClick={onClose}>
@@ -72,7 +72,7 @@ export const UpdateGenderForm = ({ gender }: UpdateGenderFormProps) => {
             name="gender"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>性別</FormLabel>
+                <FormLabel>該当するものを選択してください</FormLabel>
                 <FormControl>
                   <RadioGroup
                     onValueChange={field.onChange}

@@ -13,7 +13,7 @@ export const RadioButton = ({ value }: RadioButtonProps) => {
       <FormControl>
         <RadioGroupItem value={value} />
       </FormControl>
-      <FormLabel>{value}</FormLabel>
+      <FormLabel className="text-base">{value}</FormLabel>
     </FormItem>
   )
 }

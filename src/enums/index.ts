@@ -1,4 +1,6 @@
 export { Age } from './age'
+export { City } from './city'
 export { Gender } from './gender'
 export { IconSize } from './icon-size'
 export { Job } from './job'
+export { Prefecture } from './prefecture'

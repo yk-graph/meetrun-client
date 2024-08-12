@@ -3,11 +3,15 @@ import { redirect } from 'next/navigation'
 import { getCurrentUser } from '@/actions/users'
 import { HeadingWithSubtitle } from '@/components/common'
 import { AccountPageContainer } from '@/components/container'
-import { UpdateGenderForm, UpdateJobForm, UpdateProfileForm } from '@/components/form'
+import {
+  UpdateActiveAreaForm,
+  UpdateAgeForm,
+  UpdateGenderForm,
+  UpdateJobForm,
+  UpdateProfileForm,
+} from '@/components/form'
 import { ProfileEditRow, TextEditRow } from '@/components/row'
-import { Age, Gender, Job } from '@/enums'
-import { UpdateAgeForm } from '@/components/form/profile/update-age-form'
-import { EnumToValue } from '@/utils'
+import { Age, City, Gender, Job, Prefecture } from '@/enums'
 
 const ProfilePage = async () => {
   const currentUser = await getCurrentUser()
@@ -54,7 +58,13 @@ const ProfilePage = async () => {
               <UpdateJobForm jobs={currentUser.jobs ? currentUser.jobs.map((job) => Job[job.jobId]) : undefined} />
             }
           />
-          <ProfileEditRow label="活動エリア" value={currentUser.gender ? Gender[currentUser.gender] : '未設定'} />
+          <ProfileEditRow
+            label="活動エリア"
+            value={
+              currentUser.activeAreas ? currentUser.activeAreas.map((area) => City[area.cityId]).join(', ') : '未設定'
+            }
+            modalContent={<UpdateActiveAreaForm activeAreas={currentUser.activeAreas} />}
+          />
           <ProfileEditRow
             label="プロフィール"
             value={currentUser.profile || '未設定'}

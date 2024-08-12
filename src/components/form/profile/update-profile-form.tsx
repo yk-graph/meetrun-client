@@ -53,7 +53,7 @@ export const UpdateProfileForm = ({ profile }: UpdateProfileFormProps) => {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <FormContainer
-          title="名前を変更する"
+          title="プロフィールを変更する"
           footer={
             <div className="flex gap-4">
               <Button variant={'secondary'} type={'reset'} onClick={onClose}>
@@ -70,13 +70,9 @@ export const UpdateProfileForm = ({ profile }: UpdateProfileFormProps) => {
             name="profile"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>プロフィール</FormLabel>
+                <FormLabel>400文字以内で記入してください</FormLabel>
                 <FormControl>
-                  <Textarea
-                    placeholder="400文字以内で自己紹介やプロフィールを記入してください"
-                    className="resize-none"
-                    {...field}
-                  />
+                  <Textarea className="resize-none" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>

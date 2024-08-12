@@ -1,3 +1,4 @@
+export { ActiveAreaSchema } from './active-area'
 export { AgeSchema } from './age'
 export { CoverImageSchema } from './cover-image'
 export { GenderSchema } from './gender'

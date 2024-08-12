@@ -55,7 +55,7 @@ export const UpdateAgeForm = ({ age }: UpdateAgeFormProps) => {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <FormContainer
-          title="名前を変更する"
+          title="年齢を変更する"
           footer={
             <div className="flex gap-4">
               <Button variant={'secondary'} type={'reset'} onClick={onClose}>
@@ -72,12 +72,12 @@ export const UpdateAgeForm = ({ age }: UpdateAgeFormProps) => {
             name="age"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>性別</FormLabel>
+                <FormLabel>該当するものを選択してください</FormLabel>
                 <FormControl>
                   <RadioGroup
                     onValueChange={field.onChange}
                     defaultValue={field.value}
-                    className="flex gap-4 flex-wrap"
+                    className="flex gap-2 flex-wrap"
                   >
                     {EnumToValue('age').map((value, index) => (
                       <RadioButton key={index} value={value} />

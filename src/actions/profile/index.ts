@@ -1,3 +1,4 @@
+export { updateActiveArea } from './update-active-area'
 export { updateAge } from './update-age'
 export { updateCoverImage } from './update-cover-image'
 export { updateGender } from './update-gender'

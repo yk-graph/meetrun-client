@@ -54,7 +54,7 @@ export const UpdateJobForm = ({ jobs }: UpdateJobFormProps) => {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <FormContainer
-          title="名前を変更する"
+          title="職業を変更する"
           footer={
             <div className="flex gap-4">
               <Button variant={'secondary'} type={'reset'} onClick={onClose}>
@@ -71,7 +71,7 @@ export const UpdateJobForm = ({ jobs }: UpdateJobFormProps) => {
             name="jobs"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>性別</FormLabel>
+                <FormLabel>該当するものを選択してください</FormLabel>
                 {EnumToValue('job').map((item, index) => (
                   <FormField
                     key={index}
@@ -79,7 +79,7 @@ export const UpdateJobForm = ({ jobs }: UpdateJobFormProps) => {
                     name="jobs"
                     render={({ field }) => {
                       return (
-                        <FormItem key={index} className="flex flex-row items-start space-x-3 space-y-0">
+                        <FormItem key={index} className="flex flex-row items-center space-x-2 space-y-0">
                           <FormControl>
                             <Checkbox
                               checked={field.value?.includes(item)}
@@ -90,7 +90,7 @@ export const UpdateJobForm = ({ jobs }: UpdateJobFormProps) => {
                               }}
                             />
                           </FormControl>
-                          <FormLabel className="font-normal">{item}</FormLabel>
+                          <FormLabel className="text-base">{item}</FormLabel>
                         </FormItem>
                       )
                     }}
