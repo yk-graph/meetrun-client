@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 
 import { getCurrentUser } from '@/actions/users'
 import { HeadingWithSubtitle } from '@/components/common'
-import { AccountPageContainer } from '@/components/container'
+import { ProfilePageContainer } from '@/components/container'
 import {
   UpdateActiveAreaForm,
   UpdateAgeForm,
@@ -21,7 +21,7 @@ const ProfilePage = async () => {
   }
 
   return (
-    <AccountPageContainer user={currentUser}>
+    <ProfilePageContainer user={currentUser}>
       <section>
         <HeadingWithSubtitle heading="参加予定のプログラム" subTitle="Entry Program" />
         <div>abc</div>
@@ -76,7 +76,7 @@ const ProfilePage = async () => {
         <HeadingWithSubtitle heading="設定" subTitle="Settings" />
         <TextEditRow text="パスワード" />
       </section>
-    </AccountPageContainer>
+    </ProfilePageContainer>
   )
 }
 

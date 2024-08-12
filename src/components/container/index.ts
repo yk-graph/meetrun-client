@@ -1,4 +1,5 @@
-export { AccountPageContainer } from './account-page-container'
 export { FormContainer } from './form-container'
+export { HistoryPageContainer } from './history-page-container'
 export { MainPageContainer } from './main-page-container'
 export { ModalContainer } from './modal-container'
+export { ProfilePageContainer } from './profile-page-container'

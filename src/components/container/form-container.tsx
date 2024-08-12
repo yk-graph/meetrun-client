@@ -15,7 +15,7 @@ export const FormContainer = ({ title, description, footer, children }: FormCont
       {/* Form Head */}
       <DialogHeader>
         <DialogTitle>{title}</DialogTitle>
-        {description && <DialogDescription>{description}</DialogDescription>}
+        <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
 
       {/* Form Content */}

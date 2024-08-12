@@ -2,23 +2,16 @@ import { User } from '@prisma/client'
 import Image from 'next/image'
 import { ReactNode } from 'react'
 
-import {
-  FacebookIcon,
-  ImageUpIcon,
-  InstagramIcon,
-  PencilIcon,
-  ThreadsIcon,
-  TwitterIcon,
-} from '@/components/action-button'
-import { UpdateCoverImageForm, UpdateNameForm, UpdateSnsForm } from '@/components/form'
+import { FacebookIcon, InstagramIcon, ThreadsIcon, TwitterIcon } from '@/components/action-button'
+import { UpdateSnsForm } from '@/components/form'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 
-interface AccountPageContainerProps {
+interface HistoryPageContainerProps {
   user: User
   children: ReactNode
 }
 
-export const AccountPageContainer = ({ user, children }: AccountPageContainerProps) => {
+export const HistoryPageContainer = ({ user, children }: HistoryPageContainerProps) => {
   return (
     <div className="flex flex-col gap-y-10 pb-10">
       {/* FirstView */}
@@ -32,10 +25,6 @@ export const AccountPageContainer = ({ user, children }: AccountPageContainerPro
           className="absolute inset-0"
         />
         <div className="absolute inset-0 bg-black/25" />
-        <ImageUpIcon
-          className="absolute right-4 md:right-10 bottom-4"
-          modalContent={<UpdateCoverImageForm coverImage={user.coverImage} />}
-        />
 
         {/* コンテンツ */}
         <div className="absolute z-10 left-4 md:left-0 bottom-4 md:inset-x-0 h-20 md:h-32 md:w-[640px] md:mx-auto flex items-end gap-x-10 md:gap-x-20">
@@ -44,21 +33,19 @@ export const AccountPageContainer = ({ user, children }: AccountPageContainerPro
             <Avatar className="h-20 md:h-32 w-20 md:w-32">
               <AvatarImage src={user.avatarUrl || '/images/common/default-user.png'} alt="avatar" />
             </Avatar>
-            <ImageUpIcon className="absolute -right-4 top-0" />
           </div>
 
           {/* ユーザー情報 */}
           <div className="flex flex-col gap-y-1 text-white">
             <div className="flex items-center gap-x-4">
               <p className="text-xl md:text-2xl font-bold">{user.name}</p>
-              <PencilIcon modalContent={<UpdateNameForm name={user.name} />} />
             </div>
             <div className="h-[1px] w-20 bg-white my-1" />
             <div className="flex items-center gap-x-4">
-              <TwitterIcon modalContent={<UpdateSnsForm twitter={user.twitter} />} />
-              <FacebookIcon modalContent={<UpdateSnsForm facebook={user.facebook} />} />
-              <InstagramIcon modalContent={<UpdateSnsForm instagram={user.instagram} />} />
-              <ThreadsIcon modalContent={<UpdateSnsForm threads={user.threads} />} />
+              <TwitterIcon />
+              <FacebookIcon />
+              <InstagramIcon />
+              <ThreadsIcon />
             </div>
           </div>
         </div>
