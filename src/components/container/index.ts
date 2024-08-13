@@ -1,3 +1,4 @@
+export { CardContainer } from './card-container'
 export { FormContainer } from './form-container'
 export { HistoryPageContainer } from './history-page-container'
 export { MainPageContainer } from './main-page-container'

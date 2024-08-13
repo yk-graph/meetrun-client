@@ -19,10 +19,11 @@ export const HistoryPageContainer = ({ user, children }: HistoryPageContainerPro
         {/* カバーイメージ画像 */}
         <Image
           src={user.coverImage ? `/images/cover/${user.coverImage}` : '/images/cover/image-0.jpg'}
-          alt=""
-          layout="fill"
-          objectFit="cover"
-          className="absolute inset-0"
+          alt="カバー画像"
+          fill
+          sizes="100%"
+          priority={true}
+          className="absolute inset-0 object-cover"
         />
         <div className="absolute inset-0 bg-black/25" />
 

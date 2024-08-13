@@ -12,21 +12,8 @@ import postCategoryData from './data/postCategoryData'
 
 const prisma = new PrismaClient()
 
-// テストユーザーの作成
-async function createUsers() {
-  for (const user of userData) {
-    await prisma.user.create({
-      data: {
-        ...user,
-        createdAt: new Date(user.createdAt),
-        updatedAt: new Date(user.updatedAt),
-      },
-    })
-  }
-}
-
 // 都道府県マスタデータ
-async function createPrefectures() {
+async function createMasterPrefectures() {
   for (const data of prefectureData) {
     await prisma.masterPrefecture.create({
       data,
@@ -35,7 +22,7 @@ async function createPrefectures() {
 }
 
 // 市区町村マスタデータ
-async function createCities() {
+async function createMasterCities() {
   for (const data of cityData) {
     await prisma.masterCity.create({
       data,
@@ -53,13 +40,26 @@ async function createMasterJobs() {
 }
 
 // カテゴリーマスタデータ
-// async function createMasterCategories() {
-//   for (const data of masterCategoryData) {
-//     await prisma.masterCategory.create({
-//       data,
-//     })
-//   }
-// }
+async function createMasterCategories() {
+  for (const data of masterCategoryData) {
+    await prisma.masterCategory.create({
+      data,
+    })
+  }
+}
+
+// テストユーザーの作成
+async function createUsers() {
+  for (const user of userData) {
+    await prisma.user.create({
+      data: {
+        ...user,
+        createdAt: new Date(user.createdAt),
+        updatedAt: new Date(user.updatedAt),
+      },
+    })
+  }
+}
 
 // ユーザーの職業データ
 async function createUserJobs() {
@@ -99,11 +99,11 @@ async function createActiveAreas() {
 
 // [Tips] ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
-  // await createUsers()
-  // await createPrefectures()
-  // await createCities()
+  // await createMasterPrefectures()
+  // await createMasterCities()
   // await createMasterJobs()
   // await createMasterCategories()
+  // await createUsers()
   // await createUserJobs()
   // await createActiveAreas()
   // await createPosts()

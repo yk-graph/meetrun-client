@@ -51,10 +51,20 @@ model MasterJob {
   @@map("master_jobs")
 }
 
+// プログラムのカテゴリ(マスタ)
+model MasterCategory {
+  id                    Int                 @id @default(autoincrement())
+  label                 String
+
+  programs              Program[]
+
+  @@map("master_categories")
+}
+
 // ユーザー
 model User {
   // --- 以下はアカウント作成時の必須項目 ---
-  id                    String             @id @default(cuid()) // cuid で生成したユニークID
+  id                    String             @id @unique // nanoId で生成したユニークID
   email                 String             @unique
   name                  String
   password              String
@@ -112,18 +122,22 @@ model Job {
 
 // プログラム
 model Program {
-  id                    String              @id @unique // runningやfitnessなどの文字列がユニークIDとして設定される想定
+  id                    String              @id @unique // nanoId で生成したユニークID
+  categoryId            Int                 @map("category_id")
   title                 String
   tagline               String              // キャッチコピー
-  description           String
+  campaign              String?             // キャンペーン
+  description           String              @db.Text  // 詳細
   imageUrl              String              @map("image_url")
   totalTime             String              @map("total_time") // プログラムの所要時間
-  belongings            String              // 持ち物
-  notes                 String              // 注意事項
+  belongings            String              @db.Text  // 持ち物
+  notes                 String              @db.Text  // 注意事項
   // --- 以下はリレーション ---
   supervisors           Supervisor[]
   schedules             ProgramSchedule[]
   gyms                  GymProgram[]
+
+  category              MasterCategory      @relation(fields: [categoryId], references: [id])
   // --- 以下はタイムスタンプ ---
   createdAt             DateTime            @map("created_at")
   updatedAt             DateTime            @map("updated_at")

@@ -67,6 +67,10 @@ const config = {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
       },
+      // [Tips] cssのaspect-ratioで独自の比率を指定してtailwindで使えるようにするテクニック
+      aspectRatio: {
+        '4/3': '4 / 3',
+      },
     },
   },
   plugins: [require('tailwindcss-animate')],
