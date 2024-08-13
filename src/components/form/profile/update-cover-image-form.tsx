@@ -84,7 +84,7 @@ export const UpdateCoverImageForm = ({ coverImage }: UpdateCoverImageFormProps) 
             control={form.control}
             name="coverImage"
             render={({ field }) => (
-              <FormItem>
+              <FormItem className="h-80 md:h-full overflow-y-scroll">
                 <FormControl>
                   <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4">
                     {caverImages.map((image, index) => (

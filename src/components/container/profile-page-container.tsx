@@ -10,7 +10,7 @@ import {
   ThreadsIcon,
   TwitterIcon,
 } from '@/components/action-button'
-import { UpdateCoverImageForm, UpdateNameForm, UpdateSnsForm } from '@/components/form'
+import { UpdateAvatarForm, UpdateCoverImageForm, UpdateNameForm, UpdateSnsForm } from '@/components/form'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 
 interface ProfilePageContainerProps {
@@ -44,7 +44,10 @@ export const ProfilePageContainer = ({ user, children }: ProfilePageContainerPro
             <Avatar className="h-20 md:h-32 w-20 md:w-32">
               <AvatarImage src={user.avatarUrl || '/images/common/default-user.png'} alt="avatar" />
             </Avatar>
-            <ImageUpIcon className="absolute -right-4 top-0" />
+            <ImageUpIcon
+              className="absolute -right-4 top-0"
+              modalContent={<UpdateAvatarForm avatarUrl={user.avatarUrl} />}
+            />
           </div>
 
           {/* ユーザー情報 */}

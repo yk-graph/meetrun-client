@@ -1,4 +1,5 @@
 export { EnumToValue } from './enum-to-value'
 export { formatJstDate } from './format-jst-date'
+export { generateImagePreviewUrl } from './generate-image-preview-url'
 export { generateNanoId } from './generate-nano-id'
 export { utcToJst } from './utc-to-jst'

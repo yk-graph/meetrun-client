@@ -11,7 +11,7 @@ import {
   UpdateProfileForm,
 } from '@/components/form'
 import { ProfileEditRow, TextEditRow } from '@/components/row'
-import { Age, City, Gender, Job, Prefecture } from '@/enums'
+import { Age, City, Gender, Job } from '@/enums'
 
 const ProfilePage = async () => {
   const currentUser = await getCurrentUser()

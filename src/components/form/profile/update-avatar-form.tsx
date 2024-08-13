@@ -2,73 +2,119 @@
 
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { useTransition } from 'react'
+import { ChangeEvent, useRef, useState, useTransition } from 'react'
+import { useForm } from 'react-hook-form'
 import { toast } from 'react-hot-toast'
 
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
-import * as z from 'zod'
-
-import { updateCoverImage } from '@/actions/profile'
+import { uploadGoogleStorage } from '@/actions/image'
+import { updateAvatarUrl } from '@/actions/profile'
 import { FormContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form'
 import { useEditModal } from '@/stores'
 import { ActionsReturnType } from '@/types'
-import { CoverImageSchema } from '@/validations'
+import { generateImagePreviewUrl } from '@/utils'
 
 interface UpdateAvatarFormProps {
-  coverImage: string | null
+  avatarUrl: string | null
 }
 
-const caverImages = [
-  'image-0.jpg',
-  'image-1.jpg',
-  'image-2.jpg',
-  'image-3.jpg',
-  'image-4.jpg',
-  'image-5.jpg',
-  'image-6.jpg',
-  'image-7.jpg',
-  'image-8.jpg',
-  'image-9.jpg',
-  'image-10.jpg',
-  'image-11.jpg',
-]
-
-export const UpdateAvatarForm = ({ coverImage }: UpdateAvatarFormProps) => {
+export const UpdateAvatarForm = ({ avatarUrl }: UpdateAvatarFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const { onClose } = useEditModal()
 
-  const form = useForm<z.infer<typeof CoverImageSchema>>({
-    resolver: zodResolver(CoverImageSchema),
-    defaultValues: {
-      coverImage: coverImage || '',
-    },
-  })
+  const inputRef = useRef<HTMLInputElement | null>(null) // [Tips] inputタグを非表示にする + 別の要素からクリックイベントを発火させる時のテクニック
+  const [avatarPreviewUrl, setAvatarPreviewUrl] = useState<string | null>(null)
+  const [avatarFile, setAvatarFile] = useState<File | null | undefined>(undefined) // fileが存在する:Fileデータを登録 | fileがnull:nullをDBに登録 | fileがundefined:初期値のままのため更新させない
 
-  const onSubmit = (values: z.infer<typeof CoverImageSchema>) => {
+  const form = useForm()
+
+  const onSubmit = () => {
+    if (typeof avatarFile === 'undefined') {
+      toast.success('既存の画像を使用します')
+      return
+    }
+
+    if (avatarFile === null) {
+      startTransition(() => {
+        updateAvatarUrl(null)
+          .then((res: ActionsReturnType) => {
+            if (res.success) {
+              toast.success(res.message)
+              onClose()
+              router.refresh()
+            } else {
+              toast.error(res.message)
+            }
+          })
+          .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+      })
+      return
+    }
+
     startTransition(() => {
-      updateCoverImage(values)
-        .then((res: ActionsReturnType) => {
-          if (res.success) {
-            toast.success(res.message)
-            onClose()
-            router.refresh()
-          } else {
-            toast.error(res.message)
-          }
-        })
-        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+      uploadGoogleStorage({ file: avatarFile, dirName: 'users' }).then((res: ActionsReturnType) => {
+        if (!res.success || !res.result) {
+          toast.error(res.message)
+          return
+        }
+
+        // アバター画像のURLを更新する処理
+        updateAvatarUrl(res.result)
+          .then((res: ActionsReturnType) => {
+            if (res.success) {
+              toast.success(res.message)
+              onClose()
+              router.refresh()
+            } else {
+              toast.error(res.message)
+            }
+          })
+          .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+      })
     })
+  }
+
+  const handleChangeFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+
+    if (!file) {
+      toast.error('ファイルが選択されていません')
+      return
+    }
+
+    // プレビュー用の画像文字列を取得する処理
+    const previewUrl = await generateImagePreviewUrl({ file })
+    setAvatarPreviewUrl(previewUrl)
+
+    // 送信するFileデータをセットする処理
+    setAvatarFile(file)
+  }
+
+  const handleClickFileUpload = () => {
+    if (!inputRef.current) {
+      return
+    }
+
+    inputRef.current.click() // [Tips] ボタンのクリックをinputタグに伝達するテクニック
+  }
+
+  const handleClickResetFile = () => {
+    setAvatarPreviewUrl(null)
+    setAvatarFile(null)
+  }
+
+  const handleClickDefaultFile = () => {
+    setAvatarPreviewUrl(avatarUrl)
+    setAvatarFile(undefined)
   }
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <FormContainer
-          title="カバー画像を変更する"
+          title="アバター画像を変更する"
           footer={
             <div className="flex gap-4">
               <Button variant={'secondary'} type={'reset'} onClick={onClose}>
@@ -82,35 +128,61 @@ export const UpdateAvatarForm = ({ coverImage }: UpdateAvatarFormProps) => {
         >
           <FormField
             control={form.control}
-            name="coverImage"
+            name="avatarUrl"
             render={({ field }) => (
               <FormItem>
                 <FormControl>
-                  <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4">
-                    {caverImages.map((image, index) => (
-                      <div
-                        key={index}
-                        className="relative overflow-hidden aspect-video rounded-lg"
-                        onClick={() => form.setValue('coverImage', image)}
-                      >
-                        <Image
-                          src={`/images/cover/${image}`}
-                          alt="cover"
-                          fill
-                          sizes="100%"
-                          className="object-cover rounded-lg hover:scale-110 transition duration-300 ease-in-out cursor-pointer"
-                        />
-                        <div className="absolute top-1.5 right-1.5 border border-white rounded-full h-4 w-4 flex justify-center items-center cursor-pointer">
-                          {form.getValues('coverImage') === image && <div className="bg-white h-3 w-3 rounded-full" />}
-                        </div>
-                      </div>
-                    ))}
+                  <div className="flex items-center gap-x-4">
+                    {/* [Tips] 別の要素をfileのinputタグとして扱えるようにするテクニック */}
+                    <input hidden ref={inputRef} type="file" accept="image/*" onChange={handleChangeFile} />
+                    <Button
+                      disabled={isPending}
+                      variant={'outline'}
+                      type={'reset'}
+                      className="w-full"
+                      onClick={handleClickFileUpload}
+                    >
+                      画像を選択
+                    </Button>
+                    <Button disabled={isPending} variant={'secondary'} type={'reset'} onClick={handleClickResetFile}>
+                      リセット
+                    </Button>
+                    <Button disabled={isPending} variant={'secondary'} type={'reset'} onClick={handleClickDefaultFile}>
+                      初期値
+                    </Button>
                   </div>
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
+
+          <div className="flex gap-4">
+            <div className="w-1/2 space-y-2">
+              <h3 className="text-sm font-bold">現在の画像</h3>
+              <div className="relative overflow-hidden aspect-video rounded-lg">
+                <Image
+                  src={avatarUrl || '/images/common/default-user.png'}
+                  alt="avatar"
+                  fill
+                  sizes="100%"
+                  className="object-cover rounded-lg"
+                />
+              </div>
+            </div>
+            <div className="w-1/2 space-y-2">
+              <h3 className="text-sm font-bold">選択中の画像</h3>
+              <div className="relative overflow-hidden aspect-video rounded-lg">
+                <Image
+                  src={avatarPreviewUrl || '/images/common/default-user.png'}
+                  alt="avatar"
+                  fill
+                  sizes="100%"
+                  className="object-cover rounded-lg"
+                />
+              </div>
+            </div>
+          </div>
         </FormContainer>
       </form>
     </Form>

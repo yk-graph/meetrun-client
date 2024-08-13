@@ -1,5 +1,6 @@
 export { updateActiveArea } from './update-active-area'
 export { updateAge } from './update-age'
+export { updateAvatarUrl } from './update-avatar-url'
 export { updateCoverImage } from './update-cover-image'
 export { updateGender } from './update-gender'
 export { updateJob } from './update-job'
