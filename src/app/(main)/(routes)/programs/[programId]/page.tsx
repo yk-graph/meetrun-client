@@ -1,4 +1,9 @@
+import { redirect } from 'next/navigation'
+
+import { getProgramById } from '@/actions/programs'
+import { HeadingWithSubtitle } from '@/components/common'
 import { MainPageContainer } from '@/components/container'
+import { Avatar, AvatarImage } from '@/components/ui/avatar'
 
 interface ProgramPageProps {
   params: {
@@ -6,45 +11,45 @@ interface ProgramPageProps {
   }
 }
 
-const ProgramPage = ({ params }: ProgramPageProps) => {
+const ProgramPage = async ({ params }: ProgramPageProps) => {
   const { programId } = params
+  const program = await getProgramById(programId)
+
+  if (!program) {
+    redirect('/')
+  }
 
   return (
-    <MainPageContainer coverImage={'/images/common/top-main.jpg'} title={programId} tagline={programId}>
+    <MainPageContainer
+      coverImage={program.imageUrl}
+      title={program.title}
+      tagline={program.tagline}
+      headContents={
+        <div className="h-8 w-fit px-4 flex justify-center items-center rounded-full bg-white/80">
+          <p className="text-yellow-700 font-bold sm:text-xs truncate">{program.campaign}</p>
+        </div>
+      }
+    >
       <section>
-        <h2>プログラムの説明文章</h2>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
+        <HeadingWithSubtitle heading="プログラムについて" subTitle="About Program" align="center" />
+        <div className="whitespace-pre-line text-center leading-8">{program.description}</div>
+        {/* <div dangerouslySetInnerHTML={{ __html: program.description }} className="text-center leading-8" /> */}
       </section>
       <section>
-        <h2>プログラムの監修者（1名もしくは複数）</h2>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
+        <HeadingWithSubtitle heading="プログラム監修" subTitle="Supervisors" align="center" />
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
+          {program.supervisors.map((supervisor, index) => (
+            <div key={index} className="space-y-2 text-center">
+              <Avatar className="h-40 w-40">
+                <AvatarImage src={supervisor.user.avatarUrl || '/images/common/default-user.png'} alt="avatar" />
+              </Avatar>
+              <p className="text-slate-500 font-bold">{supervisor.user.name}さん</p>
+            </div>
+          ))}
+        </div>
       </section>
       <section>
         <h2>{programId}のプログラムを展開しているジムの一覧（Map）</h2>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
         <div>abc</div>
       </section>
     </MainPageContainer>

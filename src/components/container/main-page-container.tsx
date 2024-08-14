@@ -23,9 +23,9 @@ export const MainPageContainer = ({ coverImage, title, tagline, headContents, ch
           className="absolute inset-0 object-cover"
         />
         <div className="absolute inset-0 bg-black/25" />
-        <div className="absolute z-10 inset-0 m-auto h-fit w-fit text-center">
-          <p className="text-white">{title}</p>
-          <p className="text-white">{tagline}</p>
+        <div className="absolute z-10 inset-0 m-auto h-fit w-fit flex flex-col items-center gap-y-4">
+          <p className="text-3xl text-white font-bold">{title}</p>
+          <p className="whitespace-pre-line leading-8 text-lg text-white text-center">{tagline}</p>
           {headContents}
         </div>
       </div>

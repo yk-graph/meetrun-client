@@ -4,23 +4,28 @@ import { FullImageCardWrapper, HeadingWithSubtitle } from '@/components/common'
 import { CardContainer, MainPageContainer } from '@/components/container'
 
 const TopPage = async () => {
-  const programs = await getPrograms({})
+  const programs = await getPrograms()
 
   return (
-    <MainPageContainer coverImage="/images/common/top-main.jpg" title="TopPage">
+    <MainPageContainer
+      coverImage="/images/common/top-main.jpg"
+      title="運動しよう、若返ろう"
+      tagline={`MeetRunでは若返りのプロと一緒に参加できる運動プログラムを1万以上提供中\nさあ今すぐ若返ろう`}
+    >
       <section>
         <HeadingWithSubtitle heading="運動プログラム" subTitle="Programs" />
         {programs && (
           <CardContainer>
             {programs.map((program) => (
-              <FullImageCardWrapper imageUrl={program.imageUrl} href={`/programs/${program.id}`} key={program.id}>
-                <ProgramCard
-                  label={program.category.label}
-                  title={program.title}
-                  campaign={program.campaign}
-                  supervisorUrl={program.supervisors.find((item) => item.programId === program.id)?.user.avatarUrl}
-                />
-              </FullImageCardWrapper>
+              <ProgramCard
+                key={program.id}
+                imageUrl={program.imageUrl}
+                href={`/programs/${program.id}`}
+                label={program.category.label}
+                title={program.title}
+                campaign={program.campaign}
+                supervisorUrl={program.supervisors.find((item) => item.programId === program.id)?.user.avatarUrl}
+              />
             ))}
           </CardContainer>
         )}

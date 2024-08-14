@@ -2,12 +2,7 @@
 
 import { prisma } from '@/lib/prisma'
 
-interface OptionProps {
-  take?: number
-  skip?: number
-}
-
-export const getPrograms = async ({ take = 10, skip = 0 }: OptionProps) => {
+export const getPrograms = async (take = 10, skip = 0) => {
   try {
     const programs = await prisma.program.findMany({
       take,
@@ -18,6 +13,7 @@ export const getPrograms = async ({ take = 10, skip = 0 }: OptionProps) => {
             programId: true,
             user: {
               select: {
+                name: true,
                 avatarUrl: true,
               },
             },

@@ -10,7 +10,7 @@ interface FullImageCardWrapperProps {
 
 export function FullImageCardWrapper({ imageUrl, href, children }: FullImageCardWrapperProps) {
   return (
-    <Link href={href} className="relative overflow-hidden aspect-4/3 rounded-lg group cursor-pointer">
+    <Link href={href} className="relative overflow-hidden aspect-video rounded-lg group cursor-pointer">
       <Image
         src={imageUrl}
         alt="cover"
