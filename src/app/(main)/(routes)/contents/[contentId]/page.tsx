@@ -1,57 +1,55 @@
 import { redirect } from 'next/navigation'
 
-import { getProgramById } from '@/actions/programs'
+import { getContentById } from '@/actions/contents'
+import { ContentEntryCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
-import { MainPageContainer } from '@/components/container'
-import { Avatar, AvatarImage } from '@/components/ui/avatar'
+import { DateSelectContainer, MainPageContainer, NarrowContainer } from '@/components/container'
 
 interface ContentPageProps {
   params: {
-    programId: string
+    contentId: string
   }
 }
 
 const ContentPage = async ({ params }: ContentPageProps) => {
-  const { programId } = params
-  const program = await getProgramById(programId)
+  const { contentId } = params
+  const content = await getContentById(contentId)
 
-  if (!program) {
+  if (!content) {
     redirect('/')
   }
 
   return (
     <MainPageContainer
-      coverImage={program.imageUrl}
-      title={program.title}
-      tagline={program.tagline}
+      coverImage={content.imageUrl}
+      title={content.title}
+      tagline={content.tagline}
       headContents={
         <div className="h-8 w-fit px-4 flex justify-center items-center rounded-full bg-white/80">
-          <p className="text-yellow-700 font-bold sm:text-xs truncate">{program.campaign}</p>
+          <p className="text-yellow-700 font-bold sm:text-xs truncate">{content.campaign}</p>
         </div>
       }
     >
-      <section>
-        <HeadingWithSubtitle heading="プログラムについて" subTitle="About Program" align="center" />
-        <div className="whitespace-pre-line text-center leading-8">{program.description}</div>
-        {/* <div dangerouslySetInnerHTML={{ __html: program.description }} className="text-center leading-8" /> */}
-      </section>
-      <section>
-        <HeadingWithSubtitle heading="プログラム監修" subTitle="Supervisors" align="center" />
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
-          {program.supervisors.map((supervisor, index) => (
-            <div key={index} className="space-y-2 text-center">
-              <Avatar className="h-40 w-40">
-                <AvatarImage src={supervisor.user.avatarUrl || '/images/common/default-user.png'} alt="avatar" />
-              </Avatar>
-              <p className="text-slate-500 font-bold">{supervisor.user.name}さん</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section>
-        <h2>{programId}のプログラムを展開しているジムの一覧（Map）</h2>
-        <div>abc</div>
-      </section>
+      <NarrowContainer>
+        <section>
+          <HeadingWithSubtitle heading="ストーリー" subTitle="Story" align="center" />
+          <div className="whitespace-pre-line text-center leading-8">{content.story}</div>
+        </section>
+
+        <section>
+          <HeadingWithSubtitle heading="開催日" subTitle="Date of Entry" align="center" />
+          <DateSelectContainer>
+            {content.dates.map(({ id, date, body }) => (
+              <ContentEntryCard key={id} date={date} body={body} />
+            ))}
+          </DateSelectContainer>
+        </section>
+
+        <section>
+          <HeadingWithSubtitle heading="コンテンツの詳細" subTitle="About Countent" align="center" />
+          <div>abc</div>
+        </section>
+      </NarrowContainer>
     </MainPageContainer>
   )
 }

@@ -1,11 +1,28 @@
-export function formatJstDate(date: Date): string {
+interface DateOptions {
+  date: Date
+  month?: boolean
+  day?: boolean
+  hour?: boolean
+  minute?: boolean
+  hour12?: boolean
+  weekday?: boolean
+}
+
+export function formatJstDate({
+  date,
+  month = true,
+  day = true,
+  hour = true,
+  minute = true,
+  hour12 = false,
+  weekday = true,
+}: DateOptions): string {
   return date.toLocaleString('ja-JP', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    timeZone: 'Asia/Tokyo',
+    month: month ? 'numeric' : undefined,
+    day: day ? 'numeric' : undefined,
+    hour: hour ? 'numeric' : undefined,
+    minute: minute ? '2-digit' : undefined,
+    hour12: hour12 ? true : false,
+    weekday: weekday ? 'short' : undefined,
   })
 }

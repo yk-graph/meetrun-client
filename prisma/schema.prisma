@@ -226,7 +226,8 @@ model GymProgram {
 model Content {
   id                    String              @id @unique
   title                 String
-  description           String              @db.Text
+  description           String              @db.Text // 詳細情報（SEOのdescription）
+  tagline               String              @db.Text // キャッチコピー
   imageUrl              String              @map("image_url")
   campaign              String
   story                 String              @db.Text 

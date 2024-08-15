@@ -1,6 +1,8 @@
 export { CardContainer } from './card-container'
+export { DateSelectContainer } from './date-select-container'
 export { FormContainer } from './form-container'
 export { HistoryPageContainer } from './history-page-container'
 export { MainPageContainer } from './main-page-container'
 export { ModalContainer } from './modal-container'
+export { NarrowContainer } from './narrow-container'
 export { ProfilePageContainer } from './profile-page-container'
