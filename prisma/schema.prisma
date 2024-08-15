@@ -1,7 +1,5 @@
 generator client {
-  provider = "prisma-client-js"
-  // [Error] This happened because Prisma Client was generated for "darwin-arm64", but the actual deployment required "linux-musl-arm64-openssl-3.0.x". Add "linux-musl-arm64-openssl-3.0.x" to `binaryTargets` in the "schema.prisma" file and run `prisma generate` after saving it:
-  // [Tips] バイナリターゲットを指定することで、Prismaが生成するクライアントコードのバイナリが正しいものになるように指定するこのができる (https://www.wheatandcat.me/entry/2024/02/12/221520)
+  provider      = "prisma-client-js"
   binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
 }
 
@@ -10,42 +8,32 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum UserRole {
-  ADMIN
-  USER
-}
-
-// Timezoneの設定は UTC ではなく JST に設定するためPrismaが用意している設定 @default(now()) @updatedAt は使用していない
-
-// 都道府県(マスタ)
 model MasterPrefecture {
   id                    Int                @id @default(autoincrement())
   name                  String
-
+  // -- hasMany --
   activeAreas           ActiveArea[]
   cities                MasterCity[]
 
   @@map("master_prefectures")
 }
 
-// 市区町村(マスタ)
 model MasterCity {
   id                    Int                 @id @default(autoincrement())
   prefectureId          Int                 @map("prefecture_id")
   name                  String
-
-  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
-
+  // -- hasMany --
   activeAreas           ActiveArea[]
+  // -- belongsTo --
+  prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
 
   @@map("master_cities")
 }
 
-// 職業(マスタ)
 model MasterJob {
   id                    Int                 @id @default(autoincrement())
   label                 String
-
+  // -- hasMany --
   jobs                  Job[]
 
   @@map("master_jobs")
@@ -55,13 +43,16 @@ model MasterJob {
 model MasterCategory {
   id                    Int                 @id @default(autoincrement())
   label                 String
-
+  // -- hasMany --
   programs              Program[]
 
   @@map("master_categories")
 }
 
-// ユーザー
+enum UserRole {
+  ADMIN
+  USER
+}
 model User {
   // --- 以下はアカウント作成時の必須項目 ---
   id                    String             @id @unique // nanoId で生成したユニークID
@@ -83,44 +74,46 @@ model User {
   createdAt             DateTime           @map("created_at")
   updatedAt             DateTime           @map("updated_at")
   deletedAt             DateTime?          @map("deleted_at")
-  // --- 以下はリレーション ---
+  // -- hasMany --
   activeAreas           ActiveArea[]
+  creators              ContentCreator[]
+  contentEntries        ContentEntry[]
   jobs                  Job[]
-  supervisors           Supervisor[]
-  owners                Owner[]
   members               Member[]
+  owners                Owner[]
+  supervisors           Supervisor[]
 
   @@map("users")
 }
 
-// ユーザー活動エリア
 model ActiveArea {
   userId                String              @map("user_id")
   prefectureId          Int                 @map("prefecture_id")
   cityId                Int                 @map("city_id")
-
+  // -- belongsTo --
   user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
   city                  MasterCity          @relation(fields: [cityId], references: [id])
 
   @@id([userId, prefectureId, cityId]) // 複合主キーとして定義する意味で @@id としている (指定されたフィールドの組み合わせがテーブル内で一意かつその組み合わせがテーブルの主キーとなることを意味している)
   @@unique([userId, prefectureId, cityId]) // 複合ユニークキーとして定義する意味で @@unique としている (指定されたフィールドの組み合わせがテーブル内で一意であることを保証するための記述)
+  @@index([cityId], map: "active_areas_city_id_fkey")
+  @@index([prefectureId], map: "active_areas_prefecture_id_fkey")
   @@map("active_areas")
 }
 
-// ユーザー職業
 model Job {
   userId                String              @map("user_id")
   jobId                 Int                 @map("job_id")
-
+  // -- belongsTo --
   user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   masterJob             MasterJob           @relation(fields: [jobId], references: [id])
 
   @@id([userId, jobId])
+  @@index([jobId], map: "jobs_job_id_fkey")
   @@map("jobs")
 }
 
-// プログラム
 model Program {
   id                    String              @id @unique // nanoId で生成したユニークID
   categoryId            Int                 @map("category_id")
@@ -132,46 +125,43 @@ model Program {
   totalTime             String              @map("total_time") // プログラムの所要時間
   belongings            String              @db.Text  // 持ち物
   notes                 String              @db.Text  // 注意事項
-  // --- 以下はリレーション ---
+  // -- hasMany --
   supervisors           Supervisor[]
   schedules             ProgramSchedule[]
   gyms                  GymProgram[]
-
+  // -- belongsTo --
   category              MasterCategory      @relation(fields: [categoryId], references: [id])
-  // --- 以下はタイムスタンプ ---
-  createdAt             DateTime            @map("created_at")
-  updatedAt             DateTime            @map("updated_at")
 
+  @@index([categoryId], map: "programs_category_id_fkey")
   @@map("programs")
 }
 
-// プログラムの監修者
 model Supervisor {
   programId             String              @map("program_id")
   userId                String              @map("user_id")
-
+  // -- belongsTo --
   program               Program             @relation(fields: [programId], references: [id], onDelete: Cascade)
   user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([programId, userId])
   @@unique([programId, userId])
+  @@index([userId], map: "supervisors_user_id_fkey")
   @@map("supervisors")
 }
 
-// プログラムのスケジュール
 model ProgramSchedule {
   id                    Int                 @id @default(autoincrement())
   order                 Int                 // 順番
   programId             String              @map("program_id")
   minute                Int                 // 所要時間
   content               String              // 内容
-  // --- 以下はリレーション ---
+  // -- belongsTo --
   program               Program             @relation(fields: [programId], references: [id], onDelete: Cascade)
 
+  @@index([programId], map: "program_schedules_program_id_fkey")
   @@map("program_schedules")
 }
 
-// ジム
 model Gym {
   id                    String              @id @unique // nanoId で生成したユニークID
   name                  String
@@ -180,57 +170,139 @@ model Gym {
   lat                   Float
   lng                   Float
   imageUrl              String              @map("image_url")
-  // --- 以下はリレーション ---
-  owners                Owner[]
-  members               Member[]
-  programs              GymProgram[]
   // --- 以下はタイムスタンプ ---
   createdAt             DateTime            @map("created_at")
   updatedAt             DateTime            @map("updated_at")
+  // -- hasMany --
+  owners                Owner[]
+  members               Member[]
+  programs              GymProgram[]
 
   @@map("gyms")
 }
 
-// ジムのオーナー
 model Owner {
   gymId                 String              @map("gym_id")
   userId                String              @map("user_id")
-
+  // -- belongsTo --
   gym                   Gym                 @relation(fields: [gymId], references: [id], onDelete: Cascade)
   user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([gymId, userId])
   @@unique([gymId, userId])
+  @@index([userId], map: "owners_user_id_fkey")
   @@map("owners")
 }
 
-// ジムのメンバー会員
 model Member {
   gymId                 String              @map("gym_id")
   userId                String              @map("user_id")
-
-  gym                   Gym                 @relation(fields: [gymId], references: [id], onDelete: Cascade)
-  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
-
   // --- 以下はタイムスタンプ ---
   joinedAt              DateTime            @map("joined_at") // 入会日
   deletedAt             DateTime?           @map("deleted_at") // 退会日
+  // -- belongsTo --
+  gym                   Gym                 @relation(fields: [gymId], references: [id], onDelete: Cascade)
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([gymId, userId])
   @@unique([gymId, userId])
+  @@index([userId], map: "members_user_id_fkey")
   @@map("members")
 }
 
-// ジムが実施するプログラム
 model GymProgram {
   gymId                 String              @map("gym_id")
   programId             String              @map("program_id")
-
+  // -- belongsTo --
   gym                   Gym                 @relation(fields: [gymId], references: [id], onDelete: Cascade)
   program               Program             @relation(fields: [programId], references: [id], onDelete: Cascade)
 
   @@id([gymId, programId])
   @@unique([gymId, programId])
+  @@index([programId], map: "gym_programs_program_id_fkey")
   @@map("gym_programs")
+}
+
+model Content {
+  id                    String              @id @unique
+  title                 String
+  description           String              @db.Text
+  imageUrl              String              @map("image_url")
+  campaign              String
+  story                 String              @db.Text 
+  notes                 String              @db.Text
+  price                 Int
+  createdAt             DateTime            @map("created_at")
+  updatedAt             DateTime            @map("updated_at")
+  // -- hasMany --
+  dates                 ContentDate[]
+  entries               ContentEntry[]
+  timeTables            ContentTimeTable[]
+  // -- 1to1 --
+  creator               ContentCreator?
+
+  @@map("contents")
+}
+
+model ContentCreator {
+  contentId             String              @unique @map("content_id")
+  userId                String              @map("user_id")
+  // -- belongsTo --
+  content               Content             @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([contentId, userId])
+  @@index([contentId], map: "content_creators_content_id_fkey")
+  @@map("content_creators")
+}
+
+model ContentTimeTable {
+  id                    Int                 @id @default(autoincrement())
+  contentId             String              @map("content_id")
+  order                 Int
+  time                  String              // 開始時間 or 所要時間
+  body                  String              @db.Text // 内容
+  // -- belongsTo --
+  contents              Content             @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@index([contentId], map: "content_time_tables_content_id_fkey")
+  @@map("content_time_tables")
+}
+
+model ContentDate {
+  id                    Int                 @id @default(autoincrement())
+  contentId             String              @map("content_id")
+  date                  DateTime
+  body                  String
+  // -- hasMany --
+  contents              Content             @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  entries               ContentEntry[]
+
+  @@unique([contentId, date])
+  @@map("content_dates")
+}
+
+enum ContentEntryStatus {
+  ENTRY
+  CANCEL
+}
+model ContentEntry {
+  contentId             String              @map("content_id")
+  userId                String              @map("user_id")
+  contentDateId         Int                 @map("content_date_id")
+  numberOfUse           Int                 @default(0) @map("number_of_use") // 利用回数
+  status                ContentEntryStatus  @default(ENTRY)
+  // --- 以下はタイムスタンプ ---
+  entryAt               DateTime            @map("entry_at")
+  canceledAt            DateTime?           @map("canceled_at")
+  // -- belongsTo --
+  contentDate           ContentDate         @relation(fields: [contentDateId], references: [id], onDelete: Cascade)
+  content               Content             @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  user                  User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([contentId, userId, contentDateId])
+  @@index([contentDateId], map: "content_entries_content_date_id_fkey")
+  @@index([userId], map: "content_entries_user_id_fkey")
+  @@map("content_entries")
 }
 
