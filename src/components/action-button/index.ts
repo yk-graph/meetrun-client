@@ -1,3 +1,4 @@
+export { ContentEntryButton } from './button/content-entry-button'
 export { FacebookIcon } from './icon/facebook-icon'
 export { ImageUpIcon } from './icon/image-up-icon'
 export { InstagramIcon } from './icon/instagram-icon'

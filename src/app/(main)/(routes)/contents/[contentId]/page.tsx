@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 
 import { getContentById } from '@/actions/contents'
+import { getCurrentUser } from '@/actions/users'
 import { ContentEntryCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
 import { DateSelectContainer, MainPageContainer, NarrowContainer } from '@/components/container'
@@ -14,9 +15,22 @@ interface ContentPageProps {
 const ContentPage = async ({ params }: ContentPageProps) => {
   const { contentId } = params
   const content = await getContentById(contentId)
+  const currentUser = await getCurrentUser()
 
   if (!content) {
     redirect('/')
+  }
+
+  // ログインしているかどうか判定
+  const isLogin = !!currentUser
+  // 対象のコンテンツがログインしているユーザーが作成したものかどうか判定
+  const isCreator = currentUser && content.creator ? content.creator.user.id === currentUser.id : false
+  // 対象のコンテンツ実施日にログインしているユーザーがエントリー済みかどうか判定
+  const isEntry = (contentDateId: number) => {
+    if (!currentUser) {
+      return false
+    }
+    return content.entries.some((entry) => entry.userId === currentUser.id && entry.contentDateId === contentDateId)
   }
 
   return (
@@ -40,7 +54,14 @@ const ContentPage = async ({ params }: ContentPageProps) => {
           <HeadingWithSubtitle heading="開催日" subTitle="Date of Entry" align="center" />
           <DateSelectContainer>
             {content.dates.map(({ id, date, body }) => (
-              <ContentEntryCard key={id} date={date} body={body} />
+              <ContentEntryCard
+                key={id}
+                date={date}
+                body={body}
+                isLogin={isLogin}
+                isCreator={isCreator}
+                isEntry={isEntry(id)}
+              />
             ))}
           </DateSelectContainer>
         </section>
