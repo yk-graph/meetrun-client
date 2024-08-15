@@ -1,5 +1,6 @@
 export { LoginForm } from './auth/login-form'
 export { RegisterForm } from './auth/register-form'
+export { ContentEntryForm } from './contents/content-entry-form'
 export { UpdateActiveAreaForm } from './profile/update-active-area-form'
 export { UpdateAgeForm } from './profile/update-age-form'
 export { UpdateAvatarForm } from './profile/update-avatar-form'

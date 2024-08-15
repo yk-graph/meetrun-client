@@ -272,11 +272,12 @@ model ContentTimeTable {
   @@map("content_time_tables")
 }
 
+// コンテンツの実施日
 model ContentDate {
-  id                    Int                 @id @default(autoincrement())
+  id                    Int                 @id // 実施日の生年月日時間(ex: 2024083108 ex: 2024083122)をidとして扱う
   contentId             String              @map("content_id")
-  date                  DateTime
-  body                  String
+  date                  DateTime            // 実施日
+  body                  String?             // 実施日を表示する際の補足情報
   // -- hasMany --
   contents              Content             @relation(fields: [contentId], references: [id], onDelete: Cascade)
   entries               ContentEntry[]

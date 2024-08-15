@@ -1,16 +1,28 @@
+import { Content, ContentDate } from '@prisma/client'
+
 import { ContentEntryButton } from '@/components/action-button'
-import { CurrentUserType } from '@/types'
 import { formatJstDate } from '@/utils'
 
 interface ContentEntryCardProps {
-  date: Date
-  body: string
+  content: Content
+  contentDate: ContentDate
   isLogin: boolean
   isCreator: boolean
   isEntry: boolean
+  isFirstEntry: boolean
 }
 
-export const ContentEntryCard = ({ date, body, isLogin, isCreator, isEntry }: ContentEntryCardProps) => {
+export const ContentEntryCard = ({
+  content,
+  contentDate,
+  isLogin,
+  isCreator,
+  isEntry,
+  isFirstEntry,
+}: ContentEntryCardProps) => {
+  const { date, body } = contentDate
+  const displayContentDate = formatJstDate({ date })
+
   return (
     <div className="relative h-fit flex flex-col items-center gap-y-2 border border-slate-300 rounded-md p-2">
       {isEntry && (
@@ -20,11 +32,20 @@ export const ContentEntryCard = ({ date, body, isLogin, isCreator, isEntry }: Co
       )}
 
       <div className="text-center">
-        <p className="font-bold">{formatJstDate({ date })}</p>
-        <p className="font-bold">{body}</p>
+        <p className="font-bold">{displayContentDate}</p>
+        {body && <p className="font-bold">{body}</p>}
       </div>
 
-      {!isCreator && <ContentEntryButton isLogin={isLogin} isEntry={isEntry} />}
+      {!isCreator && (
+        <ContentEntryButton
+          content={content}
+          contentDate={contentDate}
+          displayContentDate={displayContentDate}
+          isLogin={isLogin}
+          isEntry={isEntry}
+          isFirstEntry={isFirstEntry}
+        />
+      )}
     </div>
   )
 }

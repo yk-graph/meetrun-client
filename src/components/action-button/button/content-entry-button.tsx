@@ -1,16 +1,34 @@
 'use client'
 
+import { Content, ContentDate } from '@prisma/client'
+
+import { ContentEntryForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { useContentModal, useLoginModal } from '@/stores'
 
 interface ContentEntryButtonProps {
+  content: Content
+  contentDate: ContentDate
+  displayContentDate: string
   isLogin: boolean
   isEntry: boolean
+  isFirstEntry: boolean
 }
 
-export const ContentEntryButton = ({ isLogin, isEntry }: ContentEntryButtonProps) => {
+export const ContentEntryButton = ({
+  content,
+  contentDate,
+  displayContentDate,
+  isLogin,
+  isEntry,
+  isFirstEntry,
+}: ContentEntryButtonProps) => {
   const loginModal = useLoginModal()
   const contentModal = useContentModal()
+
+  const { id: contentId, title, price } = content
+  const { id: contentDateId, date, body } = contentDate
+  const description = body ? `${displayContentDate} in ${body}` : displayContentDate
 
   const handleClickEntry = () => {
     if (!isLogin) {
@@ -19,7 +37,16 @@ export const ContentEntryButton = ({ isLogin, isEntry }: ContentEntryButtonProps
       return
     }
 
-    contentModal.setContent(<div>hogeeeeeeee</div>)
+    contentModal.setContent(
+      <ContentEntryForm
+        contentId={contentId}
+        contentDateId={contentDateId}
+        description={description}
+        title={title}
+        price={price}
+        isFirstEntry={isFirstEntry}
+      />
+    )
     contentModal.onOpen()
   }
 

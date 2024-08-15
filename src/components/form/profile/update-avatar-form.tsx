@@ -129,7 +129,7 @@ export const UpdateAvatarForm = ({ avatarUrl }: UpdateAvatarFormProps) => {
           <FormField
             control={form.control}
             name="avatarUrl"
-            render={({ field }) => (
+            render={() => (
               <FormItem>
                 <FormControl>
                   <div className="flex items-center gap-x-4">

@@ -23,15 +23,20 @@ const ContentPage = async ({ params }: ContentPageProps) => {
 
   // ログインしているかどうか判定
   const isLogin = !!currentUser
+
   // 対象のコンテンツがログインしているユーザーが作成したものかどうか判定
   const isCreator = currentUser && content.creator ? content.creator.user.id === currentUser.id : false
+
   // 対象のコンテンツ実施日にログインしているユーザーがエントリー済みかどうか判定
   const isEntry = (contentDateId: number) => {
-    if (!currentUser) {
-      return false
-    }
+    if (!currentUser) return false
     return content.entries.some((entry) => entry.userId === currentUser.id && entry.contentDateId === contentDateId)
   }
+
+  // 対象のコンテンツへのエントリーが初回かどうか判定
+  const isFirstEntry = currentUser
+    ? content.entries.filter((entry) => entry.userId === currentUser.id).length === 0
+    : false
 
   return (
     <MainPageContainer
@@ -53,14 +58,15 @@ const ContentPage = async ({ params }: ContentPageProps) => {
         <section>
           <HeadingWithSubtitle heading="開催日" subTitle="Date of Entry" align="center" />
           <DateSelectContainer>
-            {content.dates.map(({ id, date, body }) => (
+            {content.dates.map((contentDate, index) => (
               <ContentEntryCard
-                key={id}
-                date={date}
-                body={body}
+                key={index}
+                content={content}
+                contentDate={contentDate}
                 isLogin={isLogin}
                 isCreator={isCreator}
-                isEntry={isEntry(id)}
+                isEntry={isEntry(contentDate.id)}
+                isFirstEntry={isFirstEntry}
               />
             ))}
           </DateSelectContainer>
