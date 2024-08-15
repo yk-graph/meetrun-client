@@ -12,12 +12,7 @@ export const getProgramById = async (id: string) => {
         supervisors: {
           select: {
             programId: true,
-            user: {
-              select: {
-                name: true,
-                avatarUrl: true,
-              },
-            },
+            user: true,
           },
         },
         category: true,

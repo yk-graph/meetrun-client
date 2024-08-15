@@ -1,9 +1,11 @@
+import { getContents } from '@/actions/contents'
 import { getPrograms } from '@/actions/programs'
-import { ProgramCard } from '@/components/card'
-import { FullImageCardWrapper, HeadingWithSubtitle } from '@/components/common'
+import { ContentCard, ProgramCard } from '@/components/card'
+import { HeadingWithSubtitle } from '@/components/common'
 import { CardContainer, MainPageContainer } from '@/components/container'
 
 const TopPage = async () => {
+  const contents = await getContents()
   const programs = await getPrograms()
 
   return (
@@ -12,6 +14,23 @@ const TopPage = async () => {
       title="運動しよう、若返ろう"
       tagline={`MeetRunでは若返りのプロと一緒に参加できる運動プログラムを1万以上提供中\nさあ今すぐ若返ろう`}
     >
+      <section>
+        <HeadingWithSubtitle heading="限定コンテンツ" subTitle="Contents" />
+        {contents && (
+          <CardContainer>
+            {contents.map((content) => (
+              <ContentCard
+                key={content.id}
+                imageUrl={content.imageUrl}
+                href={`/contents/${content.id}`}
+                title={content.title}
+                campaign={content.campaign}
+                creatorUrl={content.creator?.contentId === content.id ? content.creator.user.avatarUrl : null}
+              />
+            ))}
+          </CardContainer>
+        )}
+      </section>
       <section>
         <HeadingWithSubtitle heading="運動プログラム" subTitle="Programs" />
         {programs && (
