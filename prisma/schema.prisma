@@ -230,8 +230,8 @@ model Content {
   description           String              @db.Text // 詳細情報（SEOのdescription）
   tagline               String              @db.Text // キャッチコピー
   imageUrl              String              @map("image_url")
-  campaign              String
-  story                 String              @db.Text 
+  campaign              String?             // キャンペーン
+  story                 String?             @db.Text 
   notes                 String              @db.Text
   price                 Int
   createdAt             DateTime            @map("created_at")

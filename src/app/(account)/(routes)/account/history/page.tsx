@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation'
 
 import { getCurrentUser } from '@/actions/users'
-import { HistoryPageContainer } from '@/components/container'
+import { AccountPageContainer } from '@/components/container'
 
 const HistoryPage = async () => {
   const currentUser = await getCurrentUser()
@@ -11,7 +11,7 @@ const HistoryPage = async () => {
   }
 
   return (
-    <HistoryPageContainer user={currentUser}>
+    <AccountPageContainer user={currentUser}>
       <section>
         <h2>Programs</h2>
         <div>abc</div>
@@ -36,7 +36,7 @@ const HistoryPage = async () => {
         <div>abc</div>
         <div>abc</div>
       </section>
-    </HistoryPageContainer>
+    </AccountPageContainer>
   )
 }
 

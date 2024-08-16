@@ -1,4 +1,4 @@
-import { redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
 import { getContentById } from '@/actions/contents'
 import { getCurrentUser } from '@/actions/users'
@@ -18,7 +18,7 @@ const ContentPage = async ({ params }: ContentPageProps) => {
   const currentUser = await getCurrentUser()
 
   if (!content) {
-    redirect('/')
+    notFound()
   }
 
   // ログインしているかどうか判定
@@ -50,10 +50,12 @@ const ContentPage = async ({ params }: ContentPageProps) => {
       }
     >
       <NarrowContainer>
-        <section>
-          <HeadingWithSubtitle heading="ストーリー" subTitle="Story" align="center" />
-          <div className="whitespace-pre-line text-center leading-8">{content.story}</div>
-        </section>
+        {content.story && (
+          <section>
+            <HeadingWithSubtitle heading="ストーリー" subTitle="Story" align="center" />
+            <div className="whitespace-pre-line text-center leading-8">{content.story}</div>
+          </section>
+        )}
 
         <section>
           <HeadingWithSubtitle heading="開催日" subTitle="Date of Entry" align="center" />

@@ -3,15 +3,14 @@ import Image from 'next/image'
 import { ReactNode } from 'react'
 
 import { FacebookIcon, InstagramIcon, ThreadsIcon, TwitterIcon } from '@/components/action-button'
-import { UpdateSnsForm } from '@/components/form'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 
-interface HistoryPageContainerProps {
+interface AccountPageContainerProps {
   user: User
   children: ReactNode
 }
 
-export const HistoryPageContainer = ({ user, children }: HistoryPageContainerProps) => {
+export const AccountPageContainer = ({ user, children }: AccountPageContainerProps) => {
   return (
     <div className="flex flex-col gap-y-10 pb-10">
       {/* FirstView */}
