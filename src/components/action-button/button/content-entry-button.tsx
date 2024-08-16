@@ -4,31 +4,24 @@ import { Content, ContentDate } from '@prisma/client'
 
 import { ContentEntryForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
+import { useDate } from '@/hooks'
 import { useContentModal, useLoginModal } from '@/stores'
 
 interface ContentEntryButtonProps {
   content: Content
   contentDate: ContentDate
-  displayContentDate: string
   isLogin: boolean
-  isEntry: boolean
   isFirstEntry: boolean
 }
 
-export const ContentEntryButton = ({
-  content,
-  contentDate,
-  displayContentDate,
-  isLogin,
-  isEntry,
-  isFirstEntry,
-}: ContentEntryButtonProps) => {
+export const ContentEntryButton = ({ content, contentDate, isLogin, isFirstEntry }: ContentEntryButtonProps) => {
   const loginModal = useLoginModal()
   const contentModal = useContentModal()
+  const { convertJstDate } = useDate()
 
   const { id: contentId, title, price } = content
   const { id: contentDateId, date, body } = contentDate
-  const description = body ? `${displayContentDate} in ${body}` : displayContentDate
+  const description = body ? `${convertJstDate({ date })} in ${body}` : convertJstDate({ date })
 
   const handleClickEntry = () => {
     if (!isLogin) {
@@ -50,17 +43,5 @@ export const ContentEntryButton = ({
     contentModal.onOpen()
   }
 
-  const handleClickCancel = () => {
-    alert('キャンセルしますか？')
-  }
-
-  if (isEntry) {
-    return (
-      <Button variant={'secondary'} onClick={handleClickCancel}>
-        キャンセル
-      </Button>
-    )
-  } else {
-    return <Button onClick={handleClickEntry}>エントリー</Button>
-  }
+  return <Button onClick={handleClickEntry}>エントリー</Button>
 }

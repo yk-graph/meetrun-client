@@ -1,6 +1,6 @@
 import { Content, ContentDate } from '@prisma/client'
 
-import { ContentEntryButton } from '@/components/action-button'
+import { ContentCancelButton, ContentEntryButton } from '@/components/action-button'
 import { formatJstDate } from '@/utils'
 
 interface ContentEntryCardProps {
@@ -21,7 +21,6 @@ export const ContentEntryCard = ({
   isFirstEntry,
 }: ContentEntryCardProps) => {
   const { date, body } = contentDate
-  const displayContentDate = formatJstDate({ date })
 
   return (
     <div className="relative h-fit flex flex-col items-center gap-y-2 border border-slate-300 rounded-md p-2">
@@ -32,20 +31,21 @@ export const ContentEntryCard = ({
       )}
 
       <div className="text-center">
-        <p className="font-bold">{displayContentDate}</p>
+        <p className="font-bold">{formatJstDate({ date })}</p>
         {body && <p className="font-bold">{body}</p>}
       </div>
 
-      {!isCreator && (
-        <ContentEntryButton
-          content={content}
-          contentDate={contentDate}
-          displayContentDate={displayContentDate}
-          isLogin={isLogin}
-          isEntry={isEntry}
-          isFirstEntry={isFirstEntry}
-        />
-      )}
+      {!isCreator &&
+        (isEntry ? (
+          <ContentCancelButton contentId={content.id} contentDateId={contentDate.id} />
+        ) : (
+          <ContentEntryButton
+            content={content}
+            contentDate={contentDate}
+            isLogin={isLogin}
+            isFirstEntry={isFirstEntry}
+          />
+        ))}
     </div>
   )
 }

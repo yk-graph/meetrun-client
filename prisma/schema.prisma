@@ -274,9 +274,10 @@ model ContentTimeTable {
 
 // コンテンツの実施日
 model ContentDate {
-  id                    Int                 @id // 実施日の生年月日時間(ex: 2024083108 ex: 2024083122)をidとして扱う
+  id                    Int                 @id @default(autoincrement())
   contentId             String              @map("content_id")
   date                  DateTime            // 実施日
+  limitDate             DateTime            @map("limit_date") // 申し込み締め切り日
   body                  String?             // 実施日を表示する際の補足情報
   // -- hasMany --
   contents              Content             @relation(fields: [contentId], references: [id], onDelete: Cascade)
