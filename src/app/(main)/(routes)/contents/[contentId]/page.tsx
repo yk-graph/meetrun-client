@@ -74,7 +74,7 @@ const ContentPage = async ({ params }: ContentPageProps) => {
 
         <section>
           <HeadingWithSubtitle heading="コンテンツの詳細" subTitle="About Countent" align="center" />
-          <div>abc</div>
+          <div dangerouslySetInnerHTML={{ __html: content.notes }} />
         </section>
       </NarrowContainer>
     </MainPageContainer>
