@@ -1,13 +1,16 @@
 import { getAllUsers } from '@/actions/users'
 import { UserSearchButton } from '@/components/action-button'
 import { UserCard } from '@/components/card'
-import { HeadingWithSubtitle } from '@/components/common'
+import { HeadingWithSubtitle, Pagination } from '@/components/common'
 import { MainPageContainer, UserContainer } from '@/components/container'
+import { FETCH_USER_LIMIT } from '@/constants'
 import { Age, City, Gender, Job, Prefecture } from '@/enums'
 import { UserSearchParams } from '@/types'
 
 const UsersPage = async ({ searchParams }: { searchParams: UserSearchParams }) => {
   const { gender, age, job, prefecture, city, keyword, page } = searchParams
+
+  const hasParams = !!gender || !!age || !!job || !!prefecture || !!city || !!keyword
 
   const genderParamsNumbers = Array.isArray(gender)
     ? gender.map((item) => Number(item))
@@ -90,6 +93,15 @@ const UsersPage = async ({ searchParams }: { searchParams: UserSearchParams }) =
             ))}
           </UserContainer>
         )}
+      </section>
+      <section>
+        <Pagination
+          currentPage={page ? Number(page) : 1}
+          totalPage={Math.ceil(userCount / FETCH_USER_LIMIT)}
+          hasPageParams={!!page}
+          hasParams={hasParams}
+          searchParams={searchParams}
+        />
       </section>
     </MainPageContainer>
   )
