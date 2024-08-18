@@ -8,7 +8,7 @@ import { ActionsReturnType } from '@/types'
 import { generateNanoId, utcToJst } from '@/utils'
 import { RegisterSchema } from '@/validations'
 
-const register = async (values: z.infer<typeof RegisterSchema>): Promise<ActionsReturnType> => {
+export const register = async (values: z.infer<typeof RegisterSchema>): Promise<ActionsReturnType> => {
   const validatedFields = RegisterSchema.safeParse(values) // [Tips] valuesがRegisterSchemaに適合しているかをチェックする
 
   // [Tips] 入力された値が正しいかを success メソッドで判定し、正しくない場合はエラーメッセージを返す
@@ -54,5 +54,3 @@ const register = async (values: z.infer<typeof RegisterSchema>): Promise<Actions
     message: '会員登録しました！',
   }
 }
-
-export default register

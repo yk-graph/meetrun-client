@@ -23,22 +23,6 @@ const ProfilePage = async () => {
   return (
     <ProfilePageContainer user={currentUser}>
       <section>
-        <HeadingWithSubtitle heading="参加予定のプログラム" subTitle="Entry Program" />
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-      </section>
-      <section>
-        <HeadingWithSubtitle heading="所属しているジム" subTitle="Entry Gym" />
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-        <div>abc</div>
-      </section>
-      <section>
         <HeadingWithSubtitle heading="プロフィール" subTitle="Profie" />
         <div className="space-y-4">
           <ProfileEditRow

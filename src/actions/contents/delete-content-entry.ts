@@ -3,7 +3,6 @@
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
-import { utcToJst } from '@/utils'
 
 export const deleteContentEntry = async (contentId: string, contentDateId: number): Promise<ActionsReturnType> => {
   const session = await auth()

@@ -1,3 +1,6 @@
+export { CheckboxWithLabel } from './checkbox-with-label'
 export { HeadingWithSubtitle } from './heading-with-subtitle'
+export { InputKeyword } from './input-keyword'
 export { RadioButton } from './radio-button'
+export { SelectWithResetButton } from './select-with-reset-button'
 export { Tooltip } from './tooltip'

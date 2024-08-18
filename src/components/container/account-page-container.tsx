@@ -4,6 +4,7 @@ import { ReactNode } from 'react'
 
 import { FacebookIcon, InstagramIcon, ThreadsIcon, TwitterIcon } from '@/components/action-button'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
+import { NARROW_CONTAINER_WIDTH } from '@/constants'
 
 interface AccountPageContainerProps {
   user: User
@@ -27,7 +28,9 @@ export const AccountPageContainer = ({ user, children }: AccountPageContainerPro
         <div className="absolute inset-0 bg-black/25" />
 
         {/* コンテンツ */}
-        <div className="absolute z-10 left-4 md:left-0 bottom-4 md:inset-x-0 h-20 md:h-32 md:w-[640px] md:mx-auto flex items-end gap-x-10 md:gap-x-20">
+        <div
+          className={`absolute z-10 left-4 md:left-0 bottom-4 md:inset-x-0 h-20 md:h-32 md:w-[${NARROW_CONTAINER_WIDTH}px] md:mx-auto flex items-end gap-x-10 md:gap-x-20`}
+        >
           {/* ユーザーアバター画像 */}
           <div className="relative">
             <Avatar className="h-20 md:h-32 w-20 md:w-32">
@@ -52,7 +55,9 @@ export const AccountPageContainer = ({ user, children }: AccountPageContainerPro
       </div>
 
       {/* Contents */}
-      <main className="flex flex-col gap-y-10 px-4 md:px-0 md:mx-auto md:w-[640px]">{children}</main>
+      <main className={`flex flex-col gap-y-10 px-4 md:px-0 md:mx-auto md:w-[${NARROW_CONTAINER_WIDTH}px]`}>
+        {children}
+      </main>
     </div>
   )
 }

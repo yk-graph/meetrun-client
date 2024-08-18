@@ -22,7 +22,7 @@ export const GuestNavMenu = () => {
     <>
       <DropdownMenuLabel>ゲストユーザー</DropdownMenuLabel>
       <DropdownMenuSeparator />
-      <DropdownMenuCheckboxItem>メンバー一覧</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem onClick={() => router.push('/users')}>メンバー一覧</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem onClick={handleLogin}>ログイン</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem onClick={handleRegister}>メンバー登録</DropdownMenuCheckboxItem>
     </>

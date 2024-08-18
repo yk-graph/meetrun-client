@@ -33,7 +33,7 @@ export const MemberNavMenu = ({ currentUser }: MemberNavMenuProps) => {
       <DropdownMenuCheckboxItem onClick={() => router.push('/account/entry')}>エントリー</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem onClick={() => router.push('/account/listing')}>募集</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem onClick={() => router.push('/account/history')}>利用履歴</DropdownMenuCheckboxItem>
-      <DropdownMenuCheckboxItem>メンバー一覧</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem onClick={() => router.push('/users')}>メンバー一覧</DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={handleLogout}>ログアウト</DropdownMenuCheckboxItem>
     </>

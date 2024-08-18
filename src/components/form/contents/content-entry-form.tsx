@@ -66,34 +66,28 @@ export const ContentEntryForm = ({
             </div>
           }
         >
-          <FormControl>
-            <FormItem>
-              <div className="space-y-4 h-full max-h-80 overflow-y-scroll">
-                <div className="pb-2 border-b border-slate-300 space-y-0.5">
-                  <h3 className="text-sm text-slate-500 font-bold">コンテンツ名</h3>
-                  <p className="text-sm font-bold">{title}</p>
-                </div>
-                <div className="pb-2 border-b border-slate-300 space-y-0.5">
-                  <h3 className="text-sm text-slate-500 font-bold">開催情報</h3>
-                  <p className="text-sm font-bold">{description}</p>
-                </div>
-                <div className="pb-2 border-b border-slate-300 space-y-0.5">
-                  <h3 className="text-sm text-slate-500 font-bold">参加費</h3>
-                  <p className="text-sm font-bold">{isFirstEntry ? '初回無料' : price}</p>
-                </div>
-                <div className="pb-2 border-b border-slate-300 space-y-0.5">
-                  <h3 className="text-sm text-slate-500 font-bold">その他ご案内</h3>
-                  <p className="text-sm">
-                    ■ キャンセルする場合は前日までに<span onClick={onClose}>こちら</span>
-                    のページから「キャンセル」ボタンを押してください。
-                  </p>
-                  <p className="text-sm">
-                    ■ 当日のキャンセルはキャンセル料が発生する場合がございますのでご注意ください。
-                  </p>
-                </div>
-              </div>
-            </FormItem>
-          </FormControl>
+          <div className="space-y-4 h-full max-h-80 p-2 md:p-0 md:pb-2 overflow-y-scroll">
+            <div className="pb-2 border-b border-slate-300 space-y-0.5">
+              <h3 className="text-sm text-slate-500 font-bold">コンテンツ名</h3>
+              <p className="text-sm font-bold">{title}</p>
+            </div>
+            <div className="pb-2 border-b border-slate-300 space-y-0.5">
+              <h3 className="text-sm text-slate-500 font-bold">開催情報</h3>
+              <p className="text-sm font-bold">{description}</p>
+            </div>
+            <div className="pb-2 border-b border-slate-300 space-y-0.5">
+              <h3 className="text-sm text-slate-500 font-bold">参加費</h3>
+              <p className="text-sm font-bold">{isFirstEntry ? '初回無料' : price}</p>
+            </div>
+            <div className="pb-2 border-b border-slate-300 space-y-0.5">
+              <h3 className="text-sm text-slate-500 font-bold">その他ご案内</h3>
+              <p className="text-sm">
+                ■ キャンセルする場合は前日までに<span onClick={onClose}>こちら</span>
+                のページから「キャンセル」ボタンを押してください。
+              </p>
+              <p className="text-sm">■ 当日のキャンセルはキャンセル料が発生する場合がございますのでご注意ください。</p>
+            </div>
+          </div>
         </FormContainer>
       </form>
     </Form>

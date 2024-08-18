@@ -1,6 +1,6 @@
-import { Age, Category, Gender, Job } from '@/enums'
+import { Age, Category, Gender, Job, Prefecture } from '@/enums'
 
-export function EnumToValue(enumType: 'age' | 'category' | 'gender' | 'job') {
+export function EnumToValue(enumType: 'age' | 'category' | 'gender' | 'job' | 'prefecture'): string[] {
   let values: string[] = []
 
   // [Tips] Enumのkeyの部分である数値を除外して、値の配列を取得する方法
@@ -16,6 +16,9 @@ export function EnumToValue(enumType: 'age' | 'category' | 'gender' | 'job') {
       break
     case 'job':
       values = Object.keys(Job).filter((key) => isNaN(Number(key)))
+      break
+    case 'prefecture':
+      values = Object.keys(Prefecture).filter((key) => isNaN(Number(key)))
       break
     default:
       break

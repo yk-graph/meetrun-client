@@ -7,7 +7,7 @@ import { signIn } from '@/lib/auth'
 import { ActionsReturnType } from '@/types'
 import { LoginSchema } from '@/validations'
 
-const login = async (values: z.infer<typeof LoginSchema>): Promise<ActionsReturnType> => {
+export const login = async (values: z.infer<typeof LoginSchema>): Promise<ActionsReturnType> => {
   const validatedFields = LoginSchema.safeParse(values)
 
   // サーバーサイド側でエラーを検知してメッセージを返す処理
@@ -52,5 +52,3 @@ const login = async (values: z.infer<typeof LoginSchema>): Promise<ActionsReturn
     throw error
   }
 }
-
-export default login
