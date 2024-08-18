@@ -1,4 +1,4 @@
-import { getAllUsers } from '@/actions/users'
+import { getUsers } from '@/actions/users'
 import { UserSearchButton } from '@/components/action-button'
 import { UserCard } from '@/components/card'
 import { HeadingWithSubtitle, Pagination } from '@/components/common'
@@ -41,7 +41,7 @@ const UsersPage = async ({ searchParams }: { searchParams: UserSearchParams }) =
     keyword ? `キーワード : ${keyword}` : '',
   ].join(', ')
 
-  const result = await getAllUsers({
+  const result = await getUsers({
     params: {
       gender: genderParamsNumbers,
       age: ageParamsNumbers,

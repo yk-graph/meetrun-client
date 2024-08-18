@@ -16,9 +16,7 @@ interface Params {
   }
 }
 
-export const getAllUsers = async ({
-  params,
-}: Params): Promise<{ userCount: number; users: FetchUserType[] } | null> => {
+export const getUsers = async ({ params }: Params): Promise<{ userCount: number; users: FetchUserType[] } | null> => {
   const { gender, age, job, prefecture, city, keyword, page } = params
 
   const skip = page ? (page - 1) * 40 : undefined // 40件ごとにページネーションする

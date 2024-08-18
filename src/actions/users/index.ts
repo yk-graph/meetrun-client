@@ -1,4 +1,5 @@
-export { getAllUsers } from './get-all-users'
 export { getCurrentUser } from './get-current-user'
+export { getNewEntryUsers } from './get-new-entry-users'
 export { getUserByEmail } from './get-user-by-email'
 export { getUserById } from './get-user-by-id'
+export { getUsers } from './get-users'
