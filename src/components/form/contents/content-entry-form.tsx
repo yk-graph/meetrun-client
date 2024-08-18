@@ -66,7 +66,7 @@ export const ContentEntryForm = ({
             </div>
           }
         >
-          <div className="space-y-4 h-full max-h-80 p-2 md:p-0 md:pb-2 overflow-y-scroll">
+          <div className="space-y-4 h-full max-h-80 pb-2 overflow-y-scroll">
             <div className="pb-2 border-b border-slate-300 space-y-0.5">
               <h3 className="text-sm text-slate-500 font-bold">コンテンツ名</h3>
               <p className="text-sm font-bold">{title}</p>

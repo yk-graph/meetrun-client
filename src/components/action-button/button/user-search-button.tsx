@@ -1,5 +1,7 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
+
 import { UserSearchForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { useUserSearchModal } from '@/stores'
@@ -10,6 +12,7 @@ interface UserSearchButtonProps {
 }
 
 export const UserSearchButton = ({ searchParams }: UserSearchButtonProps) => {
+  const router = useRouter()
   const { onOpen, setContent } = useUserSearchModal()
 
   const handleOpen = () => {
@@ -18,8 +21,13 @@ export const UserSearchButton = ({ searchParams }: UserSearchButtonProps) => {
   }
 
   return (
-    <Button variant={'outline'} onClick={handleOpen}>
-      条件を絞り込む
-    </Button>
+    <div className="flex flex-col gap-y-2">
+      <Button variant={'outline'} onClick={handleOpen}>
+        条件を絞り込む
+      </Button>
+      <button className="text-white text-sm" onClick={() => router.push('/users')}>
+        条件をクリア
+      </button>
+    </div>
   )
 }

@@ -1,20 +1,19 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useCallback, useMemo, useState, useTransition } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { toast } from 'react-hot-toast'
 
+import { CheckboxWithLabel, InputKeyword, SelectWithResetButton } from '@/components/common'
 import { CheckboxContainer, FormContainer } from '@/components/container'
+import { UserSearchRow } from '@/components/row'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
-import { useContentModal } from '@/stores'
-import { UserSearchParams } from '@/types'
-import { UserSearchRow } from '@/components/row'
-import { CheckboxWithLabel, InputKeyword, SelectWithResetButton } from '@/components/common'
-import { Age, City, Gender, Job, Prefecture } from '@/enums'
-import { EnumToValue } from '@/utils'
 import { CITY } from '@/constants'
+import { Age, City, Gender, Job, Prefecture } from '@/enums'
+import { useUserSearchModal } from '@/stores'
+import { UserSearchParams } from '@/types'
+import { EnumToValue } from '@/utils'
 
 interface UserSearchFormProps {
   searchParams: UserSearchParams
@@ -22,8 +21,7 @@ interface UserSearchFormProps {
 
 export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
   const router = useRouter()
-  const [isPending, startTransition] = useTransition()
-  const { onClose } = useContentModal()
+  const { onClose } = useUserSearchModal()
   const form = useForm()
 
   const [gender, setGender] = useState<string[]>(
@@ -60,20 +58,29 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
   )
   const [keyword, setKeyword] = useState<UserSearchParams['keyword']>(searchParams.keyword)
 
-  const onSubmit = () => {
-    // startTransition(() => {
-    //   postContentEntry(contentId, contentDateId)
-    //     .then((res: ActionsReturnType) => {
-    //       if (res.success) {
-    //         toast.success(res.message)
-    //         onClose()
-    //         router.refresh()
-    //       } else {
-    //         toast.error(res.message)
-    //       }
-    //     })
-    //     .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
-    // })
+  const anableSelectCity = useMemo(() => {
+    if (!prefecture) return
+
+    const anableSelectCityItems = CITY.filter(({ prefectureId }) => prefecture.includes(Prefecture[prefectureId]))
+    return anableSelectCityItems.map(({ value }) => value)
+  }, [prefecture])
+
+  const handleSearch = async () => {
+    const queryParams = new URLSearchParams()
+
+    // [Tips] URLSearchParamsを使って並列型のクエリパラメータを設定する方法
+    gender.forEach((params) => queryParams.append('gender', Gender[params as keyof typeof Gender].toString()))
+    age.forEach((params) => queryParams.append('age', Age[params as keyof typeof Age].toString()))
+    job.forEach((params) => queryParams.append('job', Job[params as keyof typeof Job].toString()))
+    prefecture && queryParams.append('prefecture', Prefecture[prefecture as keyof typeof Prefecture].toString())
+    city.forEach((params) => queryParams.append('city', City[params as keyof typeof City].toString()))
+    if (keyword) queryParams.append('keyword', keyword)
+
+    const queryString = queryParams.toString()
+
+    // 検索条件をクエリパラメータにしてURLを変更する　→　ページが再読み込みされて検索結果が表示される
+    router.push(`/users?${queryString}`, { scroll: false })
+    onClose()
   }
 
   const handleChangeGender = useCallback(
@@ -128,13 +135,6 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
     setCity([])
   }, [prefecture, setPrefecture])
 
-  const anableSelectCity = useMemo(() => {
-    if (!prefecture) return
-
-    const anableSelectCityItems = CITY.filter(({ prefectureId }) => prefecture.includes(Prefecture[prefectureId]))
-    return anableSelectCityItems.map(({ value }) => value)
-  }, [prefecture])
-
   const handleChangeCity = useCallback(
     (value: string) => {
       setCity((prev) => {
@@ -150,7 +150,7 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>
+      <form onSubmit={form.handleSubmit(handleSearch)}>
         <FormContainer
           title="条件を絞り込む"
           description="絞り込みたい条件を選択してください"
@@ -159,13 +159,12 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
               <Button variant={'secondary'} type={'reset'} onClick={onClose}>
                 キャンセル
               </Button>
-              <Button disabled={form.formState.disabled || isPending} type="submit">
-                絞り込む
-              </Button>
+              <Button type="submit">絞り込む</Button>
             </div>
           }
         >
-          <div className="space-y-4 h-full max-h-80 p-2 md:p-0 md:pb-2 overflow-y-scroll">
+          <div className="space-y-4 h-full max-h-80 pb-2 overflow-y-scroll">
+            {/* 性別絞り込み */}
             <UserSearchRow label="性別">
               <CheckboxContainer>
                 {EnumToValue('gender').map((value, index) => (
@@ -179,6 +178,7 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
               </CheckboxContainer>
             </UserSearchRow>
 
+            {/* 年齢絞り込み */}
             <UserSearchRow label="年齢">
               <CheckboxContainer>
                 {EnumToValue('age').map((value, index) => (
@@ -192,6 +192,7 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
               </CheckboxContainer>
             </UserSearchRow>
 
+            {/* 職業絞り込み */}
             <UserSearchRow label="職業">
               <CheckboxContainer>
                 {EnumToValue('job').map((value, index) => (
@@ -206,6 +207,7 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
               </CheckboxContainer>
             </UserSearchRow>
 
+            {/* 都道府県絞り込み */}
             <UserSearchRow label="都道府県" alignItems="center">
               <SelectWithResetButton
                 defaultValue={prefecture}
@@ -216,6 +218,7 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
               />
             </UserSearchRow>
 
+            {/* 市区町村絞り込み */}
             <UserSearchRow label="市区町村">
               {anableSelectCity && (
                 <CheckboxContainer>
@@ -232,6 +235,7 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
               )}
             </UserSearchRow>
 
+            {/* キーワード絞り込み */}
             <UserSearchRow label="キーワード" alignItems="center">
               <InputKeyword
                 value={keyword}
