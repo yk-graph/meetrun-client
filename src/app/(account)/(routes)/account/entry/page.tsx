@@ -10,17 +10,18 @@ import { formatJstDate } from '@/utils'
 
 const EntryPage = async () => {
   const currentUser = await getCurrentUser()
-  const entryContents = await getEntryContents()
 
   if (!currentUser) {
     redirect('/')
   }
 
+  const entryContents = await getEntryContents(currentUser.id)
+
   return (
     <AccountPageContainer user={currentUser}>
       <section>
         <HeadingWithSubtitle heading="エントリーしたコンテンツ" subTitle="Entry Contents" />
-        {entryContents ? (
+        {entryContents?.length ? (
           <div className="space-y-4">
             {entryContents.map((entryContent, index) => (
               <Link

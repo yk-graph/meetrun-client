@@ -3,7 +3,7 @@
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 
-export const getEntryContents = async () => {
+export const getEntryContents = async (userId: string) => {
   const session = await auth()
 
   if (!session) {
@@ -13,7 +13,7 @@ export const getEntryContents = async () => {
   try {
     const contents = await prisma.contentEntry.findMany({
       where: {
-        userId: session.user.id,
+        userId,
       },
       include: {
         content: true,

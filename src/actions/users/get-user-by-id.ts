@@ -8,6 +8,10 @@ export const getUserById = async (id: string) => {
       where: {
         id,
       },
+      include: {
+        jobs: true,
+        activeAreas: true,
+      },
     })
 
     return user
