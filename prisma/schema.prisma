@@ -234,6 +234,7 @@ model Content {
   story                 String?             @db.Text 
   notes                 String              @db.Text
   price                 Int
+  hasFreeTrial          Boolean             @map("has_free_trial") @default(false) // 初回のみ無料体験があるか
   createdAt             DateTime            @map("created_at")
   updatedAt             DateTime            @map("updated_at")
   // -- hasMany --

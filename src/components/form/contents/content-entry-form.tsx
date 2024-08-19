@@ -18,7 +18,7 @@ interface ContentEntryFormProps {
   description: string
   title: string
   price: number
-  isFirstEntry: boolean
+  isFreeTrialAtFirstTime: boolean
 }
 
 export const ContentEntryForm = ({
@@ -27,7 +27,7 @@ export const ContentEntryForm = ({
   description,
   title,
   price,
-  isFirstEntry,
+  isFreeTrialAtFirstTime,
 }: ContentEntryFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
@@ -77,7 +77,7 @@ export const ContentEntryForm = ({
             </div>
             <div className="pb-2 border-b border-slate-300 space-y-0.5">
               <h3 className="text-sm text-slate-500 font-bold">参加費</h3>
-              <p className="text-sm font-bold">{isFirstEntry ? '初回無料' : price}</p>
+              <p className="text-sm font-bold">{isFreeTrialAtFirstTime ? '初回無料' : price}</p>
             </div>
             <div className="pb-2 border-b border-slate-300 space-y-0.5">
               <h3 className="text-sm text-slate-500 font-bold">その他ご案内</h3>

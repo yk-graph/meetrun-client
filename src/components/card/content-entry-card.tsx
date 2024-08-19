@@ -9,7 +9,7 @@ interface ContentEntryCardProps {
   isLogin: boolean
   isCreator: boolean
   isEntry: boolean
-  isFirstEntry: boolean
+  isFreeTrialAtFirstTime: boolean
 }
 
 export const ContentEntryCard = ({
@@ -18,7 +18,7 @@ export const ContentEntryCard = ({
   isLogin,
   isCreator,
   isEntry,
-  isFirstEntry,
+  isFreeTrialAtFirstTime,
 }: ContentEntryCardProps) => {
   const { date, body } = contentDate
 
@@ -43,7 +43,7 @@ export const ContentEntryCard = ({
             content={content}
             contentDate={contentDate}
             isLogin={isLogin}
-            isFirstEntry={isFirstEntry}
+            isFreeTrialAtFirstTime={isFreeTrialAtFirstTime}
           />
         ))}
     </div>

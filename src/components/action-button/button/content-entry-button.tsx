@@ -11,10 +11,15 @@ interface ContentEntryButtonProps {
   content: Content
   contentDate: ContentDate
   isLogin: boolean
-  isFirstEntry: boolean
+  isFreeTrialAtFirstTime: boolean
 }
 
-export const ContentEntryButton = ({ content, contentDate, isLogin, isFirstEntry }: ContentEntryButtonProps) => {
+export const ContentEntryButton = ({
+  content,
+  contentDate,
+  isLogin,
+  isFreeTrialAtFirstTime,
+}: ContentEntryButtonProps) => {
   const loginModal = useLoginModal()
   const contentModal = useContentModal()
   const { convertJstDate } = useDate()
@@ -37,7 +42,7 @@ export const ContentEntryButton = ({ content, contentDate, isLogin, isFirstEntry
         description={description}
         title={title}
         price={price}
-        isFirstEntry={isFirstEntry}
+        isFreeTrialAtFirstTime={isFreeTrialAtFirstTime}
       />
     )
     contentModal.onOpen()

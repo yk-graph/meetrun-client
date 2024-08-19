@@ -38,6 +38,8 @@ const ContentPage = async ({ params }: ContentPageProps) => {
     ? content.entries.filter((entry) => entry.userId === currentUser.id).length === 0
     : false
 
+  const isFreeTrialAtFirstTime = content.hasFreeTrial && isFirstEntry
+
   return (
     <MainPageContainer
       coverImage={content.imageUrl}
@@ -68,7 +70,7 @@ const ContentPage = async ({ params }: ContentPageProps) => {
                 isLogin={isLogin}
                 isCreator={isCreator}
                 isEntry={isEntry(contentDate.id)}
-                isFirstEntry={isFirstEntry}
+                isFreeTrialAtFirstTime={isFreeTrialAtFirstTime}
               />
             ))}
           </DateSelectContainer>
