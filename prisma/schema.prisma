@@ -123,15 +123,15 @@ model Job {
 // ジム情報
 model Gym {
   id                    String              @id @unique // nanoId で生成したユニークID
-  name                  String              // ジム名
-  description           String              @db.Text // 詳細情報（SEOのdescription）
   prefectureId          Int                 @map("prefecture_id")
   cityId                Int                 @map("city_id")
+  name                  String              // ジム名
+  description           String              @db.Text // 詳細情報（SEOのdescription）
+  imageUrl              String              @map("image_url")
   location              String?             // ジムの集合場所や開催場所の情報
   access                String?             // 最寄りの駅や路線の情報
   lat                   Float
   lng                   Float
-  imageUrl              String              @map("image_url")
   // --- 以下はタイムスタンプ ---
   createdAt             DateTime            @map("created_at")
   updatedAt             DateTime            @map("updated_at")
@@ -181,16 +181,14 @@ model Program {
   id                    String              @id @unique // nanoId で生成したユニークID
   categoryId            Int                 @map("category_id")
   title                 String
-  tagline               String              // キャッチコピー
-  campaign              String?             // キャンペーン
-  description           String              @db.Text  // 詳細
+  description           String              @db.Text // 詳細情報（SEOのdescription）
+  tagline               String              @db.Text // タイトル下のキャッチコピー
+  message               String?             // カード内に表示するメッセージ
   imageUrl              String              @map("image_url")
-  totalTime             String              @map("total_time") // プログラムの所要時間
-  belongings            String              @db.Text  // 持ち物
-  notes                 String              @db.Text  // 注意事項
   // -- hasMany --
   gyms                  GymProgram[]
   timeTables            ProgramTimeTable[]
+  notes                 ProgramNote[]
   // -- belongsTo --
   category              MasterCategory      @relation(fields: [categoryId], references: [id])
   // -- 1to1 --
@@ -214,17 +212,31 @@ model Supervisor {
   @@map("supervisors")
 }
 
+// プログラムのタイムテーブル
 model ProgramTimeTable {
   id                    Int                 @id @default(autoincrement())
-  order                 Int                 // 順番
   programId             String              @map("program_id")
-  minute                Int                 // 所要時間
-  content               String              // 内容
+  order                 Int                 // 順番
+  time                  String              // 開始時間 or 所要時間
+  body                  String              // 内容
   // -- belongsTo --
   program               Program             @relation(fields: [programId], references: [id], onDelete: Cascade)
 
   @@index([programId], map: "program_time_tables_program_id_fkey")
   @@map("program_time_tables")
+}
+
+// プログラムの注意事項
+model ProgramNote {
+  id                    Int                 @id @default(autoincrement())
+  programId             String              @map("program_id")
+  heading               String              // 見出し
+  note                  String              @db.Text // 内容
+  // -- belongsTo --
+  program               Program             @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId], map: "program_notes_program_id_fkey")
+  @@map("program_notes")
 }
 
 // ジムで提供されるプログラム
@@ -250,6 +262,7 @@ model GymProgramDate {
   programId             String              @map("program_id")
   date                  DateTime            // 開催日
   limitDate             DateTime            @map("limit_date") // 申し込み締め切り日
+  price                 Int                 // プログラム参加費用
   // -- hasMany --
   entries               GymProgramEntry[]
   // -- belongsTo --
@@ -284,11 +297,10 @@ model Content {
   id                    String              @id @unique
   title                 String
   description           String              @db.Text // 詳細情報（SEOのdescription）
-  tagline               String              @db.Text // キャッチコピー
+  tagline               String              @db.Text // タイトル下のキャッチコピー
+  message               String?             // カード内に表示するメッセージ
   imageUrl              String              @map("image_url")
-  campaign              String?             // キャンペーン
   story                 String?             @db.Text 
-  notes                 String              @db.Text
   price                 Int
   hasFreeTrial          Boolean             @map("has_free_trial") @default(false) // 初回のみ無料体験があるか
   createdAt             DateTime            @map("created_at")
@@ -297,6 +309,7 @@ model Content {
   dates                 ContentDate[]
   entries               ContentEntry[]
   timeTables            ContentTimeTable[]
+  notes                 ContentNote[]
   // -- 1to1 --
   creator               ContentCreator?
 
@@ -321,12 +334,25 @@ model ContentTimeTable {
   contentId             String              @map("content_id")
   order                 Int
   time                  String              // 開始時間 or 所要時間
-  body                  String              @db.Text // 内容
+  body                  String              // 内容
   // -- belongsTo --
   contents              Content             @relation(fields: [contentId], references: [id], onDelete: Cascade)
 
   @@index([contentId], map: "content_time_tables_content_id_fkey")
   @@map("content_time_tables")
+}
+
+// コンテンツの注意事項
+model ContentNote {
+  id                    Int                 @id @default(autoincrement())
+  contentId             String              @map("content_id")
+  heading               String              // 見出し
+  note                  String              @db.Text // 内容
+  // -- belongsTo --
+  contents              Content             @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@index([contentId], map: "content_notes_content_id_fkey")
+  @@map("content_notes")
 }
 
 // コンテンツの実施日
