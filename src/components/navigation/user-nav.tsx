@@ -1,16 +1,13 @@
-import { auth } from '@/lib/auth'
-
-import { getUserById } from '@/actions/users'
 import { GuestNavMenu, MemberNavMenu } from '@/components/navigation'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { FetchUserType } from '@/types'
 
-export const UserNav = async () => {
-  const session = await auth()
-  const user = session?.user
+interface UserNavProps {
+  currentUser: FetchUserType | null
+}
 
-  const currentUser = user ? await getUserById(user.id) : null
-
+export const UserNav = ({ currentUser }: UserNavProps) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>

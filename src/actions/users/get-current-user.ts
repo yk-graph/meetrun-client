@@ -2,8 +2,9 @@
 
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
+import { CurrentUserType } from '@/types'
 
-export const getCurrentUser = async () => {
+export const getCurrentUser = async (): Promise<CurrentUserType | null> => {
   const session = await auth()
   const userId = session?.user?.id
 

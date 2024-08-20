@@ -1,4 +1,4 @@
-import { ActiveArea, Job, Member, Owner, Supervisor, User } from '@prisma/client'
+import { ActiveArea, Job, Member, Staff, Supervisor, User } from '@prisma/client'
 
 export type ActionsReturnType = {
   success: boolean
@@ -10,7 +10,7 @@ export type CurrentUserType = User & {
   activeAreas: ActiveArea[]
   jobs: Job[]
   supervisors: Supervisor[]
-  owners: Owner[]
+  staffs: Staff[]
   members: Member[]
 }
 
