@@ -41,7 +41,21 @@ export const getGymById = async (id: string) => {
             user: true,
           },
         },
-        members: true,
+        members: {
+          select: {
+            userId: true,
+            user: {
+              select: {
+                id: true,
+                name: true,
+                age: true,
+                jobs: true,
+                activeAreas: true,
+                avatarUrl: true,
+              },
+            },
+          },
+        },
       },
     })
 
