@@ -82,7 +82,10 @@ export const ContentEntryForm = ({
             <div className="pb-2 border-b border-slate-300 space-y-0.5">
               <h3 className="text-sm text-slate-500 font-bold">その他ご案内</h3>
               <p className="text-sm">
-                ■ キャンセルする場合は前日までに<span onClick={onClose}>こちら</span>
+                ■ キャンセルする場合は前日までに
+                <span className="underline cursor-pointer" onClick={onClose}>
+                  こちら
+                </span>
                 のページから「キャンセル」ボタンを押してください。
               </p>
               <p className="text-sm">■ 当日のキャンセルはキャンセル料が発生する場合がございますのでご注意ください。</p>

@@ -5,7 +5,7 @@ import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
 import { utcToJst } from '@/utils'
 
-export const postGymEntry = async (gymId: string): Promise<ActionsReturnType> => {
+export const postGymMember = async (gymId: string): Promise<ActionsReturnType> => {
   const session = await auth()
 
   if (!session) {

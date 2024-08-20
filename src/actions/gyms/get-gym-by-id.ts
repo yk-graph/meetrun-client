@@ -1,7 +1,6 @@
 'use server'
 
 import { prisma } from '@/lib/prisma'
-import { utcToJst } from '@/utils'
 
 export const getGymById = async (id: string) => {
   try {
