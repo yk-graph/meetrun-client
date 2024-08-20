@@ -24,7 +24,7 @@ const TopPage = async () => {
       tagline={`MeetRunでは若返りのプロと一緒に参加できる運動プログラムを1万以上提供中\nさあ今すぐ若返ろう`}
     >
       <section>
-        <HeadingWithSubtitle heading="限定コンテンツ" subTitle="Contents" />
+        <HeadingWithSubtitle heading="特別コンテンツ" subTitle="Contents" />
         {contents && (
           <CardContainer size="large">
             {contents.map((content) => (
