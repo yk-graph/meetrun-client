@@ -1,6 +1,7 @@
 export { ContentCancelButton } from './button/content-cancel-button'
 export { ContentEntryButton } from './button/content-entry-button'
 export { GymEntryButton } from './button/gym-entry-button'
+export { GymRemoveButton } from './button/gym-remove-button'
 export { GymSearchButton } from './button/gym-search-button'
 export { UserSearchButton } from './button/user-search-button'
 export { FacebookIcon } from './icon/facebook-icon'

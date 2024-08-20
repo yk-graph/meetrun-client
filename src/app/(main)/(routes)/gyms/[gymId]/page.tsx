@@ -1,14 +1,13 @@
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
 
 import { getGymById } from '@/actions/gyms'
 import { getCurrentUser } from '@/actions/users'
-import { CardContainer, MainPageContainer, NarrowContainer, UserContainer } from '@/components/container'
+import { GymEntryButton, GymRemoveButton } from '@/components/action-button'
+import { ProgramCard, UserCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
+import { CardContainer, MainPageContainer, NarrowContainer, UserContainer } from '@/components/container'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { ProgramCard, UserCard } from '@/components/card'
-import { GymEntryButton } from '@/components/action-button'
 
 interface GymPageProps {
   params: {
@@ -119,6 +118,14 @@ const GymPage = async ({ params }: GymPageProps) => {
             <p>ジムで公開しているプログラムはありません</p>
           )}
         </section>
+
+        {isExistingMember && (
+          <section>
+            <div className="w-full mt-4 text-center">
+              <GymRemoveButton gym={gym} />
+            </div>
+          </section>
+        )}
       </NarrowContainer>
     </MainPageContainer>
   )
