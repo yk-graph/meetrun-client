@@ -7,11 +7,11 @@ interface ContentCardProps {
   imageUrl: string
   href: string
   title: string
-  campaign: string | null
+  message: string | null
   creatorUrl?: string | null
 }
 
-export const ContentCard = ({ imageUrl, href, title, campaign, creatorUrl }: ContentCardProps) => {
+export const ContentCard = ({ imageUrl, href, title, message, creatorUrl }: ContentCardProps) => {
   return (
     <Link href={href} className="relative overflow-hidden aspect-video rounded-lg group cursor-pointer">
       <Image
@@ -31,9 +31,9 @@ export const ContentCard = ({ imageUrl, href, title, campaign, creatorUrl }: Con
             <Avatar className="h-8 w-8">
               <AvatarImage src={creatorUrl || '/images/common/default-user.png'} alt="avatar" />
             </Avatar>
-            {campaign && (
+            {message && (
               <div className="h-8 sm:h-6 w-[calc(100%-40px)] px-4 flex justify-center items-center rounded-full bg-white/80">
-                <p className="text-yellow-700 font-bold sm:text-xs truncate">{campaign}</p>
+                <p className="text-yellow-700 font-bold sm:text-xs truncate">{message}</p>
               </div>
             )}
           </div>

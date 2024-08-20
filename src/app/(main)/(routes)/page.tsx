@@ -10,8 +10,8 @@ import { Button } from '@/components/ui/button'
 
 const TopPage = async () => {
   const contents = await getContents()
-  const users = await getNewEntryUsers()
   const programs = await getPrograms()
+  const users = await getNewEntryUsers()
 
   return (
     <MainPageContainer
@@ -29,8 +29,27 @@ const TopPage = async () => {
                 imageUrl={content.imageUrl}
                 href={`/contents/${content.id}`}
                 title={content.title}
-                campaign={content.campaign}
+                message={content.message}
                 creatorUrl={content.creator?.contentId === content.id ? content.creator.user.avatarUrl : null}
+              />
+            ))}
+          </CardContainer>
+        )}
+      </section>
+
+      <section>
+        <HeadingWithSubtitle heading="運動プログラム" subTitle="Programs" />
+        {programs && (
+          <CardContainer>
+            {programs.map((program) => (
+              <ProgramCard
+                key={program.id}
+                imageUrl={program.imageUrl}
+                href={`/programs/${program.id}`}
+                label={program.category.label}
+                title={program.title}
+                message={program.message}
+                supervisorUrl={program.supervisors.find((item) => item.programId === program.id)?.user.avatarUrl}
               />
             ))}
           </CardContainer>
@@ -59,25 +78,6 @@ const TopPage = async () => {
             <Button variant={'outline'}>メンバーを検索する</Button>
           </Link>
         </div>
-      </section>
-
-      <section>
-        <HeadingWithSubtitle heading="運動プログラム" subTitle="Programs" />
-        {programs && (
-          <CardContainer>
-            {programs.map((program) => (
-              <ProgramCard
-                key={program.id}
-                imageUrl={program.imageUrl}
-                href={`/programs/${program.id}`}
-                label={program.category.label}
-                title={program.title}
-                campaign={program.campaign}
-                supervisorUrl={program.supervisors.find((item) => item.programId === program.id)?.user.avatarUrl}
-              />
-            ))}
-          </CardContainer>
-        )}
       </section>
     </MainPageContainer>
   )

@@ -186,13 +186,13 @@ model Program {
   message               String?             // カード内に表示するメッセージ
   imageUrl              String              @map("image_url")
   // -- hasMany --
+  supervisors           Supervisor[]
   gyms                  GymProgram[]
   timeTables            ProgramTimeTable[]
   notes                 ProgramNote[]
   // -- belongsTo --
   category              MasterCategory      @relation(fields: [categoryId], references: [id])
   // -- 1to1 --
-  supervisor            Supervisor?
 
   @@index([categoryId], map: "programs_category_id_fkey")
   @@map("programs")

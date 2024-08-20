@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getContentById } from '@/actions/contents'
 import { getCurrentUser } from '@/actions/users'
 import { ContentEntryCard } from '@/components/card'
-import { HeadingWithSubtitle } from '@/components/common'
+import { HeadingWithSubtitle, NoteDisplay } from '@/components/common'
 import { DateSelectContainer, MainPageContainer, NarrowContainer } from '@/components/container'
 
 interface ContentPageProps {
@@ -47,7 +47,7 @@ const ContentPage = async ({ params }: ContentPageProps) => {
       tagline={content.tagline}
       headContents={
         <div className="h-8 w-fit px-4 flex justify-center items-center rounded-full bg-white/80">
-          <p className="text-yellow-700 font-bold sm:text-xs truncate">{content.campaign}</p>
+          <p className="text-yellow-700 font-bold sm:text-xs truncate">{content.message}</p>
         </div>
       }
     >
@@ -78,7 +78,12 @@ const ContentPage = async ({ params }: ContentPageProps) => {
 
         <section>
           <HeadingWithSubtitle heading="コンテンツの詳細" subTitle="About Countent" align="center" />
-          <div dangerouslySetInnerHTML={{ __html: content.notes }} />
+          <div className="space-y-4">
+            {content.notes &&
+              content.notes.map(({ heading, note }, index) => (
+                <NoteDisplay key={index} heading={heading} note={note} />
+              ))}
+          </div>
         </section>
       </NarrowContainer>
     </MainPageContainer>

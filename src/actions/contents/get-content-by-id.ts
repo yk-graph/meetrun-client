@@ -19,6 +19,7 @@ export const getContentById = async (id: string) => {
         },
         entries: true,
         timeTables: true,
+        notes: true,
         creator: {
           select: {
             user: true,

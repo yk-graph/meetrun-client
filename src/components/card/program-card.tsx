@@ -9,11 +9,11 @@ interface ProgramCardProps {
   href: string
   label: string
   title: string
-  campaign: string | null
+  message: string | null
   supervisorUrl?: string | null
 }
 
-export const ProgramCard = ({ imageUrl, href, label, title, campaign, supervisorUrl }: ProgramCardProps) => {
+export const ProgramCard = ({ imageUrl, href, label, title, message, supervisorUrl }: ProgramCardProps) => {
   return (
     <Link href={href} className="relative overflow-hidden aspect-video rounded-lg group cursor-pointer">
       <Image
@@ -34,9 +34,9 @@ export const ProgramCard = ({ imageUrl, href, label, title, campaign, supervisor
             <Avatar className="h-8 w-8">
               <AvatarImage src={supervisorUrl || '/images/common/default-user.png'} alt="avatar" />
             </Avatar>
-            {campaign && (
+            {message && (
               <div className="h-8 sm:h-6 w-[calc(100%-40px)] px-4 flex justify-center items-center rounded-full bg-white/80">
-                <p className="text-yellow-700 font-bold sm:text-xs truncate">{campaign}</p>
+                <p className="text-yellow-700 font-bold sm:text-xs truncate">{message}</p>
               </div>
             )}
           </div>

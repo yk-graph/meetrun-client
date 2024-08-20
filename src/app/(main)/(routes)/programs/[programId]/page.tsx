@@ -26,7 +26,7 @@ const ProgramPage = async ({ params }: ProgramPageProps) => {
       tagline={program.tagline}
       headContents={
         <div className="h-8 w-fit px-4 flex justify-center items-center rounded-full bg-white/80">
-          <p className="text-yellow-700 font-bold sm:text-xs truncate">{program.campaign}</p>
+          <p className="text-yellow-700 font-bold sm:text-xs truncate">{program.message}</p>
         </div>
       }
     >
@@ -37,10 +37,10 @@ const ProgramPage = async ({ params }: ProgramPageProps) => {
       </section>
       <section>
         <HeadingWithSubtitle heading="プログラム監修" subTitle="Supervisors" align="center" />
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
+        <div className="flex flex-wrap items-center justify-center gap-8">
           {program.supervisors.map((supervisor, index) => (
             <div key={index} className="space-y-2 text-center">
-              <Avatar className="h-40 w-40">
+              <Avatar className="h-[120px] w-[120px] sm:h-40 sm:w-40">
                 <AvatarImage src={supervisor.user.avatarUrl || '/images/common/default-user.png'} alt="avatar" />
               </Avatar>
               <p className="text-slate-500 font-bold">{supervisor.user.name}さん</p>

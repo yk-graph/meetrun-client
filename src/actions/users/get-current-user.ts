@@ -19,8 +19,8 @@ export const getCurrentUser = async () => {
       include: {
         activeAreas: true,
         jobs: true,
+        staffs: true,
         supervisors: true,
-        owners: true,
         members: true,
       },
     })
