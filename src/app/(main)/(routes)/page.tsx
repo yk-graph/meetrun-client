@@ -53,7 +53,7 @@ const TopPage = async () => {
                 label={program.category.label}
                 title={program.title}
                 message={program.message}
-                supervisorUrl={program.supervisors.find((item) => item.programId === program.id)?.user.avatarUrl}
+                supervisorUrl={program.supervisor?.user.avatarUrl}
               />
             ))}
           </CardContainer>
