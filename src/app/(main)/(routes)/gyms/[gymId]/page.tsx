@@ -3,11 +3,12 @@ import Image from 'next/image'
 
 import { getGymById } from '@/actions/gyms'
 import { getCurrentUser } from '@/actions/users'
-import { CardContainer, MainPageContainer, NarrowContainer } from '@/components/container'
+import { CardContainer, MainPageContainer, NarrowContainer, UserContainer } from '@/components/container'
 import { HeadingWithSubtitle } from '@/components/common'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { ProgramCard } from '@/components/card'
+import { ProgramCard, UserCard } from '@/components/card'
+import { GymEntryButton } from '@/components/action-button'
 
 interface GymPageProps {
   params: {
@@ -24,12 +25,20 @@ const GymPage = async ({ params }: GymPageProps) => {
     notFound()
   }
 
+  const isExistingMember = Boolean(gym.members.find((member) => member.userId === currentUser?.id))
+
   return (
     <MainPageContainer
       coverImage={`/images/gym/${gym.imageUrl}`}
       title={`MeetRun ${gym.name}`}
       tagline={gym.description}
-      headContents={<Button variant={'outline'}>ジムに所属する</Button>}
+      headContents={
+        isExistingMember ? (
+          <p className="py-1 px-4 rounded-full bg-white/80">入会中です</p>
+        ) : (
+          <GymEntryButton gym={gym} isLogin={!!currentUser} />
+        )
+      }
     >
       <NarrowContainer>
         <section>
@@ -47,15 +56,9 @@ const GymPage = async ({ params }: GymPageProps) => {
                 ))
               ) : (
                 <div className="space-y-2 text-center">
-                  <div className="relative h-[120px] w-[120px] sm:h-40 sm:w-40">
-                    <Image
-                      src="/images/common/kitamura_masashi.jpg"
-                      alt="cover"
-                      fill
-                      sizes="100%"
-                      className="object-cover rounded-full"
-                    />
-                  </div>
+                  <Avatar className="h-[120px] w-[120px] sm:h-40 sm:w-40">
+                    <AvatarImage src="/images/common/kitamura_masashi.jpg" alt="avatar" />
+                  </Avatar>
                   <p className="text-slate-500 font-bold">MeetRun公式</p>
                 </div>
               )}
@@ -74,9 +77,26 @@ const GymPage = async ({ params }: GymPageProps) => {
             subTitle="Gym's Member"
             align="center"
           />
-          <div className="w-full mt-4 text-center">
-            <Button variant={'outline'}>ジムに所属する</Button>
-          </div>
+          {!!gym.members.length && (
+            <UserContainer>
+              {gym.members.map(({ user }) => (
+                <UserCard
+                  key={user.id}
+                  name={user.name}
+                  age={user.age}
+                  jobs={user.jobs.map(({ jobId }) => jobId)}
+                  activeAreas={user.activeAreas.map(({ prefectureId }) => prefectureId)}
+                  avatarUrl={user.avatarUrl}
+                  href={`/users/${user.id}`}
+                />
+              ))}
+            </UserContainer>
+          )}
+          {!isExistingMember && (
+            <div className="w-full mt-4 text-center">
+              <GymEntryButton gym={gym} isLogin={!!currentUser} />
+            </div>
+          )}
         </section>
 
         <section>

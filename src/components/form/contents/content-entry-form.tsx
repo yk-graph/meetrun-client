@@ -8,7 +8,7 @@ import { toast } from 'react-hot-toast'
 import { postContentEntry } from '@/actions/contents'
 import { FormContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
-import { Form, FormControl, FormItem } from '@/components/ui/form'
+import { Form } from '@/components/ui/form'
 import { useContentModal } from '@/stores'
 import { ActionsReturnType } from '@/types'
 

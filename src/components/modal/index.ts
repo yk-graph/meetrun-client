@@ -1,5 +1,6 @@
 export { ContentModal } from './content-modal'
 export { EditModal } from './edit-modal'
+export { GymModal } from './gym-modal'
 export { GymSearchModal } from './gym-search-modal'
 export { LoginModal } from './login-modal'
 export { RegisterModal } from './register-modal'
