@@ -7,9 +7,9 @@ import { Badge } from '@/components/ui/badge'
 interface ProgramCardProps {
   imageUrl: string
   href: string
-  label: string
+  label?: string
   title: string
-  message: string | null
+  message?: string | null
   supervisorUrl?: string | null
 }
 
@@ -26,9 +26,11 @@ export const ProgramCard = ({ imageUrl, href, label, title, message, supervisorU
       <div className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition duration-300 ease-in-out" />
       <div className="absolute inset-0 p-2">
         <div className="flex flex-col h-full">
-          <Badge variant={'secondary'} className="ml-auto w-fit">
-            {label}
-          </Badge>
+          {label && (
+            <Badge variant={'secondary'} className="ml-auto w-fit">
+              {label}
+            </Badge>
+          )}
           <h3 className="flex justify-center items-center text-xl sm:text-lg font-bold text-white flex-1">{title}</h3>
           <div className="flex items-center gap-2">
             <Avatar className="h-8 w-8">
