@@ -1,13 +1,13 @@
 import { cn } from '@/lib/utils'
 import { ReactNode } from 'react'
 
-interface UserSearchRowProps {
+interface TermSearchRowProps {
   label: string
   alignItems?: 'start' | 'center' | 'end'
   children: ReactNode
 }
 
-export const UserSearchRow = ({ label, children, alignItems = 'start' }: UserSearchRowProps) => {
+export const TermSearchRow = ({ label, children, alignItems = 'start' }: TermSearchRowProps) => {
   return (
     <div
       className={cn(

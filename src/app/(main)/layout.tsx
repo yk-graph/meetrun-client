@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 
 import { getCurrentUser } from '@/actions/users'
-import { ContentModal, LoginModal, RegisterModal, UserSearchModal } from '@/components/modal'
+import { ContentModal, GymSearchModal, LoginModal, RegisterModal, UserSearchModal } from '@/components/modal'
 import { Footer, Header } from '@/components/template'
 
 const MainLayout = async ({ children }: { children: ReactNode }) => {
@@ -14,6 +14,7 @@ const MainLayout = async ({ children }: { children: ReactNode }) => {
       <RegisterModal />
       <ContentModal />
       <UserSearchModal />
+      <GymSearchModal />
 
       {/* contents */}
       <div className="h-full w-full relative flex flex-col">

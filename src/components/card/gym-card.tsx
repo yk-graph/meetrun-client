@@ -21,12 +21,10 @@ export const GymCard = ({ name, imageUrl, href, prefecture, city }: GymCardProps
       />
       <div className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition duration-300 ease-in-out" />
       <div className="absolute inset-0 p-2">
-        <h3 className="h-full flex justify-center items-center sm:text-xl font-bold text-white flex-1 text-center">
-          MeetRun
-          <br />
-          {name}
+        <h3 className="h-full flex justify-center items-center sm:text-lg font-bold text-white flex-1 text-center leading-4 break-keep">
+          MeetRun {name}
         </h3>
-        <p className="absolute inset-x-0 bottom-1 w-fit mx-auto text-sm text-white font-bold">
+        <p className="absolute inset-x-0 bottom-1 w-fit mx-auto text-xs text-white font-bold">
           {prefecture} {city}
         </p>
       </div>

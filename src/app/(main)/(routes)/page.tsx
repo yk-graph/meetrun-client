@@ -76,6 +76,11 @@ const TopPage = async () => {
             ))}
           </CardContainer>
         )}
+        <div className="w-full mt-4 text-center">
+          <Link href={'/gyms'}>
+            <Button variant={'outline'}>ジムを検索する</Button>
+          </Link>
+        </div>
       </section>
 
       <section>

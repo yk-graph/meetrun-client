@@ -6,17 +6,25 @@ import {
   PaginationPrevious,
   Pagination as PaginationWrapper,
 } from '@/components/ui/pagination'
-import { UserSearchParams } from '@/types'
+import { GymSearchParams, UserSearchParams } from '@/types'
 
 interface PaginationProps {
+  pageType: 'user' | 'gym'
   currentPage: number // urlに含まれるpageのパラメータの値
   totalPage: number // ページの総数
   hasPageParams: boolean // urlにpageパラメータが含まれているか
   hasParams: boolean // urlにpage以外のパラメータが含まれているか
-  searchParams: UserSearchParams
+  searchParams: UserSearchParams | GymSearchParams
 }
 
-export const Pagination = ({ currentPage, totalPage, hasPageParams, hasParams, searchParams }: PaginationProps) => {
+export const Pagination = ({
+  pageType,
+  currentPage,
+  totalPage,
+  hasPageParams,
+  hasParams,
+  searchParams,
+}: PaginationProps) => {
   // ページのパラメータを取得する関数
   const createQuery = (page: number) => {
     // [Tips] 新しいURLSearchParamsオブジェクトを作成する方法
@@ -30,7 +38,15 @@ export const Pagination = ({ currentPage, totalPage, hasPageParams, hasParams, s
     })
     const currentQueryString = urlSearchParams.toString()
 
-    let newQuery = '/users'
+    let newQuery: string
+    switch (pageType) {
+      case 'user':
+        newQuery = '/users'
+        break
+      case 'gym':
+        newQuery = '/gyms'
+        break
+    }
 
     if (hasParams) {
       // 現在のURLが /users?gender=1&age=2&page=2 のようにpage以外のパラメータ + pageのパラメータが含まれている場合

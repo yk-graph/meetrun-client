@@ -12,12 +12,8 @@ export const getNearAreaGyms = async (currentUser: CurrentUserType | null) => {
     const gyms = await prisma.gym.findMany({
       take: 4,
       where: {
-        cityId: {
-          in: activeCityQuery,
-        },
-        prefectureId: {
-          in: activeCityQuery ? undefined : activePrefectureQuery,
-        },
+        cityId: { in: activeCityQuery },
+        prefectureId: { in: activeCityQuery ? undefined : activePrefectureQuery },
       },
       orderBy: {
         createdAt: 'desc',

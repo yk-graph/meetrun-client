@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form'
 
 import { CheckboxWithLabel, InputKeyword, SelectWithResetButton } from '@/components/common'
 import { CheckboxContainer, FormContainer } from '@/components/container'
-import { UserSearchRow } from '@/components/row'
+import { TermSearchRow } from '@/components/row'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { CITY } from '@/constants'
@@ -126,14 +126,14 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
     (value: string) => {
       setPrefecture(value)
     },
-    [prefecture, setPrefecture]
+    [setPrefecture]
   )
 
   const handleResetPrefecture = useCallback(() => {
     setPrefecture(undefined)
     setPrefKey(+new Date())
     setCity([])
-  }, [prefecture, setPrefecture])
+  }, [setPrefecture])
 
   const handleChangeCity = useCallback(
     (value: string) => {
@@ -163,9 +163,9 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
             </div>
           }
         >
-          <div className="space-y-4 h-full max-h-80 pb-2 overflow-y-scroll">
+          <div className="space-y-4 h-full max-h-80 py-2 overflow-y-scroll">
             {/* 性別絞り込み */}
-            <UserSearchRow label="性別">
+            <TermSearchRow label="性別">
               <CheckboxContainer>
                 {EnumToValue('gender').map((value, index) => (
                   <CheckboxWithLabel
@@ -176,10 +176,10 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
                   />
                 ))}
               </CheckboxContainer>
-            </UserSearchRow>
+            </TermSearchRow>
 
             {/* 年齢絞り込み */}
-            <UserSearchRow label="年齢">
+            <TermSearchRow label="年齢">
               <CheckboxContainer>
                 {EnumToValue('age').map((value, index) => (
                   <CheckboxWithLabel
@@ -190,10 +190,10 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
                   />
                 ))}
               </CheckboxContainer>
-            </UserSearchRow>
+            </TermSearchRow>
 
             {/* 職業絞り込み */}
-            <UserSearchRow label="職業">
+            <TermSearchRow label="職業">
               <CheckboxContainer>
                 {EnumToValue('job').map((value, index) => (
                   <CheckboxWithLabel
@@ -205,10 +205,10 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
                   />
                 ))}
               </CheckboxContainer>
-            </UserSearchRow>
+            </TermSearchRow>
 
             {/* 都道府県絞り込み */}
-            <UserSearchRow label="都道府県" alignItems="center">
+            <TermSearchRow label="都道府県" alignItems="center">
               <SelectWithResetButton
                 defaultValue={prefecture}
                 items={EnumToValue('prefecture')}
@@ -216,10 +216,10 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
                 handleChangeValue={handleChangePrefecture}
                 handleResetValue={handleResetPrefecture}
               />
-            </UserSearchRow>
+            </TermSearchRow>
 
             {/* 市区町村絞り込み */}
-            <UserSearchRow label="市区町村">
+            <TermSearchRow label="市区町村">
               {anableSelectCity && (
                 <CheckboxContainer>
                   {anableSelectCity.map((value, index) => (
@@ -233,16 +233,16 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
                   ))}
                 </CheckboxContainer>
               )}
-            </UserSearchRow>
+            </TermSearchRow>
 
             {/* キーワード絞り込み */}
-            <UserSearchRow label="キーワード" alignItems="center">
+            <TermSearchRow label="キーワード" alignItems="center">
               <InputKeyword
                 value={keyword}
                 handleChangeValue={setKeyword}
                 handleResetValue={() => setKeyword(undefined)}
               />
-            </UserSearchRow>
+            </TermSearchRow>
           </div>
         </FormContainer>
       </form>

@@ -82,10 +82,4 @@
     height: 100%;
     color: theme('colors.slate.700');
   }
-  a {
-    transition: 0.2s;
-  }
-  a:hover {
-    opacity: 0.8;
-  }
 }

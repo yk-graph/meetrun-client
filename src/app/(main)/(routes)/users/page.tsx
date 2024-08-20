@@ -96,6 +96,7 @@ const UsersPage = async ({ searchParams }: { searchParams: UserSearchParams }) =
       </section>
       <section>
         <Pagination
+          pageType="user"
           currentPage={page ? Number(page) : 1}
           totalPage={Math.ceil(userCount / FETCH_USER_LIMIT)}
           hasPageParams={!!page}

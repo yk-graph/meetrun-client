@@ -28,3 +28,10 @@ export type UserSearchParams = {
   keyword?: string // キーワード検索は1つの文字列として扱い、スペース区切りで複数のキーワードを検索できるようにする
   page?: number
 }
+
+export type GymSearchParams = {
+  prefecture?: string // 都道府県は1つしか選択できないようにする
+  city?: string | string[]
+  keyword?: string // キーワード検索は1つの文字列として扱い、スペース区切りで複数のキーワードを検索できるようにする
+  page?: number
+}

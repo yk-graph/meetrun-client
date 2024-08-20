@@ -19,7 +19,7 @@ interface Params {
 export const getUsers = async ({ params }: Params): Promise<{ userCount: number; users: FetchUserType[] } | null> => {
   const { gender, age, job, prefecture, city, keyword, page } = params
 
-  const skip = page ? (page - 1) * 40 : undefined // 40件ごとにページネーションする
+  const skip = page ? (page - 1) * FETCH_USER_LIMIT : undefined // 指定した件数ごとにページネーションする
 
   const query = {
     where: {
