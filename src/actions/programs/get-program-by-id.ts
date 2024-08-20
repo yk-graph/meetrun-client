@@ -9,7 +9,7 @@ export const getProgramById = async (id: string) => {
         id,
       },
       include: {
-        supervisors: {
+        supervisor: {
           select: {
             programId: true,
             user: true,

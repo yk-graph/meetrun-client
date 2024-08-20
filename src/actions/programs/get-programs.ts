@@ -8,7 +8,7 @@ export const getPrograms = async (take = 10, skip = 0) => {
       take,
       skip,
       include: {
-        supervisors: {
+        supervisor: {
           select: {
             programId: true,
             user: {
