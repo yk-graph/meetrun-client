@@ -1,16 +1,20 @@
 import Link from 'next/link'
 
 import { getContents } from '@/actions/contents'
+import { getNearAreaGyms } from '@/actions/gyms'
 import { getPrograms } from '@/actions/programs'
-import { getNewEntryUsers } from '@/actions/users'
-import { ContentCard, ProgramCard, UserCard } from '@/components/card'
+import { getCurrentUser, getNewEntryUsers } from '@/actions/users'
+import { ContentCard, GymCard, ProgramCard, UserCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
 import { CardContainer, MainPageContainer, UserContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
+import { City, Prefecture } from '@/enums'
 
 const TopPage = async () => {
+  const currentUser = await getCurrentUser()
   const contents = await getContents()
   const programs = await getPrograms()
+  const gyms = await getNearAreaGyms(currentUser)
   const users = await getNewEntryUsers()
 
   return (
@@ -22,7 +26,7 @@ const TopPage = async () => {
       <section>
         <HeadingWithSubtitle heading="限定コンテンツ" subTitle="Contents" />
         {contents && (
-          <CardContainer>
+          <CardContainer size="large">
             {contents.map((content) => (
               <ContentCard
                 key={content.id}
@@ -40,7 +44,7 @@ const TopPage = async () => {
       <section>
         <HeadingWithSubtitle heading="運動プログラム" subTitle="Programs" />
         {programs && (
-          <CardContainer>
+          <CardContainer size={'large'}>
             {programs.map((program) => (
               <ProgramCard
                 key={program.id}
@@ -50,6 +54,24 @@ const TopPage = async () => {
                 title={program.title}
                 message={program.message}
                 supervisorUrl={program.supervisors.find((item) => item.programId === program.id)?.user.avatarUrl}
+              />
+            ))}
+          </CardContainer>
+        )}
+      </section>
+
+      <section>
+        <HeadingWithSubtitle heading="アウトドアフィットネスジム" subTitle="Outdoor Gyms" />
+        {gyms && (
+          <CardContainer size={'medium'}>
+            {gyms.map((gym) => (
+              <GymCard
+                key={gym.id}
+                name={gym.name}
+                imageUrl={gym.imageUrl}
+                href={`/gyms/${gym.id}`}
+                prefecture={Prefecture[gym.prefectureId]}
+                city={City[gym.cityId]}
               />
             ))}
           </CardContainer>

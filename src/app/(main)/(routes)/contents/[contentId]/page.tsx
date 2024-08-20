@@ -4,7 +4,7 @@ import { getContentById } from '@/actions/contents'
 import { getCurrentUser } from '@/actions/users'
 import { ContentEntryCard } from '@/components/card'
 import { HeadingWithSubtitle, NoteDisplay } from '@/components/common'
-import { DateSelectContainer, MainPageContainer, NarrowContainer } from '@/components/container'
+import { CardContainer, MainPageContainer, NarrowContainer } from '@/components/container'
 
 interface ContentPageProps {
   params: {
@@ -61,7 +61,7 @@ const ContentPage = async ({ params }: ContentPageProps) => {
 
         <section>
           <HeadingWithSubtitle heading="開催日" subTitle="Date of Entry" align="center" />
-          <DateSelectContainer>
+          <CardContainer size={'small'}>
             {content.dates.map((contentDate, index) => (
               <ContentEntryCard
                 key={index}
@@ -73,7 +73,7 @@ const ContentPage = async ({ params }: ContentPageProps) => {
                 isFreeTrialAtFirstTime={isFreeTrialAtFirstTime}
               />
             ))}
-          </DateSelectContainer>
+          </CardContainer>
         </section>
 
         <section>

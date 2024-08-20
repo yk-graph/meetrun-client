@@ -1,7 +1,6 @@
 export { AccountPageContainer } from './account-page-container'
 export { CardContainer } from './card-container'
 export { CheckboxContainer } from './checkbox-container'
-export { DateSelectContainer } from './date-select-container'
 export { FormContainer } from './form-container'
 export { MainPageContainer } from './main-page-container'
 export { ModalContainer } from './modal-container'
