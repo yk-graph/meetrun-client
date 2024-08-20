@@ -1,9 +1,12 @@
 import { ReactNode } from 'react'
 
+import { getCurrentUser } from '@/actions/users'
 import { EditModal } from '@/components/modal'
 import { Footer, Header } from '@/components/template'
 
-const AccountLayout = ({ children }: { children: ReactNode }) => {
+const AccountLayout = async ({ children }: { children: ReactNode }) => {
+  const currentUser = await getCurrentUser()
+
   return (
     <>
       {/* modal */}
@@ -11,7 +14,7 @@ const AccountLayout = ({ children }: { children: ReactNode }) => {
 
       {/* contents */}
       <div className="h-full w-full relative flex flex-col">
-        <Header />
+        <Header currentUser={currentUser} />
         <div className="w-full flex-1">{children}</div>
         <Footer />
       </div>
