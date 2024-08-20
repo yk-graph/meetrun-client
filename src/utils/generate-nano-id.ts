@@ -7,7 +7,7 @@
 import { customAlphabet } from 'nanoid'
 
 export function generateNanoId(length = 10): string {
-  const STR = '0123456789abcdefghijklmnopqrstuvwxyz'
+  const STR = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
   const nanoId = customAlphabet(STR, length)()
 
   return nanoId
