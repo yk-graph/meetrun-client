@@ -7,7 +7,6 @@ import { ProgramCard, UserCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
 import { CardContainer, MainPageContainer, NarrowContainer, UserContainer } from '@/components/container'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
 
 interface GymPageProps {
   params: {
