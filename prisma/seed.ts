@@ -7,6 +7,7 @@ import masterJobData from './data/masterJobData'
 import masterCategoryData from './data/masterCategoryData'
 import userJobData from './data/userJobData'
 import activeAreaData from './data/activeAreaData'
+import allGymIdData from './data/staffData'
 
 const prisma = new PrismaClient()
 
@@ -77,6 +78,30 @@ async function createActiveAreas() {
   }
 }
 
+// ジムの運営者（スタッフ）データ　※userIdは固定値
+async function createGymStaffs() {
+  for (const data of allGymIdData) {
+    await prisma.staff.create({
+      data: {
+        gymId: data,
+        userId: 'uej8mWsr5v',
+      },
+    })
+  }
+}
+
+// ジムプログラムデータ　※programIdは固定値
+async function createGymPrograms() {
+  for (const data of allGymIdData) {
+    await prisma.gymProgram.create({
+      data: {
+        gymId: data,
+        programId: 'fitness',
+      },
+    })
+  }
+}
+
 // [Tips] ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
   // await createMasterPrefectures()
@@ -86,6 +111,8 @@ async function main() {
   // await createUsers()
   // await createUserJobs()
   // await createActiveAreas()
+  // await createGymStaffs()
+  // await createGymPrograms()
 }
 
 main()
