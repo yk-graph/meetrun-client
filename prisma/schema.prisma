@@ -4,8 +4,9 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
+  provider      = "mysql"
+  url           = env("DATABASE_URL")
+  relationMode  = "prisma" // planetScaleでDBを構築する場合は "prisma" に設定しないとエラーが発生する
 }
 
 model MasterPrefecture {
@@ -25,11 +26,12 @@ model MasterCity {
   name                  String
   // -- hasMany --
   activeAreas           ActiveArea[]
+  gym                   Gym[]
   // -- belongsTo --
   prefecture            MasterPrefecture    @relation(fields: [prefectureId], references: [id])
-  gym                   Gym[]
 
   @@map("master_cities")
+  @@index([prefectureId], map: "master_cities_prefecture_id_fkey")
 }
 
 model MasterJob {
@@ -144,6 +146,8 @@ model Gym {
   city                  MasterCity          @relation(fields: [cityId], references: [id])
 
   @@map("gyms")
+  @@index([cityId], map: "gyms_city_id_fkey")
+  @@index([prefectureId], map: "gyms_prefecture_id_fkey")
 }
 
 // ジムの運営者（1つのジムに複数の運営者がいる事を想定）
@@ -208,7 +212,7 @@ model Supervisor {
 
   @@id([programId, userId])
   @@unique([programId, userId])
-  @@index([programId], map: "supervisors_program_id_fkey")
+  @@index([userId], map: "supervisors_user_id_fkey")
   @@map("supervisors")
 }
 
@@ -325,6 +329,7 @@ model ContentCreator {
   @@id([contentId, userId])
   @@unique([contentId, userId])
   @@index([contentId], map: "content_creators_content_id_fkey")
+  @@index([userId], map: "content_creators_user_id_fkey")
   @@map("content_creators")
 }
 
