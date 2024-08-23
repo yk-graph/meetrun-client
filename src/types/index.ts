@@ -1,4 +1,4 @@
-import { ActiveArea, Job, Member, Staff, Supervisor, User } from '@prisma/client'
+import { ActiveArea, Job, Program, ProgramArea, ProgramTag, User } from '@prisma/client'
 
 export type ActionsReturnType = {
   success: boolean
@@ -9,9 +9,6 @@ export type ActionsReturnType = {
 export type CurrentUserType = User & {
   activeAreas: ActiveArea[]
   jobs: Job[]
-  supervisors: Supervisor[]
-  staffs: Staff[]
-  members: Member[]
 }
 
 export type FetchUserType = User & {
@@ -34,4 +31,10 @@ export type GymSearchParams = {
   city?: string | string[]
   keyword?: string // キーワード検索は1つの文字列として扱い、スペース区切りで複数のキーワードを検索できるようにする
   page?: number
+}
+
+export type FetchProgram = Program & {
+  areas: ProgramArea[]
+  tags: ProgramTag[]
+  user: User
 }

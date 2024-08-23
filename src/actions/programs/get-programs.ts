@@ -1,25 +1,15 @@
 'use server'
 
 import { prisma } from '@/lib/prisma'
+import { FetchProgram } from '@/types'
 
-export const getPrograms = async (take = 10, skip = 0) => {
+export const getPrograms = async (): Promise<FetchProgram[] | null> => {
   try {
     const programs = await prisma.program.findMany({
-      take,
-      skip,
       include: {
-        supervisor: {
-          select: {
-            programId: true,
-            user: {
-              select: {
-                name: true,
-                avatarUrl: true,
-              },
-            },
-          },
-        },
-        category: true,
+        areas: true,
+        tags: true,
+        user: true,
       },
     })
 

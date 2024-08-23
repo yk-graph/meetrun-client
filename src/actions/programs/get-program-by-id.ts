@@ -1,25 +1,22 @@
 'use server'
 
 import { prisma } from '@/lib/prisma'
+import { FetchProgram } from '@/types'
 
-export const getProgramById = async (id: string) => {
+export const getProgramById = async (id: string): Promise<FetchProgram | null> => {
   try {
-    const programs = await prisma.program.findUnique({
+    const program = await prisma.program.findUnique({
       where: {
         id,
       },
       include: {
-        supervisor: {
-          select: {
-            programId: true,
-            user: true,
-          },
-        },
-        category: true,
+        areas: true,
+        tags: true,
+        user: true,
       },
     })
 
-    return programs
+    return program
   } catch {
     return null
   }
