@@ -1,4 +1,4 @@
-const masterCategoryData = [
+const categoryData = [
   {
     id: 1,
     label: 'ランニング',
@@ -33,4 +33,4 @@ const masterCategoryData = [
   },
 ]
 
-export default masterCategoryData
+export default categoryData

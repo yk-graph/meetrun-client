@@ -1,4 +1,4 @@
-const masterJobData = [
+const jobData = [
   {
     id: 1,
     label: '経営者',
@@ -25,4 +25,4 @@ const masterJobData = [
   },
 ]
 
-export default masterJobData
+export default jobData
