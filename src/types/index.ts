@@ -33,6 +33,14 @@ export type GymSearchParams = {
   page?: number
 }
 
+export type ProgramSearchParams = {
+  prefecture?: string | string[]
+  city?: string | string[]
+  tag?: string | string[]
+  keyword?: string // キーワード検索は1つの文字列として扱い、スペース区切りで複数のキーワードを検索できるようにする
+  page?: number
+}
+
 export type FetchProgram = Program & {
   areas: ProgramArea[]
   tags: ProgramTag[]
