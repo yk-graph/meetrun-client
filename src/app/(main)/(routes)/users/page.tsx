@@ -1,7 +1,7 @@
 import { getUsers } from '@/actions/users'
 import { UserSearchButton } from '@/components/action-button'
 import { UserCard } from '@/components/card'
-import { HeadingWithSubtitle, Pagination } from '@/components/common'
+import { HeadingWithSubtitle, Pagination, SearchResultDisplay } from '@/components/common'
 import { MainPageContainer, UserContainer } from '@/components/container'
 import { FETCH_USER_LIMIT } from '@/constants'
 import { Age, City, Gender, Job, Prefecture } from '@/enums'
@@ -67,16 +67,7 @@ const UsersPage = async ({ searchParams }: { searchParams: UserSearchParams }) =
     >
       <section>
         <HeadingWithSubtitle heading="登録メンバー" subTitle="Our members" />
-        <div className="space-y-2 mb-8">
-          <div className="flex items-start gap-x-4">
-            <p className="w-28 text-slate-500 font-bold">ヒットした人数</p>
-            <p className="flex-1 font-bold">{userCount}人</p>
-          </div>
-          <div className="flex items-start gap-x-4">
-            <p className="w-28 text-slate-500 font-bold">絞り込んだ条件</p>
-            <p className="flex-1 font-bold break-keep">{searchParamsStrings}</p>
-          </div>
-        </div>
+        <SearchResultDisplay result={`${userCount}人`} searchParamsStrings={searchParamsStrings} />
 
         {users && (
           <UserContainer>

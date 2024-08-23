@@ -1,7 +1,7 @@
 import { getGyms } from '@/actions/gyms'
 import { GymSearchButton } from '@/components/action-button'
 import { GymCard } from '@/components/card'
-import { HeadingWithSubtitle, Pagination } from '@/components/common'
+import { HeadingWithSubtitle, Pagination, SearchResultDisplay } from '@/components/common'
 import { CardContainer, MainPageContainer } from '@/components/container'
 import { FETCH_GYM_LIMIT } from '@/constants'
 import { City, Prefecture } from '@/enums'
@@ -51,16 +51,7 @@ const GymsPage = async ({ searchParams }: { searchParams: GymSearchParams }) => 
     >
       <section>
         <HeadingWithSubtitle heading="アウトドアフィットネスジム" subTitle="Outdoor Gyms" />
-        <div className="space-y-2 mb-8">
-          <div className="flex items-start gap-x-4">
-            <p className="w-28 text-slate-500 font-bold">ヒットしたジム</p>
-            <p className="flex-1 font-bold">{gymCount}ヶ所</p>
-          </div>
-          <div className="flex items-start gap-x-4">
-            <p className="w-28 text-slate-500 font-bold">絞り込んだ条件</p>
-            <p className="flex-1 font-bold break-keep">{searchParamsStrings}</p>
-          </div>
-        </div>
+        <SearchResultDisplay result={`${gymCount}ヶ所`} searchParamsStrings={searchParamsStrings} />
 
         {gyms && (
           <CardContainer size={'medium'}>
