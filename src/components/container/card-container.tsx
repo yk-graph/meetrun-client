@@ -15,7 +15,7 @@ export const CardContainer = ({ children, size }: CardContainerProps) => {
         size === 'medium' &&
           'grid-cols-[repeat(auto-fill,minmax(160px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]',
         size === 'large' &&
-          'grid-cols-[repeat(auto-fill,minmax(320px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(280px,1fr))]'
+          'grid-cols-[repeat(auto-fill,minmax(320px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(360px,1fr))]'
       )}
     >
       {children}
