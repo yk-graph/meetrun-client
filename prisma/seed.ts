@@ -38,7 +38,11 @@ async function createMasterJobs() {
 async function createMasterCategories() {
   for (const data of categoryData) {
     await prisma.masterCategory.create({
-      data,
+      data: {
+        id: data.id,
+        label: data.label,
+        type: data.type as 'GENRE' | 'SPORTS' | 'BUSINESS',
+      },
     })
   }
 }
