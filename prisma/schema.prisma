@@ -14,7 +14,6 @@ model MasterPrefecture {
   name                  String
   // -- hasMany --
   activeAreas           ActiveArea[]
-  programAreas          ProgramArea[]
   cities                MasterCity[]
   gym                   Gym[]
 
@@ -27,7 +26,6 @@ model MasterCity {
   name                  String
   // -- hasMany --
   activeAreas           ActiveArea[]
-  programAreas          ProgramArea[]
   gym                   Gym[]
   // -- belongsTo --
   prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
@@ -56,8 +54,7 @@ model MasterCategory {
   label                 String
   type                  CategoryType              // カテゴリの種類
   // -- hasMany --
-  programSportsCategories ProgramSportsCategory[]
-  programBusinessCategories ProgramBusinessCategory[]
+  programCategories     ProgramCategory[]
 
   @@map("master_categories")
 }
@@ -85,7 +82,7 @@ model User {
   twitter               String?
   instagram             String?
   threads               String?
-  // --- 以下はタイムスタンプ ---
+  // -- 以下はタイムスタンプ --
   createdAt             DateTime                  @map("created_at")
   updatedAt             DateTime                  @map("updated_at")
   deletedAt             DateTime?                 @map("deleted_at")
@@ -96,7 +93,7 @@ model User {
   ownerGyms             Gym[]                     // ジムの運営者
   gymProgramEntries     GymProgramEntry[]         // ジムで実施するプログラムのエントリー
   createdPrograms       Program[]                 // 作成したプログラム
-  eventEntries          EventEntry[]              // イベント（プログラムに紐づく開催日程）のエントリー
+  programEntries        ProgramEntry[]            // イベント（プログラムに紐づく開催日程）のエントリー
 
   @@map("users")
 }
@@ -145,16 +142,6 @@ model Story {
   @@map("stories")
 }
 
-// タグの情報
-model Tag {
-  id                    Int                       @id @default(autoincrement())
-  label                 String                    // タグ名
-  // -- hasMany --
-  programTags           ProgramTag[]
-
-  @@map("tags")
-}
-
 // ジム情報
 model Gym {
   id                    String                    @id @unique // nanoId で生成したユニークID
@@ -169,7 +156,7 @@ model Gym {
   access                String?                   // 最寄りの駅や路線の情報
   lat                   Float     
   lng                   Float     
-  // --- 以下はタイムスタンプ ---     
+  // -- 以下はタイムスタンプ --     
   createdAt             DateTime                  @map("created_at")
   updatedAt             DateTime                  @map("updated_at")
   // -- blongsTo --
@@ -199,21 +186,21 @@ model GymProgramEntry {
   id                    Int                       @id @default(autoincrement())
   gymProgramId          Int                       @map("gym_program_id")
   userId                String                    @map("user_id")
-  // --- 以下はタイムスタンプ ---
+  // -- 以下はタイムスタンプ --
   createdAt             DateTime                  @map("created_at") // 参加登録日時
   // -- belongsTo --
   gymProgram            GymProgram                @relation(fields: [gymProgramId], references: [id], onDelete: Cascade)
   user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index([gymProgramId], map: "gym_program_registrations_gym_program_id_fkey")
-  @@index([userId], map: "gym_program_registrations_user_id_fkey")
-  @@map("gym_program_registrations")
+  @@index([gymProgramId], map: "gym_program_entries_gym_program_id_fkey")
+  @@index([userId], map: "gym_program_entries_user_id_fkey")
+  @@map("gym_program_entries")
 }
 
 // プログラム情報 | 削除された場合はレコードを物理削除する
 enum ProgramType {
-  ONLINE // オンライン
-  OFFLINE // オフライン
+  ACTIVE // 運動プログラム
+  BUSINESS // ビジネスプログラム
 }
 
 enum ProgramStatus {
@@ -225,24 +212,31 @@ enum ProgramStatus {
 model Program {
   id                    String                    @id @unique // 自由形式の文字列のID もしくは nanoId で生成したユニークID
   creatorId             String                    @map("creator_id") // プログラム作成者
-  type                  ProgramType               @default(OFFLINE) // プログラムの種類
+  type                  ProgramType               @default(ACTIVE) // プログラムの種類
   status                ProgramStatus             @default(DRAFT) // プログラムのステータス
   title                 String                    // プログラム名
   description           String                    // SEOのdescription
   tagline               String                    // タイトル下に表示される30〜40文字のPR文章
   imageUrl              String                    @map("image_url")
-  // --- 以下はタイムスタンプ ---
+  fee                   String                    // 参加費用 | 将来的にはポイント制を導入して Int型 になる想定
+  isOnline              Boolean                   @default(false) @map("is_online") // オンラインプログラムかどうか
+  location              String?                   // 集合場所の情報
+  access                String?                   // 最寄りの駅や路線の情報
+  lat                   Float?     
+  lng                   Float?
+  // -- 以下はタイムスタンプ --
+  startDate             DateTime                  @map("start_date") // 開催日
+  endDate               DateTime                  @map("end_date") // 終了日
+  limitDate             DateTime                  @map("limit_date") // 参加締め切り日
   createdAt             DateTime                  @map("created_at")
   updatedAt             DateTime                  @map("updated_at")
   // -- hasMany --
-  events                Event[]                   // プログラムのイベント
-  areas                 ProgramArea[]             // プログラムの対応可能なエリア
-  tags                  ProgramTag[]              // プログラムに紐づくタグ
   timeTables            ProgramTimeTable[]        // プログラムのタイムテーブル
   infos                 ProgramInfo[]             // プログラムの詳細情報
   notes                 ProgramNote[]             // プログラムの注意事項
-  sportsCategories      ProgramSportsCategory[]   // プログラムのスポーツカテゴリ
-  businessCategories    ProgramBusinessCategory[] // プログラムのビジネスカテゴリ     
+  categories            ProgramCategory[]         // プログラムのカテゴリ
+  entries               ProgramEntry[]            // プログラムのエントリー
+
   // -- belongsTo --
   user                  User                      @relation(fields: [creatorId], references: [id], onDelete: Cascade)
 
@@ -250,67 +244,21 @@ model Program {
   @@map("programs")
 }
 
-// プログラムに紐づくイベント（プログラムが開催される日程）
-model Event {
-  id                    Int                       @id // イベントIDはyyyyMMdd の8桁の数字を想定
+// プログラムのエントリー | キャンセルした場合はレコードを物理削除する
+model ProgramEntry {
   programId             String                    @map("program_id")
-  date                  DateTime                  // 開催日
-  fee                   String                    // 参加費用 | 将来的にはポイント制を導入して Int型 になる想定
-  // -- hasMany --
-  entries               EventEntry[]              // プログラムのエントリー
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-
-  @@index([programId], map: "program_events_program_id_fkey")
-  @@map("events")
-}
-
-// プログラムに紐づくイベントのエントリー | キャンセルした場合はレコードを物理削除する
-model EventEntry {
-  eventId               Int                       @map("event_id")
   userId                String                    @map("user_id")
-  // --- 以下はタイムスタンプ ---
+  // -- 以下はタイムスタンプ --
   createdAt             DateTime                  @map("created_at") // 参加登録日時
   // -- belongsTo --
+  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
   user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  event                 Event                     @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
-  @@id([eventId, userId])
-  @@unique([eventId, userId])
-  @@index([eventId], map: "event_entries_event_id_fkey")
-  @@index([userId], map: "event_entries_user_id_fkey")
-  @@map("event_entries")
-}
-
-// プログラムの対応可能なエリア
-model ProgramArea {
-  programId             String                    @map("program_id")
-  prefectureId          Int                       @map("prefecture_id")
-  cityId                Int                       @map("city_id")
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-  prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
-  city                  MasterCity                @relation(fields: [cityId], references: [id])
-
-  @@id([programId, prefectureId, cityId])
-  @@unique([programId, prefectureId, cityId])
-  @@index([cityId], map: "program_areas_city_id_fkey")
-  @@index([prefectureId], map: "program_areas_prefecture_id_fkey")
-  @@map("program_areas")
-}
-
-// プログラムに紐づくタグ
-model ProgramTag {
-  programId             String                    @map("program_id")
-  tagId                 Int                       @map("tag_id")
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-  tag                   Tag                       @relation(fields: [tagId], references: [id], onDelete: Cascade)
-
-  @@id([programId, tagId])
-  @@unique([programId, tagId])
-  @@index([tagId], map: "program_tags_tag_id_fkey")
-  @@map("program_tags")
+  @@id([programId, userId])
+  @@unique([programId, userId])
+  @@index([programId], map: "program_entries_program_id_fkey")
+  @@index([userId], map: "program_entries_user_id_fkey")
+  @@map("program_entries")
 }
 
 // プログラムのタイムテーブル
@@ -353,30 +301,17 @@ model ProgramNote {
   @@map("program_notes")
 }
 
-// プログラムに紐づくスポーツカテゴリ
-model ProgramSportsCategory {
+// プログラムのカテゴリ
+model ProgramCategory {
   programId             String                    @map("program_id")
-  sportsCategoryId      Int                       @map("sports_category_id")
+  categoryId            Int                       @map("category_id")
   // -- belongsTo --
   program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-  sportsCategory        MasterCategory            @relation(fields: [sportsCategoryId], references: [id], onDelete: Cascade)
+  masterCategory        MasterCategory            @relation(fields: [categoryId], references: [id])
 
-  @@id([programId, sportsCategoryId])
-  @@unique([programId, sportsCategoryId])
-  @@index([sportsCategoryId], map: "program_sports_categories_sports_category_id_fkey")
-  @@map("program_sports_categories")
+  @@id([programId, categoryId])
+  @@unique([programId, categoryId])
+  @@index([categoryId], map: "program_categories_category_id_fkey")
+  @@map("program_categories")
 }
 
-// プログラムに紐づくビジネスカテゴリ
-model ProgramBusinessCategory {
-  programId             String                    @map("program_id")
-  businessCategoryId    Int                       @map("business_category_id")
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-  businessCategory      MasterCategory            @relation(fields: [businessCategoryId], references: [id], onDelete: Cascade)
-
-  @@id([programId, businessCategoryId])
-  @@unique([programId, businessCategoryId])
-  @@index([businessCategoryId], map: "program_business_categories_business_category_id_fkey")
-  @@map("program_business_categories")
-}
