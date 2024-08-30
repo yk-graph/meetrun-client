@@ -1,66 +1,43 @@
 import Link from 'next/link'
 
 import { getNearAreaGyms } from '@/actions/gyms'
-import { getPrograms } from '@/actions/programs'
+import { getIndexPrograms } from '@/actions/programs'
 import { getCurrentUser, getNewEntryUsers } from '@/actions/users'
 import { GymCard, ProgramCard, UserCard } from '@/components/card'
-import { HeadingWithSubtitle, SearchResultDisplay } from '@/components/common'
+import { HeadingWithSubtitle, MoreInfoButton } from '@/components/common'
 import { CardContainer, MainPageContainer, UserContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
 import { City, Prefecture } from '@/enums'
-import { ProgramSearchParams } from '@/types'
 
-const TopPage = async ({ searchParams }: { searchParams: ProgramSearchParams }) => {
+const TopPage = async () => {
   const currentUser = await getCurrentUser()
-  const programs = await getPrograms()
+  const programs = await getIndexPrograms()
   const gyms = await getNearAreaGyms(currentUser)
   const users = await getNewEntryUsers()
-
-  const { prefecture, city, tag, keyword } = searchParams
-
-  // パラメータの値(文字列)を数値型の配列に変換※値がない場合はundefined
-  const prefectureParamsNumbers = Array.isArray(prefecture)
-    ? prefecture.map((item) => Number(item))
-    : prefecture
-    ? [Number(prefecture)]
-    : undefined
-  const cityParamsNumbers = Array.isArray(city) ? city.map((item) => Number(item)) : city ? [Number(city)] : undefined
-
-  // パラメータの値(数値が格納された配列)を文字列に変換
-  const prefectureParamsStrings = prefectureParamsNumbers?.map((item) => Prefecture[item]) || []
-  const cityParamsStrings = cityParamsNumbers?.map((item) => City[item]) || []
-  const tagParamsStrings = Array.isArray(tag) ? tag.map((item) => item) : tag ? [tag] : []
-
-  // パラメータの値を文字列に変換して、検索条件として表示するために配列に格納
-  const searchParamsStrings = [
-    ...prefectureParamsStrings,
-    ...cityParamsStrings,
-    ...tagParamsStrings,
-    keyword ? `キーワード : ${keyword}` : '',
-  ].join(', ')
 
   return (
     <MainPageContainer
       coverImage="/images/common/top-main.jpg"
       title="運動しよう、若返ろう"
       tagline={`MeetRunでは若返りのプロと一緒に参加できる運動プログラムを1万以上提供中\nさあ今すぐ若返ろう`}
-      headContents={<Button variant={'outline'}>気になるプログラムを探す</Button>}
     >
       <section>
-        <HeadingWithSubtitle heading="運動プログラム" subTitle="Programs" />
-        <SearchResultDisplay result={`${programs?.length || 0}件`} searchParamsStrings={searchParamsStrings} />
-        {programs && (
+        <HeadingWithSubtitle heading="みんなでワイワイ運動" subTitle="Enjoy Programs" />
+        {!!programs?.length ? (
           <CardContainer size={'large'}>
             {programs.map((program) => (
               <ProgramCard key={program.id} program={program} />
             ))}
           </CardContainer>
+        ) : (
+          <p>Coming Soon ... </p>
         )}
+        {programs && programs.length >= 8 && <MoreInfoButton href={'/events'} label={'イベントを検索する'} />}
       </section>
 
       <section>
         <HeadingWithSubtitle heading="アウトドアフィットネスジム" subTitle="Outdoor Gyms" />
-        {gyms && (
+        {!!gyms?.length ? (
           <CardContainer size={'medium'}>
             {gyms.map((gym) => (
               <GymCard
@@ -73,17 +50,15 @@ const TopPage = async ({ searchParams }: { searchParams: ProgramSearchParams }) 
               />
             ))}
           </CardContainer>
+        ) : (
+          <p>Coming Soon ... </p>
         )}
-        <div className="w-full mt-4 text-center">
-          <Link href={'/gyms'}>
-            <Button variant={'outline'}>ジムを検索する</Button>
-          </Link>
-        </div>
+        {gyms && gyms.length >= 8 && <MoreInfoButton href={'/gyms'} label={'ジムを検索する'} />}
       </section>
 
       <section>
-        <HeadingWithSubtitle heading="新着メンバー" subTitle="New Members" />
-        {users && (
+        <HeadingWithSubtitle heading="一緒に走る人を見つけよう" subTitle="Find Members" />
+        {!!users?.length && (
           <UserContainer>
             {users.map((user) => (
               <UserCard
