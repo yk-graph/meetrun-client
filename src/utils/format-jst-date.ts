@@ -1,3 +1,5 @@
+// DBに保存されている時刻を表示形式を整えて表示するための関数
+
 interface DateOptions {
   date: Date
   month?: boolean
@@ -17,12 +19,15 @@ export function formatJstDate({
   hour12 = false,
   weekday = true,
 }: DateOptions): string {
-  return date.toLocaleString('ja-JP', {
+  const targetDate = new Date(date.getTime() - 9 * 60 * 60 * 1000)
+
+  return targetDate.toLocaleString('ja-JP', {
     month: month ? 'numeric' : undefined,
     day: day ? 'numeric' : undefined,
     hour: hour ? 'numeric' : undefined,
     minute: minute ? '2-digit' : undefined,
     hour12: hour12 ? true : false,
     weekday: weekday ? 'short' : undefined,
+    timeZone: 'Asia/Tokyo',
   })
 }
