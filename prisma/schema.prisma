@@ -150,7 +150,7 @@ model Gym {
   cityId                Int                       @map("city_id")
   name                  String                    // ジム名
   description           String                    // SEOのdescription
-  tagline               String                    // タイトル下のキャッチコピー
+  tagline               String?                   // タイトル下のキャッチコピー
   imageUrl              String                    @map("image_url")
   location              String?                   // ジムの集合場所や開催場所の情報
   access                String?                   // 最寄りの駅や路線の情報
