@@ -13,16 +13,16 @@ export const FormContainer = ({ title, description, footer, children }: FormCont
   return (
     <>
       {/* Form Head */}
-      <DialogHeader>
+      <DialogHeader className="p-2">
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
 
       {/* Form Content */}
-      <div className="grid gap-4 py-4">{children}</div>
+      <div className="grid gap-4">{children}</div>
 
       {/* Form Footer */}
-      {footer && <DialogFooter className="mt-4">{footer}</DialogFooter>}
+      {footer && <DialogFooter className="mt-2 p-2">{footer}</DialogFooter>}
     </>
   )
 }

@@ -1,9 +1,9 @@
 interface SearchResultDisplayProps {
   result: string
-  searchParamsStrings: string
+  searchTermStrings: string
 }
 
-export const SearchResultDisplay = ({ result, searchParamsStrings }: SearchResultDisplayProps) => {
+export const SearchResultDisplay = ({ result, searchTermStrings }: SearchResultDisplayProps) => {
   return (
     <div className="space-y-2 mb-8">
       <div className="flex items-start gap-x-4">
@@ -12,7 +12,7 @@ export const SearchResultDisplay = ({ result, searchParamsStrings }: SearchResul
       </div>
       <div className="flex items-start gap-x-4">
         <p className="w-28 text-slate-500 font-bold">絞り込んだ条件</p>
-        <p className="flex-1 font-bold break-keep">{searchParamsStrings}</p>
+        <p className="flex-1 font-bold break-keep">{searchTermStrings}</p>
       </div>
     </div>
   )

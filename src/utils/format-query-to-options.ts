@@ -1,15 +1,12 @@
-import { Tag } from '@prisma/client'
-
 import { Option } from '@/components/ui/multiple-selector'
 import { City, Prefecture } from '@/enums'
 
 type FormatQueryToOptionsType = {
   type: 'prefercture' | 'city' | 'tag'
   query?: string | string[]
-  tags?: Tag[] | null
 }
 
-export function formatQueryToOptions({ type, query, tags }: FormatQueryToOptionsType): Option[] {
+export function formatQueryToOptions({ type, query }: FormatQueryToOptionsType): Option[] {
   switch (type) {
     case 'prefercture':
       const preferctureQueryOptions = Array.isArray(query)
@@ -32,17 +29,6 @@ export function formatQueryToOptions({ type, query, tags }: FormatQueryToOptions
         ? [{ value: query, label: City[query as keyof typeof City] as unknown as string }]
         : []
       return cityQueryOptions
-
-    case 'tag':
-      const tagArray = Array.isArray(query) ? query : query ? [query] : []
-      const tagQueryOptions =
-        tags
-          ?.filter((item) => tagArray.includes(item.id.toString()))
-          .map((tag) => ({
-            value: tag.id.toString(),
-            label: tag.label,
-          })) || []
-      return tagQueryOptions
 
     default:
       return []

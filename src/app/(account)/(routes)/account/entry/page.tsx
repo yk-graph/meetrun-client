@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
 import { getCurrentUser } from '@/actions/users'
-import { getEntryContents } from '@/actions/contents'
+// import { getEntryContents } from '@/actions/contents'
 import { HeadingWithSubtitle } from '@/components/common'
 import { AccountPageContainer } from '@/components/container'
 import { formatJstDate } from '@/utils'
@@ -15,12 +15,12 @@ const EntryPage = async () => {
     redirect('/')
   }
 
-  const entryContents = await getEntryContents(currentUser.id)
+  // const entryContents = await getEntryContents(currentUser.id)
 
   return (
     <AccountPageContainer user={currentUser}>
       <section>
-        <HeadingWithSubtitle heading="エントリーしたコンテンツ" subTitle="Entry Contents" />
+        {/* <HeadingWithSubtitle heading="エントリーしたコンテンツ" subTitle="Entry Contents" />
         {entryContents?.length ? (
           <div className="space-y-4">
             {entryContents.map((entryContent, index) => (
@@ -51,7 +51,7 @@ const EntryPage = async () => {
           </div>
         ) : (
           <p>エントリーしたコンテンツはありません</p>
-        )}
+        )} */}
       </section>
     </AccountPageContainer>
   )

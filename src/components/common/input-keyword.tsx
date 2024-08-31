@@ -1,8 +1,8 @@
 'use client'
 
+import { X } from 'lucide-react'
 import { ChangeEvent } from 'react'
 
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
 interface InputKeywordProps {
@@ -13,16 +13,19 @@ interface InputKeywordProps {
 
 export const InputKeyword = ({ value, handleChangeValue, handleResetValue }: InputKeywordProps) => {
   return (
-    <div className="flex items-center gap-x-4 w-full">
+    <div className="relative w-full">
       <Input
         value={value}
         onChange={(e: ChangeEvent<HTMLInputElement>) => handleChangeValue(e.target.value)}
         placeholder="複数条件はスペース区切りで入力"
-        className="flex-1"
+        className="pr-8"
       />
-      <Button variant={'secondary'} type={'reset'}>
-        リセット
-      </Button>
+
+      {value && (
+        <button onClick={handleResetValue} className="absolute top-3 right-2.5">
+          <X className="h-4 w-4" />
+        </button>
+      )}
     </div>
   )
 }

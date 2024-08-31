@@ -70,7 +70,7 @@ export const UpdateProfileForm = ({ profile }: UpdateProfileFormProps) => {
             name="profile"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>400文字以内で記入してください</FormLabel>
+                <FormLabel>200文字以内で記入してください</FormLabel>
                 <FormControl>
                   <Textarea className="resize-none" {...field} />
                 </FormControl>

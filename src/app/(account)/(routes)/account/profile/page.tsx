@@ -1,10 +1,8 @@
 import { redirect } from 'next/navigation'
 
-import { getMemberOfGyms } from '@/actions/gyms'
 import { getCurrentUser } from '@/actions/users'
-import { GymCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
-import { CardContainer, ProfilePageContainer } from '@/components/container'
+import { ProfilePageContainer } from '@/components/container'
 import {
   UpdateActiveAreaForm,
   UpdateAgeForm,
@@ -17,7 +15,6 @@ import { Age, City, Gender, Job, Prefecture } from '@/enums'
 
 const ProfilePage = async () => {
   const currentUser = await getCurrentUser()
-  const gyms = await getMemberOfGyms()
 
   if (!currentUser) {
     redirect('/')
@@ -58,24 +55,6 @@ const ProfilePage = async () => {
             modalContent={<UpdateProfileForm profile={currentUser.profile || ''} />}
           />
         </div>
-      </section>
-
-      <section>
-        <HeadingWithSubtitle heading="所属しているジム" subTitle="Member of Gym" />
-        {gyms && (
-          <CardContainer size={'medium'}>
-            {gyms.map((gym) => (
-              <GymCard
-                key={gym.id}
-                name={gym.name}
-                imageUrl={gym.imageUrl}
-                href={`/gyms/${gym.id}`}
-                prefecture={Prefecture[gym.prefectureId]}
-                city={City[gym.cityId]}
-              />
-            ))}
-          </CardContainer>
-        )}
       </section>
 
       <section>

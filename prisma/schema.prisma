@@ -16,6 +16,7 @@ model MasterPrefecture {
   activeAreas           ActiveArea[]
   cities                MasterCity[]
   gym                   Gym[]
+  program               Program[]
 
   @@map("master_prefectures")
 }
@@ -27,6 +28,7 @@ model MasterCity {
   // -- hasMany --
   activeAreas           ActiveArea[]
   gym                   Gym[]
+  program               Program[]
   // -- belongsTo --
   prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
 
@@ -212,6 +214,8 @@ enum ProgramStatus {
 model Program {
   id                    String                    @id @unique // 自由形式の文字列のID もしくは nanoId で生成したユニークID
   creatorId             String                    @map("creator_id") // プログラム作成者
+  prefectureId          Int                       @map("prefecture_id")
+  cityId                Int                       @map("city_id")
   type                  ProgramType               @default(ACTIVE) // プログラムの種類
   status                ProgramStatus             @default(DRAFT) // プログラムのステータス
   title                 String                    // プログラム名
@@ -238,9 +242,13 @@ model Program {
   entries               ProgramEntry[]            // プログラムのエントリー
 
   // -- belongsTo --
+  prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
+  city                  MasterCity                @relation(fields: [cityId], references: [id])
   user                  User                      @relation(fields: [creatorId], references: [id], onDelete: Cascade)
 
   @@index([creatorId], map: "programs_creator_id_fkey")
+  @@index([cityId], map: "programs_city_id_fkey")
+  @@index([prefectureId], map: "programs_prefecture_id_fkey")
   @@map("programs")
 }
 

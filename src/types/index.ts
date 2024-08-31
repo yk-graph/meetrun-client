@@ -20,14 +20,14 @@ export type UserSearchParams = {
   gender?: string | string[]
   age?: string | string[]
   job?: string | string[]
-  prefecture?: string // 都道府県は1つしか選択できないようにする
+  prefecture?: string | string[]
   city?: string | string[]
   keyword?: string // キーワード検索は1つの文字列として扱い、スペース区切りで複数のキーワードを検索できるようにする
   page?: number
 }
 
 export type GymSearchParams = {
-  prefecture?: string // 都道府県は1つしか選択できないようにする
+  prefecture?: string | string[]
   city?: string | string[]
   keyword?: string // キーワード検索は1つの文字列として扱い、スペース区切りで複数のキーワードを検索できるようにする
   page?: number
@@ -36,7 +36,7 @@ export type GymSearchParams = {
 export type ProgramSearchParams = {
   prefecture?: string | string[]
   city?: string | string[]
-  tag?: string | string[]
+  type?: string | string[]
   keyword?: string // キーワード検索は1つの文字列として扱い、スペース区切りで複数のキーワードを検索できるようにする
   page?: number
 }

@@ -10,24 +10,24 @@ export const getMemberOfGyms = async () => {
     return null
   }
 
-  try {
-    const memberOfGyms = await prisma.member.findMany({
-      where: {
-        userId: session.user.id,
-      },
-      select: {
-        gym: true,
-      },
-    })
+  // try {
+  //   const memberOfGyms = await prisma.member.findMany({
+  //     where: {
+  //       userId: session.user.id,
+  //     },
+  //     select: {
+  //       gym: true,
+  //     },
+  //   })
 
-    if (!memberOfGyms) {
-      return null
-    }
+  //   if (!memberOfGyms) {
+  //     return null
+  //   }
 
-    const gyms = memberOfGyms.map((memberOfGym) => memberOfGym.gym)
+  //   const gyms = memberOfGyms.map((memberOfGym) => memberOfGym.gym)
 
-    return gyms
-  } catch {
-    return null
-  }
+  //   return gyms
+  // } catch {
+  //   return null
+  // }
 }

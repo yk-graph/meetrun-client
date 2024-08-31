@@ -13,6 +13,7 @@ type FormatQueryToTermsType = {
   genderQuery?: string[] | string | null // 性別のクエリパラメーター
   ageQuery?: string[] | string | null // 年齢のクエリパラメーター
   jobQuery?: string[] | string | null // 職業のクエリパラメーター
+  programTypeQuery?: string[] | string | null // プログラムの種類のクエリパラメーター
   keywordQuery?: string | null
 }
 
@@ -22,6 +23,7 @@ export function formatQueryToTerms({
   genderQuery,
   ageQuery,
   jobQuery,
+  programTypeQuery,
   keywordQuery,
 }: FormatQueryToTermsType): string {
   const queryPrefectureNumbers = formatQueryStringsToNumbers({ type: 'prefecture', prefectureQuery }) // 都道府県のクエリパラメーターの数値型を格納する配列
