@@ -1,5 +1,6 @@
 export { EnumToValue } from './enum-to-value'
 export { formatJstDate } from './format-jst-date'
+export { formatQueryStringsToNumbers } from './format-query-strings-to-numbers'
 export { formatQueryToOptions } from './format-query-to-options'
 export { formatQueryToTerms } from './format-query-to-terms'
 export { generateImagePreviewUrl } from './generate-image-preview-url'
