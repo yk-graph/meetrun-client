@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { getEntryContents } from '@/actions/contents'
+import { getEntryPrograms } from '@/actions/programs'
 import { getUserById } from '@/actions/users'
 import { HeadingWithSubtitle } from '@/components/common'
 import { AccountPageContainer } from '@/components/container'
@@ -17,7 +17,7 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
     return notFound()
   }
 
-  const entryContents = await getEntryContents(user.id)
+  const entryPrograms = await getEntryPrograms()
 
   return (
     <AccountPageContainer user={user}>
@@ -39,18 +39,18 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
       </section>
 
       <section>
-        <HeadingWithSubtitle heading="エントリーしたコンテンツ" subTitle="Entry Contents" />
-        {entryContents?.length ? (
+        <HeadingWithSubtitle heading="エントリーしたプログラム" subTitle="Entry Programs" />
+        {entryPrograms?.length ? (
           <div className="space-y-4">
-            {entryContents.map((entryContent, index) => (
+            {entryPrograms.map((entryProgram, index) => (
               <Link
-                href={`/contents/${entryContent.content.id}`}
+                href={`/contents/${entryProgram.id}`}
                 key={index}
                 className="flex h-14 w-full bg-white rounded-md shadow-lg"
               >
                 <div className="relative w-24 sm:w-40 rounded-l-md">
                   <Image
-                    src={entryContent.content.imageUrl}
+                    src={entryProgram.imageUrl}
                     alt="コンテンツ画像"
                     fill
                     sizes="100%"
@@ -59,11 +59,11 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
                   />
                   <div className="absolute inset-0 bg-black/25 rounded-l-md" />
                   <div className="absolute inset-0 h-fit w-fit m-auto text-white text-center font-bold leading-4">
-                    {formatJstDate({ date: entryContent.contentDate.date })}
+                    {formatJstDate({ date: entryProgram.startDate })}
                   </div>
                 </div>
                 <div className="flex items-center flex-1 p-4">
-                  <p className="text-sm text-slate-500">{entryContent.content.title}</p>
+                  <p className="text-sm text-slate-500">{entryProgram.title}</p>
                 </div>
               </Link>
             ))}
