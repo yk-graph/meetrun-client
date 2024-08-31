@@ -20,9 +20,6 @@ export const getCurrentUser = async (): Promise<CurrentUserType | null> => {
       include: {
         activeAreas: true,
         jobs: true,
-        staffs: true,
-        supervisors: true,
-        members: true,
       },
     })
 
