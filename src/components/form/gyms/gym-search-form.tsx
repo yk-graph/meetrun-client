@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { CITY } from '@/constants'
 import { City, Prefecture } from '@/enums'
-import { useGymSearchModal } from '@/stores'
+import { useTermSearchModal } from '@/stores'
 import { GymSearchParams } from '@/types'
 import { EnumToValue } from '@/utils'
 
@@ -21,7 +21,7 @@ interface GymSearchFormProps {
 
 export const GymSearchForm = ({ searchParams }: GymSearchFormProps) => {
   const router = useRouter()
-  const { onClose } = useGymSearchModal()
+  const { onClose } = useTermSearchModal()
   const form = useForm()
 
   const [prefecture, setPrefecture] = useState<string | undefined>(
@@ -100,7 +100,7 @@ export const GymSearchForm = ({ searchParams }: GymSearchFormProps) => {
             </div>
           }
         >
-          <div className="space-y-4 h-full max-h-80 py-2 overflow-y-scroll">
+          <div className="space-y-4 h-full max-h-96 p-2 overflow-y-scroll">
             {/* 都道府県絞り込み */}
             <TermSearchRow label="都道府県" alignItems="center">
               <SelectWithResetButton

@@ -14,7 +14,7 @@ interface Params {
   }
 }
 
-export const getGyms = async ({ params }: Params): Promise<{ gymCount: number; gyms: Gym[] } | null> => {
+export const getGyms = async ({ params }: Params): Promise<{ gyms: Gym[]; count: number } | null> => {
   const { prefecture, city, keyword, page } = params
 
   const skip = page ? (page - 1) * FETCH_GYM_LIMIT : undefined // 指定した件数ごとにページネーションする
@@ -38,7 +38,7 @@ export const getGyms = async ({ params }: Params): Promise<{ gymCount: number; g
   }
 
   try {
-    const gymCount = await prisma.gym.count({ ...query })
+    const count = await prisma.gym.count({ ...query })
 
     const gyms = await prisma.gym.findMany({
       ...query,
@@ -47,8 +47,8 @@ export const getGyms = async ({ params }: Params): Promise<{ gymCount: number; g
     })
 
     return {
-      gymCount,
       gyms,
+      count,
     }
   } catch {
     return null

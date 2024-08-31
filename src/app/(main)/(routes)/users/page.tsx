@@ -12,6 +12,7 @@ const UsersPage = async ({ searchParams }: { searchParams: UserSearchParams }) =
 
   const hasParams = !!gender || !!age || !!job || !!prefecture || !!city || !!keyword
 
+  // クエリパラメーターを取得して検索条件を文字列に変換する処理
   const searchTermStrings = formatQueryToTerms({
     prefectureQuery: prefecture,
     cityQuery: city,

@@ -4,34 +4,25 @@ import { GymCard } from '@/components/card'
 import { HeadingWithSubtitle, Pagination, SearchResultDisplay } from '@/components/common'
 import { CardContainer, MainPageContainer } from '@/components/container'
 import { FETCH_GYM_LIMIT } from '@/constants'
-import { City, Prefecture } from '@/enums'
 import { GymSearchParams } from '@/types'
+import { formatQueryStringsToNumbers, formatQueryToTerms } from '@/utils'
 
 const GymsPage = async ({ searchParams }: { searchParams: GymSearchParams }) => {
   const { prefecture, city, keyword, page } = searchParams
 
   const hasParams = !!prefecture || !!city || !!keyword
 
-  const prefectureParamsNumbers = Array.isArray(prefecture)
-    ? prefecture.map((item) => Number(item))
-    : prefecture
-    ? [Number(prefecture)]
-    : undefined
-  const cityParamsNumbers = Array.isArray(city) ? city.map((item) => Number(item)) : city ? [Number(city)] : undefined
-
-  // パラメータの値を文字列に変換
-  const prefectureParamsStrings = prefectureParamsNumbers?.map((item) => Prefecture[item]) || []
-  const cityParamsStrings = cityParamsNumbers?.map((item) => City[item]) || []
-  const searchParamsStrings = [
-    ...prefectureParamsStrings,
-    ...cityParamsStrings,
-    keyword ? `キーワード : ${keyword}` : '',
-  ].join(', ')
+  // クエリパラメーターを取得して検索条件を文字列に変換する処理
+  const searchTermStrings = formatQueryToTerms({
+    prefectureQuery: prefecture,
+    cityQuery: city,
+    keywordQuery: keyword,
+  })
 
   const result = await getGyms({
     params: {
-      prefecture: prefectureParamsNumbers,
-      city: cityParamsNumbers,
+      prefecture: formatQueryStringsToNumbers({ type: 'prefecture', prefectureQuery: prefecture }),
+      city: formatQueryStringsToNumbers({ type: 'city', cityQuery: city }),
       keyword,
       page,
     },
@@ -41,7 +32,7 @@ const GymsPage = async ({ searchParams }: { searchParams: GymSearchParams }) => 
     return null
   }
 
-  const { gymCount, gyms } = result
+  const { gyms, count } = result
 
   return (
     <MainPageContainer
@@ -51,19 +42,12 @@ const GymsPage = async ({ searchParams }: { searchParams: GymSearchParams }) => 
     >
       <section>
         <HeadingWithSubtitle heading="アウトドアフィットネスジム" subTitle="Outdoor Gyms" />
-        <SearchResultDisplay result={`${gymCount}ヶ所`} searchParamsStrings={searchParamsStrings} />
+        <SearchResultDisplay result={`${count}ヶ所`} searchTermStrings={searchTermStrings} />
 
         {gyms && (
           <CardContainer size={'medium'}>
             {gyms.map((gym) => (
-              <GymCard
-                key={gym.id}
-                name={gym.name}
-                imageUrl={gym.imageUrl}
-                href={`/gyms/${gym.id}`}
-                prefecture={Prefecture[gym.prefectureId]}
-                city={City[gym.cityId]}
-              />
+              <GymCard key={gym.id} gym={gym} />
             ))}
           </CardContainer>
         )}
@@ -73,7 +57,7 @@ const GymsPage = async ({ searchParams }: { searchParams: GymSearchParams }) => 
         <Pagination
           pageType="gym"
           currentPage={page ? Number(page) : 1}
-          totalPage={Math.ceil(gymCount / FETCH_GYM_LIMIT)}
+          totalPage={Math.ceil(count / FETCH_GYM_LIMIT)}
           hasPageParams={!!page}
           hasParams={hasParams}
           searchParams={searchParams}

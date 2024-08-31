@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 
 import { GymSearchForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
-import { useGymSearchModal } from '@/stores'
+import { useTermSearchModal } from '@/stores'
 import { GymSearchParams } from '@/types'
 
 interface GymSearchButtonProps {
@@ -13,7 +13,7 @@ interface GymSearchButtonProps {
 
 export const GymSearchButton = ({ searchParams }: GymSearchButtonProps) => {
   const router = useRouter()
-  const { onOpen, setContent } = useGymSearchModal()
+  const { onOpen, setContent } = useTermSearchModal()
 
   const handleOpen = () => {
     setContent(<GymSearchForm searchParams={searchParams} />)
