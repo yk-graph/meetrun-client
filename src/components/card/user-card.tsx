@@ -1,20 +1,18 @@
-import { Age, Job, Prefecture } from '@/enums'
+import { Age, City, Job } from '@/enums'
+import { CurrentUserType } from '@/types'
 import Image from 'next/image'
 import Link from 'next/link'
 
 interface UserCardProps {
-  name: string
-  age: number | null
-  jobs: number[] | null
-  activeAreas: number[] | null
-  avatarUrl: string | null
-  href: string
+  user: CurrentUserType
 }
 
-export const UserCard = ({ name, age, jobs, activeAreas, avatarUrl, href }: UserCardProps) => {
+export const UserCard = ({ user }: UserCardProps) => {
+  const { name, age, jobs, activeAreas, avatarUrl } = user
+
   return (
     <div className="flex flex-col items-center gap-y-2">
-      <Link href={href} className="relative overflow-hidden h-[120px] w-[120px] rounded-full">
+      <Link href={`/users/${user.id}`} className="relative overflow-hidden h-[120px] w-[120px] rounded-full">
         <Image
           src={avatarUrl || '/images/common/default-user.png'}
           alt="user画像"
@@ -26,18 +24,11 @@ export const UserCard = ({ name, age, jobs, activeAreas, avatarUrl, href }: User
       <div className="text-center space-y-1">
         <p className="font-bold">{name}</p>
         <hr className="h-[1px] w-10 m-auto bg-slate-300" />
-        <div className="flex flex-wrap justify-center gap-x-2">
-          {age && <p className="text-xs">{Age[age]}</p>}
-          {/* [Tips] Array.from(new Set)を使って配列の要素の重複を削除する処理 */}
-          {activeAreas && (
-            <p className="text-xs break-keep">
-              {Array.from(new Set(activeAreas.map((prefId) => Prefecture[prefId]))).join(', ')}
-            </p>
-          )}
-        </div>
-        {jobs && (
-          <p className="text-xs break-keep">{Array.from(new Set(jobs.map((jobId) => Job[jobId]))).join(', ')}</p>
+        {age && <p className="text-xs">{Age[age]}</p>}
+        {activeAreas && (
+          <p className="text-xs break-keep">{activeAreas.map(({ cityId }) => City[cityId]).join(', ')}</p>
         )}
+        {jobs && <p className="text-xs break-keep">{jobs.map(({ jobId }) => Job[jobId]).join(', ')}</p>}
       </div>
     </div>
   )

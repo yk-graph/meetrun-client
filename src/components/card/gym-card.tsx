@@ -1,17 +1,18 @@
+import { Gym } from '@prisma/client'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { City, Prefecture } from '@/enums'
+
 interface GymCardProps {
-  name: string
-  imageUrl: string
-  href: string
-  prefecture: string
-  city: string
+  gym: Gym
 }
 
-export const GymCard = ({ name, imageUrl, href, prefecture, city }: GymCardProps) => {
+export const GymCard = ({ gym }: GymCardProps) => {
+  const { id, name, imageUrl, prefectureId, cityId } = gym
+
   return (
-    <Link href={href} className="relative overflow-hidden aspect-video rounded-lg group cursor-pointer">
+    <Link href={`/gyms/${id}`} className="relative overflow-hidden aspect-video rounded-lg group cursor-pointer">
       <Image
         src={`/images/gym/${imageUrl}`}
         alt="cover"
@@ -25,7 +26,7 @@ export const GymCard = ({ name, imageUrl, href, prefecture, city }: GymCardProps
           MeetRun {name}
         </h3>
         <p className="absolute inset-x-0 bottom-1 w-fit mx-auto text-xs text-white font-bold">
-          {prefecture} {city}
+          {Prefecture[prefectureId]} {City[cityId]}
         </p>
       </div>
     </Link>

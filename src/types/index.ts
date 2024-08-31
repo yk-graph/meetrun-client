@@ -1,4 +1,4 @@
-import { ActiveArea, Job, Program, ProgramArea, ProgramTag, User } from '@prisma/client'
+import { ActiveArea, Job, Program, User } from '@prisma/client'
 
 export type ActionsReturnType = {
   success: boolean
@@ -41,8 +41,6 @@ export type ProgramSearchParams = {
   page?: number
 }
 
-export type FetchProgram = Program & {
-  areas: ProgramArea[]
-  tags: ProgramTag[]
+export type FetchIndexProgram = Program & {
   user: User
 }

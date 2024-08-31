@@ -1,16 +1,14 @@
 'use server'
 
+import { FETCH_LIMIT_LATER_DATE, FETCH_TOP_PAGE_PROGRAM_COUNT } from '@/constants'
 import { prisma } from '@/lib/prisma'
 import { FetchIndexProgram } from '@/types'
 import { utcToJst } from '@/utils'
 
-const FETCH_INDEX_PROGRAMS_COUNT = 8 // トップページに表示するプログラムの数
-const FETCH_LIMIT_LATER_DATE = 30 // 指定日数以内のプログラムを取得する
-
-export const getIndexPrograms = async (): Promise<FetchIndexProgram[] | null> => {
+export const getIndexPrograms = async (): Promise<{ programs: FetchIndexProgram[]; count: number } | null> => {
   try {
     const programs = await prisma.program.findMany({
-      take: FETCH_INDEX_PROGRAMS_COUNT,
+      take: FETCH_TOP_PAGE_PROGRAM_COUNT,
       where: {
         status: 'OPEN',
         // limitDateの日程が現在の日付より後のもの
@@ -25,13 +23,32 @@ export const getIndexPrograms = async (): Promise<FetchIndexProgram[] | null> =>
       include: {
         user: true,
       },
+      orderBy: {
+        startDate: 'asc',
+      },
+    })
+
+    const count = await prisma.program.count({
+      where: {
+        status: 'OPEN',
+        limitDate: {
+          gte: utcToJst(new Date()),
+        },
+      },
     })
 
     if (!programs) {
       throw new Error('[getIndexPrograms in programs] Error: プログラムの取得に失敗しました')
     }
 
-    return programs
+    if (!count) {
+      throw new Error('[getIndexPrograms in programs] Error: プログラムの総数取得に失敗しました')
+    }
+
+    return {
+      programs,
+      count,
+    }
   } catch {
     return null
   }
