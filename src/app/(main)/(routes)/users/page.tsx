@@ -37,7 +37,7 @@ const UsersPage = async ({ searchParams }: { searchParams: UserSearchParams }) =
     return null
   }
 
-  const { userCount, users } = result
+  const { users, count } = result
 
   return (
     <MainPageContainer
@@ -47,7 +47,7 @@ const UsersPage = async ({ searchParams }: { searchParams: UserSearchParams }) =
     >
       <section>
         <HeadingWithSubtitle heading="登録メンバー" subTitle="Our members" />
-        <SearchResultDisplay result={`${userCount}人`} searchTermStrings={searchTermStrings} />
+        <SearchResultDisplay result={`${count}人`} searchTermStrings={searchTermStrings} />
 
         {users && (
           <UserContainer>
@@ -61,7 +61,7 @@ const UsersPage = async ({ searchParams }: { searchParams: UserSearchParams }) =
         <Pagination
           pageType="user"
           currentPage={page ? Number(page) : 1}
-          totalPage={Math.ceil(userCount / FETCH_USER_LIMIT)}
+          totalPage={Math.ceil(count / FETCH_USER_LIMIT)}
           hasPageParams={!!page}
           hasParams={hasParams}
           searchParams={searchParams}

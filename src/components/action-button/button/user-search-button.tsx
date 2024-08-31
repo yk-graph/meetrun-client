@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 
 import { UserSearchForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
-import { useUserSearchModal } from '@/stores'
+import { useTermSearchModal } from '@/stores'
 import { UserSearchParams } from '@/types'
 
 interface UserSearchButtonProps {
@@ -13,7 +13,7 @@ interface UserSearchButtonProps {
 
 export const UserSearchButton = ({ searchParams }: UserSearchButtonProps) => {
   const router = useRouter()
-  const { onOpen, setContent } = useUserSearchModal()
+  const { onOpen, setContent } = useTermSearchModal()
 
   const handleOpen = () => {
     setContent(<UserSearchForm searchParams={searchParams} />)

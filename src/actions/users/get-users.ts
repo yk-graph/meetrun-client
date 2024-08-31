@@ -16,7 +16,7 @@ interface Params {
   }
 }
 
-export const getUsers = async ({ params }: Params): Promise<{ userCount: number; users: FetchUserType[] } | null> => {
+export const getUsers = async ({ params }: Params): Promise<{ users: FetchUserType[]; count: number } | null> => {
   const { gender, age, job, prefecture, city, keyword, page } = params
 
   const skip = page ? (page - 1) * FETCH_USER_LIMIT : undefined // 指定した件数ごとにページネーションする
@@ -56,7 +56,7 @@ export const getUsers = async ({ params }: Params): Promise<{ userCount: number;
   }
 
   try {
-    const userCount = await prisma.user.count({ ...query })
+    const count = await prisma.user.count({ ...query })
 
     const users = await prisma.user.findMany({
       ...query,
@@ -69,8 +69,8 @@ export const getUsers = async ({ params }: Params): Promise<{ userCount: number;
     })
 
     return {
-      userCount,
       users,
+      count,
     }
   } catch {
     return null

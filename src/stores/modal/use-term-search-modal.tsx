@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 import { create } from 'zustand'
 
-type UserSearchModal = {
+type TermSearchModal = {
   isOpen: boolean
   onOpen: () => void
   onClose: () => void
@@ -9,7 +9,7 @@ type UserSearchModal = {
   setContent: (content: ReactNode) => void
 }
 
-const useUserSearchModal = create<UserSearchModal>((set) => ({
+const useTermSearchModal = create<TermSearchModal>((set) => ({
   isOpen: false,
   onOpen: () => set({ isOpen: true }),
   onClose: () => set({ isOpen: false }),
@@ -17,4 +17,4 @@ const useUserSearchModal = create<UserSearchModal>((set) => ({
   setContent: (content: ReactNode) => set({ content }),
 }))
 
-export default useUserSearchModal
+export default useTermSearchModal

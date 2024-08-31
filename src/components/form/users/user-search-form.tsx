@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { CITY } from '@/constants'
 import { Age, City, Gender, Job, Prefecture } from '@/enums'
-import { useUserSearchModal } from '@/stores'
+import { useTermSearchModal } from '@/stores'
 import { UserSearchParams } from '@/types'
 import { EnumToValue } from '@/utils'
 
@@ -21,7 +21,7 @@ interface UserSearchFormProps {
 
 export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
   const router = useRouter()
-  const { onClose } = useUserSearchModal()
+  const { onClose } = useTermSearchModal()
   const form = useForm()
 
   const [gender, setGender] = useState<string[]>(
@@ -163,7 +163,7 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
             </div>
           }
         >
-          <div className="space-y-4 h-full max-h-80 py-2 overflow-y-scroll">
+          <div className="space-y-4 h-full max-h-96 p-2 overflow-y-scroll">
             {/* 性別絞り込み */}
             <TermSearchRow label="性別">
               <CheckboxContainer>
