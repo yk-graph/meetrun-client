@@ -163,87 +163,85 @@ export const UserSearchForm = ({ searchParams }: UserSearchFormProps) => {
             </div>
           }
         >
-          <div className="space-y-4 h-full max-h-96 p-2 overflow-y-scroll">
-            {/* 性別絞り込み */}
-            <TermSearchRow label="性別">
-              <CheckboxContainer>
-                {EnumToValue('gender').map((value, index) => (
-                  <CheckboxWithLabel
-                    key={index}
-                    value={value}
-                    checked={gender.some((item) => item === value)}
-                    handleChangeValue={handleChangeGender}
-                  />
-                ))}
-              </CheckboxContainer>
-            </TermSearchRow>
+          {/* 性別絞り込み */}
+          <TermSearchRow label="性別">
+            <CheckboxContainer>
+              {EnumToValue('gender').map((value, index) => (
+                <CheckboxWithLabel
+                  key={index}
+                  value={value}
+                  checked={gender.some((item) => item === value)}
+                  handleChangeValue={handleChangeGender}
+                />
+              ))}
+            </CheckboxContainer>
+          </TermSearchRow>
 
-            {/* 年齢絞り込み */}
-            <TermSearchRow label="年齢">
-              <CheckboxContainer>
-                {EnumToValue('age').map((value, index) => (
-                  <CheckboxWithLabel
-                    key={index}
-                    value={value}
-                    checked={age.some((item) => item === value)}
-                    handleChangeValue={handleChangeAge}
-                  />
-                ))}
-              </CheckboxContainer>
-            </TermSearchRow>
+          {/* 年齢絞り込み */}
+          <TermSearchRow label="年齢">
+            <CheckboxContainer>
+              {EnumToValue('age').map((value, index) => (
+                <CheckboxWithLabel
+                  key={index}
+                  value={value}
+                  checked={age.some((item) => item === value)}
+                  handleChangeValue={handleChangeAge}
+                />
+              ))}
+            </CheckboxContainer>
+          </TermSearchRow>
 
-            {/* 職業絞り込み */}
-            <TermSearchRow label="職業">
+          {/* 職業絞り込み */}
+          <TermSearchRow label="職業">
+            <CheckboxContainer>
+              {EnumToValue('job').map((value, index) => (
+                <CheckboxWithLabel
+                  key={index}
+                  value={value}
+                  checked={job.some((item) => item === value)}
+                  handleChangeValue={handleChangeJob}
+                  spaceSize="lg"
+                />
+              ))}
+            </CheckboxContainer>
+          </TermSearchRow>
+
+          {/* 都道府県絞り込み */}
+          <TermSearchRow label="都道府県" alignItems="center">
+            <SelectWithResetButton
+              defaultValue={prefecture}
+              items={EnumToValue('prefecture')}
+              prefKey={prefKey}
+              handleChangeValue={handleChangePrefecture}
+              handleResetValue={handleResetPrefecture}
+            />
+          </TermSearchRow>
+
+          {/* 市区町村絞り込み */}
+          <TermSearchRow label="市区町村">
+            {anableSelectCity && (
               <CheckboxContainer>
-                {EnumToValue('job').map((value, index) => (
+                {anableSelectCity.map((value, index) => (
                   <CheckboxWithLabel
                     key={index}
                     value={value}
-                    checked={job.some((item) => item === value)}
-                    handleChangeValue={handleChangeJob}
+                    checked={city.some((item) => item === value)}
+                    handleChangeValue={handleChangeCity}
                     spaceSize="lg"
                   />
                 ))}
               </CheckboxContainer>
-            </TermSearchRow>
+            )}
+          </TermSearchRow>
 
-            {/* 都道府県絞り込み */}
-            <TermSearchRow label="都道府県" alignItems="center">
-              <SelectWithResetButton
-                defaultValue={prefecture}
-                items={EnumToValue('prefecture')}
-                prefKey={prefKey}
-                handleChangeValue={handleChangePrefecture}
-                handleResetValue={handleResetPrefecture}
-              />
-            </TermSearchRow>
-
-            {/* 市区町村絞り込み */}
-            <TermSearchRow label="市区町村">
-              {anableSelectCity && (
-                <CheckboxContainer>
-                  {anableSelectCity.map((value, index) => (
-                    <CheckboxWithLabel
-                      key={index}
-                      value={value}
-                      checked={city.some((item) => item === value)}
-                      handleChangeValue={handleChangeCity}
-                      spaceSize="lg"
-                    />
-                  ))}
-                </CheckboxContainer>
-              )}
-            </TermSearchRow>
-
-            {/* キーワード絞り込み */}
-            <TermSearchRow label="キーワード" alignItems="center">
-              <InputKeyword
-                value={keyword}
-                handleChangeValue={setKeyword}
-                handleResetValue={() => setKeyword(undefined)}
-              />
-            </TermSearchRow>
-          </div>
+          {/* キーワード絞り込み */}
+          <TermSearchRow label="キーワード" alignItems="center">
+            <InputKeyword
+              value={keyword}
+              handleChangeValue={setKeyword}
+              handleResetValue={() => setKeyword(undefined)}
+            />
+          </TermSearchRow>
         </FormContainer>
       </form>
     </Form>

@@ -19,7 +19,9 @@ export const FormContainer = ({ title, description, footer, children }: FormCont
       </DialogHeader>
 
       {/* Form Content */}
-      <div className="grid gap-4">{children}</div>
+      <div className="grid gap-4 max-h-[calc(100vh-280px)] overflow-y-scroll">
+        <div className="space-y-4 p-2">{children}</div>
+      </div>
 
       {/* Form Footer */}
       {footer && <DialogFooter className="mt-2 p-2">{footer}</DialogFooter>}

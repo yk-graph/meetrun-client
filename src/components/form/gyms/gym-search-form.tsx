@@ -100,44 +100,42 @@ export const GymSearchForm = ({ searchParams }: GymSearchFormProps) => {
             </div>
           }
         >
-          <div className="space-y-4 h-full max-h-96 p-2 overflow-y-scroll">
-            {/* 都道府県絞り込み */}
-            <TermSearchRow label="都道府県" alignItems="center">
-              <SelectWithResetButton
-                defaultValue={prefecture}
-                items={EnumToValue('prefecture')}
-                prefKey={prefKey}
-                handleChangeValue={handleChangePrefecture}
-                handleResetValue={handleResetPrefecture}
-              />
-            </TermSearchRow>
+          {/* 都道府県絞り込み */}
+          <TermSearchRow label="都道府県" alignItems="center">
+            <SelectWithResetButton
+              defaultValue={prefecture}
+              items={EnumToValue('prefecture')}
+              prefKey={prefKey}
+              handleChangeValue={handleChangePrefecture}
+              handleResetValue={handleResetPrefecture}
+            />
+          </TermSearchRow>
 
-            {/* 市区町村絞り込み */}
-            <TermSearchRow label="市区町村">
-              {anableSelectCity && (
-                <CheckboxContainer>
-                  {anableSelectCity.map((value, index) => (
-                    <CheckboxWithLabel
-                      key={index}
-                      value={value}
-                      checked={city.some((item) => item === value)}
-                      handleChangeValue={handleChangeCity}
-                      spaceSize="lg"
-                    />
-                  ))}
-                </CheckboxContainer>
-              )}
-            </TermSearchRow>
+          {/* 市区町村絞り込み */}
+          <TermSearchRow label="市区町村">
+            {anableSelectCity && (
+              <CheckboxContainer>
+                {anableSelectCity.map((value, index) => (
+                  <CheckboxWithLabel
+                    key={index}
+                    value={value}
+                    checked={city.some((item) => item === value)}
+                    handleChangeValue={handleChangeCity}
+                    spaceSize="lg"
+                  />
+                ))}
+              </CheckboxContainer>
+            )}
+          </TermSearchRow>
 
-            {/* キーワード絞り込み */}
-            <TermSearchRow label="キーワード" alignItems="center">
-              <InputKeyword
-                value={keyword}
-                handleChangeValue={setKeyword}
-                handleResetValue={() => setKeyword(undefined)}
-              />
-            </TermSearchRow>
-          </div>
+          {/* キーワード絞り込み */}
+          <TermSearchRow label="キーワード" alignItems="center">
+            <InputKeyword
+              value={keyword}
+              handleChangeValue={setKeyword}
+              handleResetValue={() => setKeyword(undefined)}
+            />
+          </TermSearchRow>
         </FormContainer>
       </form>
     </Form>
