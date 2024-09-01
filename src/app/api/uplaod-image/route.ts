@@ -22,8 +22,8 @@ export async function GET(req: NextRequest) {
     }
 
     const storage = new Storage({
-      projectId: process.env.PROJECT_ID!,
-      keyFilename: `conf/credentials/${process.env.KEY_FILENAME!}`,
+      // keyFilename: `conf/credentials/${process.env.KEY_FILENAME!}`, // jsonファイルのパスを指定するケースはこのように指定する
+      credentials: JSON.parse(process.env.GOOGLE_CLOUD_CREDENTIALS!),
     })
 
     const bucket = storage.bucket(process.env.BUCKET_NAME!)
