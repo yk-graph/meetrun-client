@@ -1,8 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { CreditCard, MapPin } from 'lucide-react'
+
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
 import { FetchIndexProgram } from '@/types'
 import { formatJstDate } from '@/utils'
 
@@ -33,7 +34,16 @@ export const ProgramCard = ({ program }: ProgramCardProps) => {
               {formatJstDate({ date: program.startDate })} ~{' '}
               {formatJstDate({ date: program.endDate, month: false, day: false, weekday: false })}
             </p>
-            <p className="text-white text-sm font-bold">@ {program.location}</p>
+            <div className="flex justify-center gap-x-4">
+              <div className="flex items-center gap-x-1">
+                <MapPin className="h-4 w-4 text-white" />
+                <p className="text-white text-sm font-bold">{program.location}</p>
+              </div>
+              <div className="flex items-center gap-x-1">
+                <CreditCard className="h-4 w-4 text-white" />
+                <p className="text-white text-sm font-bold"> {program.fee}</p>
+              </div>
+            </div>
           </div>
         </Link>
       </div>
