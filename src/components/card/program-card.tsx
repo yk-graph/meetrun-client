@@ -21,7 +21,7 @@ export const ProgramCard = ({ program }: ProgramCardProps) => {
             alt="cover"
             fill
             sizes="100%"
-            className="object-cover rounded-lg group-hover:scale-110 transition duration-300 ease-in-out"
+            className="object-cover rounded-t-lg group-hover:scale-110 transition duration-300 ease-in-out"
           />
           <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition duration-300 ease-in-out" />
           <div className="absolute top-8 w-full px-4 text-center">

@@ -1,5 +1,6 @@
 import { Age, City, Job } from '@/enums'
 import { CurrentUserType } from '@/types'
+import { MapPinned } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -19,21 +20,18 @@ export const UserSquareCard = ({ user }: UserCardProps) => {
             alt="user画像"
             fill
             sizes="100%"
-            className="object-cover rounded-lg group-hover:scale-110 transition duration-300 ease-in-out"
+            className="object-cover rounded-t-lg group-hover:scale-110 transition duration-300 ease-in-out"
           />
           <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition duration-300 ease-in-out" />
 
-          {/* <div className="absolute top-8 w-full px-4 text-center">
-            <h3 className="text-lg sm:text-xl font-bold text-white text-center whitespace-pre-line pb-2">{name}</h3>
-          </div>
-
-          <div className="absolute bottom-2 w-full px-4 text-white text-center space-y-0.5">
-            {age && <p className="text-xs">{Age[age]}</p>}
-            {activeAreas && (
-              <p className="text-xs break-keep">{activeAreas.map(({ cityId }) => City[cityId]).join(', ')}</p>
-            )}
-            {jobs && <p className="text-xs break-keep">{jobs.map(({ jobId }) => Job[jobId]).join(', ')}</p>}
-          </div> */}
+          {!!activeAreas.length && (
+            <div className="absolute bottom-1 flex items-center gap-x-2 w-full px-4 text-white">
+              <MapPinned className="h-4 w-4" />
+              <p className="flex-1 text-xs font-bold break-keep truncate">
+                {activeAreas.map(({ cityId }) => City[cityId]).join(', ')}
+              </p>
+            </div>
+          )}
         </Link>
       </div>
 
