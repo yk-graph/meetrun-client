@@ -7,7 +7,7 @@ interface UserCardProps {
   user: CurrentUserType
 }
 
-export const UserCard = ({ user }: UserCardProps) => {
+export const UserCircleCard = ({ user }: UserCardProps) => {
   const { name, age, jobs, activeAreas, avatarUrl } = user
 
   return (

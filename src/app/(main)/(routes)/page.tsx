@@ -1,7 +1,7 @@
 import { getNearAreaGyms } from '@/actions/gyms'
 import { getIndexPrograms } from '@/actions/programs'
 import { getCurrentUser, getIndexUsers } from '@/actions/users'
-import { GymCard, ProgramCard, UserCard } from '@/components/card'
+import { GymCard, ProgramCard, UserSquareCard } from '@/components/card'
 import { HeadingWithSubtitle, MoreInfoButton } from '@/components/common'
 import { CardContainer, MainPageContainer, UserContainer } from '@/components/container'
 import { FETCH_TOP_PAGE_GYM_COUNT, FETCH_TOP_PAGE_PROGRAM_COUNT, FETCH_TOP_PAGE_USER_COUNT } from '@/constants'
@@ -38,17 +38,19 @@ const TopPage = async () => {
 
       <section>
         <HeadingWithSubtitle heading="一緒に走る人を見つけよう" subTitle="Find Members" />
-        {userRes && (
+        {userRes ? (
           <>
-            <UserContainer>
+            <CardContainer size={'medium'}>
               {userRes.users.map((user) => (
-                <UserCard key={user.id} user={user} />
+                <UserSquareCard key={user.id} user={user} />
               ))}
-            </UserContainer>
+            </CardContainer>
             {userRes.count > FETCH_TOP_PAGE_USER_COUNT && (
               <MoreInfoButton href={'/users'} label={'すべてのメンバーを見る'} />
             )}
           </>
+        ) : (
+          <p>Coming Soon ... </p>
         )}
       </section>
 

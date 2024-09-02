@@ -1,6 +1,6 @@
 import { getUsers } from '@/actions/users'
 import { UserSearchButton } from '@/components/action-button'
-import { UserCard } from '@/components/card'
+import { UserCircleCard } from '@/components/card'
 import { HeadingWithSubtitle, Pagination, SearchResultDisplay } from '@/components/common'
 import { MainPageContainer, UserContainer } from '@/components/container'
 import { FETCH_USER_LIMIT } from '@/constants'
@@ -53,7 +53,7 @@ const UsersPage = async ({ searchParams }: { searchParams: UserSearchParams }) =
         {users && (
           <UserContainer>
             {users.map((user) => (
-              <UserCard key={user.id} user={user} />
+              <UserCircleCard key={user.id} user={user} />
             ))}
           </UserContainer>
         )}

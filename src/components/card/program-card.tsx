@@ -48,7 +48,7 @@ export const ProgramCard = ({ program }: ProgramCardProps) => {
         </Link>
       </div>
 
-      <div className="flex gap-x-2 h-40 w-full p-4">
+      <div className="h-40 w-full p-4">
         <div className="space-y-2">
           {/* プログラム提供 */}
           <div className="flex items-center gap-x-2">
