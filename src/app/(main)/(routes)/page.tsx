@@ -3,7 +3,7 @@ import { getIndexPrograms } from '@/actions/programs'
 import { getCurrentUser, getIndexUsers } from '@/actions/users'
 import { GymCard, ProgramCard, UserSquareCard } from '@/components/card'
 import { HeadingWithSubtitle, MoreInfoButton } from '@/components/common'
-import { CardContainer, MainPageContainer, UserContainer } from '@/components/container'
+import { CardContainer, MainPageContainer } from '@/components/container'
 import { FETCH_TOP_PAGE_GYM_COUNT, FETCH_TOP_PAGE_PROGRAM_COUNT, FETCH_TOP_PAGE_USER_COUNT } from '@/constants'
 
 const TopPage = async () => {

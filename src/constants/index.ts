@@ -7,5 +7,5 @@ export const FETCH_USER_LIMIT = 40 // 1ページあたりのユーザー取得�
 export const FETCH_GYM_LIMIT = 20 // 1ページあたりのジム取得数
 export const FETCH_TOP_PAGE_PROGRAM_COUNT = 8 // トップページに表示するプログラムの数
 export const FETCH_TOP_PAGE_GYM_COUNT = 12 // トップページに表示するプログラムの数
-export const FETCH_TOP_PAGE_USER_COUNT = 16 // トップページに表示するユーザーの数
+export const FETCH_TOP_PAGE_USER_COUNT = 12 // トップページに表示するユーザーの数
 export const FETCH_LIMIT_LATER_DATE = 30 // 指定日数以内のプログラムを取得する
