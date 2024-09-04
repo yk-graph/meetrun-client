@@ -32,9 +32,11 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
           />
           <ProfileRow
             label="活動エリア"
-            value={user.activeAreas ? user.activeAreas.map((area) => City[area.cityId]).join(', ') : '未設定'}
+            value={user.activeAreas.length ? user.activeAreas.map((area) => City[area.cityId]).join(', ') : '未設定'}
           />
           <ProfileRow label="プロフィール" value={user.profile || '未設定'} />
+          <ProfileRow label="所属組織" value={user.company || '未設定'} />
+          <ProfileRow label="役職" value={user.position || '未設定'} />
         </div>
       </section>
 

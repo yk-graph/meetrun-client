@@ -47,7 +47,9 @@ const ProfilePage = async () => {
           <ProfileEditRow
             label="活動エリア"
             value={
-              currentUser.activeAreas ? currentUser.activeAreas.map((area) => City[area.cityId]).join(', ') : '未設定'
+              currentUser.activeAreas.length
+                ? currentUser.activeAreas.map((area) => City[area.cityId]).join(', ')
+                : '未設定'
             }
             modalContent={<UpdateActiveAreaForm activeAreas={currentUser.activeAreas} />}
           />
