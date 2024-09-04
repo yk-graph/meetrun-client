@@ -6,8 +6,10 @@ import { ProfilePageContainer } from '@/components/container'
 import {
   UpdateActiveAreaForm,
   UpdateAgeForm,
+  UpdateCompanyForm,
   UpdateGenderForm,
   UpdateJobForm,
+  UpdatePositionForm,
   UpdateProfileForm,
 } from '@/components/form'
 import { ProfileEditRow, TextEditRow } from '@/components/row'
@@ -53,6 +55,16 @@ const ProfilePage = async () => {
             label="プロフィール"
             value={currentUser.profile || '未設定'}
             modalContent={<UpdateProfileForm profile={currentUser.profile || ''} />}
+          />
+          <ProfileEditRow
+            label="所属組織"
+            value={currentUser.company || '未設定'}
+            modalContent={<UpdateCompanyForm company={currentUser.company || ''} />}
+          />
+          <ProfileEditRow
+            label="役職"
+            value={currentUser.position || '未設定'}
+            modalContent={<UpdatePositionForm position={currentUser.position || ''} />}
           />
         </div>
       </section>
