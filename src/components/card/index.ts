@@ -1,6 +1,7 @@
 // export { ContentCard } from './content-card'
 // export { ContentEntryCard } from './content-entry-card'
 export { GymCard } from './gym-card'
+export { GymProgramCard } from './gym-program-card'
 export { ProgramCard } from './program-card'
 export { UserCircleCard } from './user-circle-card'
 export { UserSquareCard } from './user-square-card'

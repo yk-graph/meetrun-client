@@ -175,17 +175,22 @@ model Gym {
 }
 
 // ジムで実施するプログラムの登録管理
+enum GymProgramStatus {
+  PENDING // 申請中
+  APPROVED // 承認済み
+  REJECTED // 却下
+}
 model GymProgramEntry {
+  id                    Int                       @id @default(autoincrement())
   gymId                 String                    @map("gym_id")
   userId                String                    @map("user_id")
+  status                GymProgramStatus          @default(PENDING) // エントリーのステータス
   // -- 以下はタイムスタンプ --
   createdAt             DateTime                  @map("created_at") // エントリー登録日時
   // -- belongsTo --
   gym                   Gym                       @relation(fields: [gymId], references: [id], onDelete: Cascade)
   user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@id([gymId, userId])
-  @@unique([gymId, userId])
   @@index([gymId], map: "gym_program_entries_gym_id_fkey")
   @@index([userId], map: "gym_program_entries_user_id_fkey")
   @@map("gym_program_entries")

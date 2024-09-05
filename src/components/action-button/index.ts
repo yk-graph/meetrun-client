@@ -1,4 +1,5 @@
 export { GymEntryButton } from './button/gym-entry-button'
+export { GymProgramEntryButton } from './button/gym-program-entry-button'
 export { GymRemoveButton } from './button/gym-remove-button'
 export { GymSearchButton } from './button/gym-search-button'
 export { ProgramSearchButton } from './button/program-search-button'
