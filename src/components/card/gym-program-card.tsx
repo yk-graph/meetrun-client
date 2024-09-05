@@ -11,17 +11,17 @@ interface GymProgramCardProps {
 
 export const GymProgramCard = ({ gym, isLogin, isRequesting }: GymProgramCardProps) => {
   return (
-    <div className="flex flex-col h-fit w-full bg-white rounded shadow-lg sm:flex-row">
-      <div className="relative h-32 sm:h-auto w-full sm:w-56 rounded-t sm:rounded-none sm:rounded-l">
+    <div className="flex flex-col h-fit w-full bg-white rounded-lg shadow-lg sm:flex-row">
+      <div className="relative h-32 sm:h-auto w-full sm:w-56 rounded-t-lg sm:rounded-none sm:rounded-l-lg">
         <Image
           src="/images/common/gyms-main.jpg"
           alt="ジムプログラム画像"
           fill
           sizes="100%"
           priority={true}
-          className="object-cover rounded-t sm:rounded-none sm:rounded-l"
+          className="object-cover rounded-t-lg sm:rounded-none sm:rounded-l-lg"
         />
-        <div className="absolute inset-0 bg-black/25 rounded-l-md" />
+        <div className="absolute inset-0 bg-black/25 sm:rounded-none sm:rounded-l-lg" />
         <h3 className="absolute inset-0 h-fit w-fit m-auto text-white text-center font-bold leading-6 px-2">
           毎日開催！平日6時からランニングを楽しもう！
         </h3>

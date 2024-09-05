@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 
 import { getGymById } from '@/actions/gyms'
@@ -5,8 +6,8 @@ import { getCurrentUser } from '@/actions/users'
 import { GymProgramCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
 import { MainPageContainer, NarrowContainer } from '@/components/container'
-import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { DetailRow } from '@/components/row'
+import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { City, Prefecture } from '@/enums'
 
 interface GymPageProps {
@@ -24,6 +25,10 @@ const GymPage = async ({ params }: GymPageProps) => {
   if (!gym) {
     notFound()
   }
+
+  const AccessInfoMap = dynamic(() => import('@/components/map/access-info-map'), {
+    ssr: false,
+  })
 
   // 現在のユーザーがジムのプログラムにエントリーしていてstatusがpendingの場合はtrue
   const isRequesting = gym.entries.some((entry) => entry.userId === currentUser?.id && entry.status === 'PENDING')
@@ -66,7 +71,7 @@ const GymPage = async ({ params }: GymPageProps) => {
             <DetailRow label="最寄り" value={gym.access ? gym.access : '未設定'} />
             <DetailRow label="場所" value={gym.location ? gym.location : '未設定'} />
           </div>
-          <p>Map is comming soon ... </p>
+          <AccessInfoMap lat={gym.lat} lng={gym.lng} />
         </section>
       </NarrowContainer>
     </MainPageContainer>
