@@ -1,4 +1,4 @@
-import { ActiveArea, Job, Program, User } from '@prisma/client'
+import { ActiveArea, Gym, Job, Program, User } from '@prisma/client'
 
 export type ActionsReturnType = {
   success: boolean
@@ -14,6 +14,12 @@ export type CurrentUserType = User & {
 export type FetchUserType = User & {
   activeAreas: ActiveArea[]
   jobs: Job[]
+}
+
+export type FetchGymType = Gym & {
+  entries: {
+    user: User
+  }[]
 }
 
 export type UserSearchParams = {
