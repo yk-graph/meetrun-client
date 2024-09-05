@@ -1,9 +1,9 @@
-interface ProfileRowProps {
+interface DetailRowProps {
   label: string
   value: string
 }
 
-export const ProfileRow = ({ label, value }: ProfileRowProps) => {
+export const DetailRow = ({ label, value }: DetailRowProps) => {
   return (
     <div className="flex flex-col md:flex-row">
       <div className="text-sm text-slate-500 md:w-[120px] md:leading-6">{label}</div>

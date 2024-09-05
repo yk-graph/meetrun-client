@@ -6,7 +6,7 @@ import { getEntryPrograms } from '@/actions/programs'
 import { getUserById } from '@/actions/users'
 import { HeadingWithSubtitle } from '@/components/common'
 import { AccountPageContainer } from '@/components/container'
-import { ProfileRow } from '@/components/row'
+import { DetailRow } from '@/components/row'
 import { Age, City, Gender, Job } from '@/enums'
 import { formatJstDate } from '@/utils'
 
@@ -24,19 +24,19 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
       <section>
         <HeadingWithSubtitle heading="プロフィール" subTitle="Profie" />
         <div className="space-y-4">
-          <ProfileRow label="性別" value={user.gender ? Gender[user.gender] : '未設定'} />
-          <ProfileRow label="年齢" value={user.age ? Age[user.age] : '未設定'} />
-          <ProfileRow
+          <DetailRow label="性別" value={user.gender ? Gender[user.gender] : '未設定'} />
+          <DetailRow label="年齢" value={user.age ? Age[user.age] : '未設定'} />
+          <DetailRow
             label="職業"
             value={user.jobs.length ? user.jobs.map(({ jobId }) => Job[jobId]).join(', ') : '未設定'}
           />
-          <ProfileRow
+          <DetailRow
             label="活動エリア"
             value={user.activeAreas.length ? user.activeAreas.map((area) => City[area.cityId]).join(', ') : '未設定'}
           />
-          <ProfileRow label="プロフィール" value={user.profile || '未設定'} />
-          <ProfileRow label="所属組織" value={user.company || '未設定'} />
-          <ProfileRow label="役職" value={user.position || '未設定'} />
+          <DetailRow label="プロフィール" value={user.profile || '未設定'} />
+          <DetailRow label="所属組織" value={user.company || '未設定'} />
+          <DetailRow label="役職" value={user.position || '未設定'} />
         </div>
       </section>
 

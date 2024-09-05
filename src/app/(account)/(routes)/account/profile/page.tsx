@@ -12,7 +12,7 @@ import {
   UpdatePositionForm,
   UpdateProfileForm,
 } from '@/components/form'
-import { ProfileEditRow, TextEditRow } from '@/components/row'
+import { DetailEditRow, TextEditRow } from '@/components/row'
 import { Age, City, Gender, Job, Prefecture } from '@/enums'
 
 const ProfilePage = async () => {
@@ -27,24 +27,24 @@ const ProfilePage = async () => {
       <section>
         <HeadingWithSubtitle heading="プロフィール" subTitle="Profie" />
         <div className="space-y-4">
-          <ProfileEditRow
+          <DetailEditRow
             label="性別"
             value={currentUser.gender ? Gender[currentUser.gender] : '未設定'}
             modalContent={<UpdateGenderForm gender={currentUser.gender ? Gender[currentUser.gender] : undefined} />}
           />
-          <ProfileEditRow
+          <DetailEditRow
             label="年齢"
             value={currentUser.age ? Age[currentUser.age] : '未設定'}
             modalContent={<UpdateAgeForm age={currentUser.age ? Age[currentUser.age] : undefined} />}
           />
-          <ProfileEditRow
+          <DetailEditRow
             label="職業"
             value={currentUser.jobs.length ? currentUser.jobs.map(({ jobId }) => Job[jobId]).join(', ') : '未設定'}
             modalContent={
               <UpdateJobForm jobs={currentUser.jobs ? currentUser.jobs.map((job) => Job[job.jobId]) : undefined} />
             }
           />
-          <ProfileEditRow
+          <DetailEditRow
             label="活動エリア"
             value={
               currentUser.activeAreas.length
@@ -53,17 +53,17 @@ const ProfilePage = async () => {
             }
             modalContent={<UpdateActiveAreaForm activeAreas={currentUser.activeAreas} />}
           />
-          <ProfileEditRow
+          <DetailEditRow
             label="プロフィール"
             value={currentUser.profile || '未設定'}
             modalContent={<UpdateProfileForm profile={currentUser.profile || ''} />}
           />
-          <ProfileEditRow
+          <DetailEditRow
             label="所属組織"
             value={currentUser.company || '未設定'}
             modalContent={<UpdateCompanyForm company={currentUser.company || ''} />}
           />
-          <ProfileEditRow
+          <DetailEditRow
             label="役職"
             value={currentUser.position || '未設定'}
             modalContent={<UpdatePositionForm position={currentUser.position || ''} />}

@@ -6,6 +6,8 @@ import { GymProgramCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
 import { MainPageContainer, NarrowContainer } from '@/components/container'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
+import { DetailRow } from '@/components/row'
+import { City, Prefecture } from '@/enums'
 
 interface GymPageProps {
   params: {
@@ -59,7 +61,11 @@ const GymPage = async ({ params }: GymPageProps) => {
 
         <section>
           <HeadingWithSubtitle heading="アクセス" subTitle="Access" align="center" />
-          {gym.location ? <p className="whitespace-pre-line">{gym.location}</p> : null}
+          <div className="space-y-2">
+            <DetailRow label="エリア" value={`${Prefecture[gym.prefectureId]} ${City[gym.cityId]}`} />
+            <DetailRow label="最寄り" value={gym.access ? gym.access : '未設定'} />
+            <DetailRow label="場所" value={gym.location ? gym.location : '未設定'} />
+          </div>
           <p>Map is comming soon ... </p>
         </section>
       </NarrowContainer>
