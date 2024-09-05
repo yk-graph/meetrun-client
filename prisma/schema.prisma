@@ -161,6 +161,8 @@ model Gym {
   // -- 以下はタイムスタンプ --     
   createdAt             DateTime                  @map("created_at")
   updatedAt             DateTime                  @map("updated_at")
+  // -- hasMany --
+  entries               GymProgramEntry[]
   // -- blongsTo --
   prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
   city                  MasterCity                @relation(fields: [cityId], references: [id])
@@ -172,29 +174,19 @@ model Gym {
   @@index([ownerId], map: "gyms_owner_id_fkey")
 }
 
-// ジムで実施するプログラム
-model GymProgram {
-  id                    Int                       @id @default(autoincrement())
-  gymId                 String                    @map("gym_id")
-  // -- hasMany --
-  entries               GymProgramEntry[]
-
-  @@index([gymId], map: "gym_programs_gym_id_fkey")
-  @@map("gym_programs")
-}
-
 // ジムで実施するプログラムの登録管理
 model GymProgramEntry {
-  id                    Int                       @id @default(autoincrement())
-  gymProgramId          Int                       @map("gym_program_id")
+  gymId                 String                    @map("gym_id")
   userId                String                    @map("user_id")
   // -- 以下はタイムスタンプ --
-  createdAt             DateTime                  @map("created_at") // 参加登録日時
+  createdAt             DateTime                  @map("created_at") // エントリー登録日時
   // -- belongsTo --
-  gymProgram            GymProgram                @relation(fields: [gymProgramId], references: [id], onDelete: Cascade)
+  gym                   Gym                       @relation(fields: [gymId], references: [id], onDelete: Cascade)
   user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index([gymProgramId], map: "gym_program_entries_gym_program_id_fkey")
+  @@id([gymId, userId])
+  @@unique([gymId, userId])
+  @@index([gymId], map: "gym_program_entries_gym_id_fkey")
   @@index([userId], map: "gym_program_entries_user_id_fkey")
   @@map("gym_program_entries")
 }
