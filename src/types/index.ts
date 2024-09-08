@@ -46,5 +46,7 @@ export type ProgramSearchParams = {
 }
 
 export type FetchIndexProgram = Program & {
+  startDate: Date | null
+  endDate: Date | null
   user: User
 }

@@ -30,10 +30,12 @@ export const ProgramCard = ({ program }: ProgramCardProps) => {
             </h3>
           </div>
           <div className="absolute bottom-2 w-full px-4 text-center space-y-0.5">
-            <p className="text-white text-sm font-bold">
-              {formatJstDate({ date: program.startDate })} ~{' '}
-              {formatJstDate({ date: program.endDate, month: false, day: false, weekday: false })}
-            </p>
+            {program.startDate && program.endDate && (
+              <p className="text-white text-sm font-bold">
+                {formatJstDate({ date: program.startDate })} ~{' '}
+                {formatJstDate({ date: program.endDate, month: false, day: false, weekday: false })}
+              </p>
+            )}
             <div className="flex justify-center gap-x-4">
               <div className="flex items-center gap-x-1">
                 <MapPin className="h-4 w-4 text-white" />
