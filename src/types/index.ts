@@ -1,4 +1,17 @@
-import { ActiveArea, Gym, GymProgramEntry, Job, Program, User } from '@prisma/client'
+import {
+  ActiveArea,
+  Gym,
+  GymProgramEntry,
+  Job,
+  Program,
+  ProgramArea,
+  ProgramCategory,
+  ProgramDate,
+  ProgramEntry,
+  ProgramInfo,
+  ProgramTimeTable,
+  User,
+} from '@prisma/client'
 
 export type ActionsReturnType = {
   success: boolean
@@ -18,6 +31,17 @@ export type FetchUserType = User & {
 
 export type FetchGymType = Gym & {
   entries: (GymProgramEntry & { user: User })[]
+}
+
+export type FetchProgramType = Program & {
+  dates: ProgramDate[]
+  entries: ProgramEntry[]
+  areas: ProgramArea[]
+  timeTables: ProgramTimeTable[]
+  infos: ProgramInfo[]
+  notes: ProgramInfo[]
+  categories: ProgramCategory[]
+  user: User
 }
 
 export type UserSearchParams = {
