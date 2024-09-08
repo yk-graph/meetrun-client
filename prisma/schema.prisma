@@ -204,8 +204,7 @@ enum ProgramType {
 
 enum ProgramStatus {
   DRAFT // 下書き
-  OPEN // 公開される | 受付中と表示される
-  CLOSE // 公開される | 受付停止中と表示される
+  OPEN // 公開される
 }
 
 model Program {
@@ -219,24 +218,22 @@ model Program {
   description           String                    // SEOのdescription
   tagline               String                    // タイトル下に表示される30〜40文字のPR文章
   imageUrl              String                    @map("image_url")
-  fee                   String                    // 参加費用 | 将来的にはポイント制を導入して Int型 になる想定
   isOnline              Boolean                   @default(false) @map("is_online") // オンラインプログラムかどうか
+  fee                   String                    // 参加費用 | 将来的にはポイント制を導入して Int型 になる想定
   location              String?                   // 集合場所の情報
   access                String?                   // 最寄りの駅や路線の情報
   lat                   Float?     
   lng                   Float?
   // -- 以下はタイムスタンプ --
-  startDate             DateTime                  @map("start_date") // 開催日
-  endDate               DateTime                  @map("end_date") // 終了日
-  limitDate             DateTime                  @map("limit_date") // 参加締め切り日
   createdAt             DateTime                  @map("created_at")
   updatedAt             DateTime                  @map("updated_at")
   // -- hasMany --
+  dates                 ProgramDate[]             // プログラムの実施日
+  entries               ProgramEntry[]            // プログラムのエントリー
   timeTables            ProgramTimeTable[]        // プログラムのタイムテーブル
   infos                 ProgramInfo[]             // プログラムの詳細情報
   notes                 ProgramNote[]             // プログラムの注意事項
   categories            ProgramCategory[]         // プログラムのカテゴリ
-  entries               ProgramEntry[]            // プログラムのエントリー
 
   // -- belongsTo --
   prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
@@ -249,20 +246,40 @@ model Program {
   @@map("programs")
 }
 
+// プログラムの実施日の管理
+model ProgramDate {
+  id                    Int                       @id @default(autoincrement())
+  programId             String                    @map("program_id")
+  // -- 以下はタイムスタンプ --
+  startDate             DateTime                  @map("start_date") // 開催日
+  endDate               DateTime                  @map("end_date") // 終了日
+  limitDate             DateTime                  @map("limit_date") // 参加締め切り日
+  // -- hasMany --
+  entries               ProgramEntry[]            // プログラムのエントリー
+  // -- belongsTo --
+  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId], map: "program_dates_program_id_fkey")
+  @@map("program_dates")
+}
+
 // プログラムのエントリー | キャンセルした場合はレコードを物理削除する
 model ProgramEntry {
   programId             String                    @map("program_id")
   userId                String                    @map("user_id")
+  dateId                Int                       @map("date_id")
   // -- 以下はタイムスタンプ --
-  createdAt             DateTime                  @map("created_at") // 参加登録日時
+  createdAt             DateTime                  @map("created_at") // エントリー登録日時
   // -- belongsTo --
   program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
   user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date                  ProgramDate               @relation(fields: [dateId], references: [id])
 
-  @@id([programId, userId])
-  @@unique([programId, userId])
+  @@id([userId, dateId])
+  @@unique([userId, dateId])
   @@index([programId], map: "program_entries_program_id_fkey")
   @@index([userId], map: "program_entries_user_id_fkey")
+  @@index([dateId], map: "program_entries_date_id_fkey")
   @@map("program_entries")
 }
 
