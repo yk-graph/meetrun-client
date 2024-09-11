@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation'
 
 import { getProgramById } from '@/actions/programs'
+import { getCurrentUser } from '@/actions/users'
+import { ProgramEntryCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
-import { MainPageContainer, NarrowContainer } from '@/components/container'
+import { CardContainer, MainPageContainer, NarrowContainer } from '@/components/container'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Category, City } from '@/enums'
 
@@ -17,9 +18,22 @@ interface ProgramPageProps {
 const ProgramPage = async ({ params }: ProgramPageProps) => {
   const { programId } = params
   const program = await getProgramById(programId)
+  const currentUser = await getCurrentUser()
 
   if (!program) {
     return notFound()
+  }
+
+  // ログインしているかどうか判定
+  const isLogin = !!currentUser
+
+  // 対象のプログラムがログインしているユーザーが作成したものかどうか判定
+  const isCreator = currentUser && program.creatorId ? program.creatorId === currentUser.id : false
+
+  // 対象のコンテンツ実施日にログインしているユーザーがエントリー済みかどうか判定
+  const isEntry = (programDateId: number) => {
+    if (!currentUser) return false
+    return program.entries.some((entry) => entry.userId === currentUser.id && entry.dateId === programDateId)
   }
 
   return (
@@ -36,7 +50,6 @@ const ProgramPage = async ({ params }: ProgramPageProps) => {
               </Badge>
             ))}
           </div>
-          <Button variant={'outline'}>参加する</Button>
         </div>
       }
     >
@@ -61,6 +74,22 @@ const ProgramPage = async ({ params }: ProgramPageProps) => {
               </div>
             </div>
           </div>
+        </section>
+
+        <section>
+          <HeadingWithSubtitle heading="プログラムの開催日" subTitle="Entry Program" align="center" />
+          <CardContainer size={'small'}>
+            {program.dates.map((programDate, index) => (
+              <ProgramEntryCard
+                key={index}
+                program={program}
+                programDate={programDate}
+                isLogin={isLogin}
+                isCreator={isCreator}
+                isEntry={isEntry(programDate.id)}
+              />
+            ))}
+          </CardContainer>
         </section>
 
         <section>

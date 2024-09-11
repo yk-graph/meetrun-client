@@ -15,12 +15,13 @@ export const ProgramCard = ({ program }: ProgramCardProps) => {
   return (
     <div className="w-full rounded-lg shadow-lg">
       <div className="relative overflow-hidden h-40 w-full rounded-t-lg group cursor-pointer">
-        <Link href={`/${program.id}`}>
+        <Link href={`/programs/${program.id}`}>
           <Image
             src={program.imageUrl}
             alt="cover"
             fill
             sizes="100%"
+            priority={true}
             className="object-cover rounded-t-lg group-hover:scale-110 transition duration-300 ease-in-out"
           />
           <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition duration-300 ease-in-out" />
