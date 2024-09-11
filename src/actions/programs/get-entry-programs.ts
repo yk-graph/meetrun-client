@@ -21,9 +21,6 @@ export const getEntryPrograms = async (): Promise<Program[] | null> => {
           },
         },
       },
-      orderBy: {
-        startDate: 'asc',
-      },
     })
 
     return programs

@@ -60,9 +60,9 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
                     className="absolute inset-0 object-cover rounded-l-md"
                   />
                   <div className="absolute inset-0 bg-black/25 rounded-l-md" />
-                  <div className="absolute inset-0 h-fit w-fit m-auto text-white text-center font-bold leading-4">
+                  {/* <div className="absolute inset-0 h-fit w-fit m-auto text-white text-center font-bold leading-4">
                     {formatJstDate({ date: entryProgram.startDate })}
-                  </div>
+                  </div> */}
                 </div>
                 <div className="flex items-center flex-1 p-4">
                   <p className="text-sm text-slate-500">{entryProgram.title}</p>
