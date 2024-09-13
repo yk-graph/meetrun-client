@@ -1,6 +1,7 @@
 export { CheckboxWithLabel } from './checkbox-with-label'
 export { HeadingWithSubtitle } from './heading-with-subtitle'
 export { HeadingWithSubtitleAndText } from './heading-with-subtitle-and-text'
+export { InfoDisplay } from './info-display'
 export { InputKeyword } from './input-keyword'
 export { MoreInfoButton } from './more-info-button'
 export { NoteDisplay } from './note-display'
