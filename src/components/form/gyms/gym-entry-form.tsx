@@ -10,7 +10,7 @@ import { FormContainer } from '@/components/container'
 import { LineCodeForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
-import { useGymModal } from '@/stores'
+import { useContentModal } from '@/stores'
 import { ActionsReturnType } from '@/types'
 
 interface GymEntryFormProps {
@@ -21,7 +21,7 @@ interface GymEntryFormProps {
 export const GymEntryForm = ({ gymId, gymName }: GymEntryFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const { onClose, setContent } = useGymModal()
+  const { onClose, setContent } = useContentModal()
   const form = useForm()
 
   const onSubmit = () => {

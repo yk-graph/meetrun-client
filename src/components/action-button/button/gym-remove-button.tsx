@@ -4,18 +4,18 @@ import { Gym } from '@prisma/client'
 
 import { GymRemoveForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
-import { useGymModal } from '@/stores'
+import { useContentModal } from '@/stores'
 
 interface GymRemoveButtonProps {
   gym: Gym
 }
 
 export const GymRemoveButton = ({ gym }: GymRemoveButtonProps) => {
-  const gymModal = useGymModal()
+  const { onOpen, setContent } = useContentModal()
 
   const handleClickRemove = () => {
-    gymModal.setContent(<GymRemoveForm gymId={gym.id} gymName={gym.name} />)
-    gymModal.onOpen()
+    setContent(<GymRemoveForm gymId={gym.id} gymName={gym.name} />)
+    onOpen()
   }
 
   return (

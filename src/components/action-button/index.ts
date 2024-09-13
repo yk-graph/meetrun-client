@@ -1,6 +1,7 @@
 export { GymEntryButton } from './button/gym-entry-button'
 export { GymRemoveButton } from './button/gym-remove-button'
 export { GymSearchButton } from './button/gym-search-button'
+export { OpenModalLineCodeButton } from './button/open-modal-line-code-button'
 export { ProgramCancelButton } from './button/program-cancel-button'
 export { ProgramEntryButton } from './button/program-entry-button'
 export { ProgramSearchButton } from './button/program-search-button'

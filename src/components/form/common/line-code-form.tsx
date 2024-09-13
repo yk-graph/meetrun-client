@@ -2,10 +2,10 @@
 
 import { FormContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
-import { useGymModal } from '@/stores'
+import { useContentModal } from '@/stores'
 
 export const LineCodeForm = () => {
-  const { onClose } = useGymModal()
+  const { onClose } = useContentModal()
 
   return (
     <FormContainer

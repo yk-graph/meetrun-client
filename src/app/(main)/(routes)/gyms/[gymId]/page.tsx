@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { getGymById } from '@/actions/gyms'
 import { getCurrentUser } from '@/actions/users'
-import { GymEntryButton } from '@/components/action-button'
+import { GymEntryButton, OpenModalLineCodeButton } from '@/components/action-button'
 import { HeadingWithSubtitle } from '@/components/common'
 import { MainPageContainer, NarrowContainer } from '@/components/container'
 import { DetailRow } from '@/components/row'
@@ -67,9 +67,16 @@ const GymPage = async ({ params }: GymPageProps) => {
               <div className="w-20 sm:w-32">参加前</div>
               <div className="flex-1 space-y-1">
                 <p>エントリー後、MeetRunのLINE公式アカウントからご連絡させていただきます。</p>
-                <p>
-                  ※まだ公式アカウントに登録されてないユーザーは<span>こちら</span>からQRコードを読み込んでください。
-                </p>
+                {isRequesting ? (
+                  <p>
+                    ※まだ公式アカウントに登録されてないユーザーは
+                    <OpenModalLineCodeButton />
+                    からQRコードを読み込んでください。
+                  </p>
+                ) : (
+                  <p>※QRコードはエントリー後に表示されます。</p>
+                )}
+
                 <p>LINEにて参加日程の調整を行います。</p>
               </div>
             </div>

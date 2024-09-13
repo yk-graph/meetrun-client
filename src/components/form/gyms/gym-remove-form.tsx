@@ -9,7 +9,7 @@ import { deleteGymMember } from '@/actions/members'
 import { FormContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
-import { useGymModal } from '@/stores'
+import { useContentModal } from '@/stores'
 import { ActionsReturnType } from '@/types'
 
 interface GymRemoveFormProps {
@@ -20,7 +20,7 @@ interface GymRemoveFormProps {
 export const GymRemoveForm = ({ gymId, gymName }: GymRemoveFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const { onClose } = useGymModal()
+  const { onClose } = useContentModal()
   const form = useForm()
 
   const onSubmit = () => {
