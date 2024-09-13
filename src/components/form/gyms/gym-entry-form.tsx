@@ -5,8 +5,9 @@ import { useTransition } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-hot-toast'
 
-import { postGymMember } from '@/actions/members'
+import { postGymEntry } from '@/actions/gyms'
 import { FormContainer } from '@/components/container'
+import { LineCodeForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { useGymModal } from '@/stores'
@@ -20,19 +21,20 @@ interface GymEntryFormProps {
 export const GymEntryForm = ({ gymId, gymName }: GymEntryFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const { onClose } = useGymModal()
+  const { onClose, setContent } = useGymModal()
   const form = useForm()
 
   const onSubmit = () => {
     startTransition(() => {
-      postGymMember(gymId)
+      postGymEntry(gymId)
         .then((res: ActionsReturnType) => {
           if (res.success) {
             toast.success(res.message)
-            onClose()
+            setContent(<LineCodeForm />)
             router.refresh()
           } else {
             toast.error(res.message)
+            router.refresh()
           }
         })
         .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
@@ -43,33 +45,49 @@ export const GymEntryForm = ({ gymId, gymName }: GymEntryFormProps) => {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <FormContainer
-          title="ジムに入会する"
+          title="参加リクエストを送る"
           footer={
             <div className="flex gap-4">
               <Button variant={'secondary'} type={'reset'} onClick={onClose}>
                 閉じる
               </Button>
               <Button disabled={form.formState.disabled || isPending} type="submit">
-                入会する
+                リクエストを送る
               </Button>
             </div>
           }
         >
-          <div className="space-y-4 h-full max-h-80 py-2 overflow-y-scroll">
-            <div className="pb-2 border-b border-slate-300 space-y-0.5">
-              <h3 className="text-sm text-slate-500 font-bold">ジム名</h3>
-              <p className="text-sm font-bold">MeetRun{gymName}</p>
+          <div className="space-y-2">
+            <div className="space-y-1 text-sm">
+              <h3 className="text-slate-500 font-bold">プログラム名</h3>
+              <p className="font-bold">ランニング in MeetRun{gymName}</p>
             </div>
-            <div className="pb-2 border-b border-slate-300 space-y-0.5">
-              <h3 className="text-sm text-slate-500 font-bold">ご案内</h3>
-              <p className="text-sm">■ ジムへの入会は無料です。</p>
-              <p className="text-sm">
-                ■ 退会する場合は
+            <hr className="text-slate-300" />
+            <div className="space-y-1 text-sm">
+              <h3 className="text-sm text-slate-500 font-bold">日時について</h3>
+              <p>
+                ■
+                ジムの運営スタッフからMeetRunのLINE公式アカウントでご連絡をさせていただきますので、今しばらくお待ち下さい
+              </p>
+              <p>■ ジムの運営スタッフと双方のご都合をいい日程を決めていただきます</p>
+            </div>
+            <hr className="text-slate-300" />
+            <div className="space-y-1 text-sm">
+              <h3 className="text-slate-500 font-bold">費用について</h3>
+              <p>■ 初回は無料で、2回目以降の参加の場合は1回あたり1,000円が必要になります</p>
+              <p>■ お支払いはプログラム当日にジムの運営スタッフに直接お支払いください</p>
+            </div>
+            <hr className="text-slate-300" />
+            <div className="space-y-1 text-sm">
+              <h3 className="text-slate-500 font-bold">集合場所について</h3>
+              <p>
+                ■{' '}
                 <span className="underline cursor-pointer" onClick={onClose}>
                   こちら
                 </span>
-                のページの下部へ進み「退会する」ボタンを押してください。
+                のページの「アクセス」の項目からご確認ください
               </p>
+              <p>■ 具体的な集合場所の詳細はMeetRunのLINE公式アカウントからお伝えいたします</p>
             </div>
           </div>
         </FormContainer>

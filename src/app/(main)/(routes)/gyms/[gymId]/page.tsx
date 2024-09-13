@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { getGymById } from '@/actions/gyms'
 import { getCurrentUser } from '@/actions/users'
-import { GymProgramEntryButton } from '@/components/action-button'
+import { GymEntryButton } from '@/components/action-button'
 import { HeadingWithSubtitle } from '@/components/common'
 import { MainPageContainer, NarrowContainer } from '@/components/container'
 import { DetailRow } from '@/components/row'
@@ -38,7 +38,7 @@ const GymPage = async ({ params }: GymPageProps) => {
       coverImage={`/images/gym/${gym.imageUrl}`}
       title={`MeetRun ${gym.name}`}
       tagline={gym.tagline || '平日6時から毎日ランニング & 自重トレーニングを実施中！'}
-      headContents={<GymProgramEntryButton gym={gym} isLogin={!!currentUser} isRequesting={isRequesting} />}
+      headContents={<GymEntryButton gym={gym} isLogin={!!currentUser} isRequesting={isRequesting} />}
     >
       <NarrowContainer>
         <section>

@@ -9,9 +9,10 @@ import { useGymModal, useLoginModal } from '@/stores'
 interface GymEntryButtonProps {
   gym: Gym
   isLogin: boolean
+  isRequesting: boolean
 }
 
-export const GymEntryButton = ({ gym, isLogin }: GymEntryButtonProps) => {
+export const GymEntryButton = ({ gym, isLogin, isRequesting }: GymEntryButtonProps) => {
   const loginModal = useLoginModal()
   const gymModal = useGymModal()
 
@@ -27,8 +28,8 @@ export const GymEntryButton = ({ gym, isLogin }: GymEntryButtonProps) => {
   }
 
   return (
-    <Button variant={'outline'} onClick={handleClickEntry}>
-      ジムに入会する
+    <Button size={'sm'} variant={'outline'} onClick={handleClickEntry} disabled={isRequesting}>
+      {isRequesting ? '参加リクエスト中' : '参加リクエストを送る'}
     </Button>
   )
 }

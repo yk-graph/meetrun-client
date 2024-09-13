@@ -5,7 +5,7 @@ import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
 import { utcToJst } from '@/utils'
 
-export const postGymProgramEntry = async (gymId: string): Promise<ActionsReturnType> => {
+export const postGymEntry = async (gymId: string): Promise<ActionsReturnType> => {
   const session = await auth()
 
   if (!session) {
@@ -16,7 +16,7 @@ export const postGymProgramEntry = async (gymId: string): Promise<ActionsReturnT
   }
 
   try {
-    const existingEntry = await prisma.gymProgramEntry.findFirst({
+    const existingEntry = await prisma.gymEntry.findFirst({
       where: {
         gymId,
         userId: session.user.id,
@@ -25,15 +25,15 @@ export const postGymProgramEntry = async (gymId: string): Promise<ActionsReturnT
     })
 
     if (existingEntry && existingEntry.status === 'PENDING') {
-      console.log('既にリクエスト済みです。運営者からの連絡をお待ち下さい')
+      console.log('既に参加リクエスト中です。運営者からの連絡をお待ち下さい')
 
       return {
         success: false,
-        message: '既にリクエスト済みです。運営者からの連絡をお待ち下さい',
+        message: '既に参加リクエスト中です。運営者からの連絡をお待ち下さい',
       }
     }
 
-    await prisma.gymProgramEntry.create({
+    await prisma.gymEntry.create({
       data: {
         gymId,
         userId: session.user.id,
