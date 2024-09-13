@@ -64,7 +64,7 @@ model User {
   profile               String?                   @db.Text // 200文字で制限
   company               String?                   // 所属会社
   position              String?                   // 役職
-  isRequireMatch        Boolean                   @default(true) @map("is_require_match") // マッチングリクエストを受け取るかどうか
+  requireMatching       Boolean                   @default(true) @map("require_matching") // マッチングリクエストを受け取るかどうか
   facebook              String?
   twitter               String?
   instagram             String?

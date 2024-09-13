@@ -35,17 +35,17 @@ async function createMasterJobs() {
 }
 
 // カテゴリーマスタデータ
-async function createMasterCategories() {
-  for (const data of categoryData) {
-    await prisma.masterCategory.create({
-      data: {
-        id: data.id,
-        label: data.label,
-        type: data.type as 'GENRE' | 'SPORTS' | 'BUSINESS',
-      },
-    })
-  }
-}
+// async function createMasterCategories() {
+//   for (const data of categoryData) {
+//     await prisma.masterCategory.create({
+//       data: {
+//         id: data.id,
+//         label: data.label,
+//         type: data.type as 'GENRE' | 'SPORTS' | 'BUSINESS',
+//       },
+//     })
+//   }
+// }
 
 // [Tips] ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {

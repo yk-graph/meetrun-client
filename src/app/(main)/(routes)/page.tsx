@@ -2,7 +2,7 @@ import { getNearAreaGyms } from '@/actions/gyms'
 import { getIndexPrograms } from '@/actions/programs'
 import { getCurrentUser, getIndexUsers } from '@/actions/users'
 import { GymCard, ProgramCard, UserSquareCard } from '@/components/card'
-import { HeadingWithSubtitle, MoreInfoButton } from '@/components/common'
+import { HeadingWithSubtitleAndText, MoreInfoButton } from '@/components/common'
 import { CardContainer, MainPageContainer } from '@/components/container'
 import { FETCH_TOP_PAGE_GYM_COUNT, FETCH_TOP_PAGE_PROGRAM_COUNT, FETCH_TOP_PAGE_USER_COUNT } from '@/constants'
 
@@ -16,20 +16,22 @@ const TopPage = async () => {
     <MainPageContainer
       coverImage="/images/common/top-main.jpg"
       title="運動しよう、若返ろう"
-      tagline={`MeetRunでは若返りのプロと一緒に参加できる運動プログラムを1万以上提供中\nさあ今すぐ若返ろう`}
+      tagline={`MeetRunスポーツエンタメプログラムを\n世界中に10000プログラム以上提供中（フィットネス業界最多）\nそろそろ運動しない？\nしかも楽しく、痩せる、若返る`}
     >
       <section>
-        <HeadingWithSubtitle heading="みんなでワイワイ運動" subTitle="Enjoy Programs" />
-        {programRes ? (
+        <HeadingWithSubtitleAndText
+          heading="毎朝6時からランニング & 自重トレーニング"
+          subTitle="Outdoor Gyms"
+          text={`全国すべてのエリアで毎朝6時から1時間のランニング & 自重トレーニングを実施中！\n参加しやすいエリアを探してエントリーしよう！`}
+        />
+        {gymRes ? (
           <>
-            <CardContainer size={'large'}>
-              {programRes.programs.map((program) => (
-                <ProgramCard key={program.id} program={program} />
+            <CardContainer size={'medium'}>
+              {gymRes.gyms.map((gym) => (
+                <GymCard key={gym.id} gym={gym} />
               ))}
             </CardContainer>
-            {programRes.count > FETCH_TOP_PAGE_PROGRAM_COUNT && (
-              <MoreInfoButton href={'/programs'} label={'すべてのプログラムを見る'} />
-            )}
+            {gymRes.count > FETCH_TOP_PAGE_GYM_COUNT && <MoreInfoButton href={'/gyms'} label={'すべてのジムを見る'} />}
           </>
         ) : (
           <p>Coming Soon ... </p>
@@ -37,7 +39,11 @@ const TopPage = async () => {
       </section>
 
       <section>
-        <HeadingWithSubtitle heading="一緒に走る人を見つけよう" subTitle="Find Members" />
+        <HeadingWithSubtitleAndText
+          heading="一緒に走る人を見つけよう"
+          subTitle="Find Members"
+          text={`ただ走るだけのランニングにbye-bye\n走りながら新たな出会いを楽しもう！`}
+        />
         {userRes ? (
           <>
             <CardContainer size={'medium'}>
@@ -55,15 +61,21 @@ const TopPage = async () => {
       </section>
 
       <section>
-        <HeadingWithSubtitle heading="アウトドアフィットネスジム" subTitle="Outdoor Gyms" />
-        {gymRes ? (
+        <HeadingWithSubtitleAndText
+          heading="スポーツをエンタメに"
+          subTitle="Enjoy Programs"
+          text={`ランニングツアーやウォーキングツアーほか\n著名人を呼んでのエンタメスポーツプログラムを開催中！`}
+        />
+        {programRes ? (
           <>
-            <CardContainer size={'medium'}>
-              {gymRes.gyms.map((gym) => (
-                <GymCard key={gym.id} gym={gym} />
+            <CardContainer size={'large'}>
+              {programRes.programs.map((program) => (
+                <ProgramCard key={program.id} program={program} />
               ))}
             </CardContainer>
-            {gymRes.count > FETCH_TOP_PAGE_GYM_COUNT && <MoreInfoButton href={'/gyms'} label={'すべてのジムを見る'} />}
+            {programRes.count > FETCH_TOP_PAGE_PROGRAM_COUNT && (
+              <MoreInfoButton href={'/programs'} label={'すべてのプログラムを見る'} />
+            )}
           </>
         ) : (
           <p>Coming Soon ... </p>
