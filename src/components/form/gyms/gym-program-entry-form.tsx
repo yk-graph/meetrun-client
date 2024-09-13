@@ -64,14 +64,17 @@ export const GymProgramEntryForm = ({ gymId, gymName }: GymProgramEntryFormProps
             <hr className="text-slate-300" />
             <div className="space-y-1 text-sm">
               <h3 className="text-sm text-slate-500 font-bold">日時について</h3>
-              <p>■ ジムの運営者から公式LINEでご連絡をさせていただきますので、今しばらくお待ち下さい</p>
-              <p>■ ジムの運営者と双方のご都合をいい日程を決めていただきます</p>
+              <p>
+                ■
+                ジムの運営スタッフからMeetRunのLINE公式アカウントでご連絡をさせていただきますので、今しばらくお待ち下さい
+              </p>
+              <p>■ ジムの運営スタッフと双方のご都合をいい日程を決めていただきます</p>
             </div>
             <hr className="text-slate-300" />
             <div className="space-y-1 text-sm">
               <h3 className="text-slate-500 font-bold">費用について</h3>
               <p>■ 初回は無料で、2回目以降の参加の場合は1回あたり1,000円が必要になります</p>
-              <p>■ お支払いはプログラム当日にジムの運営者に直接お支払いください</p>
+              <p>■ お支払いはプログラム当日にジムの運営スタッフに直接お支払いください</p>
             </div>
             <hr className="text-slate-300" />
             <div className="space-y-1 text-sm">
@@ -83,7 +86,7 @@ export const GymProgramEntryForm = ({ gymId, gymName }: GymProgramEntryFormProps
                 </span>
                 のページの「アクセス」の項目からご確認ください
               </p>
-              <p>■ 具体的な集合場所の詳細は公式LINEからお伝えいたします</p>
+              <p>■ 具体的な集合場所の詳細はMeetRunのLINE公式アカウントからお伝えいたします</p>
             </div>
           </div>
         </FormContainer>

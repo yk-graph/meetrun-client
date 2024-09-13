@@ -28,7 +28,7 @@ export const GymProgramEntryButton = ({ gym, isLogin, isRequesting }: GymProgram
   }
 
   return (
-    <Button size={'sm'} onClick={handleClickEntry} disabled={isRequesting}>
+    <Button size={'sm'} variant={'outline'} onClick={handleClickEntry} disabled={isRequesting}>
       {isRequesting ? 'リクエスト済み' : '参加リクエストを送る'}
     </Button>
   )

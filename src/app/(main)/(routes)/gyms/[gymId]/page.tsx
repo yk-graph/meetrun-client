@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { getGymById } from '@/actions/gyms'
 import { getCurrentUser } from '@/actions/users'
-import { GymProgramCard } from '@/components/card'
+import { GymProgramEntryButton } from '@/components/action-button'
 import { HeadingWithSubtitle } from '@/components/common'
 import { MainPageContainer, NarrowContainer } from '@/components/container'
 import { DetailRow } from '@/components/row'
@@ -37,7 +37,8 @@ const GymPage = async ({ params }: GymPageProps) => {
     <MainPageContainer
       coverImage={`/images/gym/${gym.imageUrl}`}
       title={`MeetRun ${gym.name}`}
-      tagline={gym.description}
+      tagline={gym.tagline || '平日6時から毎日ランニング & 自重トレーニングを実施中！'}
+      headContents={<GymProgramEntryButton gym={gym} isLogin={!!currentUser} isRequesting={isRequesting} />}
     >
       <NarrowContainer>
         <section>
@@ -60,8 +61,33 @@ const GymPage = async ({ params }: GymPageProps) => {
         </section>
 
         <section>
-          <HeadingWithSubtitle heading="ジムで公開しているプログラム" subTitle="Gym's Programs" align="center" />
-          <GymProgramCard gym={gym} isLogin={!!currentUser} isRequesting={isRequesting} />
+          <HeadingWithSubtitle heading="エントリー後の流れ" subTitle="Gym'sProgram Entry Flow" align="center" />
+          <div className="space-y-4">
+            <div className="flex pb-4 px-2 w-full border-b border-slate-300">
+              <div className="w-20 sm:w-32">参加前</div>
+              <div className="flex-1 space-y-1">
+                <p>エントリー後、MeetRunのLINE公式アカウントからご連絡させていただきます。</p>
+                <p>
+                  ※まだ公式アカウントに登録されてないユーザーは<span>こちら</span>からQRコードを読み込んでください。
+                </p>
+                <p>LINEにて参加日程の調整を行います。</p>
+              </div>
+            </div>
+            <div className="flex pb-4 px-2 w-full border-b border-slate-300">
+              <div className="w-20 sm:w-32">前日まで</div>
+              <div className="flex-1 space-y-1">
+                <p>当日の集合場所やプログラムの内容など、リクエストがあればジムスタッフと相談してください。</p>
+              </div>
+            </div>
+            <div className="flex pb-4 px-2 w-full border-b border-slate-300">
+              <div className="w-20 sm:w-32">当日</div>
+              <div className="flex-1 space-y-1">
+                <p>初回の参加は無料となります。</p>
+                <p>※2回目以降は有料となります。参加費はジムの運営スタッフに直接お渡しください。</p>
+                <p>ジムの運営スタッフと合流してプログラムスタート！</p>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section>

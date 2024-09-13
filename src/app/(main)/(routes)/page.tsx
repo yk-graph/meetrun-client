@@ -16,7 +16,7 @@ const TopPage = async () => {
     <MainPageContainer
       coverImage="/images/common/top-main.jpg"
       title="運動しよう、若返ろう"
-      tagline={`MeetRunスポーツエンタメプログラムを\n世界中に10000プログラム以上提供中（フィットネス業界最多）\nそろそろ運動しない？\nしかも楽しく、痩せる、若返る`}
+      tagline={`MeetRunスポーツエンタメプログラムを世界中に10000プログラム以上提供中\nそろそろ運動しない？\nしかも楽しく、痩せる、若返る`}
     >
       <section>
         <HeadingWithSubtitleAndText
