@@ -16,7 +16,7 @@ model MasterPrefecture {
   activeAreas           ActiveArea[]
   cities                MasterCity[]
   gym                   Gym[]
-  programAreas          ProgramArea[]
+  program               Program[]
 
   @@map("master_prefectures")
 }
@@ -28,7 +28,7 @@ model MasterCity {
   // -- hasMany --
   activeAreas           ActiveArea[]
   gym                   Gym[]
-  programAreas          ProgramArea[]
+  program               Program[]
   // -- belongsTo --
   prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
 
@@ -43,22 +43,6 @@ model MasterJob {
   jobs                  Job[]
 
   @@map("master_jobs")
-}
-
-// カテゴリ(マスタ)
-enum CategoryType {
-  GENRE
-  SPORTS
-  BUSINESS
-}
-model MasterCategory {
-  id                    Int                       @id @default(autoincrement())
-  label                 String
-  type                  CategoryType              // カテゴリの種類
-  // -- hasMany --
-  programCategories     ProgramCategory[]
-
-  @@map("master_categories")
 }
 
 enum UserRole {
@@ -80,6 +64,7 @@ model User {
   profile               String?                   @db.Text // 200文字で制限
   company               String?                   // 所属会社
   position              String?                   // 役職
+  isRequireMatch        Boolean                   @default(true) @map("is_require_match") // マッチングリクエストを受け取るかどうか
   facebook              String?
   twitter               String?
   instagram             String?
@@ -89,15 +74,39 @@ model User {
   updatedAt             DateTime                  @map("updated_at")
   deletedAt             DateTime?                 @map("deleted_at")
   // -- hasMany --
+  senders               Match[]                   @relation("MatchSender") // マッチングリクエストを送ったユーザー
+  receivers             Match[]                   @relation("MatchReceiver") // マッチングリクエストを受け取ったユーザー
   activeAreas           ActiveArea[]              // ユーザーの活動エリア
   jobs                  Job[]                     // ユーザーの職業
   stories               Story[]                   // ユーザーのストーリー
   ownerGyms             Gym[]                     // ジムの運営者
-  gymProgramEntries     GymProgramEntry[]         // ジムで実施するプログラムのエントリー
+  gymEntries            GymEntry[]                // ジムで実施するプログラムのエントリー
   createdPrograms       Program[]                 // 作成したプログラム
   programEntries        ProgramEntry[]            // イベント（プログラムに紐づく開催日程）のエントリー
 
   @@map("users")
+}
+
+enum MatchStatus {
+  PENDING // 申請中
+  APPROVED // 承認済み
+  REJECTED // 却下
+}
+model Match {
+  senderId              String                    @map("sender_id") // リクエストを送ったユーザー
+  receiverId            String                    @map("receiver_id") // リクエストを受け取ったユーザー
+  status                MatchStatus               @default(PENDING) // マッチングリクエストのステータス
+  // -- 以下はタイムスタンプ --
+  createdAt             DateTime                  @map("created_at")
+  // -- belongsTo --
+  sender                User                      @relation("MatchSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver              User                      @relation("MatchReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@id([senderId, receiverId])
+  @@unique([senderId, receiverId])
+  @@index([receiverId], map: "matches_receiver_id_fkey")
+  @@index([senderId], map: "matches_sender_id_fkey")
+  @@map("matches")
 }
 
 // ユーザーの活動エリア
@@ -162,11 +171,11 @@ model Gym {
   createdAt             DateTime                  @map("created_at")
   updatedAt             DateTime                  @map("updated_at")
   // -- hasMany --
-  entries               GymProgramEntry[]
+  entries               GymEntry[]
   // -- blongsTo --
   prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
   city                  MasterCity                @relation(fields: [cityId], references: [id])
-  user                  User?                     @relation(fields: [ownerId], references: [id])
+  owner                 User?                     @relation(fields: [ownerId], references: [id])
 
   @@map("gyms")
   @@index([cityId], map: "gyms_city_id_fkey")
@@ -175,25 +184,26 @@ model Gym {
 }
 
 // ジムで実施するプログラムの登録管理
-enum GymProgramStatus {
+enum GymEntryStatus {
   PENDING // 申請中
   APPROVED // 承認済み
   REJECTED // 却下
 }
-model GymProgramEntry {
-  id                    Int                       @id @default(autoincrement())
+model GymEntry {
   gymId                 String                    @map("gym_id")
   userId                String                    @map("user_id")
-  status                GymProgramStatus          @default(PENDING) // エントリーのステータス
+  status                GymEntryStatus            @default(PENDING) // エントリーのステータス
   // -- 以下はタイムスタンプ --
   createdAt             DateTime                  @map("created_at") // エントリー登録日時
   // -- belongsTo --
   gym                   Gym                       @relation(fields: [gymId], references: [id], onDelete: Cascade)
   user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index([gymId], map: "gym_program_entries_gym_id_fkey")
-  @@index([userId], map: "gym_program_entries_user_id_fkey")
-  @@map("gym_program_entries")
+  @@id([gymId, userId])
+  @@unique([gymId, userId])
+  @@index([gymId], map: "gym_entries_gym_id_fkey")
+  @@index([userId], map: "gym_entries_user_id_fkey")
+  @@map("gym_entries")
 }
 
 // プログラム情報 | 削除された場合はレコードを物理削除する
@@ -201,15 +211,15 @@ enum ProgramType {
   ACTIVE // 運動プログラム
   BUSINESS // ビジネスプログラム
 }
-
 enum ProgramStatus {
   DRAFT // 下書き
   OPEN // 公開される
 }
-
 model Program {
   id                    String                    @id @unique // 自由形式の文字列のID もしくは nanoId で生成したユニークID
   creatorId             String                    @map("creator_id") // プログラム作成者
+  prefectureId          Int                       @map("prefecture_id")
+  cityId                Int                       @map("city_id")
   type                  ProgramType               @default(ACTIVE) // プログラムの種類
   status                ProgramStatus             @default(DRAFT) // プログラムのステータス
   title                 String                    // プログラム名
@@ -228,74 +238,42 @@ model Program {
   createdAt             DateTime                  @map("created_at")
   updatedAt             DateTime                  @map("updated_at")
   // -- hasMany --
-  dates                 ProgramDate[]             // プログラムの実施日
   entries               ProgramEntry[]            // プログラムのエントリー
-  areas                 ProgramArea[]             // プログラムの活動エリア
   timeTables            ProgramTimeTable[]        // プログラムのタイムテーブル
   infos                 ProgramInfo[]             // プログラムの詳細情報
   notes                 ProgramNote[]             // プログラムの注意事項
-  categories            ProgramCategory[]         // プログラムのカテゴリ
-
   // -- belongsTo --
-  user                  User                      @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
+  city                  MasterCity                @relation(fields: [cityId], references: [id])
+  creator               User                      @relation(fields: [creatorId], references: [id], onDelete: Cascade)
 
+  @@index([prefectureId], map: "programs_prefecture_id_fkey")
+  @@index([cityId], map: "programs_city_id_fkey")
   @@index([creatorId], map: "programs_creator_id_fkey")
   @@map("programs")
 }
 
-// プログラムの実施日の管理
-model ProgramDate {
-  id                    Int                       // プログラムの実施日のID | yyyyMMdd の日付を数値化したもの | プログラムIDと組み合わせて複合主キーとする
-  programId             String                    @map("program_id")
-  // -- 以下はタイムスタンプ --
-  startDate             DateTime                  @map("start_date") // 開催日
-  endDate               DateTime                  @map("end_date") // 終了日
-  limitDate             DateTime                  @map("limit_date") // 参加締め切り日
-  // -- hasMany --
-  entries               ProgramEntry[]            // プログラムのエントリー
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-
-  @@id([id, programId])
-  @@unique([id, programId])
-  @@index([programId], map: "program_dates_program_id_fkey")
-  @@map("program_dates")
-}
-
 // プログラムのエントリー | キャンセルした場合はレコードを物理削除する
+enum ProgramEntryStatus {
+  PENDING // 申請中
+  APPROVED // 承認済み
+  REJECTED // 却下
+}
 model ProgramEntry {
   programId             String                    @map("program_id")
   userId                String                    @map("user_id")
-  dateId                Int                       @map("date_id")
+  entryStatus           ProgramEntryStatus        @default(PENDING) // エントリーのステータス
   // -- 以下はタイムスタンプ --
   createdAt             DateTime                  @map("created_at") // エントリー登録日時
   // -- belongsTo --
   program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
   user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  date                  ProgramDate               @relation(fields: [dateId, programId], references: [id, programId])
 
-  @@id([userId, dateId])
-  @@unique([userId, dateId])
+  @@id([programId, userId])
+  @@unique([programId, userId])
   @@index([programId], map: "program_entries_program_id_fkey")
-  @@index([dateId, programId], map: "program_entries_program_id_date_id_fkey")
+  @@index([userId], map: "program_entries_user_id_fkey")
   @@map("program_entries")
-}
-
-// プログラムの活動エリア
-model ProgramArea {
-  programId             String                    @map("program_id")
-  prefectureId          Int                       @map("prefecture_id")
-  cityId                Int                       @map("city_id")
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-  prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
-  city                  MasterCity                @relation(fields: [cityId], references: [id])
-
-  @@id([programId, prefectureId, cityId])
-  @@unique([programId, prefectureId, cityId])
-  @@index([cityId], map: "program_areas_city_id_fkey")
-  @@index([prefectureId], map: "program_areas_prefecture_id_fkey")
-  @@map("program_areas")
 }
 
 // プログラムのタイムテーブル
@@ -337,18 +315,3 @@ model ProgramNote {
   @@index([programId], map: "program_notes_program_id_fkey")
   @@map("program_notes")
 }
-
-// プログラムのカテゴリ
-model ProgramCategory {
-  programId             String                    @map("program_id")
-  categoryId            Int                       @map("category_id")
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-  masterCategory        MasterCategory            @relation(fields: [categoryId], references: [id])
-
-  @@id([programId, categoryId])
-  @@unique([programId, categoryId])
-  @@index([categoryId], map: "program_categories_category_id_fkey")
-  @@map("program_categories")
-}
-
