@@ -1,12 +1,9 @@
 import {
   ActiveArea,
   Gym,
-  GymProgramEntry,
+  GymEntry,
   Job,
   Program,
-  ProgramArea,
-  ProgramCategory,
-  ProgramDate,
   ProgramEntry,
   ProgramInfo,
   ProgramTimeTable,
@@ -30,17 +27,14 @@ export type FetchUserType = User & {
 }
 
 export type FetchGymType = Gym & {
-  entries: (GymProgramEntry & { user: User })[]
+  entries: (GymEntry & { user: User })[]
 }
 
 export type FetchProgramType = Program & {
-  dates: ProgramDate[]
   entries: ProgramEntry[]
-  areas: ProgramArea[]
   timeTables: ProgramTimeTable[]
   infos: ProgramInfo[]
   notes: ProgramInfo[]
-  categories: ProgramCategory[]
   user: User
 }
 

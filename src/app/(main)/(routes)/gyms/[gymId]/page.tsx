@@ -1,14 +1,15 @@
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 
-import { getGymById } from '@/actions/gyms'
+import { getGymById, getGymEntryUsers } from '@/actions/gyms'
 import { getCurrentUser } from '@/actions/users'
 import { GymEntryButton, OpenModalLineCodeButton } from '@/components/action-button'
 import { HeadingWithSubtitle, InfoDisplay } from '@/components/common'
-import { MainPageContainer, NarrowContainer } from '@/components/container'
+import { MainPageContainer, NarrowContainer, UserContainer } from '@/components/container'
 import { DetailRow } from '@/components/row'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { City, Prefecture } from '@/enums'
+import { UserCircleCard } from '@/components/card'
 
 interface GymPageProps {
   params: {
@@ -21,6 +22,7 @@ const GymPage = async ({ params }: GymPageProps) => {
 
   const currentUser = await getCurrentUser()
   const gym = await getGymById(gymId)
+  const gymEntryUsers = await getGymEntryUsers(gymId)
 
   if (!gym) {
     notFound()
@@ -93,6 +95,19 @@ const GymPage = async ({ params }: GymPageProps) => {
             <DetailRow label="場所" value={gym.location ? gym.location : '未設定'} />
           </div>
           <AccessInfoMap lat={gym.lat} lng={gym.lng} />
+        </section>
+
+        <section>
+          <HeadingWithSubtitle heading="参加したメンバー" subTitle="Entry Members" align="center" />
+          {gymEntryUsers && gymEntryUsers.length ? (
+            <UserContainer>
+              {gymEntryUsers.map((user) => (
+                <UserCircleCard key={user.id} user={user} />
+              ))}
+            </UserContainer>
+          ) : (
+            <p>Coming Soon ... </p>
+          )}
         </section>
       </NarrowContainer>
     </MainPageContainer>

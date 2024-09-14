@@ -17,6 +17,7 @@ export const getGymById = async (id: string): Promise<FetchGymType | null> => {
         },
       },
     })
+
     return gym
   } catch {
     return null
