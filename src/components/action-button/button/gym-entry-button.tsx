@@ -29,7 +29,7 @@ export const GymEntryButton = ({ gym, isLogin, isRequesting }: GymEntryButtonPro
 
   return (
     <Button size={'sm'} variant={'outline'} onClick={handleClickEntry} disabled={isRequesting}>
-      {isRequesting ? '参加リクエスト中' : '参加リクエストを送る'}
+      {isRequesting ? 'エントリー中' : 'エントリーする'}
     </Button>
   )
 }

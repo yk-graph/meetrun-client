@@ -45,14 +45,14 @@ export const GymEntryForm = ({ gymId, gymName }: GymEntryFormProps) => {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <FormContainer
-          title="参加リクエストを送る"
+          title="エントリーする"
           footer={
             <div className="flex gap-4">
               <Button variant={'secondary'} type={'reset'} onClick={onClose}>
                 閉じる
               </Button>
               <Button disabled={form.formState.disabled || isPending} type="submit">
-                リクエストを送る
+                エントリーする
               </Button>
             </div>
           }
