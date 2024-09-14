@@ -19,8 +19,8 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
 
   return (
     <AccountPageContainer user={user}>
-      {currentUser?.id === user.id || // 自分のページの場合はマッチング機能を表示しない
-        (user.requireMatching && ( // マッチング機能をユーザーが設定している場合は表示させる
+      {currentUser?.id !== user.id && // 自分のページの場合はマッチング機能を表示しない
+        user.requireMatching && ( // マッチング機能をユーザーが設定している場合は表示させる
           <section>
             <HeadingWithSubtitle heading="この人と運動したい！" subTitle="Running Request" />
             <div className="space-y-1 bg-primary/10 p-4 rounded-md mb-4">
@@ -31,9 +31,9 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
                 具体的な場所や日時は当人同士でメッセージのやり取りをして決めていただきます！
               </p>
             </div>
-            <UserRequestButton userId={user.id} isLogin={!!currentUser} matchStatus={matchStatus} />
+            <UserRequestButton targetUserId={user.id} isLogin={!!currentUser} matchStatus={matchStatus} />
           </section>
-        ))}
+        )}
 
       <section>
         <HeadingWithSubtitle heading="プロフィール" subTitle="Profie" />

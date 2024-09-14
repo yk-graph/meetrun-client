@@ -1,16 +1,18 @@
 'use client'
 
+import { MatchStatus } from '@prisma/client'
+
+import { UserMatchRequestForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { useContentModal, useLoginModal } from '@/stores'
-import { FetchMatchStatusType } from '@/types'
 
 interface UserRequestButtonProps {
-  userId: string
+  targetUserId: string
   isLogin: boolean
-  matchStatus: FetchMatchStatusType | null
+  matchStatus: MatchStatus | null
 }
 
-export const UserRequestButton = ({ userId, isLogin, matchStatus }: UserRequestButtonProps) => {
+export const UserRequestButton = ({ targetUserId, isLogin, matchStatus }: UserRequestButtonProps) => {
   const loginModal = useLoginModal()
   const contentModal = useContentModal()
 
@@ -21,13 +23,8 @@ export const UserRequestButton = ({ userId, isLogin, matchStatus }: UserRequestB
       return
     }
 
-    // contentModal.setContent(<UserMatchRequestForm userId={userId} />)
-    contentModal.setContent('aaaaa')
+    contentModal.setContent(<UserMatchRequestForm targetUserId={targetUserId} />)
     contentModal.onOpen()
-  }
-
-  if (matchStatus === 'NOREQUEST') {
-    return <Button onClick={handleClickEntry}>リクエストを送る</Button>
   }
 
   if (matchStatus === 'PENDING') {
@@ -41,4 +38,6 @@ export const UserRequestButton = ({ userId, isLogin, matchStatus }: UserRequestB
   if (matchStatus === 'REJECTED') {
     return <Button disabled>リクエスト済み</Button>
   }
+
+  return <Button onClick={handleClickEntry}>リクエストを送る</Button>
 }
