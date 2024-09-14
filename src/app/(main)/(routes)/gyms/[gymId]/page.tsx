@@ -4,12 +4,12 @@ import { notFound } from 'next/navigation'
 import { getGymById, getGymEntryUsers } from '@/actions/gyms'
 import { getCurrentUser } from '@/actions/users'
 import { GymEntryButton, OpenModalLineCodeButton } from '@/components/action-button'
+import { UserCircleCard } from '@/components/card'
 import { HeadingWithSubtitle, InfoDisplay } from '@/components/common'
 import { MainPageContainer, NarrowContainer, UserContainer } from '@/components/container'
 import { DetailRow } from '@/components/row'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { City, Prefecture } from '@/enums'
-import { UserCircleCard } from '@/components/card'
 
 interface GymPageProps {
   params: {

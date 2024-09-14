@@ -14,7 +14,7 @@ interface GymEntryButtonProps {
 
 export const GymEntryButton = ({ gym, isLogin, isRequesting }: GymEntryButtonProps) => {
   const loginModal = useLoginModal()
-  const { setContent, onOpen } = useContentModal()
+  const contentModal = useContentModal()
 
   const handleClickEntry = () => {
     if (!isLogin) {
@@ -23,8 +23,8 @@ export const GymEntryButton = ({ gym, isLogin, isRequesting }: GymEntryButtonPro
       return
     }
 
-    setContent(<GymEntryForm gymId={gym.id} gymName={gym.name} />)
-    onOpen()
+    contentModal.setContent(<GymEntryForm gymId={gym.id} gymName={gym.name} />)
+    contentModal.onOpen()
   }
 
   return (

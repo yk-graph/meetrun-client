@@ -3,6 +3,7 @@ import {
   Gym,
   GymEntry,
   Job,
+  MatchStatus,
   Program,
   ProgramEntry,
   ProgramInfo,
@@ -20,6 +21,8 @@ export type CurrentUserType = User & {
   activeAreas: ActiveArea[]
   jobs: Job[]
 }
+
+export type FetchMatchStatusType = MatchStatus | 'NOREQUEST'
 
 export type FetchUserType = User & {
   activeAreas: ActiveArea[]
