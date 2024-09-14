@@ -27,7 +27,8 @@ export const getGymEntryUsers = async (gymId: string): Promise<CurrentUserType[]
       },
     })
 
-    const gymEntryUsers = gymEntries.map((entry) => entry.user)
+    // [Tips] オブジェクトの配列から重複を削除する方法 ex: https://qiita.com/allJokin/items/28cd023335641e8796c5
+    const gymEntryUsers = Array.from(new Map(gymEntries.map((entry) => [entry.user.id, entry.user])).values())
 
     return gymEntryUsers
   } catch {

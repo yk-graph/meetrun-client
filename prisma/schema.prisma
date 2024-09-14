@@ -190,6 +190,7 @@ enum GymEntryStatus {
   REJECTED // 却下
 }
 model GymEntry {
+  id                    Int                       @id @default(autoincrement())
   gymId                 String                    @map("gym_id")
   userId                String                    @map("user_id")
   status                GymEntryStatus            @default(PENDING) // エントリーのステータス
@@ -199,8 +200,6 @@ model GymEntry {
   gym                   Gym                       @relation(fields: [gymId], references: [id], onDelete: Cascade)
   user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@id([gymId, userId])
-  @@unique([gymId, userId])
   @@index([gymId], map: "gym_entries_gym_id_fkey")
   @@index([userId], map: "gym_entries_user_id_fkey")
   @@map("gym_entries")
