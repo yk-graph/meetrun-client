@@ -1,10 +1,11 @@
 'use server'
 
+import { MatchStatus } from '@prisma/client'
+
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { FetchMatchStatusType } from '@/types'
 
-export const getMatchStatus = async (targetUserId: string): Promise<FetchMatchStatusType | null> => {
+export const getMatchStatus = async (targetUserId: string): Promise<MatchStatus | null> => {
   const session = await auth()
 
   // セッションがない場合はnullを返す
@@ -36,7 +37,7 @@ export const getMatchStatus = async (targetUserId: string): Promise<FetchMatchSt
 
     // リクエストが存在しない場合はnullを返す
     if (!existingMatchRequest) {
-      return 'NOREQUEST'
+      return null
     }
 
     return existingMatchRequest.status

@@ -22,8 +22,6 @@ export type CurrentUserType = User & {
   jobs: Job[]
 }
 
-export type FetchMatchStatusType = MatchStatus | 'NOREQUEST'
-
 export type FetchUserType = User & {
   activeAreas: ActiveArea[]
   jobs: Job[]
