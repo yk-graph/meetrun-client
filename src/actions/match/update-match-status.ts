@@ -2,10 +2,11 @@
 
 import { MatchStatus } from '@prisma/client'
 
+import { MatchStatusEnum } from '@/enums'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
-import { MatchStatusEnum } from '@/enums'
+import { utcToJst } from '@/utils'
 
 interface UpdateMatchStatusProps {
   senderId: string
@@ -27,6 +28,15 @@ export const updateMatchStatus = async ({
     }
   }
 
+  let returnMessage: string
+  if (status === 'APPROVED') {
+    returnMessage = 'リクエストのステータスを 承認済み に更新しました！'
+  } else if (status === 'REJECTED') {
+    returnMessage = 'リクエストのステータスを 承認保留中 に更新しました！'
+  } else {
+    returnMessage = 'リクエストのステータスを更新しました！'
+  }
+
   try {
     await prisma.match.updateMany({
       where: {
@@ -36,12 +46,13 @@ export const updateMatchStatus = async ({
       data: {
         status,
         isRead: false,
+        approvedAt: status === 'APPROVED' ? utcToJst(new Date()) : null,
       },
     })
 
     return {
       success: true,
-      message: `リクエストのステータスを ${MatchStatusEnum[status]}中 に更新しました！`,
+      message: returnMessage,
     }
   } catch (error) {
     return {

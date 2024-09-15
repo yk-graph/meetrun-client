@@ -100,6 +100,7 @@ model Match {
   chatRoomUrl           String?                   @map("chat_room_url") // チャットルームのURL
   // -- 以下はタイムスタンプ --
   createdAt             DateTime                  @map("created_at")
+  approvedAt            DateTime?                 @map("approved_at")
   // -- belongsTo --
   sender                User                      @relation("MatchSender", fields: [senderId], references: [id], onDelete: Cascade)
   receiver              User                      @relation("MatchReceiver", fields: [receiverId], references: [id], onDelete: Cascade)

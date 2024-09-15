@@ -1,6 +1,5 @@
 'use client'
 
-import { MatchStatus } from '@prisma/client'
 import { useRouter } from 'next/navigation'
 import { startTransition } from 'react'
 import toast from 'react-hot-toast'
@@ -8,15 +7,13 @@ import toast from 'react-hot-toast'
 import { updateMatchStatus } from '@/actions/match'
 import { Button } from '@/components/ui/button'
 import { ActionsReturnType } from '@/types'
-import { MatchStatusEnum } from '@/enums'
 
-interface UpdateMatchButtonProps {
+interface MatchApproveButtonProps {
   senderId: string
   receiverId: string
-  status: MatchStatus
 }
 
-export const UpdateMatchButton = ({ senderId, receiverId, status }: UpdateMatchButtonProps) => {
+export const MatchApproveButton = ({ senderId, receiverId }: MatchApproveButtonProps) => {
   const router = useRouter()
 
   const handleClickUpdateMatchStatus = () => {
@@ -24,7 +21,7 @@ export const UpdateMatchButton = ({ senderId, receiverId, status }: UpdateMatchB
       updateMatchStatus({
         senderId,
         receiverId,
-        status,
+        status: 'APPROVED',
       })
         .then((res: ActionsReturnType) => {
           if (res.success) {
@@ -40,12 +37,8 @@ export const UpdateMatchButton = ({ senderId, receiverId, status }: UpdateMatchB
   }
 
   return (
-    <Button
-      size={'sm'}
-      variant={status === 'REJECTED' ? 'secondary' : 'default'}
-      onClick={handleClickUpdateMatchStatus}
-    >
-      {MatchStatusEnum[status]}
+    <Button size={'sm'} onClick={handleClickUpdateMatchStatus}>
+      承認
     </Button>
   )
 }

@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 
 import { getMatchRequests } from '@/actions/match'
 import { getCurrentUser } from '@/actions/users'
-import { UserMatchRequestCard } from '@/components/card'
+import { UserMatchApproveCard, UserMatchRequestCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
 import { AccountPageContainer } from '@/components/container'
 
@@ -20,11 +20,13 @@ const RequestPage = async () => {
         <HeadingWithSubtitle heading="リクエスト管理" subTitle="Manage Request" />
         {!!matchRequests?.length ? (
           <div className="space-y-4">
-            {matchRequests.map((matchRequest, index) => (
-              <div key={index} className="space-y-2">
-                <UserMatchRequestCard matchRequest={matchRequest} currentUser={currentUser} />
-              </div>
-            ))}
+            {matchRequests
+              .filter((item) => item.status !== 'APPROVED')
+              .map((matchRequest, index) => (
+                <div key={index} className="space-y-2">
+                  <UserMatchRequestCard matchRequest={matchRequest} currentUser={currentUser} />
+                </div>
+              ))}
           </div>
         ) : (
           <p className="text-slate-500">リクエストはありません</p>
@@ -33,7 +35,19 @@ const RequestPage = async () => {
 
       <section>
         <HeadingWithSubtitle heading="承認済みのRequest" subTitle="Approve Request" />
-        <div>abc</div>
+        {!!matchRequests?.length ? (
+          <div className="space-y-4">
+            {matchRequests
+              .filter((item) => item.status === 'APPROVED')
+              .map((matchRequest, index) => (
+                <div key={index} className="space-y-2">
+                  <UserMatchApproveCard matchRequest={matchRequest} />
+                </div>
+              ))}
+          </div>
+        ) : (
+          <p className="text-slate-500">リクエストはありません</p>
+        )}
       </section>
     </AccountPageContainer>
   )
