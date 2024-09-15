@@ -5,7 +5,7 @@ import { useTransition } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-hot-toast'
 
-import { deleteGymMember } from '@/actions/members'
+// import { deleteGymMember } from '@/actions/members'
 import { FormContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
@@ -24,19 +24,19 @@ export const GymRemoveForm = ({ gymId, gymName }: GymRemoveFormProps) => {
   const form = useForm()
 
   const onSubmit = () => {
-    startTransition(() => {
-      deleteGymMember(gymId)
-        .then((res: ActionsReturnType) => {
-          if (res.success) {
-            toast.success(res.message)
-            onClose()
-            router.refresh()
-          } else {
-            toast.error(res.message)
-          }
-        })
-        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
-    })
+    // startTransition(() => {
+    //   deleteGymMember(gymId)
+    //     .then((res: ActionsReturnType) => {
+    //       if (res.success) {
+    //         toast.success(res.message)
+    //         onClose()
+    //         router.refresh()
+    //       } else {
+    //         toast.error(res.message)
+    //       }
+    //     })
+    //     .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+    // })
   }
 
   return (

@@ -6,17 +6,17 @@ import { UserMatchRequestForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { useContentModal, useLoginModal } from '@/stores'
 
-interface UserRequestButtonProps {
+interface MatchRequestButtonProps {
   targetUserId: string
   isLogin: boolean
   matchStatus: MatchStatus | null
 }
 
-export const UserRequestButton = ({ targetUserId, isLogin, matchStatus }: UserRequestButtonProps) => {
+export const MatchRequestButton = ({ targetUserId, isLogin, matchStatus }: MatchRequestButtonProps) => {
   const loginModal = useLoginModal()
   const contentModal = useContentModal()
 
-  const handleClickEntry = () => {
+  const handleClickMatchRequest = () => {
     if (!isLogin) {
       alert('エントリーするにはログインが必要です')
       loginModal.onOpen()
@@ -39,5 +39,5 @@ export const UserRequestButton = ({ targetUserId, isLogin, matchStatus }: UserRe
     return <Button disabled>リクエスト済み</Button>
   }
 
-  return <Button onClick={handleClickEntry}>リクエストを送る</Button>
+  return <Button onClick={handleClickMatchRequest}>リクエストを送る</Button>
 }

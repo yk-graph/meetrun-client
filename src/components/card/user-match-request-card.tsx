@@ -2,11 +2,11 @@ import Link from 'next/link'
 
 import { ChevronsRight } from 'lucide-react'
 
+import { UpdateMatchButton } from '@/components/action-button'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { CurrentUserType, FetchMatchRequestsType } from '@/types'
 import { formatJstDate } from '@/utils'
-import { Button } from '@/components/ui/button'
 
 interface UserMatchRequestCardProps {
   matchRequest: FetchMatchRequestsType
@@ -27,7 +27,7 @@ export const UserMatchRequestCard = ({ matchRequest, currentUser }: UserMatchReq
               />
             </Avatar>
           </Link>
-          <ChevronsRight className="stroke-slate-500" />
+          <ChevronsRight className="h-6 w-6 stroke-slate-500" />
           <Link href={`/users/${matchRequest.receiver.id}`}>
             <Avatar className="h-12 w-12">
               <AvatarImage
@@ -55,10 +55,16 @@ export const UserMatchRequestCard = ({ matchRequest, currentUser }: UserMatchReq
       {/* ステータス | 現在のユーザーがリクエストを受け取ったケース */}
       {matchRequest.receiverId === currentUser.id && (
         <div className="flex gap-x-2 sm:gap-x-4">
-          <Button size={'sm'}>承認</Button>{' '}
-          <Button size={'sm'} variant={'secondary'}>
-            辞退
-          </Button>
+          <UpdateMatchButton
+            senderId={matchRequest.senderId}
+            receiverId={matchRequest.receiverId}
+            status={'APPROVED'}
+          />
+          <UpdateMatchButton
+            senderId={matchRequest.senderId}
+            receiverId={matchRequest.receiverId}
+            status={'REJECTED'}
+          />
         </div>
       )}
     </div>

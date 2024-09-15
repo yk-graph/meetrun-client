@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 
 import { getMatchStatus } from '@/actions/match'
 import { getCurrentUser, getUserById } from '@/actions/users'
-import { UserRequestButton } from '@/components/action-button'
+import { MatchRequestButton } from '@/components/action-button'
 import { HeadingWithSubtitle } from '@/components/common'
 import { AccountPageContainer } from '@/components/container'
 import { DetailRow } from '@/components/row'
@@ -31,7 +31,7 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
                 リクエストが承認されると、MeetRun運営・リクエストしたユーザー・承認したユーザーが利用できるチャットルームに招待します。
               </p>
             </div>
-            <UserRequestButton targetUserId={user.id} isLogin={!!currentUser} matchStatus={matchStatus} />
+            <MatchRequestButton targetUserId={user.id} isLogin={!!currentUser} matchStatus={matchStatus} />
           </section>
         )}
 
