@@ -258,22 +258,22 @@ model Program {
 
 // プログラムのエントリー | キャンセルした場合はレコードを物理削除する
 enum ProgramEntryStatus {
-  PENDING // 申請中
-  APPROVED // 承認済み
-  REJECTED // 却下
+  PENDING // エントリー申請中 | デフォルト値
+  APPROVED // エントリー承認済み | プログラム監修者もしくはMeetRunが変更する
 }
 model ProgramEntry {
+  id                    Int                       @id @default(autoincrement())
   programId             String                    @map("program_id")
   userId                String                    @map("user_id")
-  entryStatus           ProgramEntryStatus        @default(PENDING) // エントリーのステータス
+  status                ProgramEntryStatus        @default(PENDING) // エントリーのステータス
+  chatRoomUrl           String?                   @map("chat_room_url") // チャットルームのURL
   // -- 以下はタイムスタンプ --
   createdAt             DateTime                  @map("created_at") // エントリー登録日時
+  startDate             DateTime?                 @map("start_date") // ユーザーとプログラム監修者間でのエントリー日程が決まった時に設定する日付
   // -- belongsTo --
   program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
   user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@id([programId, userId])
-  @@unique([programId, userId])
   @@index([programId], map: "program_entries_program_id_fkey")
   @@index([userId], map: "program_entries_user_id_fkey")
   @@map("program_entries")
