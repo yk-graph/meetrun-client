@@ -43,7 +43,7 @@ export type FetchProgramType = Program & {
   notes: ProgramInfo[]
   user: User
 }
-export type FetchIndexProgram = Program & {
+export type FetchIndexProgramType = Program & {
   creator: User
 }
 

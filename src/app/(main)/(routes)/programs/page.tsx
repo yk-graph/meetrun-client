@@ -1,9 +1,9 @@
-import { getGyms } from '@/actions/gyms'
-import { GymSearchButton } from '@/components/action-button'
-import { GymCard } from '@/components/card'
+import { getPrograms } from '@/actions/programs'
+// import { GymSearchButton } from '@/components/action-button'
+import { ProgramCard } from '@/components/card'
 import { HeadingWithSubtitle, Pagination, SearchResultDisplay } from '@/components/common'
 import { CardContainer, MainPageContainer } from '@/components/container'
-import { FETCH_GYM_LIMIT } from '@/constants'
+import { FETCH_PROGRAM_LIMIT } from '@/constants'
 import { ProgramSearchParams } from '@/types'
 import { formatQueryStringsToNumbers, formatQueryToTerms } from '@/utils'
 
@@ -20,7 +20,7 @@ const ProgramsPage = async ({ searchParams }: { searchParams: ProgramSearchParam
     keywordQuery: keyword,
   })
 
-  const result = await getGyms({
+  const result = await getPrograms({
     params: {
       prefecture: formatQueryStringsToNumbers({ type: 'prefecture', prefectureQuery: prefecture }),
       city: formatQueryStringsToNumbers({ type: 'city', cityQuery: city }),
@@ -33,22 +33,22 @@ const ProgramsPage = async ({ searchParams }: { searchParams: ProgramSearchParam
     return null
   }
 
-  const { gyms, count } = result
+  const { programs, count } = result
 
   return (
     <MainPageContainer
       coverImage="/images/common/programs-main.jpg"
       title="気になるプログラムを探す"
-      headContents={<GymSearchButton searchParams={searchParams} />}
+      // headContents={<GymSearchButton searchParams={searchParams} />}
     >
       <section>
-        <HeadingWithSubtitle heading="アウトドアフィットネスジム" subTitle="Outdoor Gyms" />
-        <SearchResultDisplay result={`${count}ヶ所`} searchTermStrings={searchTermStrings} />
+        <HeadingWithSubtitle heading="展開しているプログラム" subTitle="Enjoy Programs" />
+        <SearchResultDisplay result={`${count}プログラム`} searchTermStrings={searchTermStrings} />
 
-        {gyms && (
-          <CardContainer size={'medium'}>
-            {gyms.map((gym) => (
-              <GymCard key={gym.id} gym={gym} />
+        {programs && (
+          <CardContainer size={'large'}>
+            {programs.map((program) => (
+              <ProgramCard key={program.id} program={program} />
             ))}
           </CardContainer>
         )}
@@ -56,9 +56,9 @@ const ProgramsPage = async ({ searchParams }: { searchParams: ProgramSearchParam
 
       <section>
         <Pagination
-          pageType="gym"
+          pageType="program"
           currentPage={page ? Number(page) : 1}
-          totalPage={Math.ceil(count / FETCH_GYM_LIMIT)}
+          totalPage={Math.ceil(count / FETCH_PROGRAM_LIMIT)}
           hasPageParams={!!page}
           hasParams={hasParams}
           searchParams={searchParams}

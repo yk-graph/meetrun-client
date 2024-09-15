@@ -2,9 +2,9 @@
 
 import { FETCH_TOP_PAGE_PROGRAM_COUNT } from '@/constants'
 import { prisma } from '@/lib/prisma'
-import { FetchIndexProgram } from '@/types'
+import { FetchIndexProgramType } from '@/types'
 
-export const getIndexPrograms = async (): Promise<{ programs: FetchIndexProgram[]; count: number } | null> => {
+export const getIndexPrograms = async (): Promise<{ programs: FetchIndexProgramType[]; count: number } | null> => {
   try {
     const programs = await prisma.program.findMany({
       take: FETCH_TOP_PAGE_PROGRAM_COUNT,

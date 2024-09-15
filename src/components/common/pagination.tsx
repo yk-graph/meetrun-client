@@ -9,7 +9,7 @@ import {
 import { GymSearchParams, UserSearchParams } from '@/types'
 
 interface PaginationProps {
-  pageType: 'user' | 'gym'
+  pageType: 'program' | 'user' | 'gym'
   currentPage: number // urlに含まれるpageのパラメータの値
   totalPage: number // ページの総数
   hasPageParams: boolean // urlにpageパラメータが含まれているか
@@ -40,6 +40,9 @@ export const Pagination = ({
 
     let newQuery: string
     switch (pageType) {
+      case 'program':
+        newQuery = '/programs'
+        break
       case 'user':
         newQuery = '/users'
         break
