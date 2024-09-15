@@ -17,20 +17,25 @@ export type ActionsReturnType = {
   result?: string | null
 }
 
+// User情報の取得
 export type CurrentUserType = User & {
   activeAreas: ActiveArea[]
   jobs: Job[]
 }
-
 export type FetchUserType = User & {
   activeAreas: ActiveArea[]
   jobs: Job[]
 }
 
+// Gym情報の取得
 export type FetchGymType = Gym & {
   entries: (GymEntry & { user: User })[]
 }
+export type FetchGymEntryType = GymEntry & {
+  gym: Gym
+}
 
+// Program情報の取得
 export type FetchProgramType = Program & {
   entries: ProgramEntry[]
   timeTables: ProgramTimeTable[]
@@ -38,12 +43,19 @@ export type FetchProgramType = Program & {
   notes: ProgramInfo[]
   user: User
 }
+export type FetchIndexProgram = Program & {
+  startDate: Date | null
+  endDate: Date | null
+  user: User
+}
 
+// Match情報の取得
 export type FetchMatchRequestsType = Match & {
   sender: User
   receiver: User
 }
 
+// queryParametersの型定義
 export type UserSearchParams = {
   gender?: string | string[]
   age?: string | string[]
@@ -53,24 +65,16 @@ export type UserSearchParams = {
   keyword?: string // キーワード検索は1つの文字列として扱い、スペース区切りで複数のキーワードを検索できるようにする
   page?: number
 }
-
 export type GymSearchParams = {
   prefecture?: string | string[]
   city?: string | string[]
   keyword?: string // キーワード検索は1つの文字列として扱い、スペース区切りで複数のキーワードを検索できるようにする
   page?: number
 }
-
 export type ProgramSearchParams = {
   prefecture?: string | string[]
   city?: string | string[]
   type?: string | string[]
   keyword?: string // キーワード検索は1つの文字列として扱い、スペース区切りで複数のキーワードを検索できるようにする
   page?: number
-}
-
-export type FetchIndexProgram = Program & {
-  startDate: Date | null
-  endDate: Date | null
-  user: User
 }

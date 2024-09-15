@@ -186,19 +186,20 @@ model Gym {
   @@index([ownerId], map: "gyms_owner_id_fkey")
 }
 
-// ジムで実施するプログラムの登録管理
+// ジムで実施するプログラムの登録管理 | キャンセルした場合はレコードを物理削除する
 enum GymEntryStatus {
-  PENDING // 申請中
-  APPROVED // 承認済み
-  REJECTED // 却下
+  PENDING // エントリー申請中 | デフォルト値
+  APPROVED // エントリー承認済み | ジムのオーナーもしくはMeetRunが変更する
 }
 model GymEntry {
   id                    Int                       @id @default(autoincrement())
   gymId                 String                    @map("gym_id")
   userId                String                    @map("user_id")
   status                GymEntryStatus            @default(PENDING) // エントリーのステータス
+  chatRoomUrl           String?                   @map("chat_room_url") // チャットルームのURL
   // -- 以下はタイムスタンプ --
   createdAt             DateTime                  @map("created_at") // エントリー登録日時
+  startDate             DateTime?                 @map("start_date") // ユーザーとジムのオーナー間でのエントリー日程が決まった時に設定する日付
   // -- belongsTo --
   gym                   Gym                       @relation(fields: [gymId], references: [id], onDelete: Cascade)
   user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)

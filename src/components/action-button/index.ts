@@ -1,5 +1,5 @@
+export { GymCancelButton } from './button/gym-cancel-button'
 export { GymEntryButton } from './button/gym-entry-button'
-export { GymRemoveButton } from './button/gym-remove-button'
 export { GymSearchButton } from './button/gym-search-button'
 export { LinkChatRoomButton } from './button/link-chat-room-button'
 export { MatchApproveButton } from './button/match-approve-button'

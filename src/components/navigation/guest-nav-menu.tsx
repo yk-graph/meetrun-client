@@ -24,6 +24,8 @@ export const GuestNavMenu = () => {
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={() => router.push('/gyms')}>ジム一覧</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem onClick={() => router.push('/users')}>メンバー一覧</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem onClick={() => router.push('/programs')}>プログラム一覧</DropdownMenuCheckboxItem>
+      <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={handleLogin}>ログイン</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem onClick={handleRegister}>メンバー登録</DropdownMenuCheckboxItem>
     </>

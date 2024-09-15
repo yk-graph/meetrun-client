@@ -2,7 +2,6 @@
 
 import { MatchStatus } from '@prisma/client'
 
-import { MatchStatusEnum } from '@/enums'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'

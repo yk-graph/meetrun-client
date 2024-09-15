@@ -1,4 +1,6 @@
+export { deleteGymEntry } from './delete-gym-entry'
 export { getGymById } from './get-gym-by-id'
+export { getGymEntries } from './get-gym-entries'
 export { getGymEntryUsers } from './get-gym-entry-users'
 export { getGyms } from './get-gyms'
 export { getNearAreaGyms } from './get-near-area-gyms'
