@@ -25,10 +25,10 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
             <HeadingWithSubtitle heading="この人と運動したい！" subTitle="Running Request" />
             <div className="space-y-1 bg-primary/10 p-4 rounded-md mb-4">
               <p className="text-sm font-bold">
-                「リクエストを送る」ボタンを押してリクエストが承認されましたらメッセージができるようになります。
+                気になったユーザーに対して、一緒に運動することをリクエストできる機能です。
               </p>
               <p className="text-sm font-bold">
-                具体的な場所や日時は当人同士でメッセージのやり取りをして決めていただきます！
+                リクエストが承認されると、MeetRun運営・リクエストしたユーザー・承認したユーザーが利用できるチャットルームに招待します。
               </p>
             </div>
             <UserRequestButton targetUserId={user.id} isLogin={!!currentUser} matchStatus={matchStatus} />

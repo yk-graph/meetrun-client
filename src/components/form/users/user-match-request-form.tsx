@@ -57,10 +57,20 @@ export const UserMatchRequestForm = ({ targetUserId }: UserMatchRequestFormProps
         >
           <div className="space-y-2">
             <div className="space-y-1 text-sm">
-              <h3 className="text-sm text-slate-500 font-bold">リクエストについて</h3>
+              <h3 className="text-sm text-slate-500 font-bold">リクエスト後の流れについて</h3>
               <p>■ リクエストが承認されるまで今しばらくお待ち下さい。</p>
-              <p>■ リクエストが承認されましたらメッセージができるようになります。</p>
-              <p>■ 具体的な場所や日時は当人同士でメッセージのやり取りをして決めてください。</p>
+              <p>■ 承認後、MeetRun運営・リクエストしたユーザー・承認したユーザーが利用できるチャットに招待します。</p>
+              <p>■ 具体的な場所や日時はチャット内のメッセージにて決めていただきます。</p>
+            </div>
+            <div className="space-y-1 text-sm">
+              <h3 className="text-sm text-slate-500 font-bold">リクエストの取り下げについて</h3>
+              <p>
+                ■{' '}
+                <span className="underline cursor-pointer" onClick={() => router.push('/account/request')}>
+                  こちらのページ
+                </span>
+                から現在のステータスの確認やリクエストの取り下げができます。
+              </p>
             </div>
           </div>
         </FormContainer>
