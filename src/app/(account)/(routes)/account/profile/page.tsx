@@ -13,7 +13,7 @@ import {
   UpdateProfileForm,
 } from '@/components/form'
 import { DetailEditRow, TextEditRow } from '@/components/row'
-import { Age, City, Gender, Job, Prefecture } from '@/enums'
+import { Age, City, Gender, Job } from '@/enums'
 
 const ProfilePage = async () => {
   const currentUser = await getCurrentUser()
@@ -54,11 +54,6 @@ const ProfilePage = async () => {
             modalContent={<UpdateActiveAreaForm activeAreas={currentUser.activeAreas} />}
           />
           <DetailEditRow
-            label="プロフィール"
-            value={currentUser.profile || '未設定'}
-            modalContent={<UpdateProfileForm profile={currentUser.profile || ''} />}
-          />
-          <DetailEditRow
             label="所属組織"
             value={currentUser.company || '未設定'}
             modalContent={<UpdateCompanyForm company={currentUser.company || ''} />}
@@ -67,6 +62,11 @@ const ProfilePage = async () => {
             label="役職"
             value={currentUser.position || '未設定'}
             modalContent={<UpdatePositionForm position={currentUser.position || ''} />}
+          />
+          <DetailEditRow
+            label="プロフィール"
+            value={currentUser.profile || '未設定'}
+            modalContent={<UpdateProfileForm profile={currentUser.profile || ''} />}
           />
         </div>
       </section>

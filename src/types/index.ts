@@ -3,7 +3,7 @@ import {
   Gym,
   GymEntry,
   Job,
-  MatchStatus,
+  Match,
   Program,
   ProgramEntry,
   ProgramInfo,
@@ -37,6 +37,11 @@ export type FetchProgramType = Program & {
   infos: ProgramInfo[]
   notes: ProgramInfo[]
   user: User
+}
+
+export type FetchMatchRequestsType = Match & {
+  sender: User
+  receiver: User
 }
 
 export type UserSearchParams = {

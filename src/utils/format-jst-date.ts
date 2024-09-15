@@ -2,6 +2,7 @@
 
 interface DateOptions {
   date: Date
+  year?: boolean
   month?: boolean
   day?: boolean
   hour?: boolean
@@ -12,6 +13,7 @@ interface DateOptions {
 
 export function formatJstDate({
   date,
+  year = false,
   month = true,
   day = true,
   hour = true,
@@ -22,6 +24,7 @@ export function formatJstDate({
   const targetDate = new Date(date.getTime() - 9 * 60 * 60 * 1000)
 
   return targetDate.toLocaleString('ja-JP', {
+    year: year ? 'numeric' : undefined,
     month: month ? 'numeric' : undefined,
     day: day ? 'numeric' : undefined,
     hour: hour ? 'numeric' : undefined,

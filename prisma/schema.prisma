@@ -96,6 +96,8 @@ model Match {
   senderId              String                    @map("sender_id") // リクエストを送ったユーザー
   receiverId            String                    @map("receiver_id") // リクエストを受け取ったユーザー
   status                MatchStatus               @default(PENDING) // マッチングリクエストのステータス
+  isRead                Boolean                   @default(false) @map("is_read") // 既読かどうか
+  chatRoomUrl           String?                   @map("chat_room_url") // チャットルームのURL
   // -- 以下はタイムスタンプ --
   createdAt             DateTime                  @map("created_at")
   // -- belongsTo --
