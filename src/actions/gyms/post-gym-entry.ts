@@ -25,8 +25,6 @@ export const postGymEntry = async (gymId: string): Promise<ActionsReturnType> =>
     })
 
     if (existingEntry && existingEntry.status === 'PENDING') {
-      console.log('既に参加リクエスト中です。運営者からの連絡をお待ち下さい')
-
       return {
         success: false,
         message: '既に参加リクエスト中です。運営者からの連絡をお待ち下さい',

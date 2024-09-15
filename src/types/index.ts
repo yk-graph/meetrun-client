@@ -44,9 +44,7 @@ export type FetchProgramType = Program & {
   user: User
 }
 export type FetchIndexProgram = Program & {
-  startDate: Date | null
-  endDate: Date | null
-  user: User
+  creator: User
 }
 
 // Match情報の取得

@@ -20,7 +20,6 @@ export const getGymEntries = async (): Promise<FetchGymEntryType[] | null> => {
         gym: true,
       },
     })
-    console.log('gymEntries', gymEntries)
 
     // gymEntriesのstartDateをascでなれべる | startDateがnullの場合は一番上に表示
     gymEntries.sort((a, b) => {
