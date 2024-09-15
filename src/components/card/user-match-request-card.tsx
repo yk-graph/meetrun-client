@@ -18,7 +18,7 @@ export const UserMatchRequestCard = ({ matchRequest, currentUser }: UserMatchReq
     <div className="flex items-center justify-between w-full py-2 px-2 sm:px-4 rounded-md shadow-lg">
       <div className="flex items-center gap-x-2 sm:gap-x-4">
         {/* senderとreceiverのAvatar画像 */}
-        <div className="flex items-center">
+        <div className="flex items-center sm:gap-x-2">
           <Link href={`/users/${matchRequest.sender.id}`}>
             <Avatar className="h-12 w-12">
               <AvatarImage
