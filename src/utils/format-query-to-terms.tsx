@@ -4,6 +4,8 @@
   3. 全ての検索条件を文字列に変換して、検索条件として表示する文字列にして返却
 */
 
+import { ProgramType } from '@prisma/client'
+
 import { Age, City, Gender, Job, Prefecture } from '@/enums'
 import { formatQueryStringsToNumbers } from '@/utils'
 
@@ -37,12 +39,18 @@ export function formatQueryToTerms({
   let termGenderStrings: string[] = [] // 性別のクエリパラメーターから取得した条件を文字列にして格納する配列
   let termAgeStrings: string[] = [] // 年齢のクエリパラメーターから取得した条件を文字列にして格納する配列
   let termJobStrings: string[] = [] // 職業のクエリパラメーターから取得した条件を文字列にして格納する配列
+  let termProgramTypeStrings: string[] = [] // プログラムの種類のクエリパラメーターから取得した条件を文字列にして格納する配列
 
   termPrefectureStrings = queryPrefectureNumbers?.map((item) => Prefecture[item]) || []
   termCityStrings = queryCityNumbers?.map((item) => City[item]) || []
   termGenderStrings = queryGenderNumbers?.map((item) => Gender[item]) || []
   termAgeStrings = queryAgeNumbers?.map((item) => Age[item]) || []
   termJobStrings = queryJobNumbers?.map((item) => Job[item]) || []
+  termProgramTypeStrings = Array.isArray(programTypeQuery)
+    ? programTypeQuery
+    : programTypeQuery
+    ? [programTypeQuery]
+    : []
 
   return [
     ...termPrefectureStrings,
@@ -50,6 +58,7 @@ export function formatQueryToTerms({
     ...termGenderStrings,
     ...termAgeStrings,
     ...termJobStrings,
+    ...termProgramTypeStrings,
     keywordQuery ? `キーワード : ${keywordQuery}` : '',
   ].join(', ')
 }

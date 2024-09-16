@@ -1,5 +1,5 @@
 import { getPrograms } from '@/actions/programs'
-// import { GymSearchButton } from '@/components/action-button'
+import { ProgramSearchButton } from '@/components/action-button'
 import { ProgramCard } from '@/components/card'
 import { HeadingWithSubtitle, Pagination, SearchResultDisplay } from '@/components/common'
 import { CardContainer, MainPageContainer } from '@/components/container'
@@ -39,7 +39,7 @@ const ProgramsPage = async ({ searchParams }: { searchParams: ProgramSearchParam
     <MainPageContainer
       coverImage="/images/common/programs-main.jpg"
       title="気になるプログラムを探す"
-      // headContents={<GymSearchButton searchParams={searchParams} />}
+      headContents={<ProgramSearchButton searchParams={searchParams} />}
     >
       <section>
         <HeadingWithSubtitle heading="展開しているプログラム" subTitle="Enjoy Programs" />

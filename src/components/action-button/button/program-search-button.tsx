@@ -4,34 +4,19 @@ import { useRouter } from 'next/navigation'
 
 import { ProgramSearchForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
-import { Option } from '@/components/ui/multiple-selector'
 import { useTermSearchModal } from '@/stores'
+import { ProgramSearchParams } from '@/types'
 
 interface ProgramSearchButtonProps {
-  preferctureQueryOptions: Option[]
-  cityQueryOptions: Option[]
-  tagQueryOptions: Option[]
-  tagOptions: Option[]
+  searchParams: ProgramSearchParams
 }
 
-export const ProgramSearchButton = ({
-  preferctureQueryOptions,
-  cityQueryOptions,
-  tagQueryOptions,
-  tagOptions,
-}: ProgramSearchButtonProps) => {
+export const ProgramSearchButton = ({ searchParams }: ProgramSearchButtonProps) => {
   const router = useRouter()
   const { onOpen, setContent } = useTermSearchModal()
 
   const handleOpen = () => {
-    setContent(
-      <ProgramSearchForm
-        preferctureQueryOptions={preferctureQueryOptions}
-        cityQueryOptions={cityQueryOptions}
-        tagQueryOptions={tagQueryOptions}
-        tagOptions={tagOptions}
-      />
-    )
+    setContent(<ProgramSearchForm searchParams={searchParams} />)
     onOpen()
   }
 
@@ -40,7 +25,7 @@ export const ProgramSearchButton = ({
       <Button variant={'outline'} onClick={handleOpen}>
         条件を絞り込む
       </Button>
-      <button className="text-white text-sm" onClick={() => router.push('/')}>
+      <button className="text-white text-sm" onClick={() => router.push('/programs')}>
         条件をクリア
       </button>
     </div>
