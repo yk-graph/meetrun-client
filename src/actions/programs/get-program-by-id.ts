@@ -10,14 +10,15 @@ export const getProgramById = async (id: string): Promise<FetchProgramType | nul
         id,
       },
       include: {
-        dates: true,
-        entries: true,
-        areas: true,
+        entries: {
+          include: {
+            user: true,
+          },
+        },
         timeTables: true,
         infos: true,
         notes: true,
-        categories: true,
-        user: true,
+        creator: true,
       },
     })
 

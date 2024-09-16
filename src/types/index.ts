@@ -37,11 +37,11 @@ export type FetchGymEntryType = GymEntry & {
 
 // Program情報の取得
 export type FetchProgramType = Program & {
-  entries: ProgramEntry[]
+  entries: (ProgramEntry & { user: User })[]
   timeTables: ProgramTimeTable[]
   infos: ProgramInfo[]
   notes: ProgramInfo[]
-  user: User
+  creator: User
 }
 export type FetchIndexProgramType = Program & {
   creator: User
