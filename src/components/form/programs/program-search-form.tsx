@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
 import { CheckboxWithLabel, InputKeyword, SelectWithResetButton } from '@/components/common'
@@ -24,22 +24,18 @@ export const ProgramSearchForm = ({ searchParams }: ProgramSearchFormProps) => {
   const { onClose } = useTermSearchModal()
   const form = useForm()
 
-  const [prefecture, setPrefecture] = useState<string | undefined>()
-  const [prefKey, setPrefKey] = useState<number>(+new Date()) // [Tips] セレクトボックスを初期状態に戻す方法 | 都道府県のセレクトボックスをリセットするためのキー
-  const [city, setCity] = useState<string[]>([])
-  const [keyword, setKeyword] = useState<string>()
-
-  useEffect(() => {
-    setPrefecture(searchParams.prefecture ? Prefecture[Number(searchParams.prefecture)] : undefined)
-    setCity(
-      typeof searchParams.city === 'string'
-        ? [searchParams.city].map((item) => City[Number(item)])
-        : typeof searchParams.city === 'undefined'
-        ? []
-        : searchParams.city.map((item) => City[Number(item)])
-    )
-    setKeyword(searchParams.keyword)
-  }, [searchParams])
+  const [prefecture, setPrefecture] = useState<string | undefined>(
+    searchParams.prefecture ? Prefecture[Number(searchParams.prefecture)] : undefined
+  )
+  const [prefKey, setPrefKey] = useState(+new Date()) // [Tips] セレクトボックスを初期状態に戻す方法 | 都道府県のセレクトボックスをリセットするためのキー
+  const [city, setCity] = useState<string[]>(
+    typeof searchParams.city === 'string'
+      ? [searchParams.city].map((item) => City[Number(item)])
+      : typeof searchParams.city === 'undefined'
+      ? []
+      : searchParams.city.map((item) => City[Number(item)])
+  )
+  const [keyword, setKeyword] = useState<ProgramSearchParams['keyword']>(searchParams.keyword)
 
   const anableSelectCity = useMemo(() => {
     if (!prefecture) return

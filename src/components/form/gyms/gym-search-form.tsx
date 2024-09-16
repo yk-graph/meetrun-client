@@ -130,11 +130,7 @@ export const GymSearchForm = ({ searchParams }: GymSearchFormProps) => {
 
           {/* キーワード絞り込み */}
           <TermSearchRow label="キーワード" alignItems="center">
-            <InputKeyword
-              value={keyword}
-              handleChangeValue={setKeyword}
-              handleResetValue={() => setKeyword(undefined)}
-            />
+            <InputKeyword value={keyword} handleChangeValue={setKeyword} handleResetValue={() => setKeyword('')} />
           </TermSearchRow>
         </FormContainer>
       </form>
