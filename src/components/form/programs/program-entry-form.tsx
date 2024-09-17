@@ -30,6 +30,7 @@ export const ProgramEntryForm = ({ programId, programTitle }: ProgramEntryFormPr
           if (res.success) {
             toast.success(res.message)
             router.refresh()
+            onClose()
           } else {
             toast.error(res.message)
             router.refresh()

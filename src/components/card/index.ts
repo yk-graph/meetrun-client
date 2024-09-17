@@ -1,5 +1,5 @@
-export { AccountEntryCard } from './account-entry-card'
 export { GymCard } from './gym-card'
+export { GymEntryCard } from './gym-entry-card'
 export { ProgramCard } from './program-card'
 export { ProgramEntryCard } from './program-entry-card'
 export { UserCircleCard } from './user-circle-card'

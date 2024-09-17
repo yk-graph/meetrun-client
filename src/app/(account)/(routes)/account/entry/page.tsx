@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 
 import { getGymEntries } from '@/actions/gyms'
 import { getCurrentUser } from '@/actions/users'
-import { AccountEntryCard } from '@/components/card'
+import { GymEntryCard } from '@/components/card'
 import { HeadingWithSubtitle } from '@/components/common'
 import { AccountPageContainer } from '@/components/container'
 
@@ -22,7 +22,7 @@ const EntryPage = async () => {
         {!!gymEntries?.length ? (
           <div className="space-y-4">
             {gymEntries.map((entry) => (
-              <AccountEntryCard key={entry.id} type="gym" entry={entry} />
+              <GymEntryCard key={entry.id} type="gym" entry={entry} />
             ))}
           </div>
         ) : (
