@@ -46,6 +46,9 @@ export type FetchProgramType = Program & {
 export type FetchIndexProgramType = Program & {
   creator: User
 }
+export type FetchProgramEntryType = ProgramEntry & {
+  program: Program
+}
 
 // Match情報の取得
 export type FetchMatchRequestsType = Match & {

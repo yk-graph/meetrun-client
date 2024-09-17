@@ -228,8 +228,6 @@ model Program {
   title                 String                    // プログラム名
   description           String                    // SEOのdescription
   tagline               String                    // タイトル下に表示される30〜40文字のPR文章
-  aboutHeading          String                    @map("about_heading") // プログラムの概要の見出し
-  aboutBody             String                    @db.Text @map("about_body") // プログラムの概要の本文
   imageUrl              String                    @map("image_url")
   isOnline              Boolean                   @default(false) @map("is_online") // オンラインプログラムかどうか
   fee                   String                    // 参加費用 | 将来的にはポイント制を導入して Int型 になる想定

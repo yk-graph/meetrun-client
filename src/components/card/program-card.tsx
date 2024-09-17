@@ -4,10 +4,10 @@ import Link from 'next/link'
 import { CreditCard, MapPin } from 'lucide-react'
 
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
-import { FetchIndexProgram } from '@/types'
+import { FetchIndexProgramType } from '@/types'
 
 interface ProgramCardProps {
-  program: FetchIndexProgram
+  program: FetchIndexProgramType
 }
 
 export const ProgramCard = ({ program }: ProgramCardProps) => {
