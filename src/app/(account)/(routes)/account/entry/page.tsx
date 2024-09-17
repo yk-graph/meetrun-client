@@ -22,7 +22,7 @@ const EntryPage = async () => {
         {!!gymEntries?.length ? (
           <div className="space-y-4">
             {gymEntries.map((entry) => (
-              <GymEntryCard key={entry.id} type="gym" entry={entry} />
+              <GymEntryCard key={entry.id} entry={entry} />
             ))}
           </div>
         ) : (
