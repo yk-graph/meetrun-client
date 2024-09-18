@@ -31,7 +31,6 @@ export const GymEntryCard = ({ entry }: GymEntryCardProps) => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 flex-1 py-2 px-4">
         <div className="sm:flex-1">
           <p className="font-bold text-slate-500">MeetRun{entry.gym.name}</p>
-          {status === 'PENDING' && <p className="text-sm">ジムの運営スタッフへメッセージを送って日程を決めて下さい</p>}
         </div>
         <div className="w-full sm:w-fit flex gap-x-2">
           <LinkChatRoomButton chatRoomUrl={null} className="w-full" />

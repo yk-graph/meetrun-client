@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { LinkChatRoomButton } from '@/components/action-button'
+import { LinkChatRoomButton, ProgramCancelButton } from '@/components/action-button'
 import { FetchProgramEntryType } from '@/types'
 import { formatJstDate } from '@/utils'
 
@@ -16,7 +16,7 @@ export const ProgramEntryCard = ({ entry }: ProgramEntryCardProps) => {
     <Link href={`/programs/${entry.programId}`} className="flex w-full bg-white rounded-md shadow-lg">
       <div className="relative w-24 sm:w-40 rounded-l-md">
         <Image
-          src={`/images/program/${entry.program.imageUrl}`}
+          src={entry.program.imageUrl}
           alt="プログラム画像"
           fill
           sizes="100%"
@@ -31,11 +31,10 @@ export const ProgramEntryCard = ({ entry }: ProgramEntryCardProps) => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 flex-1 py-2 px-4">
         <div className="sm:flex-1">
           <p className="font-bold text-slate-500">{entry.program.title}</p>
-          {status === 'PENDING' && <p className="text-sm">ジムの運営スタッフへメッセージを送って日程を決めて下さい</p>}
         </div>
         <div className="w-full sm:w-fit flex gap-x-2">
           <LinkChatRoomButton chatRoomUrl={null} className="w-full" />
-          {/* {<GymCancelButton gymId={targetId} className="w-full" />} */}
+          {<ProgramCancelButton programId={entry.programId} className="w-full" />}
         </div>
       </div>
     </Link>

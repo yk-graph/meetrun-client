@@ -29,12 +29,12 @@ const RequestPage = async () => {
               ))}
           </div>
         ) : (
-          <p className="text-slate-500">リクエストはありません</p>
+          <p className="text-slate-500">送ったリクエスト・受け取ったリクエストはありません</p>
         )}
       </section>
 
       <section>
-        <HeadingWithSubtitle heading="承認済みのRequest" subTitle="Approve Request" />
+        <HeadingWithSubtitle heading="承認済みのリクエスト" subTitle="Approve Request" />
         {!!matchRequests?.length ? (
           <div className="space-y-4">
             {matchRequests
@@ -46,7 +46,7 @@ const RequestPage = async () => {
               ))}
           </div>
         ) : (
-          <p className="text-slate-500">リクエストはありません</p>
+          <p className="text-slate-500">承認済みのリクエストはありません</p>
         )}
       </section>
     </AccountPageContainer>

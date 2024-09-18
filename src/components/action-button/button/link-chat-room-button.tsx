@@ -12,7 +12,7 @@ export const LinkChatRoomButton = ({ chatRoomUrl, className }: LinkChatRoomButto
     e.preventDefault()
 
     if (!chatRoomUrl) {
-      alert('チャットルームがまだ作成されていないため、もう少々お待ちください。')
+      alert('チャットルームを現在用意していますので、もう少々お待ちください。')
       return
     }
 
