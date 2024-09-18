@@ -5,7 +5,7 @@ export const Footer = () => {
     <footer className="w-full flex flex-col gap-y-2 justify-between px-4 md:px-10 pt-6 border-t border-slate-300">
       <ul className="flex justify-center md:justify-end gap-x-4 text-sm">
         <li>
-          <Link href={'/'}>運営会社</Link>
+          <Link href={'/company'}>運営会社</Link>
         </li>
         <li>
           <Link href={'/'}>利用規約</Link>
