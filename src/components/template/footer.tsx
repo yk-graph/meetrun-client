@@ -8,10 +8,10 @@ export const Footer = () => {
           <Link href={'/company'}>運営会社</Link>
         </li>
         <li>
-          <Link href={'/'}>利用規約</Link>
+          <Link href={'/terms'}>利用規約</Link>
         </li>
         <li>
-          <Link href={'/'}>プライバシーポリシー</Link>
+          <Link href={'/policy'}>プライバシーポリシー</Link>
         </li>
       </ul>
 
