@@ -10,8 +10,6 @@ const AdminPage = async () => {
   const programEntries = await getProgramEntries()
   const matchRequests = await getMatchRequests()
 
-  console.log('matchRequests', matchRequests)
-
   return (
     <PageContainer>
       <Heading title="Dashboard" tag="h1" />

@@ -16,8 +16,6 @@ interface GymRowProps {
 }
 
 export const GymRow = ({ gym }: GymRowProps) => {
-  console.log('gym:', gym)
-
   return (
     <div className="w-full bg-white rounded-md py-2 px-4 flex items-center gap-4">
       <div className={`text-sm w-${TABLE_DATA_WIDTH_INDEX_GYM_NAME}`}>MeetRun{gym.name}</div>

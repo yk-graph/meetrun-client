@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
-import { useTransition } from 'react'
+import { useEffect, useState, useTransition } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import { z } from 'zod'
@@ -13,6 +13,11 @@ import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { ActionsReturnType } from '@/types'
 import { AdminGymSchema } from '@/validations'
+
+export type Location = {
+  lat: number
+  lng: number
+}
 
 export const CreateGymForm = () => {
   const router = useRouter()
@@ -30,8 +35,8 @@ export const CreateGymForm = () => {
       imageUrl: '',
       location: undefined,
       access: undefined,
-      lat: 90,
-      lng: 90,
+      lat: 35.681236,
+      lng: 139.7673068,
     },
   })
 
@@ -54,7 +59,7 @@ export const CreateGymForm = () => {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="h-[calc(100%-48px)] flex flex-col gap-y-8">
         <div className="flex-1 overflow-y-scroll">
-          <GymFormContent form={form} isPending={isPending} />
+          <GymFormContent form={form} isPending={isPending} type="create" />
         </div>
 
         <div className="m-auto">

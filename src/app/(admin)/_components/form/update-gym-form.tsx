@@ -62,6 +62,7 @@ export const UpdateGymForm = ({ gym }: UpdateGymFormProps) => {
             form={form}
             isPending={isPending}
             owner={gym.owner ? { id: gym.owner.id, name: gym.owner.name } : null}
+            type="update"
           />
         </div>
 

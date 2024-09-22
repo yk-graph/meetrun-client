@@ -17,7 +17,6 @@ export const AdminGymSchema = z.object({
     .number()
     .min(-90)
     .max(90)
-    .multipleOf(0.000001) // 小数点以下6桁まで
     .refine((val) => !isNaN(val), {
       message: '有効な数値である必要があります',
     }),
@@ -25,7 +24,6 @@ export const AdminGymSchema = z.object({
     .number()
     .min(-180)
     .max(180)
-    .multipleOf(0.000001) // 小数点以下6桁まで
     .refine((val) => !isNaN(val), {
       message: '有効な数値である必要があります',
     }),

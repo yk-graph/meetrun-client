@@ -1,10 +1,11 @@
 'use client'
 
+import { APIProvider, Map, Marker, useMarkerRef } from '@vis.gl/react-google-maps'
 import { Check, ChevronsUpDown } from 'lucide-react'
 import Image from 'next/image'
-import { KeyboardEvent, useLayoutEffect, useState } from 'react'
+import { KeyboardEvent, useLayoutEffect, useMemo, useState } from 'react'
 import { UseFormReturn } from 'react-hook-form'
-import { set, z } from 'zod'
+import { z } from 'zod'
 
 import { getUsersByName } from '@/actions/users'
 import { Button } from '@/components/ui/button'
@@ -22,6 +23,7 @@ interface GymFormContentProps {
   form: UseFormReturn<z.infer<typeof AdminGymSchema>>
   isPending: boolean
   owner?: { id: string; name: string } | null
+  type: 'create' | 'update'
 }
 
 const caverImages = [
@@ -45,8 +47,8 @@ const caverImages = [
   'image-17.jpg',
 ]
 
-export const GymFormContent = ({ form, isPending, owner }: GymFormContentProps) => {
-  console.log('owner', owner)
+export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentProps) => {
+  const [markerRef, marker] = useMarkerRef()
 
   const [userSearchValue, setUserSearchValue] = useState<string>('')
   const [userlists, setUserLists] = useState<{ id: string; name: string }[]>([])
@@ -83,8 +85,21 @@ export const GymFormContent = ({ form, isPending, owner }: GymFormContentProps) 
     form.setValue('ownerId', undefined)
   }
 
+  const lat = useMemo(() => form.getValues('lat'), [form])
+  const lng = useMemo(() => form.getValues('lng'), [form])
+
+  const handleDragMap = (event: google.maps.MapMouseEvent): void | null => {
+    if (!event.latLng) {
+      return null
+    }
+
+    const { lat, lng } = event.latLng.toJSON()
+    form.setValue('lat', lat)
+    form.setValue('lng', lng)
+  }
+
   return (
-    <div className="px-4 space-y-6">
+    <div className="px-4 pb-4 space-y-6">
       {/* ジム名 */}
       <FormField
         control={form.control}
@@ -162,6 +177,24 @@ export const GymFormContent = ({ form, isPending, owner }: GymFormContentProps) 
             )}
           />
         </div>
+      </div>
+
+      {/* 集合場所のMAP */}
+      <div className="space-y-2">
+        <p className="text-sm">
+          地図上で集合場所にピンを置いてください <span className="text-xs text-red-500">*必須</span>
+        </p>
+        <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY!}>
+          <div className="relative h-96 w-full border rounded-lg">
+            <Map
+              className="absolute h-full w-full overflow-hidden rounded-lg"
+              center={{ lat: lat || 35.681236, lng: lng || 139.7673068 }}
+              defaultZoom={type === 'create' ? 6 : 16}
+            >
+              <Marker ref={markerRef} position={{ lat, lng }} draggable={true} onDrag={handleDragMap} />
+            </Map>
+          </div>
+        </APIProvider>
       </div>
 
       {/* ジムのオーナー */}
