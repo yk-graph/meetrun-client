@@ -31,6 +31,9 @@ export type FetchUserType = User & {
 export type FetchGymType = Gym & {
   entries: (GymEntry & { user: User })[]
 }
+export type FetchAdminGymType = Gym & {
+  owner: User | null
+}
 export type FetchGymEntryType = GymEntry & {
   gym: Gym
   user: User

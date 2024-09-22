@@ -13,7 +13,7 @@ export const TableHead = ({ headerItems }: TableHeadProps) => {
       {headerItems.map((item) => (
         <div
           key={item.label}
-          className={cn('text-sm text-slate-500 font-bold', item.width ? `w-${item.width}` : 'flex-1')}
+          className={cn('text-sm text-slate-500 font-bold', item.width ? `w-${item.width}` : 'flex-1 min-w-40')}
         >
           {item.label}
         </div>

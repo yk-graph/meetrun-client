@@ -1,9 +1,8 @@
 'use server'
 
-import { Gym } from '@prisma/client'
-
 import { FETCH_GYM_LIMIT } from '@/constants'
 import { prisma } from '@/lib/prisma'
+import { FetchAdminGymType } from '@/types'
 
 interface Params {
   params: {
@@ -14,7 +13,7 @@ interface Params {
   }
 }
 
-export const getGyms = async ({ params }: Params): Promise<{ gyms: Gym[]; count: number } | null> => {
+export const getGyms = async ({ params }: Params): Promise<{ gyms: FetchAdminGymType[]; count: number } | null> => {
   const { prefecture, city, keyword, page } = params
 
   const skip = page ? (page - 1) * FETCH_GYM_LIMIT : undefined // 指定した件数ごとにページネーションする
@@ -44,6 +43,9 @@ export const getGyms = async ({ params }: Params): Promise<{ gyms: Gym[]; count:
       ...query,
       take: FETCH_GYM_LIMIT, // 1ページに表示する件数の指定
       skip, // 何件目から取得するかの指定
+      include: {
+        owner: true,
+      },
     })
 
     return {
