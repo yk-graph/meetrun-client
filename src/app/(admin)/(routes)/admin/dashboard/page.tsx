@@ -1,12 +1,16 @@
 import { getGymEntries } from '@/actions/gyms'
+import { getMatchRequests } from '@/actions/match'
 import { getProgramEntries } from '@/actions/programs'
 import { Heading } from '@/app/(admin)/_components/common'
 import { PageContainer, TableContainer } from '@/app/(admin)/_components/container'
-import { GymEntryRow, ProgramEntryRow } from '@/app/(admin)/_components/table'
+import { GymEntryRow, MatchRequestRow, ProgramEntryRow } from '@/app/(admin)/_components/table'
 
 const AdminPage = async () => {
   const gymEntries = await getGymEntries()
   const programEntries = await getProgramEntries()
+  const matchRequests = await getMatchRequests()
+
+  console.log('matchRequests', matchRequests)
 
   return (
     <PageContainer>
@@ -55,6 +59,17 @@ const AdminPage = async () => {
           tag="h2"
           description="「一緒に運動したい」のリクエストが発生して承認がされていないデータ"
         />
+        {matchRequests && !!matchRequests.length ? (
+          <TableContainer>
+            {matchRequests
+              .filter((match) => match.status === 'PENDING')
+              .map((match) => (
+                <MatchRequestRow key={`${match.senderId}-${match.receiverId}`} match={match} />
+              ))}
+          </TableContainer>
+        ) : (
+          <p className="text-sm text-slate-500">... 該当のデータがありません ...</p>
+        )}
       </section>
 
       <section className="space-y-4">

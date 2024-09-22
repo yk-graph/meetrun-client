@@ -93,6 +93,7 @@ enum MatchStatus {
   REJECTED // 却下
 }
 model Match {
+  id                    Int                       @id @default(autoincrement())
   senderId              String                    @map("sender_id") // リクエストを送ったユーザー
   receiverId            String                    @map("receiver_id") // リクエストを受け取ったユーザー
   status                MatchStatus               @default(PENDING) // マッチングリクエストのステータス
@@ -105,8 +106,6 @@ model Match {
   sender                User                      @relation("MatchSender", fields: [senderId], references: [id], onDelete: Cascade)
   receiver              User                      @relation("MatchReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
 
-  @@id([senderId, receiverId])
-  @@unique([senderId, receiverId])
   @@index([receiverId], map: "matches_receiver_id_fkey")
   @@index([senderId], map: "matches_sender_id_fkey")
   @@map("matches")

@@ -15,5 +15,7 @@ export const FETCH_TOP_PAGE_USER_COUNT = 12 // トップページに表示する
 export const FETCH_LIMIT_LATER_DATE = 30 // 指定日数以内のプログラムを取得する
 
 export const TABLE_DATA_WIDTH_STATUS = 24
+export const TABLE_DATA_WIDTH_USER = 40
 export const TABLE_DATA_WIDTH_START_DATE = 32
 export const TABLE_DATA_WIDTH_DETAIL = 12
+export const TABLE_DATA_WIDTH_CHATROOM = 24
