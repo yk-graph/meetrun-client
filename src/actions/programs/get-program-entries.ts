@@ -18,6 +18,7 @@ export const getProgramEntries = async (): Promise<FetchProgramEntryType[] | nul
       },
       include: {
         program: true,
+        user: true,
       },
     })
 

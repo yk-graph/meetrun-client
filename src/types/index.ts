@@ -33,6 +33,7 @@ export type FetchGymType = Gym & {
 }
 export type FetchGymEntryType = GymEntry & {
   gym: Gym
+  user: User
 }
 
 // Program情報の取得
@@ -48,6 +49,7 @@ export type FetchIndexProgramType = Program & {
 }
 export type FetchProgramEntryType = ProgramEntry & {
   program: Program
+  user: User
 }
 
 // Match情報の取得

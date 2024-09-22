@@ -1,6 +1,7 @@
 export { Age } from './age'
 export { Category } from './category'
 export { City } from './city'
+export { EntryStatus } from './entry-status'
 export { Gender } from './gender'
 export { IconSize } from './icon-size'
 export { Job } from './job'

@@ -1,0 +1,46 @@
+import Link from 'next/link'
+
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { TABLE_DATA_WIDTH_DETAIL, TABLE_DATA_WIDTH_START_DATE, TABLE_DATA_WIDTH_STATUS } from '@/constants'
+import { FetchGymEntryType } from '@/types'
+import { formatJstDate } from '@/utils'
+import { Avatar, AvatarImage } from '@/components/ui/avatar'
+import { EntryStatus } from '@/enums'
+
+interface GymEntryRowProps {
+  entry: FetchGymEntryType
+}
+
+export const GymEntryRow = ({ entry }: GymEntryRowProps) => {
+  return (
+    <div className="w-full bg-white rounded-md py-2 px-4 flex items-center gap-4">
+      <div className={`text-sm w-${TABLE_DATA_WIDTH_STATUS}`}>
+        <Badge>{EntryStatus[entry.status]}</Badge>
+      </div>
+      <div className={`text-sm w-${TABLE_DATA_WIDTH_START_DATE}`}>
+        {entry.startDate ? (
+          formatJstDate({ date: entry.startDate })
+        ) : (
+          <span className="text-yellow-700 font-bold">日程未設定</span>
+        )}
+      </div>
+      <div className="text-sm flex-1 max-w-96">
+        <Link href={`/admin/gyms?id=${entry.gymId}`}>MeetRun{entry.gym.name}</Link>
+      </div>
+      <div className="text-sm flex-1 flex items-center gap-x-2">
+        <Avatar className="h-8 w-8">
+          <AvatarImage src={entry.user.avatarUrl || '/images/common/default-user.png'} alt="avatar" />
+        </Avatar>
+        <Link href={`/admin/users?id=${entry.userId}`}>{entry.user.name}</Link>
+      </div>
+      <div className={`text-sm w-${TABLE_DATA_WIDTH_DETAIL}`}>
+        <Link href={`/admin/entries/gym/${entry.id}`}>
+          <Button variant={'ghost'} size={'sm'}>
+            詳細
+          </Button>
+        </Link>
+      </div>
+    </div>
+  )
+}

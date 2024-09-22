@@ -18,6 +18,7 @@ export const getGymEntries = async (): Promise<FetchGymEntryType[] | null> => {
       },
       include: {
         gym: true,
+        user: true,
       },
     })
 
