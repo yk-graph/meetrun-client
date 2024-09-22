@@ -1,8 +1,8 @@
 'use client'
 
-import { APIProvider, Map, Marker } from '@vis.gl/react-google-maps'
+import { APIProvider, Map, MapMouseEvent, Marker } from '@vis.gl/react-google-maps'
 import Image from 'next/image'
-import { KeyboardEvent, useCallback, useLayoutEffect, useMemo, useState } from 'react'
+import { KeyboardEvent, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { UseFormReturn } from 'react-hook-form'
 import { z } from 'zod'
 
@@ -49,18 +49,30 @@ const caverImages = [
 ]
 
 export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentProps) => {
-  const [userSearchValue, setUserSearchValue] = useState<string>('')
-  const [userlists, setUserLists] = useState<{ id: string; name: string }[]>([])
-  const [selectedUser, setSelectedUser] = useState<{ id: string; name: string } | null>(null)
-
-  const lat = useMemo(() => form.getValues('lat'), [form])
-  const lng = useMemo(() => form.getValues('lng'), [form])
+  const [userSearchValue, setUserSearchValue] = useState<string>('') // ユーザー検索時の入力値
+  const [userlists, setUserLists] = useState<{ id: string; name: string }[]>([]) // ユーザー検索結果
+  const [selectedUser, setSelectedUser] = useState<{ id: string; name: string } | null>(null) // 選択中のユーザー
+  const [anableSelectCity, setAnableSelectCity] = useState<{ id: string; value: string }[] | null>(null)
 
   useLayoutEffect(() => {
     if (owner) {
       setSelectedUser({ id: owner.id, name: owner.name })
     }
   }, [owner])
+
+  // [Tips] watchメソッドを使って都道府県が変更されたときを監視して市区町村の選択肢を変更するテクニック
+  useEffect(() => {
+    const subscription = form.watch(({ prefectureId }) => {
+      const anableSelectCityItems = CITY.filter(({ prefectureId: id }) => id === Number(prefectureId)).map(
+        ({ id, value }) => ({
+          id: id.toString(),
+          value,
+        })
+      )
+      setAnableSelectCity(anableSelectCityItems)
+    })
+    return () => subscription.unsubscribe()
+  }, [form.watch])
 
   const handleChange = (value: string) => {
     setUserSearchValue(value)
@@ -87,7 +99,17 @@ export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentP
     form.setValue('ownerId', undefined)
   }
 
-  const handleMarkerDrag = useCallback((event: google.maps.MapMouseEvent): void | null => {
+  const handleClickMap = useCallback((event: MapMouseEvent) => {
+    if (!event.detail.latLng) {
+      return null
+    }
+
+    const { lat, lng } = event.detail.latLng
+    form.setValue('lat', lat)
+    form.setValue('lng', lng)
+  }, [])
+
+  const handleMarkerDrag = useCallback((event: google.maps.MapMouseEvent) => {
     if (!event.latLng) {
       return null
     }
@@ -164,7 +186,7 @@ export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentP
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {CITY.map((city) => (
+                    {anableSelectCity?.map((city) => (
                       <SelectItem key={city.id} value={city.id.toString()}>
                         {city.value}
                       </SelectItem>
@@ -187,10 +209,15 @@ export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentP
           <div className="relative h-96 w-full border rounded-lg">
             <Map
               className="absolute h-full w-full overflow-hidden rounded-lg"
-              defaultCenter={{ lat, lng }}
+              defaultCenter={{ lat: form.getValues('lat'), lng: form.getValues('lng') }}
               defaultZoom={type === 'create' ? 6 : 16}
+              onClick={handleClickMap}
             >
-              <Marker position={{ lat, lng }} draggable={true} onDragEnd={handleMarkerDrag} />
+              <Marker
+                position={{ lat: form.getValues('lat'), lng: form.getValues('lng') }}
+                draggable={true}
+                onDragEnd={handleMarkerDrag}
+              />
             </Map>
           </div>
         </APIProvider>
