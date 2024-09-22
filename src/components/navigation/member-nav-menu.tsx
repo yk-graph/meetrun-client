@@ -28,6 +28,11 @@ export const MemberNavMenu = ({ currentUser }: MemberNavMenuProps) => {
   return (
     <>
       <DropdownMenuLabel>{currentUser.name} さん</DropdownMenuLabel>
+      {currentUser.role === 'ADMIN' && (
+        <DropdownMenuCheckboxItem onClick={() => router.push('/admin/dashboard')}>
+          管理者ページ
+        </DropdownMenuCheckboxItem>
+      )}
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={() => router.push('/gyms')}>ジム一覧</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem onClick={() => router.push('/users')}>メンバー一覧</DropdownMenuCheckboxItem>

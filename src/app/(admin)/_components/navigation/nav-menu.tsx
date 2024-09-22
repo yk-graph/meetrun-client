@@ -1,6 +1,7 @@
-import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import React from 'react'
+
+import { Button } from '@/components/ui/button'
+import { logout } from '@/actions/auth'
 
 const navItems = [
   { title: 'ダッシュボード', path: '/admin/dashboard' },
@@ -63,12 +64,16 @@ export const NavMenu = () => {
       </div>
 
       <div className="space-y-2">
-        <Button variant={'ghost'} size={'sm'} className="w-full">
-          ユーザーページへ
-        </Button>
-        <Button variant={'ghost'} size={'sm'} className="w-full">
-          ログアウト
-        </Button>
+        <Link href="/">
+          <Button variant={'outline'} size={'sm'} className="w-full">
+            ユーザーページへ
+          </Button>
+        </Link>
+        <form action={logout}>
+          <Button variant={'outline'} size={'sm'} type="submit" className="w-full">
+            ログアウト
+          </Button>
+        </form>
       </div>
     </div>
   )
