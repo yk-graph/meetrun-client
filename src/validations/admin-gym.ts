@@ -1,0 +1,18 @@
+import * as z from 'zod'
+
+export const AdminGymSchema = z.object({
+  ownerId: z.string().nullable(),
+  prefectureId: z.string().min(1, '都道府県を選択してください'),
+  cityId: z.string().min(1, '市区町村を選択してください'),
+  name: z.string().min(1, 'ジム名を入力してください'),
+  description: z
+    .string()
+    .min(1, 'ジムのSEO文章を入力してください')
+    .max(120, 'ジムのSEO文章は120文字以内で入力してください'),
+  tagline: z.string().optional(),
+  imageUrl: z.string().min(1, 'ジムの画像を選択してください'),
+  location: z.string().optional(),
+  access: z.string().optional(),
+  lat: z.number().min(1, '緯度を入力してください'),
+  lng: z.number().min(1, '経度を入力してください'),
+})

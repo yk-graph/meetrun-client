@@ -6,7 +6,7 @@ interface HeadingProps {
 
 export const Heading = ({ title, description, tag }: HeadingProps) => {
   return (
-    <div className="w-full">
+    <div className="h-fit w-full">
       {tag === 'h1' && <h1 className="text-xl font-bold">{title}</h1>}
       {tag === 'h2' && <h2 className="text-lg font-bold">{title}</h2>}
       {tag === 'h3' && <h3 className="text-base font-bold">{title}</h3>}

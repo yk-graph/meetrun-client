@@ -41,7 +41,7 @@ const navItems = [
 
 export const NavMenu = () => {
   return (
-    <div className="h-full flex flex-col justify-between gap-y-10">
+    <div className="h-full flex flex-col justify-between gap-y-10 overflow-y-scroll">
       <div className="space-y-4">
         {navItems.map((item, index) => (
           <div key={index} className="space-y-4">

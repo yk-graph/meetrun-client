@@ -1,4 +1,5 @@
 export { ActiveAreaSchema } from './active-area'
+export { AdminGymSchema } from './admin-gym'
 export { AgeSchema } from './age'
 export { CompanySchema } from './company'
 export { CoverImageSchema } from './cover-image'
