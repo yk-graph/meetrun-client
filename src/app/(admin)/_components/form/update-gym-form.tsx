@@ -34,8 +34,8 @@ export const UpdateGymForm = ({ gym }: UpdateGymFormProps) => {
       imageUrl: gym.imageUrl,
       location: gym.location || undefined,
       access: gym.access || undefined,
-      lat: gym.lat,
-      lng: gym.lng,
+      // lat: gym.lat,
+      // lng: gym.lng,
     },
   })
 
@@ -45,7 +45,7 @@ export const UpdateGymForm = ({ gym }: UpdateGymFormProps) => {
         .then((res: ActionsReturnType) => {
           if (res.success) {
             toast.success(res.message)
-            router.refresh()
+            router.push('/admin/gyms')
           } else {
             toast.error(res.message)
           }

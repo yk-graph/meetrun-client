@@ -14,9 +14,6 @@ export async function middleware(request: NextRequest) {
   const isLoggedIn = !!session
   const isAdmin = session?.user?.role === 'ADMIN'
 
-  console.log('isLoggedIn', isLoggedIn)
-  console.log('isAdmin', isAdmin)
-
   const isApiAuthRoute = nextUrl.pathname.startsWith(apiAuthPrefix)
   const isAccountRoute = nextUrl.pathname.startsWith(accountRoutes)
   const isAdminRoute = nextUrl.pathname.startsWith(adminRoutes)
