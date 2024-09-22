@@ -10,6 +10,7 @@ import { MainPageContainer, NarrowContainer, UserContainer } from '@/components/
 import { DetailRow } from '@/components/row'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { City, Prefecture } from '@/enums'
+import Link from 'next/link'
 
 interface GymPageProps {
   params: {
@@ -49,9 +50,15 @@ const GymPage = async ({ params }: GymPageProps) => {
             <div className="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-16">
               <div className="space-y-2 text-center">
                 <Avatar className="h-[120px] w-[120px] sm:h-40 sm:w-40">
-                  <AvatarImage src="/images/common/kitamura_masashi.jpg" alt="avatar" />
+                  <AvatarImage src={gym.owner?.avatarUrl || `/images/common/kitamura_masashi.jpg`} alt="avatar" />
                 </Avatar>
-                <p className="text-slate-500 font-bold">MeetRun公式</p>
+                {gym.owner ? (
+                  <div className="text-slate-500 font-bold">
+                    <Link href={`/usres/${gym.owner.id}`}>{gym.owner?.name}</Link>
+                  </div>
+                ) : (
+                  <p className="text-slate-500 font-bold">MeetRun公式</p>
+                )}
               </div>
             </div>
             <p className="text-center">
