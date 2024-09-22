@@ -8,10 +8,12 @@ const AdminLayout = async ({ children }: { children: ReactNode }) => {
 
   return (
     <div className="h-screen w-screen flex bg-slate-100">
-      <aside className="h=full w-64 border shadow-md py-6 px-4 overflow-y-auto">
+      <aside className="h-full w-64 border shadow-md py-6 px-4 overflow-y-scroll">
         <NavMenu />
       </aside>
-      <main>{children}</main>
+      <main className="h-full flex-1 p-6 overflow-x-scroll">
+        <div className="w-full min-w-[720px]">{children}</div>
+      </main>
     </div>
   )
 }

@@ -1,7 +1,11 @@
-import React from 'react'
+import { Heading } from '@/app/(admin)/_components/common'
 
 const AdminPage = () => {
-  return <div>AdminPage</div>
+  return (
+    <div>
+      <Heading title="Dashboard" tag="h1" />
+    </div>
+  )
 }
 
 export default AdminPage
