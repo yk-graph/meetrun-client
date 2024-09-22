@@ -30,6 +30,7 @@ export type FetchUserType = User & {
 // Gym情報の取得
 export type FetchGymType = Gym & {
   entries: (GymEntry & { user: User })[]
+  owner: User | null
 }
 export type FetchAdminGymType = Gym & {
   owner: User | null

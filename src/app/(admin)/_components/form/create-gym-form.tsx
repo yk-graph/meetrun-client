@@ -21,7 +21,7 @@ export const CreateGymForm = () => {
   const form = useForm<z.infer<typeof AdminGymSchema>>({
     resolver: zodResolver(AdminGymSchema),
     defaultValues: {
-      ownerId: null,
+      ownerId: undefined,
       prefectureId: '',
       cityId: '',
       name: '',
@@ -58,7 +58,7 @@ export const CreateGymForm = () => {
         </div>
 
         <div className="m-auto">
-          <Button type="submit" disabled={isPending}>
+          <Button type="submit" disabled={isPending} className="w-80">
             ジムを登録
           </Button>
         </div>

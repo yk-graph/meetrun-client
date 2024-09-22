@@ -1,19 +1,27 @@
 'use client'
 
-import { UseFormReturn } from 'react-hook-form'
-import { z } from 'zod'
+import { Check, ChevronsUpDown } from 'lucide-react'
 import Image from 'next/image'
+import { KeyboardEvent, useLayoutEffect, useState } from 'react'
+import { UseFormReturn } from 'react-hook-form'
+import { set, z } from 'zod'
 
+import { getUsersByName } from '@/actions/users'
+import { Button } from '@/components/ui/button'
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { CITY, PREFECTURE } from '@/constants'
+import { cn } from '@/lib/utils'
 import { AdminGymSchema } from '@/validations'
 
 interface GymFormContentProps {
   form: UseFormReturn<z.infer<typeof AdminGymSchema>>
   isPending: boolean
+  owner?: { id: string; name: string } | null
 }
 
 const caverImages = [
@@ -37,7 +45,44 @@ const caverImages = [
   'image-17.jpg',
 ]
 
-export const GymFormContent = ({ form, isPending }: GymFormContentProps) => {
+export const GymFormContent = ({ form, isPending, owner }: GymFormContentProps) => {
+  console.log('owner', owner)
+
+  const [userSearchValue, setUserSearchValue] = useState<string>('')
+  const [userlists, setUserLists] = useState<{ id: string; name: string }[]>([])
+  const [selectedUser, setSelectedUser] = useState<{ id: string; name: string } | null>(null)
+
+  useLayoutEffect(() => {
+    if (owner) {
+      setSelectedUser({ id: owner.id, name: owner.name })
+    }
+  }, [owner])
+
+  const handleChange = (value: string) => {
+    setUserSearchValue(value)
+  }
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    // Enterキーが押されたときの動作を防止
+    if (event.key === 'Enter') {
+      event.preventDefault()
+    }
+  }
+
+  // [Tips] onCompositionEndハンドラーがgenerateされるタイミング | ユーザーが IME を使って文字を入力 -> 変換候補から選択または確定操作を行った直後にTriggerされる
+  const handleSearchUser = async () => {
+    await getUsersByName(userSearchValue).then((data) => {
+      if (data) {
+        setUserLists(data)
+      }
+    })
+  }
+
+  const handleClickOfficialOwner = () => {
+    setSelectedUser(null)
+    form.setValue('ownerId', undefined)
+  }
+
   return (
     <div className="px-4 space-y-6">
       {/* ジム名 */}
@@ -116,6 +161,84 @@ export const GymFormContent = ({ form, isPending }: GymFormContentProps) => {
               </FormItem>
             )}
           />
+        </div>
+      </div>
+
+      {/* ジムのオーナー */}
+      <div className="flex gap-x-8">
+        {/* ユーザー選択 */}
+        <div className="w-1/2">
+          <FormField
+            control={form.control}
+            name="ownerId"
+            render={({ field }) => (
+              <FormItem className="flex flex-col">
+                <FormLabel>ジムのオーナー</FormLabel>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <FormControl>
+                      <Button
+                        variant="outline"
+                        role="combobox"
+                        className={cn('justify-between', !field.value && 'text-muted-foreground')}
+                      >
+                        {(() => {
+                          const user = userlists.find((user) => user.id === field.value)
+                          return user?.name || 'ユーザー名を選択する'
+                        })()}
+                        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                      </Button>
+                    </FormControl>
+                  </PopoverTrigger>
+                  <PopoverContent className="p-0">
+                    <Command>
+                      <CommandInput
+                        placeholder="ユーザー名を入力してください"
+                        onValueChange={handleChange}
+                        onKeyDown={handleKeyDown}
+                        onCompositionEnd={handleSearchUser} //[Tips] IME（Input Method Editor）を使用した文字入力の変換が終了したときに発火するイベントハンドラー
+                      />
+                      <CommandList>
+                        <CommandEmpty>該当のユーザーが見つかりませんでした</CommandEmpty>
+                        <CommandGroup>
+                          {userlists.map((user) => (
+                            <CommandItem
+                              value={user.name}
+                              key={user.id}
+                              onSelect={() => {
+                                form.setValue('ownerId', user.id)
+                                setSelectedUser({ id: user.id, name: user.name })
+                              }}
+                            >
+                              <Check
+                                className={cn('mr-2 h-4 w-4', user.id === field.value ? 'opacity-100' : 'opacity-0')}
+                              />
+                              {user.name}
+                            </CommandItem>
+                          ))}
+                        </CommandGroup>
+                      </CommandList>
+                    </Command>
+                  </PopoverContent>
+                </Popover>
+
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        {/* ユーザー選択 */}
+        <div className="w-1/2 flex justify-between gap-x-8">
+          <div className="1/4 w-full">
+            <p className="text-sm mb-0.5">選択中のユーザーID</p>
+            <p className="flex items-center h-10">{selectedUser?.name || '未選択'}</p>
+          </div>
+          <div className="1/4 mt-6">
+            <Button onClick={handleClickOfficialOwner} type={'reset'} size={'sm'}>
+              MeetRun公式にする
+            </Button>
+          </div>
         </div>
       </div>
 

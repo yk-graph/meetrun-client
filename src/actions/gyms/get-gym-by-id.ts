@@ -15,6 +15,7 @@ export const getGymById = async (id: string): Promise<FetchGymType | null> => {
             user: true,
           },
         },
+        owner: true,
       },
     })
 

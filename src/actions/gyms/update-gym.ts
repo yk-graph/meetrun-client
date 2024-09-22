@@ -53,7 +53,7 @@ export const updateGym = async (id: string, values: z.infer<typeof AdminGymSchem
     await prisma.gym.update({
       where: { id },
       data: {
-        ownerId,
+        ownerId: ownerId ? ownerId : null,
         prefectureId: +prefectureId,
         cityId: +cityId,
         name,

@@ -25,7 +25,7 @@ export const UpdateGymForm = ({ gym }: UpdateGymFormProps) => {
   const form = useForm<z.infer<typeof AdminGymSchema>>({
     resolver: zodResolver(AdminGymSchema),
     defaultValues: {
-      ownerId: gym.ownerId,
+      ownerId: gym.ownerId || undefined,
       prefectureId: gym.prefectureId.toString(),
       cityId: gym.cityId.toString(),
       name: gym.name,
@@ -34,8 +34,8 @@ export const UpdateGymForm = ({ gym }: UpdateGymFormProps) => {
       imageUrl: gym.imageUrl,
       location: gym.location || undefined,
       access: gym.access || undefined,
-      // lat: gym.lat,
-      // lng: gym.lng,
+      lat: gym.lat,
+      lng: gym.lng,
     },
   })
 
@@ -58,11 +58,15 @@ export const UpdateGymForm = ({ gym }: UpdateGymFormProps) => {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="h-[calc(100%-48px)] flex flex-col gap-y-8">
         <div className="flex-1 overflow-y-scroll">
-          <GymFormContent form={form} isPending={isPending} />
+          <GymFormContent
+            form={form}
+            isPending={isPending}
+            owner={gym.owner ? { id: gym.owner.id, name: gym.owner.name } : null}
+          />
         </div>
 
         <div className="m-auto">
-          <Button type="submit" disabled={isPending}>
+          <Button type="submit" disabled={isPending} className="w-80">
             更新
           </Button>
         </div>
