@@ -1,11 +1,12 @@
 'use client'
 
-import { APIProvider, Map, Marker, useMarkerRef } from '@vis.gl/react-google-maps'
-import { Check, ChevronsUpDown } from 'lucide-react'
+import { APIProvider, Map, Marker } from '@vis.gl/react-google-maps'
 import Image from 'next/image'
-import { KeyboardEvent, useLayoutEffect, useMemo, useState } from 'react'
+import { KeyboardEvent, useCallback, useLayoutEffect, useMemo, useState } from 'react'
 import { UseFormReturn } from 'react-hook-form'
 import { z } from 'zod'
+
+import { Check, ChevronsUpDown } from 'lucide-react'
 
 import { getUsersByName } from '@/actions/users'
 import { Button } from '@/components/ui/button'
@@ -48,11 +49,12 @@ const caverImages = [
 ]
 
 export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentProps) => {
-  const [markerRef, marker] = useMarkerRef()
-
   const [userSearchValue, setUserSearchValue] = useState<string>('')
   const [userlists, setUserLists] = useState<{ id: string; name: string }[]>([])
   const [selectedUser, setSelectedUser] = useState<{ id: string; name: string } | null>(null)
+
+  const lat = useMemo(() => form.getValues('lat'), [form])
+  const lng = useMemo(() => form.getValues('lng'), [form])
 
   useLayoutEffect(() => {
     if (owner) {
@@ -85,10 +87,7 @@ export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentP
     form.setValue('ownerId', undefined)
   }
 
-  const lat = useMemo(() => form.getValues('lat'), [form])
-  const lng = useMemo(() => form.getValues('lng'), [form])
-
-  const handleDragMap = (event: google.maps.MapMouseEvent): void | null => {
+  const handleMarkerDrag = useCallback((event: google.maps.MapMouseEvent): void | null => {
     if (!event.latLng) {
       return null
     }
@@ -96,7 +95,7 @@ export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentP
     const { lat, lng } = event.latLng.toJSON()
     form.setValue('lat', lat)
     form.setValue('lng', lng)
-  }
+  }, [])
 
   return (
     <div className="px-4 pb-4 space-y-6">
@@ -188,10 +187,10 @@ export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentP
           <div className="relative h-96 w-full border rounded-lg">
             <Map
               className="absolute h-full w-full overflow-hidden rounded-lg"
-              center={{ lat: lat || 35.681236, lng: lng || 139.7673068 }}
+              defaultCenter={{ lat, lng }}
               defaultZoom={type === 'create' ? 6 : 16}
             >
-              <Marker ref={markerRef} position={{ lat, lng }} draggable={true} onDrag={handleDragMap} />
+              <Marker position={{ lat, lng }} draggable={true} onDragEnd={handleMarkerDrag} />
             </Map>
           </div>
         </APIProvider>

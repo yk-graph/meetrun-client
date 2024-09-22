@@ -35,8 +35,8 @@ export const CreateGymForm = () => {
       imageUrl: '',
       location: undefined,
       access: undefined,
-      lat: 35.681236,
-      lng: 139.7673068,
+      lat: 35.681236, // Tokyo Station
+      lng: 139.7673068, // Tokyo Station
     },
   })
 
