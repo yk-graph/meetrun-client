@@ -5,7 +5,7 @@ import { GymRow, TableHead } from '@/app/(admin)/_components/table'
 import { Pagination } from '@/components/common'
 import {
   FETCH_GYM_LIMIT,
-  TABLE_DATA_WIDTH_DETAIL,
+  TABLE_DATA_WIDTH_INDEX_GYM_BUTTONS,
   TABLE_DATA_WIDTH_INDEX_GYM_NAME,
   TABLE_DATA_WIDTH_INDEX_GYM_PREFCITY,
   TABLE_DATA_WIDTH_USER,
@@ -19,7 +19,7 @@ const items = [
   { label: '所在地', width: TABLE_DATA_WIDTH_INDEX_GYM_PREFCITY },
   { label: '集合場所' },
   { label: '最寄り駅' },
-  { label: '詳細', width: TABLE_DATA_WIDTH_DETAIL },
+  { label: '詳細', width: TABLE_DATA_WIDTH_INDEX_GYM_BUTTONS },
 ]
 
 const AdminGymsPage = async ({ searchParams }: { searchParams: GymSearchParams }) => {

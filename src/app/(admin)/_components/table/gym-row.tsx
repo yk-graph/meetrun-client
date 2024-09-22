@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
-  TABLE_DATA_WIDTH_DETAIL,
+  TABLE_DATA_WIDTH_INDEX_GYM_BUTTONS,
   TABLE_DATA_WIDTH_INDEX_GYM_NAME,
   TABLE_DATA_WIDTH_INDEX_GYM_PREFCITY,
   TABLE_DATA_WIDTH_USER,
@@ -36,10 +36,15 @@ export const GymRow = ({ gym }: GymRowProps) => {
       <div className="text-sm flex-1 min-w-40">{gym.location || '未設定'}</div>
       <div className="text-sm flex-1 min-w-40">{gym.access || '未設定'}</div>
 
-      <div className={`w-${TABLE_DATA_WIDTH_DETAIL}`}>
-        <Link href={`/admin/gyms/${gym.id}`}>
+      <div className={`flex gap-x-4 w-${TABLE_DATA_WIDTH_INDEX_GYM_BUTTONS}`}>
+        <Link href={`/gyms/${gym.id}`}>
           <Button variant={'secondary'} size={'sm'}>
-            詳細
+            表示
+          </Button>
+        </Link>
+        <Link href={`/admin/gyms/${gym.id}/edit`}>
+          <Button variant={'secondary'} size={'sm'}>
+            編集
           </Button>
         </Link>
       </div>
