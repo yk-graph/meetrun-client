@@ -73,7 +73,7 @@ const AdminGymsPage = async ({ searchParams }: { searchParams: GymSearchParams }
 
       <section>
         <Pagination
-          pageType="gym"
+          pageType="adminGym"
           currentPage={page ? Number(page) : 1}
           totalPage={Math.ceil(count / FETCH_GYM_LIMIT)}
           hasPageParams={!!page}
