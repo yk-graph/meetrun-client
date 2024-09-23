@@ -52,27 +52,36 @@ export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentP
   const [userSearchValue, setUserSearchValue] = useState<string>('') // ユーザー検索時の入力値
   const [userlists, setUserLists] = useState<{ id: string; name: string }[]>([]) // ユーザー検索結果
   const [selectedUser, setSelectedUser] = useState<{ id: string; name: string } | null>(null) // 選択中のユーザー
-  const [anableSelectCity, setAnableSelectCity] = useState<{ id: string; value: string }[] | null>(null)
+  const [cities, setCities] = useState<{ id: string; value: string }[] | null>(null)
 
   useLayoutEffect(() => {
+    // 初回のmount時に都道府県が変更されたときの市区町村の選択肢を生成
+    setCities(createAnableSelectCities(form.getValues('prefectureId')))
+
     if (owner) {
       setSelectedUser({ id: owner.id, name: owner.name })
     }
-  }, [owner])
+  }, [form, owner])
 
   // [Tips] watchメソッドを使って都道府県が変更されたときを監視して市区町村の選択肢を変更するテクニック
   useEffect(() => {
+    // watchメソッドを使って都道府県が変更されたときを監視
     const subscription = form.watch(({ prefectureId }) => {
-      const anableSelectCityItems = CITY.filter(({ prefectureId: id }) => id === Number(prefectureId)).map(
-        ({ id, value }) => ({
-          id: id.toString(),
-          value,
-        })
-      )
-      setAnableSelectCity(anableSelectCityItems)
+      if (!prefectureId) {
+        return
+      }
+      setCities(createAnableSelectCities(prefectureId))
     })
+
     return () => subscription.unsubscribe()
-  }, [form.watch])
+  }, [form])
+
+  // 選択可能な市区町村のリストを生成
+  const createAnableSelectCities = (prefectureId: string) =>
+    CITY.filter(({ prefectureId: id }) => id === Number(prefectureId)).map(({ id, value }) => ({
+      id: id.toString(),
+      value,
+    }))
 
   const handleChange = (value: string) => {
     setUserSearchValue(value)
@@ -99,25 +108,31 @@ export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentP
     form.setValue('ownerId', undefined)
   }
 
-  const handleClickMap = useCallback((event: MapMouseEvent) => {
-    if (!event.detail.latLng) {
-      return null
-    }
+  const handleClickMap = useCallback(
+    (event: MapMouseEvent) => {
+      if (!event.detail.latLng) {
+        return null
+      }
 
-    const { lat, lng } = event.detail.latLng
-    form.setValue('lat', lat)
-    form.setValue('lng', lng)
-  }, [])
+      const { lat, lng } = event.detail.latLng
+      form.setValue('lat', lat)
+      form.setValue('lng', lng)
+    },
+    [form]
+  )
 
-  const handleMarkerDrag = useCallback((event: google.maps.MapMouseEvent) => {
-    if (!event.latLng) {
-      return null
-    }
+  const handleMarkerDrag = useCallback(
+    (event: google.maps.MapMouseEvent) => {
+      if (!event.latLng) {
+        return null
+      }
 
-    const { lat, lng } = event.latLng.toJSON()
-    form.setValue('lat', lat)
-    form.setValue('lng', lng)
-  }, [])
+      const { lat, lng } = event.latLng.toJSON()
+      form.setValue('lat', lat)
+      form.setValue('lng', lng)
+    },
+    [form]
+  )
 
   return (
     <div className="px-4 pb-4 space-y-6">
@@ -186,7 +201,7 @@ export const GymFormContent = ({ form, isPending, owner, type }: GymFormContentP
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {anableSelectCity?.map((city) => (
+                    {cities?.map((city) => (
                       <SelectItem key={city.id} value={city.id.toString()}>
                         {city.value}
                       </SelectItem>
