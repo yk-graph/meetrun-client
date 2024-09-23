@@ -1,8 +1,10 @@
 import { getGyms } from '@/actions/gyms'
 import { Heading, MenuAccordion } from '@/app/(admin)/_components/common'
 import { PageContainer, TableContainerWithHeader } from '@/app/(admin)/_components/container'
+import { GymSearchForm } from '@/app/(admin)/_components/form'
 import { GymRow, TableHead } from '@/app/(admin)/_components/table'
 import { Pagination } from '@/components/common'
+
 import {
   FETCH_GYM_LIMIT,
   TABLE_DATA_WIDTH_INDEX_GYM_BUTTONS,
@@ -54,7 +56,7 @@ const AdminGymsPage = async ({ searchParams }: { searchParams: GymSearchParams }
       <Heading title="ジム一覧" tag="h1" />
 
       <MenuAccordion>
-        <div>Search Form</div>
+        <GymSearchForm />
       </MenuAccordion>
 
       <section className="flex-1">
