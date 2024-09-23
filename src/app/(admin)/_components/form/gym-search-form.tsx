@@ -3,7 +3,7 @@ import { CityInput, KeywordInput, PrefectureInput } from '@/app/(admin)/_compone
 
 export const GymSearchForm = () => {
   return (
-    <div className="flex gap-4 mt-4">
+    <div className="flex gap-4">
       <div className="flex-1">
         <PrefectureInput searchType="gym" />
       </div>

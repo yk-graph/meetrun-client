@@ -55,9 +55,7 @@ const AdminGymsPage = async ({ searchParams }: { searchParams: GymSearchParams }
     <PageContainer>
       <Heading title="ジム一覧" tag="h1" />
 
-      <MenuAccordion>
-        <GymSearchForm />
-      </MenuAccordion>
+      <GymSearchForm />
 
       <section className="flex-1">
         {gyms ? (
