@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { TABLE_DATA_WIDTH_CHANGE_STATUS, TABLE_DATA_WIDTH_START_DATE, TABLE_DATA_WIDTH_STATUS } from '@/constants'
+import { TABLE_DATA_WIDTH_CHANGE_STATUS, TABLE_DATA_WIDTH_DATE, TABLE_DATA_WIDTH_STATUS } from '@/constants'
 import { EntryStatus } from '@/enums'
 import { FetchGymEntryType } from '@/types'
 import { formatJstDate } from '@/utils'
@@ -21,7 +21,7 @@ export const GymEntryRow = ({ entry }: GymEntryRowProps) => {
       </div>
 
       {/* 開催日 */}
-      <div className={`text-sm font-bold w-${TABLE_DATA_WIDTH_START_DATE}`}>
+      <div className={`text-sm font-bold w-${TABLE_DATA_WIDTH_DATE}`}>
         {entry.startDate ? (
           formatJstDate({ date: entry.startDate })
         ) : (
@@ -41,6 +41,9 @@ export const GymEntryRow = ({ entry }: GymEntryRowProps) => {
         </Avatar>
         <Link href={`/admin/users?id=${entry.userId}`}>{entry.user.name}</Link>
       </div>
+
+      {/* 開催日 */}
+      <div className={`text-sm w-${TABLE_DATA_WIDTH_DATE}`}>{formatJstDate({ date: entry.createdAt })}</div>
 
       {/* ステータス変更 */}
       <div className={`w-${TABLE_DATA_WIDTH_CHANGE_STATUS}`}>

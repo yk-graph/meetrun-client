@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   TABLE_DATA_WIDTH_DETAIL,
-  TABLE_DATA_WIDTH_START_DATE,
+  TABLE_DATA_WIDTH_DATE,
   TABLE_DATA_WIDTH_STATUS,
   TABLE_DATA_WIDTH_USER,
 } from '@/constants'
@@ -24,7 +24,7 @@ export const ProgramEntryRow = ({ entry }: ProgramEntryRowProps) => {
         <Badge>{EntryStatus[entry.status]}</Badge>
       </div>
 
-      <div className={`text-sm w-${TABLE_DATA_WIDTH_START_DATE}`}>
+      <div className={`text-sm w-${TABLE_DATA_WIDTH_DATE}`}>
         {entry.startDate ? (
           formatJstDate({ date: entry.startDate })
         ) : (

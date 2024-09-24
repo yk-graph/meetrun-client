@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import {
   TABLE_DATA_WIDTH_CHATROOM,
   TABLE_DATA_WIDTH_DETAIL,
-  TABLE_DATA_WIDTH_START_DATE,
+  TABLE_DATA_WIDTH_DATE,
   TABLE_DATA_WIDTH_STATUS,
   TABLE_DATA_WIDTH_USER,
 } from '@/constants'
@@ -43,9 +43,9 @@ export const MatchRequestRow = ({ match }: MatchRequestRowProps) => {
         <Link href={`/admin/users?id=${match.receiverId}`}>{match.receiver.name}</Link>
       </div>
 
-      <div className={`text-sm w-${TABLE_DATA_WIDTH_START_DATE}`}>{formatJstDate({ date: match.createdAt })}</div>
+      <div className={`text-sm w-${TABLE_DATA_WIDTH_DATE}`}>{formatJstDate({ date: match.createdAt })}</div>
 
-      <div className={`text-sm w-${TABLE_DATA_WIDTH_START_DATE}`}>
+      <div className={`text-sm w-${TABLE_DATA_WIDTH_DATE}`}>
         {match.approvedAt ? (
           formatJstDate({ date: match.approvedAt })
         ) : (
