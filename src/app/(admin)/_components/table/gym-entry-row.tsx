@@ -3,12 +3,7 @@ import Link from 'next/link'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  TABLE_DATA_WIDTH_DETAIL,
-  TABLE_DATA_WIDTH_START_DATE,
-  TABLE_DATA_WIDTH_STATUS,
-  TABLE_DATA_WIDTH_USER,
-} from '@/constants'
+import { TABLE_DATA_WIDTH_CHANGE_STATUS, TABLE_DATA_WIDTH_START_DATE, TABLE_DATA_WIDTH_STATUS } from '@/constants'
 import { EntryStatus } from '@/enums'
 import { FetchGymEntryType } from '@/types'
 import { formatJstDate } from '@/utils'
@@ -20,34 +15,37 @@ interface GymEntryRowProps {
 export const GymEntryRow = ({ entry }: GymEntryRowProps) => {
   return (
     <div className="w-full bg-white rounded-md py-2 px-4 flex items-center gap-4">
+      {/* ステータス */}
       <div className={`text-sm w-${TABLE_DATA_WIDTH_STATUS}`}>
-        <Badge>{EntryStatus[entry.status]}</Badge>
+        <Badge variant={entry.status === 'PENDING' ? 'accent' : 'default'}>{EntryStatus[entry.status]}</Badge>
       </div>
 
-      <div className={`text-sm w-${TABLE_DATA_WIDTH_START_DATE}`}>
+      {/* 開催日 */}
+      <div className={`text-sm font-bold w-${TABLE_DATA_WIDTH_START_DATE}`}>
         {entry.startDate ? (
           formatJstDate({ date: entry.startDate })
         ) : (
-          <span className="text-yellow-700 font-bold">日程未設定</span>
+          <span className="text-yellow-700">日程未設定</span>
         )}
       </div>
 
-      <div className="text-sm flex-1 max-w-96">
+      {/* ジム名 */}
+      <div className="text-sm flex-1">
         <Link href={`/admin/gyms?id=${entry.gymId}`}>MeetRun{entry.gym.name}</Link>
       </div>
 
-      <div className={`text-sm flex items-center justify-center gap-x-2 w-${TABLE_DATA_WIDTH_USER}`}>
+      {/* ユーザー */}
+      <div className="text-sm flex items-center gap-x-2 flex-1">
         <Avatar className="h-8 w-8">
           <AvatarImage src={entry.user.avatarUrl || '/images/common/default-user.png'} alt="avatar" />
         </Avatar>
         <Link href={`/admin/users?id=${entry.userId}`}>{entry.user.name}</Link>
       </div>
 
-      <div className={`w-${TABLE_DATA_WIDTH_DETAIL}`}>
+      {/* ステータス変更 */}
+      <div className={`w-${TABLE_DATA_WIDTH_CHANGE_STATUS}`}>
         <Link href={`/admin/entries/gym/${entry.id}`}>
-          <Button variant={'ghost'} size={'sm'}>
-            詳細
-          </Button>
+          <Button size={'sm'}>ステータス変更</Button>
         </Link>
       </div>
     </div>

@@ -25,8 +25,8 @@ const navItems = [
     title: 'エントリー',
     path: '',
     items: [
-      { label: 'ジムのプログラム', path: '/admin/entries/gym' },
-      { label: 'プログラム', path: '/admin/entries/programs' },
+      { label: 'ジムプログラム', path: '/admin/entries/gym' },
+      { label: '通常プログラム', path: '/admin/entries/programs' },
     ],
   },
   {
