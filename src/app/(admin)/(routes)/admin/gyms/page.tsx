@@ -1,8 +1,8 @@
 import { getGyms } from '@/actions/gyms'
-import { Heading, MenuAccordion } from '@/app/(admin)/_components/common'
-import { PageContainer, TableContainerWithHeader } from '@/app/(admin)/_components/container'
-import { GymSearchForm } from '@/app/(admin)/_components/form'
-import { GymRow, TableHead } from '@/app/(admin)/_components/table'
+import { Heading, MenuAccordion } from '@/components/admin/common'
+import { PageContainer, TableContainerWithHeader } from '@/components/admin/container'
+import { GymSearchForm } from '@/components/admin/form'
+import { GymRow, TableHead } from '@/components/admin/table'
 import { Pagination } from '@/components/common'
 
 import {

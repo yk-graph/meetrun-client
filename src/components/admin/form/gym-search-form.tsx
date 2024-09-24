@@ -1,5 +1,5 @@
-import { ResetSearchButton, SubmitSearchButton } from '@/app/(admin)/_components/button'
-import { CityInput, KeywordInput, PrefectureInput } from '@/app/(admin)/_components/input'
+import { ResetSearchButton, SubmitSearchButton } from '@/components/admin/button'
+import { CityInput, KeywordInput, PrefectureInput } from '@/components/admin/input'
 
 export const GymSearchForm = () => {
   return (

@@ -1,6 +1,6 @@
-import { Heading } from '@/app/(admin)/_components/common'
-import { PageContainer } from '@/app/(admin)/_components/container'
-import { CreateGymForm } from '@/app/(admin)/_components/form'
+import { Heading } from '@/components/admin/common'
+import { PageContainer } from '@/components/admin/container'
+import { CreateGymForm } from '@/components/admin/form'
 
 const AdminGymCreatePage = () => {
   return (

@@ -1,7 +1,7 @@
 import { ReactNode } from 'react'
 
 import { getCurrentUser } from '@/actions/users'
-import { NavMenu } from '@/app/(admin)/_components/navigation'
+import { NavMenu } from '@/components/admin/navigation'
 
 const AdminLayout = async ({ children }: { children: ReactNode }) => {
   const currentUser = await getCurrentUser()

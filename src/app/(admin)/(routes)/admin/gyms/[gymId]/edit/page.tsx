@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation'
 
 import { getGymById } from '@/actions/gyms'
-import { Heading } from '@/app/(admin)/_components/common'
-import { PageContainer } from '@/app/(admin)/_components/container'
-import { UpdateGymForm } from '@/app/(admin)/_components/form'
+import { Heading } from '@/components/admin/common'
+import { PageContainer } from '@/components/admin/container'
+import { UpdateGymForm } from '@/components/admin/form'
 
 const GymEditPage = async ({ params }: { params: { gymId: string } }) => {
   const gym = await getGymById(params.gymId)

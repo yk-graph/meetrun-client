@@ -1,9 +1,9 @@
 import { getGymEntries } from '@/actions/gyms'
 import { getMatchRequests } from '@/actions/match'
 import { getProgramEntries } from '@/actions/programs'
-import { Heading } from '@/app/(admin)/_components/common'
-import { PageContainer, TableContainer } from '@/app/(admin)/_components/container'
-import { GymEntryRow, MatchRequestRow, ProgramEntryRow } from '@/app/(admin)/_components/table'
+import { Heading } from '@/components/admin/common'
+import { PageContainer, TableContainer } from '@/components/admin/container'
+import { GymEntryRow, MatchRequestRow, ProgramEntryRow } from '@/components/admin/table'
 
 const AdminPage = async () => {
   const gymEntries = await getGymEntries()

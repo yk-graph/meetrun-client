@@ -8,7 +8,7 @@ import toast from 'react-hot-toast'
 import { z } from 'zod'
 
 import { updateGym } from '@/actions/gyms'
-import { GymFormContent } from '@/app/(admin)/_components/form'
+import { GymFormContent } from '@/components/admin/form'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { ActionsReturnType, FetchGymType } from '@/types'
