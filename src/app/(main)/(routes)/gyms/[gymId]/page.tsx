@@ -41,7 +41,7 @@ const GymPage = async ({ params }: GymPageProps) => {
       coverImage={`/images/gym/${gym.imageUrl}`}
       title={`MeetRun ${gym.name}`}
       tagline={gym.tagline || '平日6時から毎日ランニング & 自重トレーニングを実施中！'}
-      headContents={<GymEntryButton gym={gym} isLogin={!!currentUser} isRequesting={isRequesting} />}
+      headContents={<GymEntryButton gym={gym} currentUser={currentUser} isRequesting={isRequesting} />}
     >
       <NarrowContainer>
         <section>

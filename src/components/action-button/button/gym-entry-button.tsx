@@ -5,25 +5,26 @@ import { Gym } from '@prisma/client'
 import { GymEntryForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { useContentModal, useLoginModal } from '@/stores'
+import { CurrentUserType } from '@/types'
 
 interface GymEntryButtonProps {
   gym: Gym
-  isLogin: boolean
+  currentUser: CurrentUserType | null
   isRequesting: boolean
 }
 
-export const GymEntryButton = ({ gym, isLogin, isRequesting }: GymEntryButtonProps) => {
+export const GymEntryButton = ({ gym, currentUser, isRequesting }: GymEntryButtonProps) => {
   const loginModal = useLoginModal()
   const contentModal = useContentModal()
 
   const handleClickEntry = () => {
-    if (!isLogin) {
+    if (!currentUser) {
       alert('エントリーするにはログインが必要です')
       loginModal.onOpen()
       return
     }
 
-    contentModal.setContent(<GymEntryForm gymId={gym.id} gymName={gym.name} />)
+    contentModal.setContent(<GymEntryForm gym={gym} currentUser={currentUser} />)
     contentModal.onOpen()
   }
 

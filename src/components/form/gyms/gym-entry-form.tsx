@@ -11,14 +11,15 @@ import { LineCodeForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { useContentModal } from '@/stores'
-import { ActionsReturnType } from '@/types'
+import { ActionsReturnType, CurrentUserType } from '@/types'
+import { Gym } from '@prisma/client'
 
 interface GymEntryFormProps {
-  gymId: string
-  gymName: string
+  gym: Gym
+  currentUser: CurrentUserType
 }
 
-export const GymEntryForm = ({ gymId, gymName }: GymEntryFormProps) => {
+export const GymEntryForm = ({ gym, currentUser }: GymEntryFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const { onClose, setContent } = useContentModal()
@@ -26,18 +27,33 @@ export const GymEntryForm = ({ gymId, gymName }: GymEntryFormProps) => {
 
   const onSubmit = () => {
     startTransition(() => {
-      postGymEntry(gymId)
+      postGymEntry(gym.id)
         .then((res: ActionsReturnType) => {
           if (res.success) {
             toast.success(res.message)
-            setContent(<LineCodeForm />)
-            router.refresh()
+            // setContent(<LineCodeForm />)
+            return currentUser
           } else {
-            toast.error(res.message)
-            router.refresh()
+            throw res.message
           }
         })
-        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+        .then((currentUser) =>
+          fetch('/api/email/new-entry-gym', {
+            method: 'POST',
+            body: JSON.stringify({
+              userId: currentUser.id,
+              userName: currentUser.name,
+              userEmail: currentUser.email,
+              gymId: gym.id,
+              gymName: gym.name,
+            }),
+          })
+        )
+        .catch((error: string) => toast.error(error))
+        .finally(() => {
+          onClose()
+          router.refresh()
+        })
     })
   }
 
@@ -60,7 +76,7 @@ export const GymEntryForm = ({ gymId, gymName }: GymEntryFormProps) => {
           <div className="space-y-2">
             <div className="space-y-1 text-sm">
               <h3 className="text-slate-500 font-bold">プログラム名</h3>
-              <p className="font-bold">ランニング in MeetRun{gymName}</p>
+              <p className="font-bold">ランニング in MeetRun{gym.name}</p>
             </div>
             <hr className="text-slate-300" />
             <div className="space-y-1 text-sm">
