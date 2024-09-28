@@ -1,10 +1,14 @@
+'use client'
+
 import Link from 'next/link'
 
+import { UpdateEntryGymForm } from '@/components/admin/form'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { TABLE_DATA_WIDTH_CHANGE_STATUS, TABLE_DATA_WIDTH_DATE, TABLE_DATA_WIDTH_STATUS } from '@/constants'
 import { EntryStatus } from '@/enums'
+import { useAdminModal } from '@/stores'
 import { FetchGymEntryType } from '@/types'
 import { formatJstDate } from '@/utils'
 
@@ -13,11 +17,18 @@ interface GymEntryRowProps {
 }
 
 export const GymEntryRow = ({ entry }: GymEntryRowProps) => {
+  const { onOpen, setContent } = useAdminModal()
+
+  const handleClick = () => {
+    onOpen()
+    setContent(<UpdateEntryGymForm entry={entry} />)
+  }
+
   return (
     <div className="w-full bg-white rounded-md py-2 px-4 flex items-center gap-4">
       {/* ステータス */}
       <div className={`text-sm w-${TABLE_DATA_WIDTH_STATUS}`}>
-        <Badge variant={entry.status === 'PENDING' ? 'accent' : 'default'}>{EntryStatus[entry.status]}</Badge>
+        <Badge variant={entry.status === 'PENDING' ? 'warning' : 'default'}>{EntryStatus[entry.status]}</Badge>
       </div>
 
       {/* 開催日 */}
@@ -47,9 +58,9 @@ export const GymEntryRow = ({ entry }: GymEntryRowProps) => {
 
       {/* ステータス変更 */}
       <div className={`w-${TABLE_DATA_WIDTH_CHANGE_STATUS}`}>
-        <Link href={`/admin/entries/gym/${entry.id}`}>
-          <Button size={'sm'}>ステータス変更</Button>
-        </Link>
+        <Button size={'sm'} onClick={handleClick}>
+          ステータス変更
+        </Button>
       </div>
     </div>
   )

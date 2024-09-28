@@ -3,7 +3,7 @@
 import { useCallback, useMemo } from 'react'
 
 import { Input } from '@/components/ui/input'
-import useGymSearch from '@/stores/admin/use-gym-search'
+import { useGymSearch } from '@/stores'
 
 interface KeywordInputProps {
   searchType: 'gym' | 'program' | 'user'

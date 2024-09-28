@@ -3,7 +3,7 @@
 import { useMemo } from 'react'
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import useGymSearch from '@/stores/admin/use-gym-search'
+import { useGymSearch } from '@/stores'
 
 interface PrefectureInputProps {
   searchType: 'gym' | 'program' | 'user'
