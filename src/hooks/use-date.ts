@@ -11,6 +11,7 @@ interface DateOptions {
   minute?: boolean
   hour12?: boolean
   weekday?: boolean
+  toJST?: boolean
 }
 
 export const useDate = () => {
@@ -22,9 +23,13 @@ export const useDate = () => {
     minute = true,
     hour12 = false,
     weekday = true,
+    toJST = false,
   }: DateOptions): string {
+    let convertedDate = date
     // GMT+0900 (日本標準時) で受け取った日付を日本時間に変換
-    const convertedDate = new Date(date.getTime() - 9 * 60 * 60 * 1000)
+    if (toJST) {
+      convertedDate = new Date(date.getTime() - 9 * 60 * 60 * 1000)
+    }
 
     return convertedDate.toLocaleString('ja-JP', {
       month: month ? 'numeric' : undefined,
