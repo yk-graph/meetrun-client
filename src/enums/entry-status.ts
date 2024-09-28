@@ -1,4 +1,4 @@
 export enum EntryStatus {
-  'PENDING' = '要対応',
+  'PENDING' = '調整中',
   'APPROVED' = '日程確定',
 }
