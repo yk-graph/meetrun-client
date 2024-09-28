@@ -29,16 +29,16 @@ export const GymEntryForm = ({ gym, currentUser }: GymEntryFormProps) => {
       postGymEntry(gym.id)
         .then((res: ActionsReturnType) => {
           if (res.success) {
-            toast.success(res.message)
             return {
               user: currentUser,
               entryId: res.result,
+              message: res.message,
             }
           } else {
             throw res.message
           }
         })
-        .then(({ user, entryId }) =>
+        .then(({ user, entryId, message }) => {
           fetch('/api/email/new-entry-gym', {
             method: 'POST',
             body: JSON.stringify({
@@ -50,7 +50,8 @@ export const GymEntryForm = ({ gym, currentUser }: GymEntryFormProps) => {
               entryId,
             }),
           })
-        )
+          toast.success(message)
+        })
         .catch((error: string) => toast.error(error))
         .finally(() => {
           onClose()

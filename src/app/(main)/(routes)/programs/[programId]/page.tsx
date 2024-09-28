@@ -41,7 +41,7 @@ const ProgramPage = async ({ params }: ProgramPageProps) => {
       coverImage={program.imageUrl}
       title={program.title}
       tagline={program.tagline}
-      headContents={<ProgramEntryButton program={program} isLogin={!!currentUser} isRequesting={isRequesting} />}
+      headContents={<ProgramEntryButton program={program} currentUser={currentUser} isRequesting={isRequesting} />}
     >
       <NarrowContainer>
         <section>

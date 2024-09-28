@@ -5,25 +5,26 @@ import { Program } from '@prisma/client'
 import { ProgramEntryForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { useContentModal, useLoginModal } from '@/stores'
+import { CurrentUserType } from '@/types'
 
 interface ProgramEntryButtonProps {
   program: Program
-  isLogin: boolean
+  currentUser: CurrentUserType | null
   isRequesting: boolean
 }
 
-export const ProgramEntryButton = ({ program, isLogin, isRequesting }: ProgramEntryButtonProps) => {
+export const ProgramEntryButton = ({ program, currentUser, isRequesting }: ProgramEntryButtonProps) => {
   const loginModal = useLoginModal()
   const contentModal = useContentModal()
 
   const handleClickEntry = () => {
-    if (!isLogin) {
+    if (!currentUser) {
       alert('エントリーするにはログインが必要です')
       loginModal.onOpen()
       return
     }
 
-    contentModal.setContent(<ProgramEntryForm programId={program.id} programTitle={program.title} />)
+    contentModal.setContent(<ProgramEntryForm program={program} currentUser={currentUser} />)
     contentModal.onOpen()
   }
 

@@ -1,5 +1,6 @@
 'use client'
 
+import { Program } from '@prisma/client'
 import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 import { useForm } from 'react-hook-form'
@@ -10,14 +11,14 @@ import { FormContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { useContentModal } from '@/stores'
-import { ActionsReturnType } from '@/types'
+import { ActionsReturnType, CurrentUserType } from '@/types'
 
 interface ProgramEntryFormProps {
-  programId: string
-  programTitle: string
+  program: Program
+  currentUser: CurrentUserType
 }
 
-export const ProgramEntryForm = ({ programId, programTitle }: ProgramEntryFormProps) => {
+export const ProgramEntryForm = ({ program, currentUser }: ProgramEntryFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const { onClose } = useContentModal()
@@ -25,18 +26,37 @@ export const ProgramEntryForm = ({ programId, programTitle }: ProgramEntryFormPr
 
   const onSubmit = () => {
     startTransition(() => {
-      postProgramEntry(programId)
+      postProgramEntry(program.id)
         .then((res: ActionsReturnType) => {
           if (res.success) {
-            toast.success(res.message)
-            router.refresh()
-            onClose()
+            return {
+              user: currentUser,
+              entryId: res.result,
+              message: res.message,
+            }
           } else {
-            toast.error(res.message)
-            router.refresh()
+            throw res.message
           }
         })
-        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+        .then(({ user, entryId, message }) => {
+          fetch('/api/email/new-entry-program', {
+            method: 'POST',
+            body: JSON.stringify({
+              userId: user.id,
+              userName: user.name,
+              userEmail: user.email,
+              programId: program.id,
+              programTitle: program.title,
+              entryId,
+            }),
+          })
+          toast.success(message)
+        })
+        .catch((error: string) => toast.error(error))
+        .finally(() => {
+          onClose()
+          router.refresh()
+        })
     })
   }
 
@@ -59,7 +79,7 @@ export const ProgramEntryForm = ({ programId, programTitle }: ProgramEntryFormPr
           <div className="space-y-2">
             <div className="space-y-1 text-sm">
               <h3 className="text-slate-500 font-bold">プログラム名</h3>
-              <p className="font-bold">{programTitle}</p>
+              <p className="font-bold">{program.title}</p>
             </div>
             <hr className="text-slate-300" />
             <div className="space-y-1 text-sm">

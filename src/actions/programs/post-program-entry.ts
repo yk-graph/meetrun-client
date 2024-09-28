@@ -31,17 +31,19 @@ export const postProgramEntry = async (programId: string): Promise<ActionsReturn
       }
     }
 
-    await prisma.programEntry.create({
+    const res = await prisma.programEntry.create({
       data: {
         programId,
         userId: session.user.id,
         createdAt: formatJstDate(new Date()),
+        chatRoomUrl: 'https://www.facebook.com/groups/287124343237661',
       },
     })
 
     return {
       success: true,
       message: 'リクエスト送りました！運営者からの連絡をお待ち下さい！',
+      result: res.id.toString(),
     }
   } catch (error) {
     return {
