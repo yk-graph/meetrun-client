@@ -5,7 +5,7 @@ import { MatchStatus } from '@prisma/client'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
-import { utcToJst } from '@/utils'
+import { formatJstDate } from '@/utils'
 
 interface UpdateMatchStatusProps {
   senderId: string
@@ -45,7 +45,7 @@ export const updateMatchStatus = async ({
       data: {
         status,
         isRead: false,
-        approvedAt: status === 'APPROVED' ? utcToJst(new Date()) : null,
+        approvedAt: status === 'APPROVED' ? formatJstDate(new Date()) : null,
       },
     })
 

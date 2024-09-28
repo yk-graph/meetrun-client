@@ -10,7 +10,7 @@ import { TABLE_DATA_WIDTH_CHANGE_STATUS, TABLE_DATA_WIDTH_DATE, TABLE_DATA_WIDTH
 import { EntryStatus } from '@/enums'
 import { useAdminModal } from '@/stores'
 import { FetchGymEntryType } from '@/types'
-import { formatJstDate } from '@/utils'
+import { formatJstString } from '@/utils'
 
 interface GymEntryRowProps {
   entry: FetchGymEntryType
@@ -34,7 +34,7 @@ export const GymEntryRow = ({ entry }: GymEntryRowProps) => {
       {/* 開催日 */}
       <div className={`text-sm font-bold w-${TABLE_DATA_WIDTH_DATE}`}>
         {entry.startDate ? (
-          formatJstDate({ date: entry.startDate })
+          formatJstString({ date: entry.startDate })
         ) : (
           <span className="text-yellow-700">日程未設定</span>
         )}
@@ -54,7 +54,7 @@ export const GymEntryRow = ({ entry }: GymEntryRowProps) => {
       </div>
 
       {/* 開催日 */}
-      <div className={`text-sm w-${TABLE_DATA_WIDTH_DATE}`}>{formatJstDate({ date: entry.createdAt })}</div>
+      <div className={`text-sm w-${TABLE_DATA_WIDTH_DATE}`}>{formatJstString({ date: entry.createdAt })}</div>
 
       {/* ステータス変更 */}
       <div className={`w-${TABLE_DATA_WIDTH_CHANGE_STATUS}`}>

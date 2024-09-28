@@ -3,7 +3,7 @@
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
-import { utcToJst } from '@/utils'
+import { formatJstDate } from '@/utils'
 
 export const postGymEntry = async (gymId: string): Promise<ActionsReturnType> => {
   const session = await auth()
@@ -35,7 +35,7 @@ export const postGymEntry = async (gymId: string): Promise<ActionsReturnType> =>
       data: {
         gymId,
         userId: session.user.id,
-        createdAt: utcToJst(new Date()),
+        createdAt: formatJstDate(new Date()),
         chatRoomUrl: 'https://www.facebook.com/groups/287124343237661',
       },
     })

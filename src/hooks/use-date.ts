@@ -1,6 +1,6 @@
 /*
   - フロントエンド側で日付を扱うためのカスタムフック
-  - convertJstDate : GMT+0900 (日本標準時) で受け取った日付を日本時間に変換して返す
+  - convertJstString : GMT+0900 (日本標準時) で受け取った日付を指定した日本時刻の文字列にして返す
 */
 
 interface DateOptions {
@@ -15,7 +15,7 @@ interface DateOptions {
 }
 
 export const useDate = () => {
-  function convertJstDate({
+  function convertJstString({
     date,
     month = true,
     day = true,
@@ -26,9 +26,9 @@ export const useDate = () => {
     toJST = false,
   }: DateOptions): string {
     let convertedDate = date
-    // GMT+0900 (日本標準時) で受け取った日付を日本時間に変換
+    // GMT+0900 (日本標準時) で受け取った日付を指定した日本時刻の文字列
     if (toJST) {
-      convertedDate = new Date(date.getTime() - 9 * 60 * 60 * 1000)
+      convertedDate = new Date(date.getTime())
     }
 
     return convertedDate.toLocaleString('ja-JP', {
@@ -42,6 +42,6 @@ export const useDate = () => {
   }
 
   return {
-    convertJstDate,
+    convertJstString,
   }
 }

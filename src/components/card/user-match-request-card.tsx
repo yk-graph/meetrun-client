@@ -6,7 +6,7 @@ import { MatchApproveButton, MatchRejectButton } from '@/components/action-butto
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { CurrentUserType, FetchMatchRequestsType } from '@/types'
-import { formatJstDate } from '@/utils'
+import { formatJstString } from '@/utils'
 
 interface UserMatchRequestCardProps {
   matchRequest: FetchMatchRequestsType
@@ -42,7 +42,7 @@ export const UserMatchRequestCard = ({ matchRequest, currentUser }: UserMatchReq
         <div>
           <div className="text-xs font-bold">{matchRequest.senderId === currentUser.id ? 'Send' : 'Received'}</div>
           <div className="text-sm text-slate-500">
-            {formatJstDate({ date: matchRequest.createdAt, year: true, hour: false, minute: false, weekday: false })}
+            {formatJstString({ date: matchRequest.createdAt, year: true, hour: false, minute: false, weekday: false })}
           </div>
         </div>
       </div>

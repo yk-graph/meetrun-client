@@ -6,7 +6,7 @@ import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
 import { AdminGymSchema } from '@/validations'
-import { generateNanoId, utcToJst } from '@/utils'
+import { generateNanoId, formatJstDate } from '@/utils'
 
 export const postGym = async (values: z.infer<typeof AdminGymSchema>): Promise<ActionsReturnType> => {
   const session = await auth()
@@ -65,8 +65,8 @@ export const postGym = async (values: z.infer<typeof AdminGymSchema>): Promise<A
         access,
         lat,
         lng,
-        createdAt: utcToJst(new Date()),
-        updatedAt: utcToJst(new Date()),
+        createdAt: formatJstDate(new Date()),
+        updatedAt: formatJstDate(new Date()),
       },
     })
 

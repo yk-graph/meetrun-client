@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 import { GymCancelButton, LinkChatRoomButton } from '@/components/action-button'
 import { FetchGymEntryType } from '@/types'
-import { formatJstDate } from '@/utils'
+import { formatJstString } from '@/utils'
 
 interface GymEntryCardProps {
   entry: FetchGymEntryType
@@ -25,7 +25,11 @@ export const GymEntryCard = ({ entry }: GymEntryCardProps) => {
         />
         <div className="absolute inset-0 bg-black/25 rounded-l-md" />
         <div className="absolute inset-0 h-fit w-fit m-auto text-white text-center font-bold leading-4">
-          {startDate ? formatJstDate({ date: startDate }) : <p className="text-sm font-bold text-white">日程未確定</p>}
+          {startDate ? (
+            formatJstString({ date: startDate })
+          ) : (
+            <p className="text-sm font-bold text-white">日程未確定</p>
+          )}
         </div>
       </div>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 flex-1 py-2 px-4">

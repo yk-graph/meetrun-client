@@ -5,7 +5,7 @@ import * as z from 'zod'
 
 import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
-import { generateNanoId, utcToJst } from '@/utils'
+import { generateNanoId, formatJstDate } from '@/utils'
 import { RegisterSchema } from '@/validations'
 
 export const register = async (values: z.infer<typeof RegisterSchema>): Promise<ActionsReturnType> => {
@@ -44,8 +44,8 @@ export const register = async (values: z.infer<typeof RegisterSchema>): Promise<
       email,
       coverImage: 'image-0.jpg',
       password: hashedPassword,
-      createdAt: utcToJst(new Date()),
-      updatedAt: utcToJst(new Date()),
+      createdAt: formatJstDate(new Date()),
+      updatedAt: formatJstDate(new Date()),
     },
   })
 

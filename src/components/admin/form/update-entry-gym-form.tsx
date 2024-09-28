@@ -19,12 +19,12 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { RadioGroup } from '@/components/ui/radio-group'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { EntryStatus } from '@/enums'
-import { useDate } from '@/hooks'
 import { cn } from '@/lib/utils'
 import { ActionsReturnType, FetchGymEntryType } from '@/types'
-import { EnumToValue } from '@/utils'
+import { EnumToValue, formatJstDate, formatJstString } from '@/utils'
 import { AdminEntryGymSchema } from '@/validations'
 import { useAdminModal } from '@/stores'
+import { useDate } from '@/hooks'
 
 interface UpdateEntryGymFormProps {
   entry: FetchGymEntryType
@@ -34,13 +34,13 @@ export const UpdateEntryGymForm = ({ entry }: UpdateEntryGymFormProps) => {
   const router = useRouter()
   const { onClose } = useAdminModal()
   const [isPending, startTransition] = useTransition()
-  const { convertJstDate } = useDate()
+  const { convertJstString } = useDate()
 
   const form = useForm<z.infer<typeof AdminEntryGymSchema>>({
     resolver: zodResolver(AdminEntryGymSchema),
     defaultValues: {
       status: entry.status,
-      startDate: entry.startDate || undefined,
+      startDate: entry.startDate ? new Date(entry.startDate.getTime() - 9 * 60 * 60 * 1000) : undefined,
     },
   })
 
@@ -146,7 +146,7 @@ export const UpdateEntryGymForm = ({ entry }: UpdateEntryGymFormProps) => {
                           variant={'outline'}
                           className={cn('w-full pl-3 text-left font-normal', !field.value && 'text-muted-foreground')}
                         >
-                          {field.value ? convertJstDate({ date: field.value }) : <span>日付を選択してください</span>}
+                          {field.value ? convertJstString({ date: field.value }) : <span>日付を選択してください</span>}
                           <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                         </Button>
                       </FormControl>

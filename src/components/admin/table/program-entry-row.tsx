@@ -11,7 +11,7 @@ import {
 } from '@/constants'
 import { EntryStatus } from '@/enums'
 import { FetchProgramEntryType } from '@/types'
-import { formatJstDate } from '@/utils'
+import { formatJstString } from '@/utils'
 
 interface ProgramEntryRowProps {
   entry: FetchProgramEntryType
@@ -26,7 +26,7 @@ export const ProgramEntryRow = ({ entry }: ProgramEntryRowProps) => {
 
       <div className={`text-sm w-${TABLE_DATA_WIDTH_DATE}`}>
         {entry.startDate ? (
-          formatJstDate({ date: entry.startDate })
+          formatJstString({ date: entry.startDate })
         ) : (
           <span className="text-yellow-700 font-bold">日程未設定</span>
         )}

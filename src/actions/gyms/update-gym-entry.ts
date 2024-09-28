@@ -5,7 +5,7 @@ import * as z from 'zod'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
-import { utcToJst } from '@/utils'
+import { formatJstDate } from '@/utils'
 import { AdminEntryGymSchema } from '@/validations'
 
 export const updateGymEntry = async (
@@ -57,7 +57,7 @@ export const updateGymEntry = async (
       where: { id },
       data: {
         status,
-        startDate: startDate ? utcToJst(startDate) : null,
+        startDate: startDate ? formatJstDate(startDate) : null,
       },
     })
 

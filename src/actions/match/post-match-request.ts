@@ -3,7 +3,7 @@
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
-import { utcToJst } from '@/utils'
+import { formatJstDate } from '@/utils'
 
 export const postMatchRequest = async (targetUserId: string): Promise<ActionsReturnType> => {
   const session = await auth()
@@ -64,7 +64,7 @@ export const postMatchRequest = async (targetUserId: string): Promise<ActionsRet
       data: {
         senderId: session.user.id,
         receiverId: targetUserId,
-        createdAt: utcToJst(new Date()),
+        createdAt: formatJstDate(new Date()),
       },
     })
 

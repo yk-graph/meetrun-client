@@ -14,7 +14,7 @@ import {
 } from '@/constants'
 import { RequestStatus } from '@/enums'
 import { FetchMatchRequestsType } from '@/types'
-import { formatJstDate } from '@/utils'
+import { formatJstString } from '@/utils'
 
 interface MatchRequestRowProps {
   match: FetchMatchRequestsType
@@ -43,11 +43,11 @@ export const MatchRequestRow = ({ match }: MatchRequestRowProps) => {
         <Link href={`/admin/users?id=${match.receiverId}`}>{match.receiver.name}</Link>
       </div>
 
-      <div className={`text-sm w-${TABLE_DATA_WIDTH_DATE}`}>{formatJstDate({ date: match.createdAt })}</div>
+      <div className={`text-sm w-${TABLE_DATA_WIDTH_DATE}`}>{formatJstString({ date: match.createdAt })}</div>
 
       <div className={`text-sm w-${TABLE_DATA_WIDTH_DATE}`}>
         {match.approvedAt ? (
-          formatJstDate({ date: match.approvedAt })
+          formatJstString({ date: match.approvedAt })
         ) : (
           <span className="text-yellow-700 font-bold">未承認</span>
         )}

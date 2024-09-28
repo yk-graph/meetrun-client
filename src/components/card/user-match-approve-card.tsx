@@ -5,7 +5,7 @@ import { ChevronsRight } from 'lucide-react'
 import { LinkChatRoomButton } from '@/components/action-button'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { FetchMatchRequestsType } from '@/types'
-import { formatJstDate } from '@/utils'
+import { formatJstString } from '@/utils'
 
 interface UserMatchApproveCardProps {
   matchRequest: FetchMatchRequestsType
@@ -41,7 +41,13 @@ export const UserMatchApproveCard = ({ matchRequest }: UserMatchApproveCardProps
           <div className="text-xs font-bold">Approved</div>
           {matchRequest.approvedAt && (
             <div className="text-sm text-slate-500">
-              {formatJstDate({ date: matchRequest.approvedAt, year: true, hour: false, minute: false, weekday: false })}
+              {formatJstString({
+                date: matchRequest.approvedAt,
+                year: true,
+                hour: false,
+                minute: false,
+                weekday: false,
+              })}
             </div>
           )}
         </div>
