@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import useGymSearch from '@/stores/admin/use-gym-search'
+import { useGymSearch } from '@/stores'
 
 interface ResetSearchButtonProps {
   searchType: 'gym' | 'program' | 'user'

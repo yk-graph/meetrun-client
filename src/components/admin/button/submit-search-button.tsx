@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation'
 
 import { Button } from '@/components/ui/button'
-import useGymSearch from '@/stores/admin/use-gym-search'
+import { useGymSearch } from '@/stores'
 
 interface SubmitSearchButtonProps {
   searchType: 'gym' | 'program' | 'user'

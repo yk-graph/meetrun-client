@@ -1,14 +1,16 @@
 import { getGymEntries } from '@/actions/gyms'
-import { Heading } from '@/app/(admin)/_components/common'
-import { PageContainer, TableContainerWithHeader } from '@/app/(admin)/_components/container'
-import { GymEntryRow, TableHead } from '@/app/(admin)/_components/table'
-import { TABLE_DATA_WIDTH_CHANGE_STATUS, TABLE_DATA_WIDTH_START_DATE, TABLE_DATA_WIDTH_STATUS } from '@/constants'
+import { Heading } from '@/components/admin/common'
+import { PageContainer, TableContainerWithHeader } from '@/components/admin/container'
+import { TableHead } from '@/components/admin/table'
+import { TABLE_DATA_WIDTH_CHANGE_STATUS, TABLE_DATA_WIDTH_DATE, TABLE_DATA_WIDTH_STATUS } from '@/constants'
+import { GymEntryContents } from './_components/gym-entry-contents'
 
 const items = [
   { label: 'ステータス', width: TABLE_DATA_WIDTH_STATUS },
-  { label: '開催日', width: TABLE_DATA_WIDTH_START_DATE },
+  { label: '開催日', width: TABLE_DATA_WIDTH_DATE },
   { label: 'ジム名' },
   { label: 'エントリーユーザー' },
+  { label: 'エントリー日', width: TABLE_DATA_WIDTH_DATE },
   { label: '', width: TABLE_DATA_WIDTH_CHANGE_STATUS },
 ]
 
@@ -30,9 +32,7 @@ const AdminEntriesPage = async () => {
       <section className="flex-1">
         {gymEntries ? (
           <TableContainerWithHeader tableHead={<TableHead headerItems={items} />}>
-            {gymEntries.map((entry) => (
-              <GymEntryRow key={entry.id} entry={entry} />
-            ))}
+            <GymEntryContents entries={gymEntries} />
           </TableContainerWithHeader>
         ) : (
           <p className="text-sm text-slate-500">... 該当のデータがありません ...</p>
