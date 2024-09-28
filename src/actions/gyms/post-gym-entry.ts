@@ -36,6 +36,7 @@ export const postGymEntry = async (gymId: string): Promise<ActionsReturnType> =>
         gymId,
         userId: session.user.id,
         createdAt: utcToJst(new Date()),
+        chatRoomUrl: 'https://www.facebook.com/groups/287124343237661',
       },
     })
 

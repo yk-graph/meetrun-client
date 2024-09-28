@@ -1,16 +1,16 @@
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { getGymById, getGymEntryUsers } from '@/actions/gyms'
 import { getCurrentUser } from '@/actions/users'
-import { GymEntryButton, OpenModalLineCodeButton } from '@/components/action-button'
+import { GymEntryButton } from '@/components/action-button'
 import { UserCircleCard } from '@/components/card'
 import { HeadingWithSubtitle, InfoDisplay } from '@/components/common'
 import { MainPageContainer, NarrowContainer, UserContainer } from '@/components/container'
 import { DetailRow } from '@/components/row'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { City, Prefecture } from '@/enums'
-import Link from 'next/link'
 
 interface GymPageProps {
   params: {
@@ -72,17 +72,19 @@ const GymPage = async ({ params }: GymPageProps) => {
         <section>
           <HeadingWithSubtitle heading="エントリー後の流れ" subTitle="Gym'sProgram Entry Flow" align="center" />
           <InfoDisplay heading="参加前">
-            <p>エントリー後、MeetRunのLINE公式アカウントからご連絡させていただきます。</p>
+            <p>エントリー後Facebookグループからご連絡させていただきます。</p>
             {isRequesting ? (
               <p>
-                ※まだ公式アカウントに登録されてないユーザーは
-                <OpenModalLineCodeButton />
-                からQRコードを読み込んでください。
+                ※まだFacebookグループに参加されてないユーザーは
+                <Link href="https://www.facebook.com/groups/287124343237661" target="_blank" className="underline">
+                  こちら
+                </Link>
+                からご参加ください。
               </p>
             ) : (
-              <p>※QRコードはエントリー後に表示されます。</p>
+              <p>※FacebookグループのURLはエントリー後に表示されます。</p>
             )}
-            <p>LINEにて参加日程の調整を行います。</p>
+            <p>グループのメッセージ内で開催日時の調整を行います。</p>
           </InfoDisplay>
           <InfoDisplay heading="前日まで">
             <p>当日の集合場所やプログラムの内容など、リクエストがあればジムスタッフと相談してください。</p>

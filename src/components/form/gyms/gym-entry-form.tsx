@@ -85,7 +85,7 @@ export const GymEntryForm = ({ gym, currentUser }: GymEntryFormProps) => {
               <h3 className="text-sm text-slate-500 font-bold">日時について</h3>
               <p>
                 ■
-                ジムの運営スタッフからMeetRunのLINE公式アカウントでご連絡をさせていただきますので、今しばらくお待ち下さい
+                ジムの運営スタッフからMeetRunのFacebookグループ内でご連絡をさせていただきますので、今しばらくお待ち下さい
               </p>
               <p>■ ジムの運営スタッフと双方のご都合をいい日程を決めていただきます</p>
             </div>
@@ -105,7 +105,7 @@ export const GymEntryForm = ({ gym, currentUser }: GymEntryFormProps) => {
                 </span>
                 のページの「アクセス」の項目からご確認ください
               </p>
-              <p>■ 具体的な集合場所の詳細はMeetRunのLINE公式アカウントからお伝えいたします</p>
+              <p>■ 具体的な集合場所の詳細はMeetRunのFacebookグループ内からお伝えいたします</p>
             </div>
           </div>
         </FormContainer>
