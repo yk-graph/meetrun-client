@@ -7,7 +7,6 @@ import { toast } from 'react-hot-toast'
 
 import { postGymEntry } from '@/actions/gyms'
 import { FormContainer } from '@/components/container'
-import { LineCodeForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { useContentModal } from '@/stores'
@@ -22,7 +21,7 @@ interface GymEntryFormProps {
 export const GymEntryForm = ({ gym, currentUser }: GymEntryFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const { onClose, setContent } = useContentModal()
+  const { onClose } = useContentModal()
   const form = useForm()
 
   const onSubmit = () => {
@@ -31,21 +30,24 @@ export const GymEntryForm = ({ gym, currentUser }: GymEntryFormProps) => {
         .then((res: ActionsReturnType) => {
           if (res.success) {
             toast.success(res.message)
-            // setContent(<LineCodeForm />)
-            return currentUser
+            return {
+              user: currentUser,
+              entryId: res.result,
+            }
           } else {
             throw res.message
           }
         })
-        .then((currentUser) =>
+        .then(({ user, entryId }) =>
           fetch('/api/email/new-entry-gym', {
             method: 'POST',
             body: JSON.stringify({
-              userId: currentUser.id,
-              userName: currentUser.name,
-              userEmail: currentUser.email,
+              userId: user.id,
+              userName: user.name,
+              userEmail: user.email,
               gymId: gym.id,
               gymName: gym.name,
+              entryId,
             }),
           })
         )

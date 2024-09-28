@@ -1,17 +1,62 @@
 import * as React from 'react'
-import { Html } from '@react-email/components'
+import { Html, Link, Tailwind } from '@react-email/components'
 
 interface NewEntryGymForAdminProps {
+  userId: string
   userName: string
+  gymId: string
   gymName: string
+  entryId: string
 }
 
-const NewEntryGymForAdmin = ({ userName, gymName }: NewEntryGymForAdminProps) => {
+const NewEntryGymForAdmin = ({ userId, userName, gymId, gymName, entryId }: NewEntryGymForAdminProps) => {
   return (
     <Html lang="ja">
-      <h1 className="text-lg">{`MeetRun${gymName}のプログラムにエントリーがありました！`}</h1>
-      <p>エントリーしたジム：MeetRun{gymName}</p>
-      <p>エントリーしたユーザー：{userName}さん</p>
+      <Tailwind>
+        <div className="p-8">
+          <p className="text-lg font-bold">MeetRun{gymName}のプログラムにエントリーがありました！</p>
+          <ul>
+            <li>
+              エントリーしたジム：
+              <Link
+                className="text-blue-500"
+                href={`${process.env.NEXT_PUBLIC_DOMAIN_URL}/gyms/${gymId}`}
+                target="_blank"
+              >
+                MeetRun{gymName}
+              </Link>
+            </li>
+            <li>
+              エントリーしたユーザー：
+              <Link
+                className="text-blue-500"
+                href={`${process.env.NEXT_PUBLIC_DOMAIN_URL}/users/${userId}`}
+                target="_blank"
+              >
+                {userName}さん
+              </Link>
+            </li>
+          </ul>
+          <p className="underline">今後の流れについて</p>
+          <p>
+            <Link className="text-blue-500" href="https://www.facebook.com/groups/287124343237661" target="_blank">
+              Facebookのグループ
+            </Link>{' '}
+            でエントリーしたユーザーと連絡を取り合ってください。
+          </p>
+          <p>
+            日程が決まったら
+            <Link
+              className="text-blue-500"
+              href={`${process.env.NEXT_PUBLIC_DOMAIN_URL}/admin/entries/gym?entryId=${entryId}`}
+              target="_blank"
+            >
+              管理画面
+            </Link>{' '}
+            から日程とステータスを更新してください。
+          </p>
+        </div>
+      </Tailwind>
     </Html>
   )
 }

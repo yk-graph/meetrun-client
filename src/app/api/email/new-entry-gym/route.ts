@@ -6,7 +6,7 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(req: Request): Promise<Response> {
   try {
-    const { userId, userName, userEmail, gymId, gymName } = await req.json()
+    const { userId, userName, userEmail, gymId, gymName, entryId } = await req.json()
 
     // エントリーしたユーザーへのメール送信
     const { error: forUserError } = await resend.emails.send({
@@ -21,7 +21,7 @@ export async function POST(req: Request): Promise<Response> {
       from: 'MeetRun公式 <onboarding@resend.dev>',
       to: ['yokokura.tatsuya@gmail.com', 'crazypapa84@gmail.com'],
       subject: 'ジムプログラムのエントリーがありました！',
-      react: NewEntryGymForAdmin({ userName, gymName }),
+      react: NewEntryGymForAdmin({ userId, userName, gymId, gymName, entryId }),
     })
 
     if (forUserError || forAdminError) {

@@ -31,7 +31,7 @@ export const postGymEntry = async (gymId: string): Promise<ActionsReturnType> =>
       }
     }
 
-    await prisma.gymEntry.create({
+    const res = await prisma.gymEntry.create({
       data: {
         gymId,
         userId: session.user.id,
@@ -42,6 +42,7 @@ export const postGymEntry = async (gymId: string): Promise<ActionsReturnType> =>
     return {
       success: true,
       message: 'リクエスト送りました！運営者からの連絡をお待ち下さい！',
+      result: res.id.toString(),
     }
   } catch (error) {
     return {
