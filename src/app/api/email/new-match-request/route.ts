@@ -25,7 +25,7 @@ export async function POST(req: Request): Promise<Response> {
     })
 
     if (forUserError || forAdminError) {
-      return Response.json({ error: '[POST_ERROR] /api/new-entry-program でエラーが発生しました' }, { status: 500 })
+      return Response.json({ error: '[POST_ERROR] /api/new-match-request でエラーが発生しました' }, { status: 500 })
     }
 
     return Response.json({ success: true })
