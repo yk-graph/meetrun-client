@@ -1,4 +1,7 @@
+export { default as useGymEntreyData } from './admin/use-gym-entrey-data'
+export { default as useGymSearch } from './admin/use-gym-search'
 export { default as useConfetti } from './common/use-confetti'
+export { default as useAdminModal } from './modal/use-admin-modal'
 export { default as useContentModal } from './modal/use-content-modal'
 export { default as useEditModal } from './modal/use-edit-modal'
 export { default as useLoginModal } from './modal/use-login-modal'

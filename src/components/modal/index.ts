@@ -1,3 +1,4 @@
+export { AdminModal } from './admin-modal'
 export { ContentModal } from './content-modal'
 export { EditModal } from './edit-modal'
 export { LoginModal } from './login-modal'
