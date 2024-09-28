@@ -13,7 +13,7 @@ export async function POST(req: Request): Promise<Response> {
       from: 'MeetRun公式 <onboarding@resend.dev>',
       to: [userEmail],
       subject: 'ジムプログラムのエントリーが完了しました！',
-      react: NewEntryProgramForUser({ userName, programTitle }),
+      react: NewEntryProgramForUser({ userName, programId, programTitle }),
     })
 
     // エントリーしたユーザーへのメール送信

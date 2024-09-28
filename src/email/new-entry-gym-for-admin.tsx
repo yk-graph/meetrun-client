@@ -15,29 +15,28 @@ const NewEntryGymForAdmin = ({ userId, userName, gymId, gymName, entryId }: NewE
       <Tailwind>
         <div className="p-8">
           <p className="text-lg font-bold">MeetRun{gymName}のプログラムにエントリーがありました！</p>
-          <ul>
-            <li>
-              エントリーしたジム：
-              <Link
-                className="text-blue-500"
-                href={`${process.env.NEXT_PUBLIC_DOMAIN_URL}/gyms/${gymId}`}
-                target="_blank"
-              >
-                MeetRun{gymName}
-              </Link>
-            </li>
-            <li>
-              エントリーしたユーザー：
-              <Link
-                className="text-blue-500"
-                href={`${process.env.NEXT_PUBLIC_DOMAIN_URL}/users/${userId}`}
-                target="_blank"
-              >
-                {userName}さん
-              </Link>
-            </li>
-          </ul>
-          <p className="underline">今後の流れについて</p>
+          <p>
+            エントリーしたジム：
+            <Link
+              className="text-blue-500"
+              href={`${process.env.NEXT_PUBLIC_DOMAIN_URL}/gyms/${gymId}`}
+              target="_blank"
+            >
+              MeetRun{gymName}
+            </Link>
+          </p>
+          <p>
+            エントリーしたユーザー：
+            <Link
+              className="text-blue-500"
+              href={`${process.env.NEXT_PUBLIC_DOMAIN_URL}/users/${userId}`}
+              target="_blank"
+            >
+              {userName}さん
+            </Link>
+          </p>
+
+          <p>【今後の流れについて】</p>
           <p>
             <Link className="text-blue-500" href="https://www.facebook.com/groups/287124343237661" target="_blank">
               Facebookのグループ
