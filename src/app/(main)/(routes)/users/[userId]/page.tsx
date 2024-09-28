@@ -31,7 +31,7 @@ const UserPage = async ({ params }: { params: { userId: string } }) => {
                 リクエストが承認されると、MeetRun運営・リクエストしたユーザー・承認したユーザーが利用できるチャットルームに招待します。
               </p>
             </div>
-            <MatchRequestButton targetUserId={user.id} isLogin={!!currentUser} matchStatus={matchStatus} />
+            <MatchRequestButton targetUser={user} currentUser={currentUser} matchStatus={matchStatus} />
           </section>
         )}
 

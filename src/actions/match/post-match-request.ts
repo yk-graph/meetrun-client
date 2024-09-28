@@ -5,7 +5,7 @@ import { prisma } from '@/lib/prisma'
 import { ActionsReturnType } from '@/types'
 import { formatJstDate } from '@/utils'
 
-export const postMatchRequest = async (targetUserId: string): Promise<ActionsReturnType> => {
+export const postMatchRequest = async (receiverId: string): Promise<ActionsReturnType> => {
   const session = await auth()
 
   if (!session) {
@@ -15,7 +15,7 @@ export const postMatchRequest = async (targetUserId: string): Promise<ActionsRet
     }
   }
 
-  if (session.user.id === targetUserId) {
+  if (session.user.id === receiverId) {
     return {
       success: false,
       message: '自分自身にリクエストを送ることはできません',
@@ -29,10 +29,10 @@ export const postMatchRequest = async (targetUserId: string): Promise<ActionsRet
         OR: [
           {
             senderId: session.user.id,
-            receiverId: targetUserId,
+            receiverId: receiverId,
           },
           {
-            senderId: targetUserId,
+            senderId: receiverId,
             receiverId: session.user.id,
           },
         ],
@@ -63,7 +63,7 @@ export const postMatchRequest = async (targetUserId: string): Promise<ActionsRet
     await prisma.match.createMany({
       data: {
         senderId: session.user.id,
-        receiverId: targetUserId,
+        receiverId: receiverId,
         createdAt: formatJstDate(new Date()),
       },
     })

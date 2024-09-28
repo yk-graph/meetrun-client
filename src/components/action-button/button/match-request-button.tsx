@@ -5,25 +5,26 @@ import { MatchStatus } from '@prisma/client'
 import { UserMatchRequestForm } from '@/components/form'
 import { Button } from '@/components/ui/button'
 import { useContentModal, useLoginModal } from '@/stores'
+import { CurrentUserType, FetchUserType } from '@/types'
 
 interface MatchRequestButtonProps {
-  targetUserId: string
-  isLogin: boolean
+  targetUser: FetchUserType
+  currentUser: CurrentUserType | null
   matchStatus: MatchStatus | null
 }
 
-export const MatchRequestButton = ({ targetUserId, isLogin, matchStatus }: MatchRequestButtonProps) => {
+export const MatchRequestButton = ({ targetUser, currentUser, matchStatus }: MatchRequestButtonProps) => {
   const loginModal = useLoginModal()
   const contentModal = useContentModal()
 
   const handleClickMatchRequest = () => {
-    if (!isLogin) {
+    if (!currentUser) {
       alert('エントリーするにはログインが必要です')
       loginModal.onOpen()
       return
     }
 
-    contentModal.setContent(<UserMatchRequestForm targetUserId={targetUserId} />)
+    contentModal.setContent(<UserMatchRequestForm sender={currentUser} receiver={targetUser} />)
     contentModal.onOpen()
   }
 

@@ -1,8 +1,9 @@
 'use server'
 
 import { prisma } from '@/lib/prisma'
+import { FetchUserType } from '@/types'
 
-export const getUserById = async (id: string) => {
+export const getUserById = async (id: string): Promise<FetchUserType | null> => {
   try {
     const user = await prisma.user.findUnique({
       where: {

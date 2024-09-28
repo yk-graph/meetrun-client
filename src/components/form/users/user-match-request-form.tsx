@@ -10,13 +10,14 @@ import { FormContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
 import { Form } from '@/components/ui/form'
 import { useContentModal } from '@/stores'
-import { ActionsReturnType } from '@/types'
+import { ActionsReturnType, CurrentUserType, FetchUserType } from '@/types'
 
 interface UserMatchRequestFormProps {
-  targetUserId: string
+  sender: CurrentUserType
+  receiver: FetchUserType
 }
 
-export const UserMatchRequestForm = ({ targetUserId }: UserMatchRequestFormProps) => {
+export const UserMatchRequestForm = ({ sender, receiver }: UserMatchRequestFormProps) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const { onClose } = useContentModal()
@@ -24,18 +25,36 @@ export const UserMatchRequestForm = ({ targetUserId }: UserMatchRequestFormProps
 
   const onSubmit = () => {
     startTransition(() => {
-      postMatchRequest(targetUserId)
+      postMatchRequest(receiver.id)
         .then((res: ActionsReturnType) => {
           if (res.success) {
-            toast.success(res.message)
-            onClose()
-            router.refresh()
+            return {
+              sender,
+              receiver,
+              message: res.message,
+            }
           } else {
-            toast.error(res.message)
-            router.refresh()
+            throw res.message
           }
         })
-        .catch(() => toast.error('エラーが発生しました。時間をおいて再度お試しください'))
+        .then(({ sender, receiver, message }) => {
+          fetch('/api/email/new-match-request', {
+            method: 'POST',
+            body: JSON.stringify({
+              senderId: sender.id,
+              senderName: sender.name,
+              receiverId: receiver.id,
+              receiverName: receiver.name,
+              receiverEmail: receiver.email,
+            }),
+          })
+          toast.success(message)
+        })
+        .catch((error: string) => toast.error(error))
+        .finally(() => {
+          onClose()
+          router.refresh()
+        })
     })
   }
 
