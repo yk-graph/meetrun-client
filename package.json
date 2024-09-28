@@ -7,7 +7,8 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "email": "email dev --dir src/email"
   },
   "prisma": {
     "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
@@ -28,7 +29,7 @@
     "@radix-ui/react-select": "^2.1.1",
     "@radix-ui/react-slot": "^1.1.0",
     "@radix-ui/react-tooltip": "^1.1.2",
-    "@react-email/components": "^0.0.25",
+    "@react-email/components": "0.0.25",
     "@tailwindcss/line-clamp": "^0.4.4",
     "@vis.gl/react-google-maps": "^1.1.1",
     "bcryptjs": "^2.4.3",
@@ -63,6 +64,7 @@
     "eslint-config-next": "14.2.5",
     "postcss": "^8",
     "prisma": "^5.18.0",
+    "react-email": "3.0.1",
     "tailwindcss": "^3.4.1",
     "ts-node": "^10.9.2",
     "typescript": "^5"
