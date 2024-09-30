@@ -40,5 +40,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       }))
     : []
 
-  return [...defaultPages, ...gymPages, ...programPages]
+  return [...defaultPages, ...gymPages, ...programPages, ...userPages]
 }
