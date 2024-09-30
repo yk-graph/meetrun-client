@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { ReactNode } from 'react'
+import { GoogleAnalytics } from '@next/third-parties/google'
 
 import { Inter } from 'next/font/google'
 import './globals.css'
@@ -30,6 +31,7 @@ const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
         <ToastProvider />
         {children}
       </body>
+      <GoogleAnalytics gaId={process.env.GOOGLE_ANALYTICS_ID!} />
     </html>
   )
 }
