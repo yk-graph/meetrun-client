@@ -44,7 +44,6 @@ export const GymEntryForm = ({ gym, currentUser }: GymEntryFormProps) => {
             body: JSON.stringify({
               userId: user.id,
               userName: user.name,
-              userEmail: user.email,
               gymId: gym.id,
               gymName: gym.name,
               entryId,

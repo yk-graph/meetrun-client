@@ -44,7 +44,6 @@ export const ProgramEntryForm = ({ program, currentUser }: ProgramEntryFormProps
             body: JSON.stringify({
               userId: user.id,
               userName: user.name,
-              userEmail: user.email,
               programId: program.id,
               programTitle: program.title,
               entryId,

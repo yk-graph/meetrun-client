@@ -23,3 +23,5 @@ export const TABLE_DATA_WIDTH_CHATROOM = 24
 export const TABLE_DATA_WIDTH_INDEX_GYM_NAME = 48
 export const TABLE_DATA_WIDTH_INDEX_GYM_PREFCITY = 40
 export const TABLE_DATA_WIDTH_INDEX_GYM_BUTTONS = 32
+
+export const ADMIN_EMAILS = ['yokokura.tatsuya@gmail.com', 'crazypapa84@gmail.com']

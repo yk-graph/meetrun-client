@@ -1,6 +1,7 @@
 import { Resend } from 'resend'
 
 import { NewMatchRequestForAdmin, NewMatchRequestForUser } from '@/email'
+import { ADMIN_EMAILS } from '@/constants'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -9,7 +10,7 @@ export async function POST(req: Request): Promise<Response> {
     const { senderId, senderName, receiverId, receiverName, receiverEmail } = await req.json()
 
     // リクエストを受け取ったユーザーへのメール送信
-    const { error: forUserError } = await resend.emails.send({
+    await resend.emails.send({
       from: 'MeetRun公式 <onboarding@resend.dev>',
       to: [receiverEmail],
       subject: '一緒に運動したいとリクエストを受け取りました！',
@@ -17,15 +18,13 @@ export async function POST(req: Request): Promise<Response> {
     })
 
     // 管理者へのメール送信
-    const { error: forAdminError } = await resend.emails.send({
-      from: 'MeetRun公式 <onboarding@resend.dev>',
-      to: ['yokokura.tatsuya@gmail.com', 'crazypapa84@gmail.com'],
-      subject: '一緒に運動したいとリクエストがありました！',
-      react: NewMatchRequestForAdmin({ senderId, senderName, receiverId, receiverName }),
-    })
-
-    if (forUserError || forAdminError) {
-      return Response.json({ error: '[POST_ERROR] /api/new-match-request でエラーが発生しました' }, { status: 500 })
+    for (const to of ADMIN_EMAILS) {
+      await resend.emails.send({
+        from: 'MeetRun公式 <info@meetrun.jp>',
+        to,
+        subject: '一緒に運動したいとリクエストがありました！',
+        react: NewMatchRequestForAdmin({ senderId, senderName, receiverId, receiverName }),
+      })
     }
 
     return Response.json({ success: true })

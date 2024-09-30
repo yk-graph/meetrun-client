@@ -12,6 +12,7 @@ const NewMatchRequestForUser = ({ senderId, senderName, receiverName }: NewMatch
     <Html lang="ja">
       <Tailwind>
         <div className="p-8">
+          <p className="text-sm text-slate-500 font-bold py-2">※このメールは送信専用です</p>
           <p className="text-lg font-bold">{senderName}さんより「一緒に運動したい」とリクエストがありました！</p>
           <p>
             {senderName}さんの
