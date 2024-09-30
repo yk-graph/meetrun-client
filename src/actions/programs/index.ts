@@ -1,4 +1,5 @@
 export { deleteProgramEntry } from './delete-program-entry'
+export { getAllProgramIds } from './get-all-program-ids'
 export { getEntryPrograms } from './get-entry-programs'
 export { getIndexPrograms } from './get-index-programs'
 export { getProgramById } from './get-program-by-id'

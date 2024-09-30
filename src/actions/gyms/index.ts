@@ -1,4 +1,5 @@
 export { deleteGymEntry } from './delete-gym-entry'
+export { getAllGymIds } from './get-all-gym-ids'
 export { getGymById } from './get-gym-by-id'
 export { getGymEntries } from './get-gym-entries'
 export { getGymEntryUsers } from './get-gym-entry-users'

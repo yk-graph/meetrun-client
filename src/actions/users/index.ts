@@ -1,3 +1,4 @@
+export { getAllUserIds } from './get-all-user-ids'
 export { getCurrentUser } from './get-current-user'
 export { getIndexUsers } from './get-index-users'
 export { getUserByEmail } from './get-user-by-email'
