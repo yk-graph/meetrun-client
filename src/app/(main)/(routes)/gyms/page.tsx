@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+
 import { getGyms } from '@/actions/gyms'
 import { GymSearchButton } from '@/components/action-button'
 import { GymCard } from '@/components/card'
@@ -6,6 +8,15 @@ import { CardContainer, MainPageContainer } from '@/components/container'
 import { FETCH_GYM_LIMIT } from '@/constants'
 import { GymSearchParams } from '@/types'
 import { formatQueryStringsToNumbers, formatQueryToTerms } from '@/utils'
+
+export const metadata: Metadata = {
+  title: 'MeetRun | 全世界で1000店舗突破!アウトドアフィットネスジム',
+  description:
+    'MeetRunは家の近くや職場の近くの公園や広場が運動場になる日本初のアウトドアフィットネスジムです！1人で運動できない、誰かと一緒に運動したい。そんな人のために。近くのジムを検索してプログラムに参加しましょう！',
+  openGraph: {
+    images: '/images/common/gyms-main.jpg',
+  },
+}
 
 const GymsPage = async ({ searchParams }: { searchParams: GymSearchParams }) => {
   const { prefecture, city, keyword, page } = searchParams

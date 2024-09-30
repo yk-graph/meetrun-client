@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   title: 'MeetRun | 全世界で1000店舗突破!アウトドアフィットネスジム',
   description:
     'ココロ、カラダ、トトノウをコンセプトに、月会費無料で自分の好きなジムに入会できるアウトドアフィットネスプログラム。仲間と一緒に楽しくフィットネス。そして実年齢マイナス10歳の実現を。',
+  openGraph: {
+    images: '/images/common/top-main.jpg',
+  },
 }
 
 const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {

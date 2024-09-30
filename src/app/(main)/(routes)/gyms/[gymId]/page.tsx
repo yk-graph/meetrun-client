@@ -1,3 +1,4 @@
+import type { Metadata, ResolvingMetadata } from 'next'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -15,6 +16,30 @@ import { City, Prefecture } from '@/enums'
 interface GymPageProps {
   params: {
     gymId: string
+  }
+}
+
+// 動的なMetadataの生成
+export async function generateMetadata({ params }: GymPageProps, parent: ResolvingMetadata): Promise<Metadata> {
+  const { gymId } = params
+
+  const gym = await getGymById(gymId)
+
+  // optionally access and extend (rather than replace) parent metadata
+  const previousImages = (await parent).openGraph?.images || []
+
+  // ジムの画像があればその画像を、なければデフォルトの画像を使用する
+  const imageString = gym?.imageUrl ? `/images/gym/${gym.imageUrl}` : '/images/common/gyms-main.jpg'
+
+  return {
+    title: gym
+      ? `MeetRun${gym.name} | ${gym.location || '近くの公園'}で運動をしよう！`
+      : 'MeetRun | 全世界で1000店舗突破!アウトドアフィットネスジム',
+    description:
+      'MeetRunは家の近くや職場の近くの公園や広場が運動場になる日本初のアウトドアフィットネスジムです！1人で運動できない、誰かと一緒に運動したい。そんな人のために。近くのジムを検索してプログラムに参加しましょう！',
+    openGraph: {
+      images: [imageString, ...previousImages],
+    },
   }
 }
 
