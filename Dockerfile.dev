@@ -1,0 +1,18 @@
+FROM node:20-alpine
+
+# 作業ディレクトリを /app に設定
+WORKDIR /app
+
+# package.json と package-lock.json をコピー
+COPY package*.json ./
+
+# 依存関係をインストール
+RUN npm install
+
+# プロジェクト全体をコピー -> 最初の dot はコピー元のパス＝ビルドコンテキストのルートディレクトリを指す | 2つ目の dot はコピー先のパス＝コンテナ内の /app を指す
+COPY . .
+
+EXPOSE 3000
+
+# CMDコマンド：コンテナが起動した際に実行されるため、コンテナが起動したときに実行されるべきコマンドを指定する
+CMD ["npm", "run", "dev"]
