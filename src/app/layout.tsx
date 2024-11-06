@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Zen_Maru_Gothic } from 'next/font/google'
 import './globals.css'
 
-// Tips:
+// Tips: Google Fonts からフォントを取得して反映させる方法
 const inter = Zen_Maru_Gothic({
   subsets: ['latin'],
   display: 'swap',
