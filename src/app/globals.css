@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tips: プロジェクト全体で共通して使用する基本スタイルを設定することができる */
+@layer base {
+  html,
+  body,
+  :root {
+    height: 100%;
+    color: theme('colors.slate.700');
+  }
+}
