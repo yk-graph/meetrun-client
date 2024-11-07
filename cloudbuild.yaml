@@ -1,0 +1,52 @@
+steps:
+  # Dockerイメージのビルド
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - build
+      - --no-cache # 本番環境では確実性を重視
+      - --platform
+      - linux/amd64 # x86_64アーキテクチャ用にビルド
+      - -t
+      - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPO_NAME/$_SERVICE_NAME:prod-${COMMIT_SHA}
+      - -t
+      - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPO_NAME/$_SERVICE_NAME:prod-latest
+      - --build-arg
+      - DATABASE_URL=${_DATABASE_URL}
+      - ./client
+
+  # イメージのプッシュ（SHA付き）
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - push
+      - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPO_NAME/$_SERVICE_NAME:${_ENV}-${COMMIT_SHA}
+
+  # イメージのプッシュ（latest）
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - push
+      - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPO_NAME/$_SERVICE_NAME:${_ENV}-latest
+
+  # Cloud Runへのデプロイ
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      - run
+      - services
+      - update
+      - $_SERVICE_NAME
+      - --platform
+      - managed
+      - --image
+      - $_AR_HOSTNAME/$PROJECT_ID/$_AR_REPO_NAME/$_SERVICE_NAME:${_ENV}-${COMMIT_SHA}
+      - --region
+      - $_REGION
+      - --quiet
+
+images:
+  - '$_AR_HOSTNAME/$PROJECT_ID/$_AR_REPO_NAME/$_SERVICE_NAME:${_ENV}-${COMMIT_SHA}'
+  - '$_AR_HOSTNAME/$PROJECT_ID/$_AR_REPO_NAME/$_SERVICE_NAME:${_ENV}-latest'
+
+substitutions:
+  _REGION: 'asia-northeast1'
+  _AR_HOSTNAME: 'asia-northeast1-docker.pkg.dev'
+  _AR_REPO_NAME: 'meetrun-repo'
