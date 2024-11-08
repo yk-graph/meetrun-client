@@ -11,3 +11,22 @@
     color: theme('colors.slate.700');
   }
 }
+
+@layer components {
+  /* コンテナのベーススタイル */
+  .base-container {
+    @apply w-full px-4 sm:px-10;
+  }
+
+  .l-container {
+    @apply base-container;
+  }
+
+  .m-container {
+    @apply base-container sm:max-w-7xl;
+  }
+
+  .s-container {
+    @apply base-container sm:max-w-3xl;
+  }
+}
