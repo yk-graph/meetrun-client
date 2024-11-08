@@ -28,6 +28,8 @@ COPY . .
 ARG DATABASE_URL
 ENV DATABASE_URL ${DATABASE_URL}
 
+# Prismaの生成とビルド
+RUN npx prisma generate
 RUN npm run build
 
 # Production image, copy all the files and run next

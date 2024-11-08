@@ -9,6 +9,10 @@ COPY package*.json ./
 # 依存関係をインストール
 RUN npm install
 
+# Prismaクライアントの生成
+COPY prisma ./prisma/
+RUN npx prisma generate
+
 # プロジェクト全体をコピー -> 最初の dot はコピー元のパス＝ビルドコンテキストのルートディレクトリを指す | 2つ目の dot はコピー先のパス＝コンテナ内の /app を指す
 COPY . .
 
