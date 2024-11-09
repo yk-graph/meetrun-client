@@ -7,12 +7,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Tips: prismaのSchemaからER図の生成するための設定
-generator erd {
-  provider = "prisma-erd-generator"
-  output = "./ERD.svg"
-}
-
 // 都道府県マスタ
 model Prefecture {
   code                String        @id @db.VarChar(2)  // 文字列型で2文字で管理する | 日本郵便が作成しているデータを参照
