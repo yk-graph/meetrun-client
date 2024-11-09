@@ -9,6 +9,7 @@
   :root {
     height: 100%;
     color: theme('colors.slate.700');
+    --radius: 0.5rem;
   }
 }
 
