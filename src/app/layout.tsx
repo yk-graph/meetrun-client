@@ -1,6 +1,8 @@
 import { Zen_Maru_Gothic } from 'next/font/google'
 import './globals.css'
 
+import { ModalProvider } from '@/providers'
+
 // Tips: Google Fonts からフォントを取得して反映させる方法
 const inter = Zen_Maru_Gothic({
   subsets: ['latin'],
@@ -11,7 +13,13 @@ const inter = Zen_Maru_Gothic({
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ja" className={inter.className}>
-      <body>{children}</body>
+      <body>
+        {/* Providers */}
+        <ModalProvider />
+
+        {/* Body */}
+        {children}
+      </body>
     </html>
   )
 }
