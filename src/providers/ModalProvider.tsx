@@ -1,14 +1,22 @@
 'use client'
 
-import { BaseModal } from '@/components/modals'
+import { Dialog } from '@/components/ui/dialog'
 import { useAuthModal } from '@/stores'
 
 export const ModalProvider = () => {
-  const { isOpen, onClose, content } = useAuthModal()
+  const { isOpen, onOpen, onClose, content } = useAuthModal()
+
+  const onChange = (open: boolean) => {
+    if (open) {
+      onOpen()
+    } else {
+      onClose()
+    }
+  }
 
   return (
-    <BaseModal isOpen={isOpen} onClose={onClose}>
+    <Dialog open={isOpen} onOpenChange={onChange}>
       {content}
-    </BaseModal>
+    </Dialog>
   )
 }
