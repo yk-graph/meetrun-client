@@ -115,8 +115,8 @@ model User {
   threads             String?
   requireMatching     Boolean       @default(true) @map("require_matching") // マッチングリクエストを受け取るかどうか
   // timestamps
-  createdAt           DateTime      @map("created_at")
-  updatedAt           DateTime?     @map("updated_at")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime?     @updatedAt @map("updated_at")
   deletedAt           DateTime?     @map("deleted_at")
   // has_many
   activateTokens      ActivateToken[]
@@ -134,7 +134,7 @@ model ActivateToken {
   id                  Int           @id @default(autoincrement())
   userId              String        @db.VarChar(10) // ユーザーID
   token               String        @unique
-  createdAt           DateTime      @map("created_at") // トークン作成日時
+  createdAt           DateTime      @default(now()) @map("created_at") // トークン作成日時
   expiredAt           DateTime      @map("expired_at") // トークンの有効期限
   activatedAt         DateTime?     @map("activated_at") // トークンがアクティベートされた日時
   // belongs_to
@@ -147,7 +147,7 @@ model PasswordResetToken {
   id                  Int           @id @default(autoincrement())
   userId              String        @db.VarChar(10) // ユーザーID
   token               String        @unique
-  createdAt           DateTime      @map("created_at") // トークン作成日時
+  createdAt           DateTime      @default(now()) @map("created_at") // トークン作成日時
   expiredAt           DateTime      @map("expired_at") // トークンの有効期限
   resetedAt           DateTime?     @map("reseted_at") // パスワードがリセットされた日時
   // belongs_to
@@ -192,8 +192,8 @@ model Gym {
   lat                 Float         @db.Float // 緯度
   lng                 Float         @db.Float // 経度
   // timestamps
-  createdAt           DateTime      @map("created_at")
-  updatedAt           DateTime      @map("updated_at")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
   // has_many
   programs            GymProgram[]  // ジムのプログラム
   gymStaffs           GymStaff[]    // ジムのスタッフ
@@ -228,8 +228,8 @@ model Program { // プログラムはユーザーが作成することができ�
   category            Category      // カテゴリー
   isOfficial          Boolean       @default(false) @map("is_official") // 公式プログラムかどうか
   // timestamps
-  createdAt           DateTime      @map("created_at")
-  updatedAt           DateTime      @map("updated_at")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
   // has_many
   gymPrograms         GymProgram[]  // ジムで提供するプログラム
   // belongs_to
@@ -278,8 +278,8 @@ model Event { // イベントは受付可能なジムプログラムの日時・
   timeZone            TimeZone      @map("time_zone") // 開催時間帯
   // timestamps
   startAt             DateTime?     @map("start_at") // 開始日時 | イベントの催行が確定した時点で値を入れる *催行が決まっていない場合
-  createdAt           DateTime      @map("created_at")
-  updatedAt           DateTime      @map("updated_at")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
   // has_many
   entries             Entry[]       // イベントの参加者
   // belongs_to
