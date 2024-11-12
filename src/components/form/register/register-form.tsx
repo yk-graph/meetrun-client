@@ -3,6 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { startTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
+import toast from 'react-hot-toast'
 
 import { AuthModal } from '@/components/modal'
 import { RegisterSchema, RegisterSchemaType } from '@/validations'
@@ -11,6 +12,7 @@ import { useAuthModal } from '@/stores'
 import { ApiResponse } from '@/types/api'
 import { RegisterFooter } from './register-footer'
 import { RegisterFormInput } from './register-form-input'
+import { API_MESSAGES } from '@/constants'
 
 export const RegisterForm = () => {
   const { onClose } = useAuthModal()
@@ -34,17 +36,14 @@ export const RegisterForm = () => {
         .then((res) => res.json())
         .then((response: ApiResponse<string>) => {
           if (response.success) {
-            // toast.success(response.data)
-            alert(response.data)
+            toast.success(response.data || API_MESSAGES.REGISTRATION_SUCCESS)
             form.reset()
           } else {
-            // toast.error(response.error)
-            alert(response.error)
+            toast.error(response.error || API_MESSAGES.REGISTRATION_FAILED)
           }
         })
         .catch((error) => {
-          // toast.error('予期せぬエラーが発生しました')
-          alert('予期せぬエラーが発生しました')
+          toast.error('予期せぬエラーが発生しました')
         })
         .finally(() => onClose())
     })
