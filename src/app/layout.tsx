@@ -1,7 +1,7 @@
 import { Zen_Maru_Gothic } from 'next/font/google'
 import './globals.css'
 
-import { ModalProvider } from '@/providers'
+import { ConfettiProvider, ModalProvider } from '@/providers'
 
 // Tips: Google Fonts からフォントを取得して反映させる方法
 const inter = Zen_Maru_Gothic({
@@ -16,6 +16,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         {/* Providers */}
         <ModalProvider />
+        <ConfettiProvider />
 
         {/* Body */}
         {children}
