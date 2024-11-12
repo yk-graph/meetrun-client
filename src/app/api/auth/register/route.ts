@@ -5,12 +5,13 @@
   - 未登録の場合は、ユーザーを登録し、アクティベートトークンを生成してメール送信する
 */
 
-import { NextResponse } from 'next/server'
 import jwt from 'jsonwebtoken'
+import { NextResponse } from 'next/server'
 
 import { getUserByEmail } from '@/actions/users'
+import { API_MESSAGES } from '@/constants'
 import { prisma } from '@/lib/prisma'
-import { generateNanoId } from '@/utils'
+import { createErrorResponse, createSuccessResponse, generateNanoId } from '@/utils'
 
 type RequestBodyType = {
   email: string
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
 
     // すでに登録されているユーザーが存在する場合
     if (existingUser) {
-      return new NextResponse('既に登録されているユーザーが存在します', { status: 409 })
+      return NextResponse.json(createErrorResponse(API_MESSAGES.USER_EXISTS, 409))
     }
 
     // ユーザーの登録
@@ -48,16 +49,12 @@ export async function POST(req: Request) {
       },
     })
 
-    if (!createdUser || !createdActivateToken) {
-      return new NextResponse('ユーザーの登録に失敗しました', { status: 500 })
-    }
-
     // ユーザーとActivateTokenの作成が完了したらメールを送信
     // ToDo: sendMail({ email, token })
 
-    return new NextResponse('登録されたメールアドレスにメールを送信しましたのでご確認ください', { status: 201 })
+    return NextResponse.json(createSuccessResponse(API_MESSAGES.REGISTRATION_SUCCESS, 201))
   } catch (error) {
     console.log('[ERROR] POST auth/register >>> ', error)
-    return new NextResponse('ユーザーの登録に失敗しました', { status: 500 })
+    return NextResponse.json(createErrorResponse(API_MESSAGES.REGISTRATION_FAILED, 500))
   }
 }
