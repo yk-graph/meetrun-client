@@ -1,9 +1,11 @@
 import { notFound } from 'next/navigation'
 
 import { getUserByToken, updateActivate } from '@/actions/users'
-import { PageContainer } from '@/components/container'
+import { FormInputContainer, PageContainer } from '@/components/container'
 import { TopContent } from '@/components/template'
 import { GetUserResult } from '@/types/user'
+import { TextInput } from '@/components/input'
+import { ActivateForm } from '@/components/form'
 
 export default async function ActivatePage({ searchParams }: { searchParams: { token: string } }) {
   const { token } = searchParams
@@ -26,7 +28,10 @@ export default async function ActivatePage({ searchParams }: { searchParams: { t
         />
       }
     >
-      <section className="h-80">{result.user.email}</section>
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold">ユーザー基本情報</h2>
+        <ActivateForm userId={result.user.id} email={result.user.email} />
+      </section>
     </PageContainer>
   )
 }

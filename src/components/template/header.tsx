@@ -26,7 +26,7 @@ export const Header = () => {
 
       {/* menu */}
       <div className="flex items-center gap-4">
-        <Bell className="h-6 w-6 stroke-slate-500" />
+        <Bell size={20} className="stroke-slate-500" />
         <Button size={'sm'} onClick={handleClickAuthModal}>
           auth
         </Button>
