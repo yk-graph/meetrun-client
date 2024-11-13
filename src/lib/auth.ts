@@ -41,11 +41,11 @@ export const {
 
       const existingUser = await getUserById(token.sub)
 
-      if (!existingUser) return token
+      if (!existingUser.user) return token
 
-      token.name = existingUser.name
-      token.email = existingUser.email
-      token.role = existingUser.role
+      token.name = existingUser.user.name
+      token.email = existingUser.user.email
+      token.role = existingUser.user.role
 
       // ここでreturnされたtokenの値が上述してる session の token へ渡る
       return token
@@ -60,7 +60,7 @@ export const {
         if (validatedFields.success) {
           const { email, password } = validatedFields.data
 
-          const user = await getUserByEmail(email)
+          const { user } = await getUserByEmail(email)
           if (!user || !user.password) return null
 
           const isMatchPassword = await bcrypt.compare(password, user.password)
