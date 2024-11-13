@@ -36,7 +36,7 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
     },
   })
 
-  // 1.アクティベート化 2.ログイン 3.ユーザーの基本情報の更新  4.トップページへリダイレクト を実行する
+  // 1.アクティベート化 2.ユーザーの基本情報の更新 3.ログイン 4.トップページへリダイレクト を実行する
   const onSubmit = (values: BasicUserSchemaType) => {
     startTransition(() => {
       // 1. アクティベート化
@@ -46,21 +46,23 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
             toast.error(RESPONSE_MESSAGE.ACTIVATE_FAILED)
             throw new Error('Activate failed')
           }
-          return login({ email, password: values.password })
-        })
-        // 2. ログイン
-        .then((loginResult) => {
-          if (!loginResult.success) {
-            toast.error(loginResult.error || RESPONSE_MESSAGE.LOGIN_FAILED)
-            throw new Error('Login failed')
-          }
+
           return updateBasicUserData(userId, values)
         })
-        // 3. ユーザー情報の更新
+        // 2. ユーザーの基本情報の更新
         .then((updateResult) => {
           if (!updateResult.success || !updateResult.data) {
             toast.error(updateResult.error || RESPONSE_MESSAGE.USER_UPDATE_FAILED)
             throw new Error('Update failed')
+          }
+
+          return login({ email, password: values.password })
+        })
+        // 3. ログイン
+        .then((loginResult) => {
+          if (!loginResult.success) {
+            toast.error(loginResult.error || RESPONSE_MESSAGE.LOGIN_FAILED)
+            throw new Error('Login failed')
           }
 
           toast.success('ユーザーの登録に成功しました！MeetRunをお楽しみください！')
@@ -75,10 +77,7 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
             toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
           }
         })
-        .finally(() => {
-          // 4. トップページへリダイレクト
-          router.push('/')
-        })
+        .finally(() => router.push('/')) // 4. トップページへリダイレクト
     })
   }
 
