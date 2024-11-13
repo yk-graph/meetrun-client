@@ -32,12 +32,17 @@ export const RegisterForm = () => {
         .then((result) => {
           if (!result.success) {
             toast.error(result.error || RESPONSE_MESSAGE.REGISTRATION_FAILED)
+            return
           }
+
           toast.success(RESPONSE_MESSAGE.REGISTRATION_SUCCESS)
           router.refresh()
         })
         .catch(() => toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR))
-        .finally(() => onClose())
+        .finally(() => {
+          form.reset()
+          onClose()
+        })
     })
   }
 

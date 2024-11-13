@@ -33,12 +33,17 @@ export const LoginForm = () => {
         .then((loginResult) => {
           if (!loginResult.success) {
             toast.error(loginResult.error || RESPONSE_MESSAGE.LOGIN_FAILED)
+            return
           }
+
           toast.success(RESPONSE_MESSAGE.LOGIN_SUCCESS)
           router.refresh()
         })
         .catch(() => toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR))
-        .finally(() => onClose())
+        .finally(() => {
+          form.reset()
+          onClose()
+        })
     })
   }
 

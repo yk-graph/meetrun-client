@@ -2,7 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
-import { startTransition } from 'react'
+import { useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
@@ -20,6 +20,7 @@ interface Props {
 }
 
 export const ActivateForm = ({ userId, email, token }: Props) => {
+  const [isPending, startTransition] = useTransition()
   const router = useRouter()
   const confetti = useConfetti()
 
@@ -77,15 +78,23 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
             toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
           }
         })
-        .finally(() => router.push('/')) // 4. トップページへリダイレクト
+        .finally(() => {
+          form.reset()
+          router.push('/')
+        })
     })
   }
+
+  const { isValid, isDirty, isSubmitting } = form.formState
+  const isDisabled = !isValid || !isDirty || isSubmitting || isPending
 
   return (
     <FormProvider {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <ActiveFormInput />
-        <Button type={'submit'}>登録</Button>
+        <Button type={'submit'} disabled={isDisabled}>
+          登録
+        </Button>
       </form>
     </FormProvider>
   )
