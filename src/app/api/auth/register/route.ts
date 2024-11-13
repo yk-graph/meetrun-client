@@ -40,8 +40,8 @@ export async function POST(req: Request) {
     const payload = { email }
     const token = jwt.sign(payload, process.env.JWT_SECRET as string)
 
-    // アクティベートトークンの生成
-    const createdActivateToken = await prisma.activateToken.create({
+    // アクティベートトークンの登録
+    await prisma.activateToken.create({
       data: {
         userId: createdUser.id,
         token,
