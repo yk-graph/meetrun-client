@@ -3,7 +3,45 @@
 import jwt from 'jsonwebtoken'
 
 import { prisma } from '@/lib/prisma'
-import { GetUserResult } from '@/types/user'
+import { GetUserResult } from '@/types'
+
+export const getUserByEmail = async (email: string): Promise<GetUserResult> => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: {
+        email,
+      },
+    })
+
+    return {
+      user,
+      success: true,
+    }
+  } catch {
+    return {
+      user: null,
+      success: false,
+    }
+  }
+}
+
+export const getUserById = async (id: string): Promise<GetUserResult> => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id },
+    })
+
+    return {
+      user,
+      success: true,
+    }
+  } catch {
+    return {
+      user: null,
+      success: false,
+    }
+  }
+}
 
 export const getUserByToken = async (token: string): Promise<GetUserResult> => {
   try {

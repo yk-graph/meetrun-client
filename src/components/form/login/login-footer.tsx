@@ -22,7 +22,7 @@ export const LoginFooter = () => {
 
   return (
     <div className="w-full space-y-2">
-      <Button form="register-form" type={'submit'} disabled={isButtonDisabled} size={'sm'} className="w-full">
+      <Button form="login-form" type={'submit'} disabled={isButtonDisabled} size={'sm'} className="w-full">
         登録
       </Button>
       <div className="text-sm text-center">

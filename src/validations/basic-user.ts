@@ -6,7 +6,7 @@ import { jobSchema } from './job'
 import { passwordSchema } from './password'
 
 // ユーザースキーマの定義
-export const ActivateSchema = z
+export const BasicUserSchema = z
   .object({
     // ユーザーアクティベート時に必要な情報
     email: z.string().email('メールアドレスの形式が正しくありません'),
@@ -34,4 +34,4 @@ export const ActivateSchema = z
     path: ['confirmPassword'], // エラーメッセージをconfirmPassword項目に表示
   })
 
-export type ActivateSchemaType = z.infer<typeof ActivateSchema>
+export type BasicUserSchemaType = z.infer<typeof BasicUserSchema>

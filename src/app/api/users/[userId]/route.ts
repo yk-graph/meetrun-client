@@ -23,7 +23,7 @@ export async function PUT(req: Request, { params }: { params: { userId: string }
     // Tips: パスワードのハッシュ化
     const hashedPassword = await hash(password, 10)
 
-    await prisma.user.update({
+    const updatedUser = await prisma.user.update({
       where: { id: userId },
       data: {
         email,
@@ -35,7 +35,7 @@ export async function PUT(req: Request, { params }: { params: { userId: string }
       },
     })
 
-    return NextResponse.json(createSuccessResponse(API_MESSAGES.USER_UPDATE_SUCCESS, 201))
+    return NextResponse.json(createSuccessResponse(updatedUser, 201))
   } catch (error) {
     console.log('[ERROR] PUT user/[userId]/route.ts >>> ', error)
     return NextResponse.json(createErrorResponse(API_MESSAGES.USER_UPDATE_FAILED, 500))

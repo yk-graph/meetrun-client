@@ -1,9 +1,9 @@
 import { redirect } from 'next/navigation'
 
-import { getUserByToken } from '@/actions/users'
+import { getUserByToken } from '@/actions'
 import { PageContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
-import { GetUserResult } from '@/types/user'
+import { GetUserResult } from '@/types'
 
 export default async function ResendPage({ searchParams }: { searchParams: { token: string } }) {
   const { token } = searchParams

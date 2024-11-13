@@ -1,15 +1,22 @@
 export const SWITCH_OFFSET_HEIGHT = 320 // ヘッダーの色を切り替えるスクロール量
 
 // APIのレスポンスメッセージを定数として管理
-export const API_MESSAGES = {
+export const RESPONSE_MESSAGE = {
   USER_EXISTS: '既に登録されているユーザーが存在します',
   USER_ID_NOT_FOUND: 'ユーザーIDが指定されていません',
   USER_NOT_FOUND: 'ユーザーが見つかりません',
+  USER_NOT_ACTIVATED: 'アカウントが有効化されていないためアカウントを有効化してください',
   USER_UPDATE_SUCCESS: 'ユーザー情報を更新しました',
   USER_UPDATE_FAILED: 'ユーザー情報の更新に失敗しました',
+
+  ACTIVATE_SUCCESS: 'アクティベートしました',
+  ACTIVATE_FAILED: 'アクティベートに失敗しました',
   REGISTRATION_SUCCESS: '登録されたメールアドレスにメールを送信しましたのでご確認ください',
   REGISTRATION_FAILED: 'ユーザーの登録に失敗しました',
   PASSWORD_CONFIRM_FAILED: 'パスワードが一致しません',
+  LOGIN_SUCCESS: 'ログインしました',
+  LOGIN_FAILED: 'メールアドレスかパスワードが間違っています',
+  INTERNAL_SERVER_ERROR: 'サーバーエラーが発生しました。しばらく時間をおいて再度お試しください',
 } as const
 
 export const GENDER = {

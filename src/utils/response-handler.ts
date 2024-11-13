@@ -35,20 +35,22 @@ never型：neverは「絶対に値を持たない」型 | エラーレスポン�
   }
 */
 
-import { ApiResponse } from '@/types/api'
+import { ActionResponse } from '@/types'
 
-export const createSuccessResponse = <T>(data: T, statusCode: number): ApiResponse<T> => {
+// 共通のエラーレスポンス生成関数
+export function createErrorResponse(message: string, statusCode: number): ActionResponse<never> {
   return {
-    success: true,
-    data,
+    success: false,
+    error: message,
     statusCode,
   }
 }
 
-export const createErrorResponse = (error: string, statusCode: number): ApiResponse<never> => {
+// 共通の成功レスポンス生成関数
+export function createSuccessResponse<T>(data: T, statusCode: number = 200): ActionResponse<T> {
   return {
-    success: false,
-    error,
+    success: true,
+    data,
     statusCode,
   }
 }

@@ -6,25 +6,25 @@ import { startTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
+import { activate, login, updateBasicUserData } from '@/actions'
 import { Button } from '@/components/ui/button'
-import { API_MESSAGES } from '@/constants'
+import { RESPONSE_MESSAGE } from '@/constants'
 import { useConfetti } from '@/stores'
-import { ApiResponse } from '@/types/api'
-import { ActivateSchema, ActivateSchemaType } from '@/validations'
+import { BasicUserSchema, BasicUserSchemaType } from '@/validations'
 
 import { ActiveFormInput } from './active-form-input'
-
 interface Props {
   userId: string
   email: string
+  token: string
 }
 
-export const ActivateForm = ({ userId, email }: Props) => {
+export const ActivateForm = ({ userId, email, token }: Props) => {
   const router = useRouter()
   const confetti = useConfetti()
 
-  const form = useForm<ActivateSchemaType>({
-    resolver: zodResolver(ActivateSchema),
+  const form = useForm<BasicUserSchemaType>({
+    resolver: zodResolver(BasicUserSchema),
     defaultValues: {
       email,
       name: '',
@@ -36,28 +36,49 @@ export const ActivateForm = ({ userId, email }: Props) => {
     },
   })
 
-  const onSubmit = (values: ActivateSchemaType) => {
+  // 1.アクティベート化 2.ログイン 3.ユーザーの基本情報の更新  4.トップページへリダイレクト を実行する
+  const onSubmit = (values: BasicUserSchemaType) => {
     startTransition(() => {
-      fetch(`/api/users/${userId}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(values),
-      })
-        .then((res) => res.json())
-        .then((response: ApiResponse<string>) => {
-          if (response.success) {
-            toast.success(response.data || API_MESSAGES.USER_UPDATE_SUCCESS)
-            confetti.onOpen()
-          } else {
-            toast.error(response.error || API_MESSAGES.USER_UPDATE_FAILED)
+      // 1. アクティベート化
+      activate(userId, token)
+        .then((activateResult) => {
+          if (!activateResult.success) {
+            toast.error(RESPONSE_MESSAGE.ACTIVATE_FAILED)
+            throw new Error('Activate failed')
+          }
+          return login({ email, password: values.password })
+        })
+        // 2. ログイン
+        .then((loginResult) => {
+          if (!loginResult.success) {
+            toast.error(loginResult.error || RESPONSE_MESSAGE.LOGIN_FAILED)
+            throw new Error('Login failed')
+          }
+          return updateBasicUserData(userId, values)
+        })
+        // 3. ユーザー情報の更新
+        .then((updateResult) => {
+          if (!updateResult.success || !updateResult.data) {
+            toast.error(updateResult.error || RESPONSE_MESSAGE.USER_UPDATE_FAILED)
+            throw new Error('Update failed')
+          }
+
+          toast.success('ユーザーの登録に成功しました！MeetRunをお楽しみください！')
+          confetti.onOpen()
+        })
+        .catch((error) => {
+          if (
+            error.message !== 'Activate failed' &&
+            error.message !== 'Login failed' &&
+            error.message !== 'Update failed'
+          ) {
+            toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
           }
         })
-        .catch(() => {
-          toast.error('予期せぬエラーが発生しました')
+        .finally(() => {
+          // 4. トップページへリダイレクト
+          router.push('/')
         })
-        .finally(() => router.push('/'))
     })
   }
 

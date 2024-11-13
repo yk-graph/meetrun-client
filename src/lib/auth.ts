@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs'
 import NextAuth from 'next-auth'
 import Credentials from 'next-auth/providers/credentials'
 
-import { getUserByEmail, getUserById } from '@/actions/users'
+import { getUserByEmail, getUserById } from '@/actions'
 import { prisma } from '@/lib/prisma'
 import { LoginSchema } from '@/validations'
 

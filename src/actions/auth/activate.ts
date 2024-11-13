@@ -1,8 +1,11 @@
 'use server'
 
+import { RESPONSE_MESSAGE } from '@/constants'
 import { prisma } from '@/lib/prisma'
+import { ActionResponse } from '@/types'
+import { createErrorResponse, createSuccessResponse } from '@/utils'
 
-export const updateActivate = async (userId: string, token: string) => {
+export const activate = async (userId: string, token: string): Promise<ActionResponse<string>> => {
   try {
     // Tips: トランザクション処理を実行 | 複数のデータベース操作を一括で処理するための方法
     await prisma.$transaction(async (prisma) => {
@@ -27,8 +30,9 @@ export const updateActivate = async (userId: string, token: string) => {
         },
       })
     })
+
+    return createSuccessResponse(RESPONSE_MESSAGE.ACTIVATE_SUCCESS, 200)
   } catch (error) {
-    console.error('[ERROR] updateActivate >>>', error)
-    return null
+    return createErrorResponse(RESPONSE_MESSAGE.ACTIVATE_FAILED, 500)
   }
 }
