@@ -18,6 +18,7 @@ export const getUserByToken = async (token: string): Promise<GetUserResult> => {
       },
     })
 
+    // パラメーターのtokenが存在しないケース
     if (!activateToken) {
       return {
         user: null,
@@ -25,6 +26,7 @@ export const getUserByToken = async (token: string): Promise<GetUserResult> => {
       }
     }
 
+    // トークンの有効期限が切れているケース
     if (activateToken.expiredAt <= now) {
       return {
         user: null,
@@ -35,7 +37,7 @@ export const getUserByToken = async (token: string): Promise<GetUserResult> => {
     // Tips: tokenをdecodeして、payloadに含まれている email の値を取得する ★重要!!API側のsecretと同じ値を指定する
     const decoded = jwt.verify(token, process.env.JWT_SECRET as string) as { email: string }
 
-    // tokenのemailとDBのemailが一致しているか確認
+    // ユーザーのメールアドレスが一致しないケース
     if (decoded.email !== activateToken.user.email) {
       return {
         user: null,

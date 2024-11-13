@@ -1,18 +1,24 @@
-import { notFound } from 'next/navigation'
+import { redirect } from 'next/navigation'
 
-import { getUserByToken, updateActivate } from '@/actions/users'
-import { FormInputContainer, PageContainer } from '@/components/container'
+import { updateActivate } from '@/actions/auth'
+import { getUserByToken } from '@/actions/users'
+import { PageContainer } from '@/components/container'
+import { ActivateForm } from '@/components/form'
 import { TopContent } from '@/components/template'
 import { GetUserResult } from '@/types/user'
-import { TextInput } from '@/components/input'
-import { ActivateForm } from '@/components/form'
 
 export default async function ActivatePage({ searchParams }: { searchParams: { token: string } }) {
   const { token } = searchParams
   const result: GetUserResult = await getUserByToken(token)
 
+  // 既にアクティベートされているユーザーの場合は TOPページ にリダイレクト
+  if (result.user?.isVerified) {
+    redirect('/')
+  }
+
+  // 1.パラメーターのtokenが存在しないケース 2.トークンの有効期限が切れているケース 3.ユーザーのメールアドレスが一致しないケース は notFound にリダイレクト
   if (!result.success || !result.user) {
-    notFound()
+    redirect(`/activate/resend?token=${token}`)
   }
 
   // ユーザーのアクティベート化

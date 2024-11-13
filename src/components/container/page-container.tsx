@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils'
 
 interface Props {
   size?: 'sm' | 'md' | 'lg'
-  topContent: React.ReactNode
+  topContent?: React.ReactNode
   children: React.ReactNode
 }
 
