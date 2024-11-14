@@ -1,6 +1,5 @@
 'use client'
 
-import { useMemo, useState } from 'react'
 import { FieldValues, Path, useFormContext } from 'react-hook-form'
 
 import { Badge } from '@/components/ui/badge'
@@ -9,11 +8,8 @@ import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/comp
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Separator } from '@/components/ui/separator'
-import { CityCodeType, PrefectureCodeType } from '@/types'
+import { useAreaList } from '@/hooks'
 import { convertCityCodeToName } from '@/utils'
-
-import CityData from '../../../data/city.json'
-import PrefectureData from '../../../data/prefecture.json'
 
 interface Props<T extends FieldValues> {
   name: Path<T>
@@ -24,25 +20,9 @@ interface Props<T extends FieldValues> {
 
 export const MultipleAreaSelectInput = <T extends FieldValues>({ name, label, placeholder, description }: Props<T>) => {
   const { control, watch } = useFormContext<T>()
-  const [selectedPrefecture, setPrefecture] = useState<string | undefined>()
+  const { selectedPrefecture, setPrefecture, displayPrefectureList, displayCityList } = useAreaList()
 
   const selectedValues = watch(name) as string[]
-
-  const displayPrefectureList = useMemo(() => {
-    return PrefectureData.map((prefecture: PrefectureCodeType) => ({
-      label: prefecture.name,
-      value: prefecture.code,
-    }))
-  }, [])
-
-  const displayCityList = useMemo(() => {
-    if (!selectedPrefecture) return []
-
-    return CityData.filter((city: CityCodeType) => city.prefectureCode === selectedPrefecture).map((item) => ({
-      label: item.name,
-      value: item.code,
-    }))
-  }, [selectedPrefecture])
 
   return (
     <div className="flex flex-col gap-y-4">
