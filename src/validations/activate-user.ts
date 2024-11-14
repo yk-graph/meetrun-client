@@ -1,12 +1,13 @@
 import { z } from 'zod'
 
+import { activeAreaCityCodeSchema } from './active-area-city-code'
 import { ageSchema } from './age'
 import { genderSchema } from './gender'
 import { jobSchema } from './job'
 import { passwordSchema } from './password'
 
 // ユーザースキーマの定義
-export const BasicUserSchema = z
+export const ActivateUserSchema = z
   .object({
     // ユーザーアクティベート時に必要な情報
     email: z.string().email('メールアドレスの形式が正しくありません'),
@@ -16,22 +17,11 @@ export const BasicUserSchema = z
     gender: genderSchema,
     age: ageSchema,
     job: jobSchema,
-    // 任意の情報
-    avatarUrl: z.string().url().nullable().optional(),
-    coverImage: z.string().nullable().optional(),
-    profile: z.string().nullable().optional(),
-    company: z.string().nullable().optional(),
-    position: z.string().nullable().optional(),
-    requireMatching: z.boolean().default(true),
-    // SNSのバリデーション
-    facebook: z.string().url().nullable().optional(),
-    twitter: z.string().url().nullable().optional(),
-    instagram: z.string().url().nullable().optional(),
-    threads: z.string().url().nullable().optional(),
+    activeAreaCityCodes: activeAreaCityCodeSchema,
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'パスワードが一致しません',
     path: ['confirmPassword'], // エラーメッセージをconfirmPassword項目に表示
   })
 
-export type BasicUserSchemaType = z.infer<typeof BasicUserSchema>
+export type ActivateUserSchemaType = z.infer<typeof ActivateUserSchema>

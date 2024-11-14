@@ -10,7 +10,7 @@ export const activate = async (userId: string, token: string): Promise<ActionRes
     // Tips: トランザクション処理を実行 | 複数のデータベース操作を一括で処理するための方法
     await prisma.$transaction(async (prisma) => {
       // userテーブルの更新
-      const user = await prisma.user.update({
+      await prisma.user.update({
         where: {
           id: userId,
         },
