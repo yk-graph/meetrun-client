@@ -6,11 +6,11 @@ import { useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { activate, login, updateBasicUserData } from '@/actions'
+import { activate, login, createActivateUser } from '@/actions'
 import { Button } from '@/components/ui/button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { useConfetti } from '@/stores'
-import { BasicUserSchema, BasicUserSchemaType } from '@/validations'
+import { ActivateUserSchema, ActivateUserSchemaType } from '@/validations'
 
 import { ActiveFormInput } from './active-form-input'
 interface Props {
@@ -24,8 +24,8 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
   const router = useRouter()
   const confetti = useConfetti()
 
-  const form = useForm<BasicUserSchemaType>({
-    resolver: zodResolver(BasicUserSchema),
+  const form = useForm<ActivateUserSchemaType>({
+    resolver: zodResolver(ActivateUserSchema),
     defaultValues: {
       email,
       name: '',
@@ -34,11 +34,12 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
       gender: undefined,
       age: undefined,
       job: undefined,
+      activeAreaCityCodes: [],
     },
   })
 
   // 1.アクティベート化 2.ユーザーの基本情報の更新 3.ログイン 4.トップページへリダイレクト を実行する
-  const onSubmit = (values: BasicUserSchemaType) => {
+  const onSubmit = (values: ActivateUserSchemaType) => {
     startTransition(() => {
       // 1. アクティベート化
       activate(userId, token)
@@ -48,7 +49,7 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
             throw new Error('Activate failed')
           }
 
-          return updateBasicUserData(userId, values)
+          return createActivateUser(userId, values)
         })
         // 2. ユーザーの基本情報の更新
         .then((updateResult) => {
@@ -85,14 +86,11 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
     })
   }
 
-  const { isValid, isDirty, isSubmitting } = form.formState
-  const isDisabled = !isValid || !isDirty || isSubmitting || isPending
-
   return (
     <FormProvider {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <ActiveFormInput />
-        <Button type={'submit'} disabled={isDisabled}>
+        <Button type={'submit'} disabled={isPending}>
           登録
         </Button>
       </form>
