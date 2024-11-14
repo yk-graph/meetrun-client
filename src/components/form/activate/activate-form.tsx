@@ -6,7 +6,7 @@ import { useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { activate, login, createActivateUser } from '@/actions'
+import { activate, login, createUser } from '@/actions'
 import { Button } from '@/components/ui/button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { useConfetti } from '@/stores'
@@ -49,12 +49,12 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
             throw new Error('Activate failed')
           }
 
-          return createActivateUser(userId, values)
+          return createUser(userId, values)
         })
-        // 2. ユーザーの基本情報の更新
-        .then((updateResult) => {
-          if (!updateResult.success || !updateResult.data) {
-            toast.error(updateResult.error || RESPONSE_MESSAGE.USER_UPDATE_FAILED)
+        // 2. ユーザーの基本情報の登録
+        .then((createUserResult) => {
+          if (!createUserResult.success || !createUserResult.data) {
+            toast.error(createUserResult.error || RESPONSE_MESSAGE.USER_UPDATE_FAILED)
             throw new Error('Update failed')
           }
 

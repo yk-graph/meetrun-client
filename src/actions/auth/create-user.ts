@@ -1,18 +1,14 @@
 'use server'
 
-import { User } from '@prisma/client'
 import { hash } from 'bcryptjs'
 
+import { RESPONSE_MESSAGE } from '@/constants'
+import { prisma } from '@/lib/prisma'
 import { ActionResponse } from '@/types'
 import { convertCityCodesToActiveAreaData, createErrorResponse, createSuccessResponse } from '@/utils'
 import { ActivateUserSchema, ActivateUserSchemaType } from '@/validations'
-import { prisma } from '@/lib/prisma'
-import { RESPONSE_MESSAGE } from '@/constants'
 
-export const createActivateUser = async (
-  userId: string,
-  values: ActivateUserSchemaType
-): Promise<ActionResponse<string>> => {
+export const createUser = async (userId: string, values: ActivateUserSchemaType): Promise<ActionResponse<string>> => {
   try {
     const validatedFields = ActivateUserSchema.safeParse(values)
 
