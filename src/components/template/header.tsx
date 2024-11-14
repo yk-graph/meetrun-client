@@ -1,36 +1,44 @@
 'use client'
 
+import { User } from '@prisma/client'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRef } from 'react'
 
-import { Bell } from 'lucide-react'
+import { UserNav } from '@/components/navigation'
+import { SWITCH_OFFSET_HEIGHT } from '@/constants'
+import { useOffsetTop } from '@/hooks'
+import { cn } from '@/lib/utils'
 
-import { LoginForm } from '@/components/form'
-import { Button } from '@/components/ui/button'
-import { useAuthModal } from '@/stores'
+interface Props {
+  currentUser: User | null
+}
 
-export const Header = () => {
-  const { onOpen, setContent } = useAuthModal()
-
-  const handleClickAuthModal = () => {
-    onOpen()
-    setContent(<LoginForm />)
-  }
+export const Header = ({ currentUser }: Props) => {
+  const headerRef = useRef(null)
+  const { pageOffsetTop } = useOffsetTop(headerRef)
 
   return (
-    <header className="l-container h-14 w-full fixed flex justify-between items-center">
+    <header
+      className={cn(
+        'l-container h-14 w-full fixed flex justify-between items-center',
+        SWITCH_OFFSET_HEIGHT < pageOffsetTop && 'bg-white shadow-md'
+      )}
+      ref={headerRef}
+    >
       {/* Logo */}
       <Link href="/" className="relative w-28 md:w-32 h-5 md:h-6">
-        <Image src={'logo/main-logo.svg'} fill alt="MeetRun" className="cursor-pointer object-contain" />
+        <Image
+          src={SWITCH_OFFSET_HEIGHT < pageOffsetTop ? '/logo/main-logo.svg' : '/logo/main-logo-white.svg'}
+          fill
+          alt="MeetRun"
+          priority
+          className="cursor-pointer object-contain"
+        />
       </Link>
 
-      {/* menu */}
-      <div className="flex items-center gap-4">
-        <Bell size={20} className="stroke-slate-500" />
-        <Button size={'sm'} onClick={handleClickAuthModal}>
-          auth
-        </Button>
-      </div>
+      {/* Navigation */}
+      <UserNav currentUser={currentUser} />
     </header>
   )
 }

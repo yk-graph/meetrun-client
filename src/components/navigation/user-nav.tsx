@@ -1,0 +1,30 @@
+import { User } from '@prisma/client'
+
+import { Avatar } from '@/components/image'
+import { GuestNavMenu, MemberNavMenu } from '@/components/navigation'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+
+interface Props {
+  currentUser: User | null
+}
+
+export const UserNav = ({ currentUser }: Props) => {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        {currentUser ? (
+          currentUser.avatarUrl ? (
+            <Avatar src={currentUser.avatarUrl} alt="ユーザー画像" pointer />
+          ) : (
+            <Avatar src="/image/common/default-user.png" alt="ユーザー画像" pointer />
+          )
+        ) : (
+          <Avatar src="/image/common/default-user.png" alt="ユーザー画像" pointer />
+        )}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="w-48" align={'end'}>
+        {currentUser ? <MemberNavMenu currentUser={currentUser} /> : <GuestNavMenu />}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}

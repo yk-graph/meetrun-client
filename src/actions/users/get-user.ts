@@ -2,6 +2,7 @@
 
 import jwt from 'jsonwebtoken'
 
+import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { GetUserResult } from '@/types'
 

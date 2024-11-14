@@ -14,6 +14,9 @@ export default function TopPage() {
         <section className="h-80">Mission</section>
         <section className="h-80">Service</section>
         <section className="h-80">Event</section>
+        <section className="h-80">Mission</section>
+        <section className="h-80">Service</section>
+        <section className="h-80">Event</section>
       </div>
     </>
   )
