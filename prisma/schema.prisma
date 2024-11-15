@@ -22,7 +22,7 @@ model Prefecture {
 // 市区町村マスタ
 model City {
   code                String        @id @db.VarChar(5)  // 文字列型で最大5文字で管理する | 日本郵便が作成しているデータを参照
-  prefectureCode      String        @db.VarChar(2)  // 文字列型で2文字で管理する | Prefectureのcodeと関連付ける
+  prefectureCode      String        @db.VarChar(2) @map("prefecture_code")  // 文字列型で2文字で管理する | Prefectureのcodeと関連付ける
   name                String        @db.VarChar(10) // 文字列型で最大10文字で管理する
   // has_many
   activeAreas         ActiveArea[]
@@ -158,8 +158,8 @@ model PasswordResetToken {
 
 model ActiveArea {
   userId              String        @db.VarChar(10) // ユーザーID
-  prefectureCode      String        @db.VarChar(2) // 都道府県コード
-  cityCode            String        @db.VarChar(5) // 市区町村コード
+  prefectureCode      String        @db.VarChar(2) @map("prefecture_code") // 都道府県コード
+  cityCode            String        @db.VarChar(5) @map("city_code") // 市区町村コード
   // belongs_to
   user                User          @relation(fields: [userId], references: [id])
   prefecture          Prefecture    @relation(fields: [prefectureCode], references: [code])
@@ -183,8 +183,8 @@ model UserStory {
 
 model Gym {
   id                  String        @id @db.VarChar(10) // nanoId で生成したユニークID
-  prefectureCode      String        @db.VarChar(2) // 都道府県コード
-  cityCode            String        @db.VarChar(5) // 市区町村コード
+  prefectureCode      String        @db.VarChar(2) @map("prefecture_code") // 都道府県コード
+  cityCode            String        @db.VarChar(5) @map("city_code") // 市区町村コード
   name                String        // 最寄りの駅名や地名などが入る想定
   tagline             String        // PR文
   coverImage          String        @map("cover_image") // カバー用の画像の文字列
