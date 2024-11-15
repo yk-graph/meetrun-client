@@ -42,6 +42,12 @@
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
   .dark {
     --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
@@ -78,25 +84,18 @@
   .base-container {
     @apply w-full px-4 sm:px-10;
   }
-
   .l-container {
     @apply base-container;
   }
-
   .m-container {
     @apply base-container sm:max-w-7xl;
   }
-
   .s-container {
     @apply base-container sm:max-w-3xl;
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
+  /* Sectionのスタイル */
+  .section {
+    @apply py-10 sm:py-20;
   }
 }
