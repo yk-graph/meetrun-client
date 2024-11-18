@@ -1,3 +1,5 @@
 export { type ActionResponse } from './action'
+export { type GetGymLocationsResult, type GymLocationType } from './gym'
+export { type LocationType } from './map'
+export { type CityCodeType, type PrefectureCodeType, type SelectOptionType } from './select'
 export { type GetUserResult } from './user'
-export { type PrefectureCodeType, type CityCodeType, type SelectOptionType } from './select'
