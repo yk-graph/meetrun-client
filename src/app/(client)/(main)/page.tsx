@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
+import dynamic from 'next/dynamic'
 
 import { TopPageSection } from '@/components/template'
-import { getCurrentUser } from '@/actions'
+import { getCurrentUser, getGymLocations } from '@/actions'
 
 export const metadata: Metadata = {
   title: 'MeetRun | 全国4000ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
@@ -9,8 +10,13 @@ export const metadata: Metadata = {
     'MeetRunは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できる日本初のアウトドアフィットネスジムです。ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。',
 }
 
+const GymMap = dynamic(() => import('@/components/map/gym-map'), {
+  ssr: false,
+})
+
 export default async function TopPage() {
   const currentUser = await getCurrentUser()
+  const gymLocationResult = await getGymLocations()
 
   return (
     <>
@@ -19,7 +25,7 @@ export default async function TopPage() {
       {/* Map */}
       <section className="section">
         <div className="m-container mx-auto h-[640px]">
-          <div className="h-full bg-slate-100 rounded-md">Map</div>
+          <GymMap gymLocations={gymLocationResult.data} />
         </div>
       </section>
 

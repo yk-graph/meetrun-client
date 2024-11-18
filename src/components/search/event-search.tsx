@@ -30,7 +30,7 @@ export const EventSearch = () => {
   const [selectedCity, setCity] = useState<string>()
 
   return (
-    <div className="flex items-center gap-0 sm:gap-2 bg-white px-2 rounded-md">
+    <div className="w-fit flex items-center gap-0 sm:gap-2 bg-white px-2 rounded-md">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button size="sm" variant="ghost" className="text-slate-500 text-xs sm:text-sm max-w-24 px-1">
