@@ -37,7 +37,7 @@ export const TopPageSection = ({ isLogin }: Props) => {
 
         {/* イベント検索 */}
         <div className="mt-10 flex flex-col items-center gap-y-2">
-          <h3 className="text-white font-bold">運動プログラムを検索する</h3>
+          <h3 className="text-white font-bold">運動プログラムを探す</h3>
           <EventSearch />
         </div>
       </div>
