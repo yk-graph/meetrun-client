@@ -21,7 +21,7 @@ export const getGymLocations = async (): Promise<GetGymLocationsResult> => {
         id: gym.id,
         name: gym.name,
         coverImage: gym.coverImage,
-        location: {
+        position: {
           lat: gym.lat,
           lng: gym.lng,
         },

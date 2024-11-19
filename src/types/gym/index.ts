@@ -1,12 +1,12 @@
 import { Gym } from '@prisma/client'
 
-import { LocationType } from '@/types'
+import { PositionType } from '@/types'
 
 export type GymLocationType = {
   id: Gym['id']
   name: Gym['name']
   coverImage: Gym['coverImage']
-  location: LocationType
+  position: PositionType
 }
 
 export type GetGymLocationsResult = {
