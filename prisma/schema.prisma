@@ -5,6 +5,7 @@ generator client {
 datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
+  relationMode  = "prisma" // Tips: planetScaleでDBを構築する場合は "prisma" に設定しないとエラーが発生する
 }
 
 // 都道府県マスタ
