@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     'MeetRunは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できる日本初のアウトドアフィットネスジムです。ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。',
 }
 
-const GymMap = dynamic(() => import('@/components/map/gym-map'), {
+const GymMap = dynamic(() => import('@/components/map/gym/gym-map'), {
   ssr: false,
 })
 
@@ -24,7 +24,7 @@ export default async function TopPage() {
 
       {/* Map */}
       <section className="section">
-        <div className="m-container mx-auto h-[640px]">
+        <div className="m-container mx-auto">
           <GymMap gymLocations={gymLocationResult.data} />
         </div>
       </section>
