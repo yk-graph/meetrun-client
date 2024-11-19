@@ -31,6 +31,7 @@ model City {
   // belongs_to
   prefecture          Prefecture    @relation(fields: [prefectureCode], references: [code])
 
+  @@index([prefectureCode], name: "idx_prefecture_code")
   @@map("cities")
 }
 
@@ -141,6 +142,7 @@ model ActivateToken {
   // belongs_to
   user                User          @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  @@index([userId], name: "idx_user")
   @@map("activate_tokens")
 }
 
@@ -154,6 +156,7 @@ model PasswordResetToken {
   // belongs_to
   user                User          @relation(fields: [userId], references: [id])
 
+  @@index([userId], name: "idx_user")
   @@map("password_reset_tokens")
 }
 
@@ -168,6 +171,8 @@ model ActiveArea {
 
   @@id([userId, prefectureCode, cityCode]) // 複合主キーとして定義する意味で @@id としている (指定されたフィールドの組み合わせがテーブル内で一意かつその組み合わせがテーブルの主キーとなることを意味している)
   @@unique([userId, prefectureCode, cityCode]) // 複合ユニークキーとして定義する意味で @@unique としている (指定されたフィールドの組み合わせがテーブル内で一意であることを保証するための記述)
+  @@index([prefectureCode], name: "idx_prefecture_code")
+  @@index([cityCode], name: "idx_city_code")
   @@map("active_areas")
 }
 
@@ -179,6 +184,7 @@ model UserStory {
   // belongs_to
   user                User          @relation(fields: [userId], references: [id])
 
+  @@index([userId], name: "idx_user")
   @@map("user_stories")
 }
 
@@ -216,6 +222,8 @@ model GymStaff { // ジムのスタッフは、該当のジムに紐づいてい
 
   @@id([gymId, userId])
   @@unique([gymId, userId])
+  @@index([gymId], name: "idx_gym")
+  @@index([userId], name: "idx_user")
   @@map("gym_staffs")
 }
 
@@ -252,6 +260,7 @@ model ProgramNote { // プログラムの詳細情報
   // belongs_to
   program             Program       @relation(fields: [programId], references: [id], onDelete: Cascade)
 
+  @@index([programId], name: "idx_program")
   @@map("program_notes")
 }
 
@@ -266,6 +275,8 @@ model GymProgram { // ジムとプログラムの中間テーブル | ジムで�
 
   @@id([gymId, programId])
   @@unique([gymId, programId])
+  @@index([gymId], name: "idx_gym")
+  @@index([programId], name: "idx_program")
   @@map("gym_programs")
 }
 
@@ -289,6 +300,7 @@ model Event { // イベントは受付可能なジムプログラムの日時・
   @@index([gymId], name: "idx_gym")
   @@index([programId], name: "idx_program")
   @@index([calenderCode], name: "idx_calender_code")
+  @@index([gymId, programId], name: "idx_gym_program")
   @@index([timeZone, startAt], name: "idx_time_zone_start_at")
   @@map("events")
 }
