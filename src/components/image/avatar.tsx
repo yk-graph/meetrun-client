@@ -11,7 +11,7 @@ interface Props {
   scale?: boolean
 }
 
-export const Avatar = React.forwardRef<HTMLImageElement, Props>(({ src, alt, size = 'sm', pointer, scale }, ref) => {
+const Avatar = React.forwardRef<HTMLImageElement, Props>(({ src, alt, size = 'sm', pointer, scale }, ref) => {
   return (
     <div
       className={cn(
@@ -39,3 +39,7 @@ export const Avatar = React.forwardRef<HTMLImageElement, Props>(({ src, alt, siz
     </div>
   )
 })
+
+Avatar.displayName = 'Avatar'
+
+export { Avatar }
