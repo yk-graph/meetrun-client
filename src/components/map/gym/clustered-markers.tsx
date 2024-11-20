@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
+import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
 
 import { GridAlgorithm, type Marker, MarkerClusterer } from '@googlemaps/markerclusterer'
 import { InfoWindow, useMap } from '@vis.gl/react-google-maps'
@@ -32,11 +32,12 @@ export const ClusteredMarkers = ({ gymLocations }: Props) => {
     })
   }, [map])
 
-  useEffect(() => {
-    if (!clusterer) return
+  useLayoutEffect(() => {
+    if (!map || !clusterer) return
 
+    clusterer.clearMarkers()
     clusterer.addMarkers(Object.values(markers))
-  }, [clusterer, markers])
+  }, [clusterer, markers, map])
 
   const setMarkerRef = useCallback((marker: Marker | null, key: string) => {
     setMarkers((markers) => {

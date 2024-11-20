@@ -21,7 +21,7 @@ export const GymMarker = ({ gymLocation, onClick, setMarkerRef }: Props) => {
 
   return (
     <AdvancedMarker position={gymLocation.position} ref={ref} onClick={handleClick}>
-      <div className="p-2 border-primary border-2 bg-white rounded-full">
+      <div className="p-2 border-brand border-2 bg-white rounded-full">
         <Image src={'/logo/run-logo.svg'} height={20} width={20} alt="icon" />
       </div>
     </AdvancedMarker>
