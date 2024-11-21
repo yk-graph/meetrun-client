@@ -1,7 +1,7 @@
 'use client'
 
 import { FormInputContainer } from '@/components/container'
-import { PasswordInput, SelectInput, MultipleAreaSelectInput, TextInput } from '@/components/input'
+import { PasswordInput, SelectInput, MultipleAreaSelectInput, TextInput, SwitchToggleInput } from '@/components/input'
 import { AGE, GENDER, JOB } from '@/constants'
 
 export const ActiveFormInput = () => {
@@ -58,6 +58,13 @@ export const ActiveFormInput = () => {
 
       {/* confirmPassword */}
       <PasswordInput name="confirmPassword" label="パスワード*確認用" />
+
+      {/* requireMatching */}
+      <SwitchToggleInput
+        name="requireMatching"
+        label="ランニングマッチング機能"
+        description="ONにすると一緒に運動したいと思ったユーザーに対してリクエストの送受信ができるようになります"
+      />
     </FormInputContainer>
   )
 }

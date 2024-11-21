@@ -18,6 +18,7 @@ export const ActivateUserSchema = z
     age: ageSchema,
     job: jobSchema,
     activeAreaCityCodes: activeAreaCityCodeSchema,
+    requireMatching: z.boolean(),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'パスワードが一致しません',

@@ -17,7 +17,8 @@ export const createUser = async (userId: string, values: ActivateUserSchemaType)
       return createErrorResponse('入力内容が正しくありません', 400)
     }
 
-    const { email, name, password, confirmPassword, gender, age, job, activeAreaCityCodes } = validatedFields.data
+    const { email, name, password, confirmPassword, gender, age, job, activeAreaCityCodes, requireMatching } =
+      validatedFields.data
 
     if (password !== confirmPassword) {
       return createErrorResponse('パスワードが一致しません', 400)
@@ -40,6 +41,7 @@ export const createUser = async (userId: string, values: ActivateUserSchemaType)
           gender,
           age,
           job,
+          requireMatching,
         },
       })
 

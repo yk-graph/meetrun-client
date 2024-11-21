@@ -35,6 +35,7 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
       age: undefined,
       job: undefined,
       activeAreaCityCodes: [],
+      requireMatching: true,
     },
   })
 
