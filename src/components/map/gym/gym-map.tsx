@@ -13,7 +13,7 @@ const GymMap = ({ gymLocations }: Props) => {
   return (
     <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY!}>
       <Map
-        mapId={process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY!}
+        mapId="meetrun-gym-map"
         defaultCenter={{ lat: 35.647129, lng: 139.7019526 }}
         defaultZoom={10}
         gestureHandling={'greedy'} // 地図のズームやパンを許可するOptionの設定

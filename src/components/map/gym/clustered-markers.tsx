@@ -26,10 +26,11 @@ export const ClusteredMarkers = ({ gymLocations }: Props) => {
   const clusterer = useMemo(() => {
     if (!map) return null
 
-    return new MarkerClusterer({
-      map,
-      algorithm: new GridAlgorithm({ maxZoom: 16, maxDistance: 4000 }),
-    })
+    // return new MarkerClusterer({
+    //   map,
+    //   algorithm: new GridAlgorithm({ maxZoom: 16, maxDistance: 4000 }),
+    // })
+    return new MarkerClusterer({ map })
   }, [map])
 
   useEffect(() => {
