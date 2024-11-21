@@ -72,11 +72,19 @@ enum Job {
 
 // プログラムのカテゴリー
 enum Category {
-  DIET // ダイエット
   FITNESS // フィットネス
   RUNNING // ランニング
+  WALKING // ウォーキング
   YOGA // ヨガ
   SPORTS // スポーツ
+  TRAVEL // 旅行
+}
+
+// プログラムのタイプ
+enum ProgramType {
+  REGULAR // 定期的
+  NORMAL // 通常
+  SPOT // スポット
 }
 
 // イベントの開催時間帯
@@ -195,7 +203,7 @@ model Gym {
   createdAt           DateTime      @default(now()) @map("created_at")
   updatedAt           DateTime      @updatedAt @map("updated_at")
   // has_many
-  programs            GymProgram[]  // ジムのプログラム
+  gymPrograms         GymProgram[]  // ジムで提供するプログラム
   gymStaffs           GymStaff[]    // ジムのスタッフ
   // belongs_to
   prefecture          Prefecture    @relation(fields: [prefectureCode], references: [code])
@@ -219,15 +227,14 @@ model GymStaff { // ジムのスタッフは、該当のジムに紐づいてい
 }
 
 model Program { // プログラムはユーザーが作成することができる | 作成したプログラムはどのジムで提供できるかを設定する
-  id                  String        @id @db.VarChar(10) // nanoId で生成したユニークID
-  gymId               String        @db.VarChar(10) // ジムID
+  id                  String        @id @db.VarChar(30) // 適当な文字列 *プログラムに関連する文字列を想定 | weekday-morning-fitness, weekend-afternoon-running など
   creatorId           String        @db.VarChar(10) @map("creator_id") // プログラム作成者
   title               String        // プログラム名
   description         String        @db.Text // プログラムの内容を120文字以内で記述
+  message             String        @db.Text // プログラム提供者からのメッセージ
   imageUrl            String        @map("image_url") // 画像のURL
   category            Category      // カテゴリー
-  isOfficial          Boolean       @default(false) @map("is_official") // 公式プログラムかどうか
-  isRegular           Boolean       @default(false) @map("is_regular") // 定期的に開催されるプログラムかどうか
+  type                ProgramType   @default(NORMAL) // プログラムのタイプ
   // timestamps
   createdAt           DateTime      @default(now()) @map("created_at")
   updatedAt           DateTime      @updatedAt @map("updated_at")
@@ -238,9 +245,9 @@ model Program { // プログラムはユーザーが作成することができ�
   // has_many
   notes               ProgramNote[] // プログラムの詳細情報
 
-  @@index([gymId], name: "idx_gym")
   @@index([creatorId], name: "idx_creator")
   @@index([category], name: "idx_category")
+  @@index([type], name: "idx_type")
   @@map("programs")
 }
 
@@ -266,6 +273,8 @@ model GymProgram { // ジムとプログラムの中間テーブル | ジムで�
 
   @@id([gymId, programId])
   @@unique([gymId, programId])
+  @@index([gymId], name: "idx_gym")
+  @@index([programId], name: "idx_program")
   @@map("gym_programs")
 }
 
