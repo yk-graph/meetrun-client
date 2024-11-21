@@ -1,12 +1,20 @@
 import type { Metadata } from 'next'
-import { Zen_Maru_Gothic } from 'next/font/google'
+import { Gantari, Zen_Maru_Gothic } from 'next/font/google'
 import './globals.css'
 
 import { ConfettiProvider, ModalProvider, ToastProvider } from '@/providers'
 
-// Tips: Google Fonts からフォントを取得して反映させる方法
-const inter = Zen_Maru_Gothic({
+// Tips: Google Fonts から複数のフォントを取得して反映させる方法
+const maru = Zen_Maru_Gothic({
   subsets: ['latin'],
+  variable: '--font-maru',
+  display: 'swap',
+  weight: ['300', '400', '500', '700', '900'],
+})
+
+const gantari = Gantari({
+  subsets: ['latin'],
+  variable: '--font-gantari',
   display: 'swap',
   weight: ['300', '400', '500', '700', '900'],
 })
@@ -19,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja" className={inter.className}>
+    <html lang="ja" className={`${maru.variable} ${gantari.variable}`}>
       <body>
         {/* Providers */}
         <ModalProvider />
