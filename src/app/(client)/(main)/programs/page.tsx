@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 
+import { MainPageContent } from '@/components/template'
+import { PageContainer } from '@/components/container'
+
 export const metadata: Metadata = {
   title: 'MeetRun | プログラム一覧',
   description:
@@ -8,11 +11,17 @@ export const metadata: Metadata = {
 
 export default function ProgramsPage() {
   return (
-    <>
-      <section className="h-80">TOP</section>
-      <div className="m-container mx-auto">
-        <section className="h-80">Index</section>
-      </div>
-    </>
+    <PageContainer
+      containersize="md"
+      topContent={
+        <MainPageContent
+          coverImage="/image/common/fitness-1.jpg"
+          title="プログラム一覧"
+          tagline={`MeetRunではランニングやウォーキングなど様々なプログラムを提供しています。`}
+        />
+      }
+    >
+      afsd
+    </PageContainer>
   )
 }

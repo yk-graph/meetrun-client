@@ -22,7 +22,7 @@ export default async function ActivatePage({ searchParams }: { searchParams: { t
 
   return (
     <PageContainer
-      size="sm"
+      containersize="sm"
       topContent={
         <TopContent
           title="MeetRunにようこそ"

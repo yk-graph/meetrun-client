@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
+import Link from 'next/link'
 
-import { TopPageSection } from '@/components/template'
 import { getCurrentUser, getGymLocations } from '@/actions'
 import { Heading } from '@/components/common'
+import { TopPageSection } from '@/components/template'
 import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
@@ -34,10 +35,10 @@ export default async function TopPage() {
             subText="Outdoor Fitness Gyms"
             description={
               <p className="text-sm text-slate-500">
-                MeetRunでは全国の公園や広場を<span className="font-bold">&quot;MeetRunのジム&quot;</span>
-                として様々な運動プログラムを提供しています
+                MeetRunでは全国の公園や広場を<span className="font-bold">&quot;アウトドアフィットネスジム&quot;</span>
+                として様々なプログラムを提供しています。
                 <br />
-                従来の屋内型のジムとは違うアウトドアフィットネスジムとして運動をお楽しみください！
+                自宅や職場の近くのジムを探して気になる運動プログラムに参加してみましょう！
               </p>
             }
           />
@@ -58,7 +59,7 @@ export default async function TopPage() {
                   入会（無料）すると公開されている全ての運動プログラムに参加することができます
                 </p>
                 <Button size={'sm'} variant={'outline'} className="w-fit">
-                  プログラムを見る
+                  <Link href="/programs">プログラムを見る</Link>
                 </Button>
               </div>
               <div className="relative w-32 sm:w-60 lg:w-28">
