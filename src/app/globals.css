@@ -89,9 +89,4 @@
   .s-container {
     @apply base-container sm:max-w-3xl;
   }
-
-  /* Sectionのスタイル */
-  .section {
-    @apply py-10 sm:py-16;
-  }
 }
