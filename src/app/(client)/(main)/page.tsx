@@ -43,7 +43,6 @@ export default async function TopPage() {
             }
           />
           {gymLocationResult.success && <GymMap gymLocations={gymLocationResult.data} />}
-          <GymMap gymLocations={gymLocationResult.data} />
         </div>
       </section>
 
