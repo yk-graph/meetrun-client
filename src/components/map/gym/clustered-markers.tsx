@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { useCallback, useLayoutEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { GridAlgorithm, type Marker, MarkerClusterer } from '@googlemaps/markerclusterer'
 import { InfoWindow, useMap } from '@vis.gl/react-google-maps'
@@ -32,12 +32,12 @@ export const ClusteredMarkers = ({ gymLocations }: Props) => {
     })
   }, [map])
 
-  useLayoutEffect(() => {
-    if (!map || !clusterer) return
+  useEffect(() => {
+    if (!clusterer) return
 
     clusterer.clearMarkers()
     clusterer.addMarkers(Object.values(markers))
-  }, [clusterer, markers, map])
+  }, [clusterer, markers])
 
   const setMarkerRef = useCallback((marker: Marker | null, key: string) => {
     setMarkers((markers) => {
@@ -76,9 +76,10 @@ export const ClusteredMarkers = ({ gymLocations }: Props) => {
         >
           <div className="absolute inset-0 mx-auto top-12 h-20 w-5/6">
             <Image
-              src={'/image/cover/image-0.jpg'}
+              src={`/image/gym/${selectedGym?.coverImage}`}
               alt={`MeetRun${selectedGym?.name}`}
               fill
+              sizes="100%"
               priority
               className="object-cover rounded-md"
             />
