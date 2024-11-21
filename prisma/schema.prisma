@@ -227,6 +227,7 @@ model Program { // プログラムはユーザーが作成することができ�
   imageUrl            String        @map("image_url") // 画像のURL
   category            Category      // カテゴリー
   isOfficial          Boolean       @default(false) @map("is_official") // 公式プログラムかどうか
+  isRegular           Boolean       @default(false) @map("is_regular") // 定期的に開催されるプログラムかどうか
   // timestamps
   createdAt           DateTime      @default(now()) @map("created_at")
   updatedAt           DateTime      @updatedAt @map("updated_at")
