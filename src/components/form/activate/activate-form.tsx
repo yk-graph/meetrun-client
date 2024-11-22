@@ -68,6 +68,7 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
             throw new Error('Login failed')
           }
 
+          router.refresh()
           toast.success('ユーザーの登録に成功しました！MeetRunをお楽しみください！')
           confetti.onOpen()
         })
@@ -78,11 +79,11 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
             error.message !== 'Update failed'
           ) {
             toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+            router.push('/')
           }
         })
         .finally(() => {
           form.reset()
-          router.push('/')
         })
     })
   }
