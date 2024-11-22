@@ -1,6 +1,6 @@
 'use client'
 
-import { FormInputContainer } from '@/components/container'
+import { FormInputContainer, GridContainer } from '@/components/container'
 import { PasswordInput, SelectInput, MultipleAreaSelectInput, TextInput, SwitchToggleInput } from '@/components/input'
 import { AGE, GENDER, JOB } from '@/constants'
 
@@ -19,7 +19,7 @@ export const ActiveFormInput = () => {
       {/* name */}
       <TextInput name="name" label="名前" placeholder="名前を入力してください" />
 
-      <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
+      <GridContainer minmax={200}>
         {/* gender */}
         <SelectInput
           name="gender"
@@ -40,7 +40,7 @@ export const ActiveFormInput = () => {
           label="職業"
           items={Object.entries(JOB).map(([key, value]) => ({ value: key, label: value }))}
         />
-      </div>
+      </GridContainer>
 
       {/* activeAreaCityCodes */}
       <MultipleAreaSelectInput
