@@ -18,7 +18,7 @@ export const PageContainer = ({ containersize = 'md', topContent, children }: Pr
           'mx-auto'
         )}
       >
-        {children}
+        <div className="flex flex-col gap-y-8 sm:gap-y-16">{children}</div>
       </div>
     </div>
   )

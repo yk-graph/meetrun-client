@@ -3,19 +3,35 @@ import Link from 'next/link'
 
 import { Handshake, PartyPopper } from 'lucide-react'
 
+import { UserRegisterButton } from '@/components/action'
 import { ProgramAboutCard } from '@/components/card'
-import { Heading } from '@/components/common'
+import { AccordionMenu, Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
 import { MainPageContent } from '@/components/template'
 import { Button } from '@/components/ui/button'
-import { UserRegisterButton } from '@/components/action'
-import { PROGRAM_CATEGORY } from '@/constants'
 
 export const metadata: Metadata = {
   title: 'MeetRun | プログラム作成について',
   description:
     'MeetRunではアカウントがあれば自分のプログラムを作成して提供することができます。プログラムを提供して、ご自身の運動経験を共有してみましょう！',
 }
+
+const qaData = [
+  {
+    label: 'プログラムを作成するにはどうすればいいですか？',
+    content:
+      'アカウントを作成し、プログラムの種類を選択してください。必要項目を入力してプログラムを作成することができます。',
+  },
+  {
+    label: 'プログラムの種類は何がありますか？',
+    content: '定期開催プログラム、リクエストプログラム、スポットプログラムの3種類があります。',
+  },
+  {
+    label: 'プログラムを公開するにはどうすればいいですか？',
+    content:
+      'プログラムを作成し、必要項目を入力してください。公開ボタンを押すことでMeetRunのページ内でプログラムが公開されます。',
+  },
+]
 
 export default function ProgramsAboutPage() {
   return (
@@ -102,6 +118,11 @@ export default function ProgramsAboutPage() {
             </p>
           </div>
         </div>
+      </section>
+
+      <section>
+        <Heading tag="h2" text="プログラム作成のQ&A" subText="Q & A" />
+        <AccordionMenu data={qaData} />
       </section>
     </PageContainer>
   )
