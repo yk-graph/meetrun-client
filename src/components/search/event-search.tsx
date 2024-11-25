@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Separator } from '@/components/ui/separator'
+import { PROGRAM_CATEGORY } from '@/constants'
 import { useAreaList } from '@/hooks'
 import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
@@ -14,19 +15,11 @@ const whenOptions = [
   { label: '明後日', value: 'dayAfterTomorrow' },
 ] as const
 
-const categoryOptions = [
-  { label: 'ランニング', value: 'running' },
-  { label: 'ウォーキング', value: 'walking' },
-  { label: 'ヨガ', value: 'yoga' },
-  { label: 'トレーニング', value: 'training' },
-  { label: 'その他', value: 'other' },
-] as const
-
 export const EventSearch = () => {
   const { selectedPrefecture, setPrefecture, displayPrefectureList, displayCityList } = useAreaList()
 
   const [selectWhen, setSelectWhen] = useState<(typeof whenOptions)[number]['value']>() // Tips: 既存の配列オブジェクトからUNION型を作る方法 | typeof whenOptions[number]['value'] is 'today' | 'tomorrow' | 'dayAfterTomorrow'
-  const [selectCategory, setSelectCategory] = useState<(typeof categoryOptions)[number]['value']>()
+  const [selectCategory, setSelectCategory] = useState<keyof typeof PROGRAM_CATEGORY>()
   const [selectedCity, setCity] = useState<string>()
 
   return (
@@ -96,14 +89,16 @@ export const EventSearch = () => {
         <DropdownMenuTrigger asChild>
           <Button size="sm" variant="ghost" className="text-slate-500 text-xs sm:text-sm max-w-24 px-1">
             <span className="text-ellipsis overflow-hidden">
-              {selectCategory ? categoryOptions.find((category) => category.value === selectCategory)?.label : 'どんな'}
+              {selectCategory
+                ? Object.entries(PROGRAM_CATEGORY).find(([key]) => key === selectCategory)?.[1]
+                : 'どんな'}
             </span>
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-20">
-          {categoryOptions.map((category) => (
-            <DropdownMenuItem key={category.value} onSelect={() => setSelectCategory(category.value)}>
-              {category.label}
+        <DropdownMenuContent className="w-fit">
+          {Object.entries(PROGRAM_CATEGORY).map(([key, value]) => (
+            <DropdownMenuItem key={key} onSelect={() => setSelectCategory(key as keyof typeof PROGRAM_CATEGORY)}>
+              {value}
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>

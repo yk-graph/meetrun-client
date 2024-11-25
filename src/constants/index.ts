@@ -45,3 +45,11 @@ export const JOB = {
   STUDENT: '学生',
   OTHER: 'その他',
 } as const
+
+export const PROGRAM_CATEGORY = {
+  RUNNING: 'ランニング',
+  TRAINING: 'トレーニング',
+  TOUR: 'ランニングツアー',
+  PARSONAL: 'パーソナル',
+  EVENT: 'スポーツイベント',
+} as const
