@@ -25,18 +25,6 @@ export default function ProgramsPage() {
     >
       <section>
         <Heading tag="h2" text="提供中のプログラム一覧" subText="MeetRun Programs" />
-        <div className="bg-slate-500 w-full p-4 text-white text-sm mb-8">
-          <p>【プログラムの一覧を表示をどのようにするか決めたい】</p>
-          <p>①プログラムを全て表示するパターン</p>
-          <p>
-            ・定期開催のやつ（平日毎朝と土日毎日やるやつ）を全て出すと1500ジム✕2=3000プログラム表示されるからうざい →
-            定期開催はまとめたい
-          </p>
-          <p>・通常プログラムとスポットプログラムは全て表示する</p>
-          <p>②プログラムを大枠で表示するパターン</p>
-          <p>・ランニング、ウォーキング、ヨガ、ツアーなどのカテゴリーで表示する</p>
-          <p>イメージとしては https://outdoorfitness.jp/ の感じ</p>
-        </div>
         <GridContainer minmax={320} gap={8}>
           <ProgramIndexCard
             imageUrl="/image/common/fitness-1.jpg"
