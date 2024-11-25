@@ -196,8 +196,8 @@ model Gym {
   tagline             String        // PR文
   coverImage          String        @map("cover_image") // カバー用の画像の文字列
   access              String        // 最寄りの駅からのアクセス情報
-  lat                 Float         @db.Float // 緯度
-  lng                 Float         @db.Float // 経度
+  lat                 Float         @db.Double // 緯度
+  lng                 Float         @db.Double // 経度
   // timestamps
   createdAt           DateTime      @default(now()) @map("created_at")
   updatedAt           DateTime      @updatedAt @map("updated_at")
