@@ -72,12 +72,11 @@ enum Job {
 
 // プログラムのカテゴリー
 enum Category {
-  FITNESS // フィットネス
   RUNNING // ランニング
-  WALKING // ウォーキング
-  YOGA // ヨガ
-  SPORTS // スポーツ
-  TRAVEL // 旅行
+  TRAINING // トレーニング
+  TOUR // ランニングツアー
+  PARSONAL // パーソナル
+  EVENT // スポーツイベント
 }
 
 // プログラムのタイプ
