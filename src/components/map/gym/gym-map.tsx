@@ -16,7 +16,6 @@ const GymMap = ({ gymLocations }: Props) => {
         mapId="meetrun-gym-map"
         defaultCenter={{ lat: 35.647129, lng: 139.7019526 }}
         defaultZoom={10}
-        // gestureHandling={'greedy'} // 地図のズームやパンを許可するOptionの設定
         disableDefaultUI
         className="h-[480px] rounded-md overflow-hidden"
       >

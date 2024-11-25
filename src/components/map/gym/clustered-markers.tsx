@@ -1,7 +1,8 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { GridAlgorithm, type Marker, MarkerClusterer } from '@googlemaps/markerclusterer'
+import { type Marker, MarkerClusterer } from '@googlemaps/markerclusterer'
 import { InfoWindow, useMap } from '@vis.gl/react-google-maps'
 
 import { GymLocationType } from '@/types'
@@ -75,16 +76,25 @@ export const ClusteredMarkers = ({ gymLocations }: Props) => {
           headerContent={<h2 className="text-sm font-bold -mt-0.5">MeetRun{selectedGym?.name}</h2>}
           className="h-20"
         >
-          <div className="absolute inset-0 mx-auto top-12 h-20 w-5/6">
+          <Link
+            href={`/gyms/${selectedGym?.id}`}
+            className="absolute inset-0 mx-auto top-12 h-20 w-5/6 rounded-md overflow-hidden group"
+          >
             <Image
               src={`/image/gym/${selectedGym?.coverImage}`}
               alt={`MeetRun${selectedGym?.name}`}
               fill
               sizes="100%"
               priority
-              className="object-cover rounded-md"
+              className="object-cover"
             />
-          </div>
+            <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition group-hover:duration-300" />
+            <div className="absolute z-10 inset-0 h-fit w-fit m-auto">
+              <button className="py-1 px-2 text-xs border border-white rounded-md text-white font-bold transition-all group-hover:bg-white group-hover:text-primary group-hover:duration-300">
+                詳細を見る
+              </button>
+            </div>
+          </Link>
         </InfoWindow>
       )}
     </>
