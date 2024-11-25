@@ -1,12 +1,10 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
-import Image from 'next/image'
-import Link from 'next/link'
 
 import { getCurrentUser, getGymLocations } from '@/actions'
+import { TopServiceCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { TopPageSection } from '@/components/template'
-import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
   title: 'MeetRun | 全国4000ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
@@ -52,79 +50,31 @@ export default async function TopPage() {
           <Heading tag="h2" text="MeetRunでできること" subText="Our Service" />
           <div className="flex flex-col lg:flex-row gap-8 items-center">
             {/* Service1 */}
-            <div className="flex w-full bg-white shadow-sm rounded-lg">
-              <div className="flex-1 flex flex-col gap-y-4 py-6 pl-6">
-                <h3 className="font-bold">運動プログラムに参加できる</h3>
-                <p className="text-sm text-slate-500 pr-4">
-                  入会（無料）すると公開されている全ての運動プログラムに参加することができます
-                </p>
-                <Button size={'sm'} variant={'outline'} className="w-fit">
-                  <Link href="/programs">プログラムを見る</Link>
-                </Button>
-              </div>
-              <div className="relative w-32 sm:w-60 lg:w-28">
-                <div className="absolute h-full w-full bg-slate-500 [clip-path:polygon(20%_0%,100%_0,100%_100%,0_100%)] rounded-r-lg overflow-hidden">
-                  <Image
-                    src="/image/common/fitness-1.jpg"
-                    alt="カバー画像"
-                    fill
-                    sizes="100%"
-                    priority
-                    className="absolute inset-0 object-cover"
-                  />
-                </div>
-              </div>
-            </div>
+            <TopServiceCard
+              title="運動プログラムに参加できる"
+              description="入会（無料）すると公開されている全ての運動プログラムに参加することができます"
+              imageUrl="/image/common/fitness-1.jpg"
+              linkText="プログラムを見る"
+              href="/programs"
+            />
 
             {/* Service2 */}
-            <div className="flex w-full bg-white shadow-sm rounded-lg">
-              <div className="flex-1 flex flex-col gap-y-4 py-6 pl-6">
-                <h3 className="font-bold">一緒に運動する人が見つかる</h3>
-                <p className="text-sm text-slate-500 pr-4">
-                  ランニングマッチ機能を使うとメンバー同士で一緒に運動できる人を見つけられます
-                </p>
-                <Button size={'sm'} variant={'outline'} className="w-fit">
-                  メンバーを探す
-                </Button>
-              </div>
-              <div className="relative w-32 sm:w-60 lg:w-28">
-                <div className="absolute h-full w-full bg-slate-500 [clip-path:polygon(20%_0%,100%_0,100%_100%,0_100%)] rounded-r-lg overflow-hidden">
-                  <Image
-                    src="/image/common/meet-0.jpg"
-                    alt="カバー画像"
-                    fill
-                    sizes="100%"
-                    priority
-                    className="absolute inset-0 object-cover"
-                  />
-                </div>
-              </div>
-            </div>
+            <TopServiceCard
+              title="一緒に運動する人が見つかる"
+              description="ランニングマッチ機能を使うとメンバー同士で一緒に運動できる人を見つけられます"
+              imageUrl="/image/common/meet-0.jpg"
+              linkText="メンバーを探す"
+              href="/users"
+            />
 
             {/* Service3 */}
-            <div className="flex w-full bg-white shadow-sm rounded-lg">
-              <div className="flex-1 flex flex-col gap-y-4 py-6 pl-6">
-                <h3 className="font-bold">運動プログラムに出品できる</h3>
-                <p className="text-sm text-slate-500 pr-4">
-                  自分で提供したいプログラムを作ってMeetRunのジム内で提供することができます
-                </p>
-                <Button size={'sm'} variant={'outline'} className="w-fit">
-                  プログラムを作る
-                </Button>
-              </div>
-              <div className="relative w-32 sm:w-60 lg:w-28">
-                <div className="absolute h-full w-full bg-slate-500 [clip-path:polygon(20%_0%,100%_0,100%_100%,0_100%)] rounded-r-lg overflow-hidden">
-                  <Image
-                    src="/image/common/fitness-2.jpg"
-                    alt="カバー画像"
-                    fill
-                    sizes="100%"
-                    priority
-                    className="absolute inset-0 object-cover"
-                  />
-                </div>
-              </div>
-            </div>
+            <TopServiceCard
+              title="運動プログラムに出品できる"
+              description="自分で提供したいプログラムを作ってMeetRunのジム内で提供することができます"
+              imageUrl="/image/common/fitness-2.jpg"
+              linkText="プログラムを作る"
+              href="/programs/new"
+            />
           </div>
         </div>
       </section>
