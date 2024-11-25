@@ -57,6 +57,7 @@ export default async function GymPage({ params }: Props) {
           title={`MeetRun${gym.name}`}
           tagline={gym.tagline}
           addProgram
+          gymId={gymId}
         />
       }
     >
