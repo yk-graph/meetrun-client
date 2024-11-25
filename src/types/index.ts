@@ -1,5 +1,6 @@
 export { type ActionResponse } from './action'
-export { type GetGymLocationsResult, type GymLocationType } from './gym'
+export { type GetGymLocationsResult, type GymLocationType, type GetGymResult } from './gym'
 export { type PositionType } from './map'
+export { type GetProgramsResult } from './program'
 export { type CityCodeType, type PrefectureCodeType, type SelectOptionType } from './select'
 export { type GetUserResult } from './user'
