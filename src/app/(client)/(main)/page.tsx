@@ -25,7 +25,7 @@ export default async function TopPage() {
       <TopPageSection isLogin={currentUser.success} />
 
       {/* Map */}
-      <section className="py-8 sm:py-16">
+      <section className="py-8 sm:py-16" id="gym-map">
         <div className="m-container mx-auto">
           <Heading
             tag="h2"
@@ -73,7 +73,7 @@ export default async function TopPage() {
               description="自分で提供したいプログラムを作ってMeetRunのジム内で提供することができます"
               imageUrl="/image/common/fitness-2.jpg"
               linkText="プログラムを作る"
-              href="/programs/new"
+              href="/programs/about"
             />
           </div>
         </div>
@@ -82,7 +82,7 @@ export default async function TopPage() {
       {/* Event */}
       <section className="py-8 sm:py-16">
         <div className="m-container mx-auto">
-          <Heading tag="h2" text="開催予定の特別プログラム" subText="Special Program" />
+          <Heading tag="h2" text="プログラムを作成する5ステップ" subText="Special Program" />
         </div>
       </section>
     </>

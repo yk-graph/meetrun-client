@@ -1,9 +1,9 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { ChevronsDown } from 'lucide-react'
 
-import { UserRegisterButton } from '@/components/action'
-import { EventSearch } from '../search'
+import { EventSearch } from '@/components/search'
 
 interface Props {
   isLogin: boolean
@@ -55,7 +55,7 @@ export const TopPageSection = ({ isLogin }: Props) => {
           <p className="text-xs">収益を得ませんか？</p>
         </div>
         <div className="flex items-center justify-center h-8 w-40 bg-slate-700 rounded-b-lg text-xs text-center text-white cursor-pointer">
-          お問い合わせ
+          <Link href="programs/about">詳細はこちら</Link>
         </div>
       </div>
     </section>
