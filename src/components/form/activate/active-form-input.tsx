@@ -19,7 +19,7 @@ export const ActiveFormInput = () => {
       {/* name */}
       <TextInput name="name" label="名前" placeholder="名前を入力してください" />
 
-      <GridContainer minmax={200}>
+      <GridContainer minmax={200} gap={4}>
         {/* gender */}
         <SelectInput
           name="gender"
