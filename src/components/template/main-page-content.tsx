@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 interface MainPageContainerProps {
   coverImage: string
@@ -6,9 +7,17 @@ interface MainPageContainerProps {
   tagline?: string
   headContents?: React.ReactNode
   addProgram?: boolean
+  gymId?: string
 }
 
-export const MainPageContent = ({ coverImage, title, tagline, headContents, addProgram }: MainPageContainerProps) => {
+export const MainPageContent = ({
+  coverImage,
+  title,
+  tagline,
+  headContents,
+  addProgram,
+  gymId,
+}: MainPageContainerProps) => {
   return (
     <div className="h-96 w-full relative">
       <Image
@@ -31,9 +40,9 @@ export const MainPageContent = ({ coverImage, title, tagline, headContents, addP
             <p className="text-xs">このジムでプログラムを</p>
             <p className="text-xs">提供しませんか？</p>
           </div>
-          <div className="flex items-center justify-center h-8 w-40 bg-slate-700 rounded-b-lg text-xs text-center text-white cursor-pointer">
-            プログラムを作る
-          </div>
+          <button className="flex items-center justify-center h-8 w-40 bg-slate-700 rounded-b-lg text-xs text-center text-white">
+            <Link href={`/programs/new?gymId=${gymId}`}>プログラムを作る</Link>
+          </button>
         </div>
       )}
     </div>
