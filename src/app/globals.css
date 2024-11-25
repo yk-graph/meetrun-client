@@ -2,16 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Tips: プロジェクト全体で共通して使用する基本スタイルを設定することができる */
 @layer base {
-  html,
-  body,
-  :root {
-    height: 100%;
-    color: theme('colors.slate.700');
-    letter-spacing: 0.15rem;
-    word-break: break-all;
-  }
   :root {
     --background: 0 0% 100%;
     --foreground: 0 0% 3.9%;
@@ -88,5 +79,26 @@
   }
   .s-container {
     @apply base-container sm:max-w-3xl;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Tips: プロジェクト全体で共通して使用する基本スタイルを設定することができる */
+@layer base {
+  html,
+  body,
+  :root {
+    height: 100%;
+    color: theme('colors.slate.700');
+    letter-spacing: 0.15rem;
+    word-break: break-all;
   }
 }
