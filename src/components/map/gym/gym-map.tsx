@@ -7,9 +7,11 @@ import { ClusteredMarkers } from './clustered-markers'
 
 interface Props {
   gymLocations: GymLocationType[]
+  buttonLabel: string
+  prefixHref: string
 }
 
-const GymMap = ({ gymLocations }: Props) => {
+const GymMap = ({ gymLocations, buttonLabel, prefixHref }: Props) => {
   return (
     <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY!}>
       <Map
@@ -19,7 +21,7 @@ const GymMap = ({ gymLocations }: Props) => {
         disableDefaultUI
         className="h-[480px] rounded-md overflow-hidden"
       >
-        {<ClusteredMarkers gymLocations={gymLocations} />}
+        {<ClusteredMarkers gymLocations={gymLocations} buttonLabel={buttonLabel} prefixHref={prefixHref} />}
       </Map>
     </APIProvider>
   )

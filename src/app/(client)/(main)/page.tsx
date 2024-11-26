@@ -40,7 +40,9 @@ export default async function TopPage() {
               </p>
             }
           />
-          {gymLocationResult.success && <GymMap gymLocations={gymLocationResult.data} />}
+          {gymLocationResult.success && (
+            <GymMap gymLocations={gymLocationResult.data} buttonLabel="詳細を見る" prefixHref="/gyms/" />
+          )}
         </div>
       </section>
 
