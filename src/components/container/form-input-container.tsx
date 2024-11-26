@@ -3,5 +3,5 @@ interface Props {
 }
 
 export const FormInputContainer = ({ children }: Props) => {
-  return <div className="space-y-4 mb-4">{children}</div>
+  return <div className="space-y-6 mb-4">{children}</div>
 }

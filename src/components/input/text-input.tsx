@@ -8,7 +8,8 @@ import { Input } from '@/components/ui/input'
 interface Props<T extends FieldValues> {
   name: Path<T>
   label: string
-  type?: 'text' | 'email'
+  type?: 'text' | 'email' | 'number'
+  step?: number
   placeholder?: string
   description?: string
   disabled?: boolean
@@ -18,6 +19,7 @@ export const TextInput = <T extends FieldValues>({
   name,
   label,
   type = 'text',
+  step,
   placeholder,
   description,
   disabled = false,
@@ -32,7 +34,7 @@ export const TextInput = <T extends FieldValues>({
         <FormItem>
           <FormLabel>{label}</FormLabel>
           <FormControl>
-            <Input placeholder={placeholder} type={type} {...field} disabled={disabled} />
+            <Input placeholder={placeholder} type={type} step={step} {...field} disabled={disabled} />
           </FormControl>
           {description && <FormDescription>{description}</FormDescription>}
           <FormMessage />
