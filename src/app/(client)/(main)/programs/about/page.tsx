@@ -74,7 +74,7 @@ export default function ProgramsAboutPage() {
             <ul className="py-2 space-y-4">
               <li className="w-full p-2 bg-slate-100 rounded-md space-y-2 text-sm">
                 <h4 className="font-bold">定期開催プログラム</h4>
-                <p>「毎週〇曜日の〇〇時から」のように、週次で開催日程を設定できるプログラムです。</p>
+                <p>「毎週〇曜日と〇曜日に実施」という形式で週次で開催日程を設定できるプログラムです。</p>
               </li>
               <li className="w-full p-2 bg-slate-200 rounded-md space-y-2 text-sm">
                 <h4 className="font-bold">リクエストプログラム</h4>
@@ -91,18 +91,14 @@ export default function ProgramsAboutPage() {
 
           <ProgramAboutCard
             step={4}
-            title="カテゴリーを選択する"
+            title="必要項目を入力する"
             description="プログラムを作成する上で必要な項目を入力してください。"
-          >
-            <Button size={'sm'}>
-              <Link href="/programs">カテゴリーを見る</Link>
-            </Button>
-          </ProgramAboutCard>
+          />
 
           <ProgramAboutCard
             step={5}
-            title="必要項目を入力する"
-            description="上記の他に、プログラムを作成する上で必要な項目を入力してください。"
+            title="プログラムを公開する"
+            description="入力した内容を保存すると「下書き」状態になります。「プログラムを公開する」ボタンを押してプログラムが公開されます。"
           />
 
           <div className="w-full space-y-2">
@@ -114,7 +110,7 @@ export default function ProgramsAboutPage() {
             <p className="text-center">
               おめでとうございます！
               <br />
-              「プログラムを公開する」でMeetRunのページ内でプログラムが公開されます！
+              MeetRunのページ内でプログラムが公開されます！
             </p>
           </div>
         </div>
