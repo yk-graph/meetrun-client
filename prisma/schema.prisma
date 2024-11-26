@@ -86,17 +86,6 @@ enum ProgramType {
   SPOT // 日程が確定しているプログラム
 }
 
-// プログラムの定期開催曜日
-enum Weekday {
-  MONDAY    @map("1")
-  TUESDAY   @map("2")
-  WEDNESDAY @map("3")
-  THURSDAY  @map("4")
-  FRIDAY    @map("5")
-  SATURDAY  @map("6")
-  SUNDAY    @map("7")
-}
-
 // イベントのエントリー状況
 enum EntryStatus {
   ENTRY // エントリー
@@ -236,6 +225,8 @@ model Program { // プログラムはユーザーが作成することができ�
   imageUrl            String            @map("image_url") // 画像のURL
   category            Category          // カテゴリー
   type                ProgramType       // プログラムのタイプ
+  programFee          Int               @map("program_fee") // プログラムの参加費 | フロントエンド側の実装でイベントの参加費が設定されている場合はイベントの参加費を優先する
+  isPublished         Boolean           @default(false) @map("is_published") // 公開されているかどうか
   // timestamps
   createdAt           DateTime          @default(now()) @map("created_at")
   updatedAt           DateTime          @updatedAt @map("updated_at")
@@ -256,7 +247,7 @@ model Program { // プログラムはユーザーが作成することができ�
 model ProgramSchedule { // 定期開催プログラムのみに適用される
   id                  Int               @id @default(autoincrement())
   programId           String            @db.VarChar(30) // プログラムID
-  weekday             Weekday           // 曜日
+  weekday             Int               // 曜日 (1: 月曜日, 2: 火曜日, 3: 水曜日, 4: 木曜日, 5: 金曜日, 6: 土曜日, 7: 日曜日)
   // timestamps
   startAt             DateTime          @map("start_at") // 開始日時
   endAt               DateTime          @map("end_at") // 終了日時
@@ -300,7 +291,7 @@ model Event { // イベントは受付可能なジムプログラムの日時・
   programId           String            @db.VarChar(10) // プログラムID
   calenderCode        String            @db.VarChar(9) // カレンダーとして表示する時に使用するコード | '20241030a' -> 2024/10/30の朝の時間帯 のような形式で管理する | レコードがある場合はその日時はイベントが受付可能であると認識する
   isFixed             Boolean           @default(false) @map("is_fixed") // 催行が確定しているかどうか
-  fee                 Int               // 参加費
+  eventFee            Int               @map("event_fee") // イベントの参加費
   // timestamps
   startAt             DateTime?         @map("start_at") // 開始日時 | イベントの催行が確定した時点で値を入れる *催行が決まっていない場合
   createdAt           DateTime          @default(now()) @map("created_at")
