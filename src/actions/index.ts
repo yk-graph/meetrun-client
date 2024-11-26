@@ -7,4 +7,4 @@ export { register } from './auth/register'
 export { getCurrentUser } from './users/get-current-user'
 export { getUserByEmail, getUserById, getUserByToken } from './users/get-user'
 
-export { getGymLocations } from './gyms/get-gyms'
+export { getGymLocations, getGymById } from './gyms/get-gyms'
