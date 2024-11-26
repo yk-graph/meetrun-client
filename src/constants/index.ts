@@ -53,3 +53,19 @@ export const PROGRAM_CATEGORY = {
   PARSONAL: 'パーソナル',
   EVENT: 'スポーツイベント',
 } as const
+
+export const PROGRAM_TYPE = {
+  REGULAR: '定期開催',
+  REQUEST: 'リクエスト',
+  SPOT: 'スポット',
+} as const
+
+export const WEEKDAY = {
+  1: '月',
+  2: '火',
+  3: '水',
+  4: '木',
+  5: '金',
+  6: '土',
+  7: '日',
+} as const
