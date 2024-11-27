@@ -23,11 +23,8 @@ export const SelectCheckboxInput = <T extends FieldValues>({ name, label, descri
       name={name}
       render={() => (
         <FormItem>
-          <div className="mb-4">
-            <FormLabel>{label}</FormLabel>
-            {description && <FormDescription>{description}</FormDescription>}
-          </div>
-
+          <FormLabel>{label}</FormLabel>
+          {description && <FormDescription>{description}</FormDescription>}
           <div className="flex flex-wrap gap-y-4 gap-x-6">
             {items.map((item) => (
               <FormField

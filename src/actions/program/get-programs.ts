@@ -1,25 +1,27 @@
 'use server'
 
 import { prisma } from '@/lib/prisma'
-import { GetProgramsResult } from '@/types'
+import { ActionResponse } from '@/types'
 
-export const getProgramsAsRegular = async (): Promise<GetProgramsResult> => {
+export const getProgramIds = async (): Promise<ActionResponse<string[]>> => {
   try {
     const programs = await prisma.program.findMany({
-      where: {
-        type: 'REGULAR',
+      select: {
+        id: true,
       },
     })
 
     return {
       success: true,
-      data: programs,
+      data: programs.map((program) => program.id),
+      statusCode: 200,
     }
   } catch (error) {
-    console.error('[ERROR] getProgramsAsRegular >>>', error)
+    console.error('[ERROR] getProgramIds >>>', error)
     return {
       success: false,
-      data: [],
+      error: 'データの取得に失敗しました',
+      statusCode: 500,
     }
   }
 }

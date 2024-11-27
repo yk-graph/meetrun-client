@@ -20,10 +20,10 @@ const qaData = [
   {
     label: 'プログラムを作成するにはどうすればいいですか？',
     content:
-      'アカウントを作成し、プログラムの種類を選択してください。必要項目を入力してプログラムを作成することができます。',
+      'アカウントを作成し、プログラムの種別を選択してください。必要項目を入力してプログラムを作成することができます。',
   },
   {
-    label: 'プログラムの種類は何がありますか？',
+    label: 'プログラムの種別は何がありますか？',
     content: '定期開催プログラム、リクエストプログラム、スポットプログラムの3種類があります。',
   },
   {
@@ -68,8 +68,8 @@ export default function ProgramsAboutPage() {
 
           <ProgramAboutCard
             step={3}
-            title="プログラムの種類を選択する"
-            description="プログラムの種類は3つあります。いずれかを選択してください。"
+            title="プログラムの種別を選択する"
+            description="プログラムの種別は3つあります。いずれかを選択してください。"
           >
             <ul className="py-2 space-y-4">
               <li className="w-full p-2 bg-slate-100 rounded-md space-y-2 text-sm">

@@ -1,3 +1,5 @@
 export { ActivateForm } from './activate/activate-form'
 export { LoginForm } from './login/login-form'
+export { CreateRegularProgramForm } from './program/create-regular-program-form'
+export { CreateRegularProgramProvider } from './program/create-regular-program-provider'
 export { RegisterForm } from './register/register-form'

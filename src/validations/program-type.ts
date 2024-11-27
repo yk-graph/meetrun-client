@@ -6,6 +6,6 @@ const programTypeKeys = Object.keys(PROGRAM_TYPE) as [keyof typeof PROGRAM_TYPE]
 
 // 年齢のスキーマ
 export const programTypeSchema = z.enum(programTypeKeys, {
-  required_error: 'プログラムの種類を選択してください', // 未入力時のエラーメッセージ
+  required_error: 'プログラムの種別を選択してください', // 未入力時のエラーメッセージ
   invalid_type_error: '無効な年齢が選択されています', // 無効な値が入力された時のエラーメッセージ
 })

@@ -4,7 +4,9 @@ export { login } from './auth/login'
 export { logout } from './auth/logout'
 export { register } from './auth/register'
 
+export { getGymById, getGymLocations } from './gyms/get-gyms'
+
+export { getProgramIds } from './program/get-programs'
+
 export { getCurrentUser } from './users/get-current-user'
 export { getUserByEmail, getUserById, getUserByToken } from './users/get-user'
-
-export { getGymLocations, getGymById } from './gyms/get-gyms'
