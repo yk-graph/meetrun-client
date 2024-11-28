@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
+import { memo } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { Heading } from '@/components/common'
@@ -15,6 +16,9 @@ export const CreateRegularProgramForm = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
 
+  // Tips: React.memoを使うと、propsが変更されない限り再レンダリングされない
+  const MemorizeSelectCheckboxInput = memo(SelectCheckboxInput)
+
   // Tips: useFormContextを使うと、親コンポーネントで定義したFormProviderの値を取得できる
   const {
     formState: { isValid },
@@ -22,7 +26,9 @@ export const CreateRegularProgramForm = () => {
 
   const handleClickBack = (value: 'gym' | 'type') => {
     if (value === 'gym') {
-      confirm('ジムを選択する画面に遷移します。今までの入力内容は保存されませんがよろしいですか？')
+      const res = confirm('ジムを選択する画面に遷移します。今までの入力内容は保存されませんがよろしいですか？')
+      if (!res) return
+
       router.push('/programs/new')
     } else {
       confirm('プログラムの種別を選択する画面に遷移します。今までの入力内容は保存されませんがよろしいですか？')
@@ -31,7 +37,7 @@ export const CreateRegularProgramForm = () => {
   }
 
   const handleClickNext = () => {
-    router.push(
+    router.replace(
       `/programs/new?gymId=${searchParams.get('gymId')}&type=${searchParams.get('type')}&isPreview=true#preview`
     )
   }
@@ -98,7 +104,7 @@ export const CreateRegularProgramForm = () => {
       />
 
       {/* weekday */}
-      <SelectCheckboxInput
+      <MemorizeSelectCheckboxInput
         name="weekday"
         label="プログラム開催曜日"
         items={Object.entries(WEEKDAY).map(([key, value]) => ({ value: key, label: value }))}
