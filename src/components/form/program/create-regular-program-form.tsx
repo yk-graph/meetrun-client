@@ -100,7 +100,11 @@ export const CreateRegularProgramForm = () => {
       <Heading
         tag="h3"
         text="プログラムの定期開催情報"
-        description="開催曜日と、設定した条件をいつからいつまで適用させるかを指定してください"
+        description={
+          <p className="text-sm text-slate-500">
+            開催曜日と、設定した条件をいつからいつまで適用させるかを指定してください
+          </p>
+        }
       />
 
       {/* weekday */}
@@ -120,7 +124,11 @@ export const CreateRegularProgramForm = () => {
       <Heading
         tag="h3"
         text="プログラムの詳細情報"
-        description="プログラムのタイムスケジュールやメニュー内容、持ち物の情報や注意事項など、必要な情報があれば最大4つまで登録してください（こちらの項目の入力は任意です）"
+        description={
+          <p className="text-sm text-slate-500">
+            プログラムのタイムスケジュールやメニュー内容、持ち物の情報や注意事項など、必要な情報があれば最大4つまで登録してください（こちらの項目の入力は任意です）
+          </p>
+        }
       />
 
       {/* 詳細情報1 */}

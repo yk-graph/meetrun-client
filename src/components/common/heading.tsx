@@ -18,7 +18,7 @@ export const Heading = ({ tag = 'h2', text, subText, description, noMargin = fal
       {tag === 'h3' && <h3 className="text-lg font-bold">{text}</h3>}
       {tag === 'h4' && <h4 className="font-bold">{text}</h4>}
       {tag === 'h5' && <h5 className="text-sm font-bold">{text}</h5>}
-      {description && <p className="text-sm">{description}</p>}
+      {description}
     </div>
   )
 }
