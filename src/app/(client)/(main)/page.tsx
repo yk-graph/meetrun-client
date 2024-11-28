@@ -84,7 +84,7 @@ export default async function TopPage() {
       {/* Event */}
       <section className="py-8 sm:py-16">
         <div className="m-container mx-auto">
-          <Heading tag="h2" text="プログラムを作成する5ステップ" subText="Special Program" />
+          <Heading tag="h2" text="募集中のプログラム" subText="Special Program" />
         </div>
       </section>
     </>
