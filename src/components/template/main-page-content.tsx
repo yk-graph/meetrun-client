@@ -6,6 +6,7 @@ interface MainPageContainerProps {
   title: string
   tagline?: string
   headContents?: React.ReactNode
+  bottomContents?: React.ReactNode
   addProgram?: boolean
   gymId?: string
 }
@@ -15,6 +16,7 @@ export const MainPageContent = ({
   title,
   tagline,
   headContents,
+  bottomContents,
   addProgram,
   gymId,
 }: MainPageContainerProps) => {
@@ -34,6 +36,7 @@ export const MainPageContent = ({
         {tagline && <p className="whitespace-pre-line md:text-lg text-white text-center">{tagline}</p>}
         {headContents}
       </div>
+      {bottomContents && <div className="absolute z-10 inset-x-0 bottom-4 m-auto h-fit w-fit">{bottomContents}</div>}
       {addProgram && (
         <div className="absolute bottom-[1000px] sm:bottom-4 right-4 h-fit w-fit bg-white/80 border-2 border-slate-700 rounded-xl p-1">
           <div className="flex flex-col items-center justify-center h-12 w-40 rounded-t-lg text-center">
