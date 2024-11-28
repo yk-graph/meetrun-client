@@ -89,9 +89,8 @@ export const CreateRegularProgramForm = () => {
         <TextInput
           name="programFee"
           label="プログラム費用"
-          type="number"
-          step={10}
-          description="無料の場合は0を入力してください"
+          placeholder="例）1,000円 or 初回無料"
+          description="参加者に分かりやすい表記で入力してください"
         />
       </GridContainer>
 
@@ -107,9 +106,9 @@ export const CreateRegularProgramForm = () => {
         }
       />
 
-      {/* weekday */}
+      {/* weekdays */}
       <MemorizeSelectCheckboxInput
-        name="weekday"
+        name="weekdays"
         label="プログラム開催曜日"
         items={Object.entries(WEEKDAY).map(([key, value]) => ({ value: key, label: value }))}
       />
