@@ -62,7 +62,7 @@ export default function ProgramsAboutPage() {
             description="プログラムを実施する場所をMeetRunのジムから選択してください。"
           >
             <Button size={'sm'}>
-              <Link href="/#gym-map">ジムを探す</Link>
+              <Link href="/programs/new">ジムを探す</Link>
             </Button>
           </ProgramAboutCard>
 

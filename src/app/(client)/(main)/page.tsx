@@ -25,7 +25,7 @@ export default async function TopPage() {
       <TopPageSection isLogin={currentUser.success} />
 
       {/* Map */}
-      <section className="py-8 sm:py-16" id="gym-map">
+      <section className="py-8 sm:py-16">
         <div className="m-container mx-auto">
           <Heading
             tag="h2"
