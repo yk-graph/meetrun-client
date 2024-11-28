@@ -4,5 +4,7 @@ export { LoginForm } from './login/login-form'
 export { CreateRegularProgramButton } from './program/create-regular-program-button'
 export { CreateRegularProgramForm } from './program/create-regular-program-form'
 export { CreateRegularProgramProvider } from './program/create-regular-program-provider'
+export { CreateRequestProgramForm } from './program/create-request-program-form'
+export { CreateRequestProgramProvider } from './program/create-request-program-provider'
 
 export { RegisterForm } from './register/register-form'
