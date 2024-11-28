@@ -6,7 +6,7 @@ import { baseProgramSchema } from './base-program'
 export const RegularProgramSchema = (currentProgramIds: string[]) =>
   z
     .object({
-      weekday: z
+      weekdays: z
         .array(z.string())
         .refine((value) => value.some((item) => item), { message: '1つ以上曜日を選択してください' }),
       startAt: z.date().min(new Date(), '開始日を選択してください'),
