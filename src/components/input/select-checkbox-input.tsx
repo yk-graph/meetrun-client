@@ -2,7 +2,6 @@
 
 import { FieldValues, Path, useFormContext } from 'react-hook-form'
 
-import { GridContainer } from '@/components/container'
 import { Checkbox } from '@/components/ui/checkbox'
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { SelectOptionType } from '@/types'
