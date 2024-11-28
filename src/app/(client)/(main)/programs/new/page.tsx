@@ -8,9 +8,10 @@ import { getCurrentUser, getGymById, getGymLocations, getProgramIds } from '@/ac
 import { ProgramTypeCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
-import { CreateRegularProgramForm, CreateRegularProgramProvider } from '@/components/form'
-import { MainPageContent } from '@/components/template'
+import { CreateRegularProgramButton, CreateRegularProgramForm, CreateRegularProgramProvider } from '@/components/form'
+import { MainPageContent, ProgramPreviewContent } from '@/components/template'
 import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 import { PROGRAM_TYPE } from '@/constants'
 import { GetGymResult } from '@/types'
 
@@ -41,10 +42,6 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
 
   if (!currentUser.success || !currentUser.user) {
     redirect('/')
-  }
-
-  if (!programIdsResult.success) {
-    console.error('[ERROR] gymLocationResult >>>', programIdsResult.error)
   }
 
   if (gymId) {
@@ -85,18 +82,20 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
         </section>
       )}
 
-      {type === 'REGULAR' && (
+      {gymData && type === 'REGULAR' && (
         <CreateRegularProgramProvider
           creatorId={currentUser.user.id}
-          gymId={gymId!}
+          gymId={gymData.id}
           currentProgramIds={programIdsResult.data || []}
         >
           {isPreview ? (
             <>
               <p className="text-sm text-center pb-8 sm:pb-16">ここから下はプレビュー画面です</p>
-              <section id="preview" className="absolute top-auto left-0 h-screen w-full bg-slate-300">
-                プレビューやで！！
+              <section id="preview" className="my-0 mx-[calc(50%-50vw)] w-screen">
+                <ProgramPreviewContent gymData={gymData} />
               </section>
+              <Separator />
+              <CreateRegularProgramButton />
             </>
           ) : (
             <section>
