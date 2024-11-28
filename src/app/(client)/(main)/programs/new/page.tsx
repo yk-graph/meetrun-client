@@ -8,10 +8,15 @@ import { getCurrentUser, getGymById, getGymLocations, getProgramIds } from '@/ac
 import { ProgramTypeCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
-import { CreateRegularProgramButton, CreateRegularProgramForm, CreateRegularProgramProvider } from '@/components/form'
-import { MainPageContent, ProgramPreviewContent } from '@/components/template'
+import {
+  CreateRegularProgramButton,
+  CreateRegularProgramForm,
+  CreateRegularProgramProvider,
+  CreateRequestProgramForm,
+  CreateRequestProgramProvider,
+} from '@/components/form'
+import { MainPageContent, ProgramPreviewContent, ProgramPreviewSection } from '@/components/template'
 import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
 import { PROGRAM_TYPE } from '@/constants'
 import { GetGymResult } from '@/types'
 
@@ -64,6 +69,7 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
         />
       }
     >
+      {/* gymDataがない（選択しているジムがない）場合はMAPからジムを選択するコンポーネントを表示 */}
       {!gymData && (
         <section>
           <Heading tag="h2" text="ジムを選択する" subText="Select Gym" />
@@ -71,6 +77,7 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
         </section>
       )}
 
+      {/* ジムが選択されているがタイプが未選択の場合はプログラム種別を選択するコンポーネントを表示 */}
       {gymData && !type && (
         <section>
           <Heading tag="h2" text="プログラムの種別を選択する" subText="Select Type" />
@@ -82,34 +89,66 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
         </section>
       )}
 
+      {/* プログラムの種別がREGULAR */}
       {gymData && type === 'REGULAR' && (
         <CreateRegularProgramProvider
           creatorId={currentUser.user.id}
           gymId={gymData.id}
           currentProgramIds={programIdsResult.data || []}
         >
+          {/* クエリパラメータにisPreviewがあればプレビュー画面コンポーネントを表示する | なければフォームのコンポーネントを表示 */}
           {isPreview ? (
-            <>
-              <p className="text-sm text-center pb-8 sm:pb-16">ここから下はプレビュー画面です</p>
-              <section id="preview" className="my-0 mx-[calc(50%-50vw)] w-screen">
-                <ProgramPreviewContent gymData={gymData} />
-              </section>
-              <Separator />
-              <CreateRegularProgramButton />
-            </>
+            <ProgramPreviewSection
+              previewContent={<ProgramPreviewContent gymData={gymData} />}
+              submitContent={<CreateRegularProgramButton />}
+            />
           ) : (
             <section>
-              <Heading tag="h2" text="定期開催プログラム" subText="Create Regular Program" />
+              <Heading
+                tag="h2"
+                text="定期開催プログラム"
+                subText="Create Regular Program"
+                description={
+                  <p className="text-sm">
+                    「毎週〇曜日と〇曜日に実施」という形式で週次で開催日程を設定できるプログラム
+                  </p>
+                }
+              />
               <CreateRegularProgramForm />
             </section>
           )}
         </CreateRegularProgramProvider>
       )}
 
-      {type === 'REQUEST' && (
-        <section>
-          <Heading tag="h2" text="リクエストプログラム" subText="Create Request Program" />
-        </section>
+      {/* プログラムの種別がREQUEST */}
+      {gymData && type === 'REQUEST' && (
+        <CreateRequestProgramProvider
+          creatorId={currentUser.user.id}
+          gymId={gymData.id}
+          currentProgramIds={programIdsResult.data || []}
+        >
+          {/* クエリパラメータにisPreviewがあればプレビュー画面コンポーネントを表示する | なければフォームのコンポーネントを表示 */}
+          {isPreview ? (
+            <ProgramPreviewSection
+              previewContent={<ProgramPreviewContent gymData={gymData} />}
+              submitContent={<CreateRegularProgramButton />}
+            />
+          ) : (
+            <section>
+              <Heading
+                tag="h2"
+                text="リクエストプログラム"
+                subText="Create Request Program"
+                description={
+                  <p className="text-sm">
+                    日程を決めずプログラムを作成し、エントリーがあった場合にユーザーとメッセージをして日程を設定するプログラム
+                  </p>
+                }
+              />
+              <CreateRequestProgramForm />
+            </section>
+          )}
+        </CreateRequestProgramProvider>
       )}
 
       {type === 'SPOT' && (

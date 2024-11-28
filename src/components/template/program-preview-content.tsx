@@ -1,18 +1,19 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useFormContext } from 'react-hook-form'
 import { useEffect } from 'react'
+import { useFormContext } from 'react-hook-form'
 
 import { Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
+import { HeadingRowWithUnderline } from '@/components/row'
 import { MainPageContent } from '@/components/template'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { PROGRAM_CATEGORY, PROGRAM_TYPE } from '@/constants'
 import { GetGymResult } from '@/types'
 import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 import { RegularProgramSchemaType } from '@/validations'
-import { PROGRAM_CATEGORY, PROGRAM_TYPE } from '@/constants'
 
 interface Props {
   gymData: GetGymResult
@@ -69,21 +70,15 @@ export const ProgramPreviewContent = ({ gymData }: Props) => {
         <Heading tag="h2" text="プログラム" subText="Program Detail" />
         <div className="space-y-4">
           {/* 参加費 */}
-          <div className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-4 sm:items-center pb-2 px-2 border-b border-slate-300">
-            <h3 className="text-sm text-slate-500 font-bold w-full sm:w-32">参加費</h3>
-            <p className="text-sm">
-              {Number(getValues('programFee')) === 0 ? '無料' : `${getValues('programFee')} *1回あたり`}
-            </p>
-          </div>
+          <HeadingRowWithUnderline title="参加費" content={getValues('programFee')} />
+
           {/* ジム所在地 */}
-          <div className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-4 sm:items-center pb-2 px-2 border-b border-slate-300">
-            <h3 className="text-sm text-slate-500 font-bold w-full sm:w-32">ジム所在地</h3>
-            <p className="text-sm whitespace-pre-wrap">
-              {convertPrefectureCodeToName(gymData.prefectureCode)} {convertCityCodeToName(gymData.cityCode)}
-              <br />
-              {gymData.access}
-            </p>
-          </div>
+          <HeadingRowWithUnderline
+            title="ジム所在地"
+            content={`${convertPrefectureCodeToName(gymData.prefectureCode)} ${convertCityCodeToName(
+              gymData.cityCode
+            )}\n${gymData.access}`}
+          />
         </div>
       </section>
 
