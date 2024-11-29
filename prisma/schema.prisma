@@ -247,9 +247,6 @@ model ProgramSchedule { // 定期開催プログラムのみに適用される
   id                  Int               @id @default(autoincrement())
   programId           String            @db.VarChar(24) // プログラムID
   weekday             Int               // 曜日 | 1: 月曜日, 2: 火曜日, 3: 水曜日, 4: 木曜日, 5: 金曜日, 6: 土曜日, 7: 日曜日
-  // timestamps
-  startAt             DateTime          @map("start_at") // 開始日時
-  endAt               DateTime          @map("end_at") // 終了日時
   // belongs_to
   program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
 

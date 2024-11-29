@@ -37,8 +37,6 @@ export const createRegularProgram = async (
       programNotes,
       isPublished,
       weekdays,
-      startAt,
-      endAt,
     } = validatedFields.data
 
     // ProgramNotesの値が存在するオブジェクトのみを登録する
@@ -50,8 +48,6 @@ export const createRegularProgram = async (
     // 定期開催の曜日の情報を整形する
     const insertWeekdays = weekdays.map((weekday) => ({
       weekday: Number(weekday),
-      startAt,
-      endAt,
     }))
 
     if (type !== 'REGULAR') {

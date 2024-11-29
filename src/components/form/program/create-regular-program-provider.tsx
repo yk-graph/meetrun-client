@@ -37,8 +37,6 @@ export const CreateRegularProgramProvider = ({ creatorId, gymId, currentProgramI
       // imageUrl: '',
       programFee: '',
       weekdays: [],
-      startAt: undefined,
-      endAt: undefined,
       programNotes: undefined,
       isPublished: false,
     },
