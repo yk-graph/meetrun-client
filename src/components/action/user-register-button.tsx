@@ -5,12 +5,12 @@ import { Button, type ButtonProps } from '@/components/ui/button'
 import { useAuthModal } from '@/stores'
 
 interface Props {
-  text: string
   variant?: ButtonProps['variant']
   size?: ButtonProps['size']
+  isLogin: boolean
 }
 
-export const UserRegisterButton = ({ text, variant = 'default', size = 'sm' }: Props) => {
+export const UserRegisterButton = ({ variant = 'default', size = 'sm', isLogin }: Props) => {
   const { onOpen, setContent } = useAuthModal()
 
   const handleClick = () => {
@@ -19,8 +19,8 @@ export const UserRegisterButton = ({ text, variant = 'default', size = 'sm' }: P
   }
 
   return (
-    <Button variant={variant} size={size} onClick={handleClick}>
-      {text}
+    <Button variant={variant} size={size} onClick={handleClick} disabled={isLogin}>
+      {isLogin ? 'アカウント作成済み' : 'アカウント作成'}
     </Button>
   )
 }

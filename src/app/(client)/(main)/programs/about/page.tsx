@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { Handshake, PartyPopper } from 'lucide-react'
 
+import { getCurrentUser } from '@/actions'
 import { UserRegisterButton } from '@/components/action'
 import { ProgramAboutCard } from '@/components/card'
 import { AccordionMenu, Heading } from '@/components/common'
@@ -33,7 +34,9 @@ const qaData = [
   },
 ]
 
-export default function ProgramsAboutPage() {
+export default async function ProgramsAboutPage() {
+  const currentUser = await getCurrentUser()
+
   return (
     <PageContainer
       containersize="sm"
@@ -53,7 +56,7 @@ export default function ProgramsAboutPage() {
             title="アカウントを作成する"
             description="MeetRunでアカウント登録がされているメンバーは手数料なしでプログラムを作成することができます。"
           >
-            <UserRegisterButton text="アカウント作成" />
+            <UserRegisterButton isLogin={currentUser.success} />
           </ProgramAboutCard>
 
           <ProgramAboutCard

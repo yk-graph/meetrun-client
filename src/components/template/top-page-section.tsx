@@ -25,16 +25,6 @@ export const TopPageSection = ({ isLogin }: Props) => {
         <h2 className="text-xl text-white text-center font-bold mb-4">さあ、今日はどこで運動しよう</h2>
         <Image src="/logo/main-logo-white.svg" alt="MeetRun" height={80} width={320} priority />
 
-        {/* メンバー登録 */}
-        {/* <div className="space-y-4 text-center">
-          <p className="text-white">
-            全国1000ヶ所で1万人以上が利用する
-            <br />
-            アウトドア運動プログラムを提供中
-          </p>
-          {!isLogin && <UserRegisterButton text="登録は無料！メンバー登録こちらから" />}
-        </div> */}
-
         {/* イベント検索 */}
         <div className="mt-10 flex flex-col items-center gap-y-2">
           <h3 className="text-white font-bold">運動プログラムを探す</h3>
