@@ -282,7 +282,7 @@ model GymProgram { // ジムとプログラムの中間テーブル | ジムで�
   @@map("gym_programs")
 }
 
-model Event { // イベントは受付可能なジムプログラムの日時・催行が決定したプログラムの日時を管理する
+model Event { // ジムプログラムの日時が決まっているもの・催行が決定したジムプログラムをイベントとして扱い管理する
   id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
   gymId               String            @db.VarChar(10) // ジムID
   programId           String            @db.VarChar(24) // プログラムID
@@ -290,7 +290,8 @@ model Event { // イベントは受付可能なジムプログラムの日時・
   isFixed             Boolean           @default(false) @map("is_fixed") // 催行が確定しているかどうか
   eventFee            Int               @map("event_fee") // イベントの参加費
   // timestamps
-  startAt             DateTime?         @map("start_at") // 開始日時 | イベントの催行が確定した時点で値を入れる *催行が決まっていない場合
+  startAt             DateTime          @map("start_at") // 開始日時
+  limitAt             DateTime          @map("limit_at") // エントリー締め切り日時
   createdAt           DateTime          @default(now()) @map("created_at")
   updatedAt           DateTime          @updatedAt @map("updated_at")
   // has_many
