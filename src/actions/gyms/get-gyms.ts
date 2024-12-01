@@ -23,8 +23,8 @@ export const getGymLocations = async (): Promise<GetGymLocationsResult> => {
         name: gym.name,
         coverImage: gym.coverImage,
         position: {
-          lat: gym.lat,
-          lng: gym.lng,
+          lat: Number(gym.lat),
+          lng: Number(gym.lng),
         },
       })),
     }
