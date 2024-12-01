@@ -1,5 +1,5 @@
 /*
-  [Tips] NextAuthで使用するSessionの型を拡張する方法
+  Tips: NextAuthで使用するSessionの型を拡張する方法
       - d.ts 拡張子を持つファイルは「宣言ファイル」と呼ばれ既存の JavaScript コードや外部ライブラリの型情報を提供する（既存のモジュールやライブラリの型定義を拡張するのに使用される）
       
       - declare global { } -> グローバルスコープに新しい型定義を追加する方法
@@ -18,7 +18,7 @@
 */
 
 import { UserRole } from '@prisma/client'
-import NextAuth, { type DefaultSession } from 'next-auth'
+import { type DefaultSession } from 'next-auth'
 
 export type ExtendedUser = DefaultSession['user'] & {
   id: string // undefinedを許容しない

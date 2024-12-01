@@ -1,0 +1,92 @@
+import type { Metadata } from 'next'
+import dynamic from 'next/dynamic'
+
+import { getCurrentUser, getGymLocations } from '@/actions'
+import { TopServiceCard } from '@/components/card'
+import { Heading } from '@/components/common'
+import { TopPageSection } from '@/components/template'
+
+export const metadata: Metadata = {
+  title: 'MeetRun | 全国4000ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
+  description:
+    'MeetRunは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できる日本初のアウトドアフィットネスジムです。ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。',
+}
+
+const GymMap = dynamic(() => import('@/components/map/gym/gym-map'), {
+  ssr: false,
+})
+
+export default async function TopPage() {
+  const currentUser = await getCurrentUser()
+  const gymLocationResult = await getGymLocations()
+
+  return (
+    <>
+      <TopPageSection isLogin={currentUser.success} />
+
+      {/* Map */}
+      <section className="py-8 sm:py-16">
+        <div className="m-container mx-auto">
+          <Heading
+            tag="h2"
+            text="MeetRunのジム"
+            subText="Outdoor Fitness Gyms"
+            description={
+              <p className="text-sm text-slate-500">
+                MeetRunでは全国の公園や広場を<span className="font-bold">&quot;アウトドアフィットネスジム&quot;</span>
+                として様々なプログラムを提供しています。
+                <br />
+                自宅や職場の近くのジムを探して気になる運動プログラムに参加してみましょう！
+              </p>
+            }
+          />
+          {gymLocationResult.success && (
+            <GymMap gymLocations={gymLocationResult.data} buttonLabel="詳細を見る" prefixHref="/gyms/" />
+          )}
+        </div>
+      </section>
+
+      {/* Service */}
+      <section className="py-8 sm:py-16 bg-slate-50">
+        <div className="m-container mx-auto">
+          <Heading tag="h2" text="MeetRunでできること" subText="Our Service" />
+          <div className="flex flex-col lg:flex-row gap-8 items-center">
+            {/* Service1 */}
+            <TopServiceCard
+              title="運動プログラムに参加できる"
+              description="入会（無料）すると公開されている全ての運動プログラムに参加することができます"
+              imageUrl="/image/common/fitness-1.jpg"
+              linkText="プログラムを見る"
+              href="/programs"
+            />
+
+            {/* Service2 */}
+            <TopServiceCard
+              title="一緒に運動する人が見つかる"
+              description="ランニングマッチ機能を使うとメンバー同士で一緒に運動できる人を見つけられます"
+              imageUrl="/image/common/meet-0.jpg"
+              linkText="メンバーを探す"
+              href="/users"
+            />
+
+            {/* Service3 */}
+            <TopServiceCard
+              title="運動プログラムに出品できる"
+              description="自分で提供したいプログラムを作ってMeetRunのジム内で提供することができます"
+              imageUrl="/image/common/fitness-2.jpg"
+              linkText="プログラムを作る"
+              href="/programs/about"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Event */}
+      <section className="py-8 sm:py-16">
+        <div className="m-container mx-auto">
+          <Heading tag="h2" text="募集中のプログラム" subText="Special Program" />
+        </div>
+      </section>
+    </>
+  )
+}

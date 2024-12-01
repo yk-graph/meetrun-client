@@ -5,6 +5,7 @@ import { auth } from '@/lib/auth'
 const accountRoutes = '/account' // アカウントに関連するルートのプレフィックス
 const adminRoutes = '/admin' // アドミンに関連するルートのプレフィックス
 const apiAuthPrefix = '/api/auth' // 	API認証に使用されるルートのプレフィックス
+const invalidRoutes = ['/programs/new', '/programs/edit'] // 無効なルートのリスト
 
 export async function middleware(request: NextRequest) {
   const { nextUrl } = request
@@ -29,6 +30,11 @@ export async function middleware(request: NextRequest) {
 
   // Admin権限を持っていないユーザーがAdminルートにアクセスした場合の制御
   if (!isAdmin && isAdminRoute) {
+    return NextResponse.redirect(new URL('/', request.url))
+  }
+
+  // ログインしていない場合で、制限がかかっているルートにアクセスした場合の制御
+  if (!isLoggedIn && invalidRoutes.includes(nextUrl.pathname)) {
     return NextResponse.redirect(new URL('/', request.url))
   }
 

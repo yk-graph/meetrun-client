@@ -1,28 +1,18 @@
-import { ReactNode } from 'react'
+import { AdminHeader, AdminSidebar } from '@/components/template'
+import { SidebarProvider } from '@/components/ui/sidebar'
 
-import { getCurrentUser } from '@/actions/users'
-import { NavMenu } from '@/components/admin/navigation'
-import { AdminModal } from '@/components/modal'
-
-const AdminLayout = async ({ children }: { children: ReactNode }) => {
-  const currentUser = await getCurrentUser()
-
-  return (
-    <>
-      {/* modal */}
-      <AdminModal />
-
-      {/* contents */}
-      <div className="h-screen w-screen flex bg-slate-100 overflow-y-hidden">
-        <aside className="h-full w-64 border shadow-md py-6 px-4">
-          <NavMenu />
-        </aside>
-        <main className="h-full flex-1 p-6 overflow-x-scroll">
-          <div className="w-full min-w-[960px] h-full">{children}</div>
-        </main>
-      </div>
-    </>
-  )
+interface Props {
+  children: React.ReactNode
 }
 
-export default AdminLayout
+export default function AdminLayout({ children }: Props) {
+  return (
+    <SidebarProvider>
+      <AdminSidebar />
+      <main className="flex flex-col min-h-screen w-full">
+        <AdminHeader />
+        <div className="p-4 flex-1">{children}</div>
+      </main>
+    </SidebarProvider>
+  )
+}

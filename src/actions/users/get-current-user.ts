@@ -1,15 +1,16 @@
-'use server'
-
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { CurrentUserType } from '@/types'
+import { GetUserResult } from '@/types'
 
-export const getCurrentUser = async (): Promise<CurrentUserType | null> => {
+export const getCurrentUser = async (): Promise<GetUserResult> => {
   const session = await auth()
   const userId = session?.user?.id
 
   if (!userId) {
-    return null
+    return {
+      user: null,
+      success: false,
+    }
   }
 
   try {
@@ -17,14 +18,16 @@ export const getCurrentUser = async (): Promise<CurrentUserType | null> => {
       where: {
         id: userId,
       },
-      include: {
-        activeAreas: true,
-        jobs: true,
-      },
     })
 
-    return user
+    return {
+      user,
+      success: true,
+    }
   } catch {
-    return null
+    return {
+      user: null,
+      success: false,
+    }
   }
 }

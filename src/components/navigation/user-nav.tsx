@@ -1,27 +1,26 @@
-import { GuestNavMenu, MemberNavMenu } from '@/components/navigation'
-import { Avatar, AvatarImage } from '@/components/ui/avatar'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { FetchUserType } from '@/types'
+import { User } from '@prisma/client'
 
-interface UserNavProps {
-  currentUser: FetchUserType | null
+import { Avatar } from '@/components/image'
+import { GuestNavMenu, MemberNavMenu } from '@/components/navigation'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+
+interface Props {
+  currentUser: User | null
 }
 
-export const UserNav = ({ currentUser }: UserNavProps) => {
+export const UserNav = ({ currentUser }: Props) => {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Avatar>
-          {currentUser ? (
-            currentUser.avatarUrl ? (
-              <AvatarImage src={currentUser.avatarUrl} />
-            ) : (
-              <AvatarImage src="/images/common/default-user.png" />
-            )
+      <DropdownMenuTrigger>
+        {currentUser ? (
+          currentUser.avatarUrl ? (
+            <Avatar src={currentUser.avatarUrl} alt="ユーザー画像" pointer />
           ) : (
-            <AvatarImage src="/images/common/default-user.png" />
-          )}
-        </Avatar>
+            <Avatar src="/image/common/default-user.png" alt="ユーザー画像" pointer />
+          )
+        ) : (
+          <Avatar src="/image/common/default-user.png" alt="ユーザー画像" pointer />
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-48" align={'end'}>
         {currentUser ? <MemberNavMenu currentUser={currentUser} /> : <GuestNavMenu />}

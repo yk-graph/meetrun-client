@@ -1,17 +1,17 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { User } from '@prisma/client'
 import { toast } from 'react-hot-toast'
 
-import { logout } from '@/actions/auth'
+import { logout } from '@/actions'
 import { DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
-import { FetchUserType } from '@/types'
 
-interface MemberNavMenuProps {
-  currentUser: FetchUserType
+interface Props {
+  currentUser: User
 }
 
-export const MemberNavMenu = ({ currentUser }: MemberNavMenuProps) => {
+export const MemberNavMenu = ({ currentUser }: Props) => {
   const router = useRouter()
 
   const handleLogout = async () => {

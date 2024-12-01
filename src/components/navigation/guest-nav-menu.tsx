@@ -2,20 +2,22 @@
 
 import { useRouter } from 'next/navigation'
 
+import { LoginForm, RegisterForm } from '@/components/form'
 import { DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
-import { useLoginModal, useRegisterModal } from '@/stores'
+import { useAuthModal } from '@/stores'
 
 export const GuestNavMenu = () => {
   const router = useRouter()
-  const loginModal = useLoginModal()
-  const registerModal = useRegisterModal()
+  const { onOpen, setContent } = useAuthModal()
 
   const handleLogin = () => {
-    loginModal.onOpen()
+    setContent(<LoginForm />)
+    onOpen()
   }
 
   const handleRegister = () => {
-    registerModal.onOpen()
+    setContent(<RegisterForm />)
+    onOpen()
   }
 
   return (

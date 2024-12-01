@@ -1,7 +1,7 @@
-FROM node:20-alpine AS base
+FROM --platform=linux/amd64 node:20-alpine AS base
 
 # Install dependencies only when needed
-FROM base AS deps
+FROM --platform=linux/amd64 base AS deps
 # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
@@ -19,7 +19,7 @@ RUN apk --no-cache add tzdata && \
   apk del tzdata
 
 # Rebuild the source code only when needed
-FROM base AS builder
+FROM --platform=linux/amd64 base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -28,11 +28,12 @@ COPY . .
 ARG DATABASE_URL
 ENV DATABASE_URL ${DATABASE_URL}
 
-RUN npx prisma generate && \
-    npm run build
+# Prismaの生成とビルド
+RUN npx prisma generate
+RUN npm run build
 
 # Production image, copy all the files and run next
-FROM base AS runner
+FROM --platform=linux/amd64 base AS runner
 WORKDIR /app
 
 # Uncomment the following line in case you want to disable telemetry during runtime.

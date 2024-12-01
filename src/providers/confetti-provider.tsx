@@ -10,7 +10,7 @@ export const ConfettiProvider = () => {
   if (!confetti.isOpen) return null
 
   return (
-    <div className="relative z-50 w-full">
+    <div className="fixed z-50 h-full w-full">
       <ReactConfetti
         className="pointer-events-none z-50"
         numberOfPieces={500}

@@ -1,27 +1,77 @@
-export { PREFECTURE } from './prefecture'
-export { CITY } from './city'
-
 export const SWITCH_OFFSET_HEIGHT = 320 // ヘッダーの色を切り替えるスクロール量
-export const ADD_HOUR = 1 // Postの開始時刻を設定する時に現在時刻 + n時間 を設定する際のn時間
 
-export const FETCH_PROGRAM_LIMIT = 20 // 1ページあたりのプログラム取得数
-export const FETCH_GYM_LIMIT = 20 // 1ページあたりのジム取得数
-export const FETCH_USER_LIMIT = 40 // 1ページあたりのユーザー取得数
+// APIのレスポンスメッセージを定数として管理
+export const RESPONSE_MESSAGE = {
+  USER_EXISTS: '既に登録されているユーザーが存在します',
+  USER_ID_NOT_FOUND: 'ユーザーIDが指定されていません',
+  USER_NOT_FOUND: 'ユーザーが見つかりません',
+  USER_NOT_ACTIVATED: 'アカウントが有効化されていないためアカウントを有効化してください',
+  USER_UPDATE_SUCCESS: 'ユーザー情報を更新しました',
+  USER_UPDATE_FAILED: 'ユーザー情報の更新に失敗しました',
 
-export const FETCH_TOP_PAGE_PROGRAM_COUNT = 8 // トップページに表示するプログラムの数
-export const FETCH_TOP_PAGE_GYM_COUNT = 12 // トップページに表示するプログラムの数
-export const FETCH_TOP_PAGE_USER_COUNT = 12 // トップページに表示するユーザーの数
+  ACTIVATE_SUCCESS: 'アクティベートしました',
+  ACTIVATE_FAILED: 'アクティベートに失敗しました',
+  REGISTRATION_SUCCESS: '登録されたメールアドレスにメールを送信しましたのでご確認ください',
+  REGISTRATION_FAILED: 'ユーザーの登録に失敗しました',
+  PASSWORD_CONFIRM_FAILED: 'パスワードが一致しません',
+  LOGIN_SUCCESS: 'ログインしました',
+  LOGIN_FAILED: 'メールアドレスかパスワードが間違っています',
+  INTERNAL_SERVER_ERROR: 'サーバーエラーが発生しました。しばらく時間をおいて再度お試しください',
 
-export const FETCH_LIMIT_LATER_DATE = 30 // 指定日数以内のプログラムを取得する
+  PROGRAM_NOT_FOUND: 'プログラムが見つかりません',
+  PROGRAM_CREATE_SUCCESS: 'プログラムを作成しました',
+  PROGRAM_CREATE_FAILED: 'プログラムの作成に失敗しました',
+  PROGRAM_UPDATE_SUCCESS: 'プログラムを更新しました',
+  PROGRAM_UPDATE_FAILED: 'プログラムの更新に失敗しました',
+} as const
 
-export const TABLE_DATA_WIDTH_STATUS = 24
-export const TABLE_DATA_WIDTH_USER = 40
-export const TABLE_DATA_WIDTH_DATE = 32
-export const TABLE_DATA_WIDTH_DETAIL = 12
-export const TABLE_DATA_WIDTH_CHANGE_STATUS = 32
-export const TABLE_DATA_WIDTH_CHATROOM = 24
-export const TABLE_DATA_WIDTH_INDEX_GYM_NAME = 48
-export const TABLE_DATA_WIDTH_INDEX_GYM_PREFCITY = 40
-export const TABLE_DATA_WIDTH_INDEX_GYM_BUTTONS = 32
+export const GENDER = {
+  MALE: '男性',
+  FEMALE: '女性',
+  OTHER: 'その他',
+} as const
 
-export const ADMIN_EMAILS = ['yokokura.tatsuya@gmail.com', 'crazypapa84@gmail.com']
+export const AGE = {
+  TEEN: '10代',
+  TWENTIE: '20代',
+  THIRTIE: '30代',
+  FORTIE: '40代',
+  FIFTIE: '50代',
+  SIXTIE: '60代',
+  SEVENTIE: '70代以上',
+} as const
+
+export const JOB = {
+  EXECUTIVE: '経営者',
+  EMPLOYEE: '会社員',
+  GOVERNMENT: '公務員',
+  PROFESSIONAL: '専門職',
+  FREELANCE: 'フリーランス',
+  PART: 'パート・アルバイト',
+  STUDENT: '学生',
+  OTHER: 'その他',
+} as const
+
+export const PROGRAM_CATEGORY = {
+  RUNNING: 'ランニング',
+  TRAINING: 'トレーニング',
+  TOUR: 'ランニングツアー',
+  PARSONAL: 'パーソナル',
+  EVENT: 'スポーツイベント',
+} as const
+
+export const PROGRAM_TYPE = {
+  REGULAR: '定期開催',
+  REQUEST: 'リクエスト',
+  SPOT: 'スポット',
+} as const
+
+export const WEEKDAY = {
+  1: '月',
+  2: '火',
+  3: '水',
+  4: '木',
+  5: '金',
+  6: '土',
+  7: '日',
+} as const

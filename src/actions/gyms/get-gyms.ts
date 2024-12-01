@@ -1,58 +1,58 @@
 'use server'
 
-import { FETCH_GYM_LIMIT } from '@/constants'
 import { prisma } from '@/lib/prisma'
-import { FetchAdminGymType } from '@/types'
+import { ActionResponse, GetGymLocationsResult, GetGymResult } from '@/types'
+import { createErrorResponse, createSuccessResponse } from '@/utils'
 
-interface Params {
-  params: {
-    prefecture?: number[]
-    city?: number[]
-    keyword?: string
-    page?: number
-  }
-}
-
-export const getGyms = async ({ params }: Params): Promise<{ gyms: FetchAdminGymType[]; count: number } | null> => {
-  const { prefecture, city, keyword, page } = params
-
-  const skip = page ? (page - 1) * FETCH_GYM_LIMIT : undefined // 指定した件数ごとにページネーションする
-
-  const query = {
-    where: {
-      AND: [
-        // ANDにすることで全ての条件を満たすジムを取得する
-        { prefectureId: !!prefecture?.length ? { in: prefecture } : undefined },
-        { cityId: !!city?.length ? { in: city } : undefined },
-        {
-          OR: [
-            // ORにすることでいずれかの条件を満たすジムを取得する
-            { name: { contains: keyword } },
-            { location: { contains: keyword } },
-            { access: { contains: keyword } },
-          ],
-        },
-      ],
-    },
-  }
-
+export const getGymLocations = async (): Promise<GetGymLocationsResult> => {
   try {
-    const count = await prisma.gym.count({ ...query })
-
     const gyms = await prisma.gym.findMany({
-      ...query,
-      take: FETCH_GYM_LIMIT, // 1ページに表示する件数の指定
-      skip, // 何件目から取得するかの指定
-      include: {
-        owner: true,
+      select: {
+        id: true,
+        name: true,
+        coverImage: true,
+        lat: true,
+        lng: true,
       },
     })
 
     return {
-      gyms,
-      count,
+      success: true,
+      data: gyms.map((gym) => ({
+        id: gym.id,
+        name: gym.name,
+        coverImage: gym.coverImage,
+        position: {
+          lat: gym.lat,
+          lng: gym.lng,
+        },
+      })),
     }
-  } catch {
-    return null
+  } catch (error) {
+    console.error('[ERROR] getGymLocations >>>', error)
+    return {
+      success: false,
+      data: [],
+    }
+  }
+}
+
+export const getGymById = async (id: string): Promise<ActionResponse<GetGymResult>> => {
+  try {
+    const gym = await prisma.gym.findUnique({
+      where: { id },
+      include: {
+        gymPrograms: true,
+      },
+    })
+
+    if (!gym) {
+      return createErrorResponse('ジムが見つかりませんでした', 404)
+    }
+
+    return createSuccessResponse(gym)
+  } catch (error) {
+    console.error('[ERROR] getGymById >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }

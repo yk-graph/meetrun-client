@@ -1,0 +1,144 @@
+'use server'
+
+import { RESPONSE_MESSAGE } from '@/constants'
+import { prisma } from '@/lib/prisma'
+import { ActionResponse } from '@/types'
+import { createErrorResponse, createSuccessResponse } from '@/utils'
+import {
+  RegularProgramSchema,
+  type RegularProgramSchemaType,
+  RequestProgramSchema,
+  type RequestProgramSchemaType,
+} from '@/validations'
+
+// 定期開催プログラムの登録処理
+export const createRegularProgram = async (
+  values: RegularProgramSchemaType,
+  currentProgramIds: string[]
+): Promise<ActionResponse<string>> => {
+  try {
+    const validatedFields = RegularProgramSchema(currentProgramIds).safeParse(values)
+
+    // サーバーサイド側でエラーを検知してメッセージを返す処理
+    if (!validatedFields.success) {
+      return createErrorResponse('入力内容が正しくありません', 400)
+    }
+
+    const {
+      creatorId,
+      gymId,
+      type,
+      category,
+      id,
+      title,
+      description,
+      message,
+      programFee,
+      programNotes,
+      isPublished,
+      weekdays,
+    } = validatedFields.data
+
+    // ProgramNotesの値が存在するオブジェクトのみを登録する
+    const filteredProgramNotes = programNotes.filter(
+      (note) => !(note.title === undefined || note.title === '' || note.content === undefined || note.content === '')
+    ) as { title: string; content: string }[]
+    const insertProgramNotes = filteredProgramNotes.length ? filteredProgramNotes : undefined
+
+    // 定期開催の曜日の情報を整形する
+    const insertWeekdays = weekdays.map((weekday) => ({
+      weekday: Number(weekday),
+    }))
+
+    if (type !== 'REGULAR') {
+      return createErrorResponse('プログラムのタイプが違うため登録できません', 400)
+    }
+
+    await prisma.program.create({
+      data: {
+        id,
+        creatorId,
+        title,
+        description,
+        message,
+        imageUrl: '',
+        category,
+        type,
+        programFee,
+        isPublished,
+        gymPrograms: {
+          create: {
+            gymId,
+          },
+        },
+        notes: {
+          create: insertProgramNotes,
+        },
+        schedules: {
+          create: insertWeekdays,
+        },
+      },
+    })
+
+    return createSuccessResponse(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS, 201)
+  } catch (error) {
+    console.error('[ERROR] createRegularProgram >>>', error)
+    return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)
+  }
+}
+
+// リクエストプログラムの登録処理
+export const createRequestProgram = async (
+  values: RequestProgramSchemaType,
+  currentProgramIds: string[]
+): Promise<ActionResponse<string>> => {
+  try {
+    const validatedFields = RequestProgramSchema(currentProgramIds).safeParse(values)
+
+    // サーバーサイド側でエラーを検知してメッセージを返す処理
+    if (!validatedFields.success) {
+      return createErrorResponse('入力内容が正しくありません', 400)
+    }
+
+    const { creatorId, gymId, type, category, id, title, description, message, programFee, programNotes, isPublished } =
+      validatedFields.data
+
+    // ProgramNotesの値が存在するオブジェクトのみを登録する
+    const filteredProgramNotes = programNotes.filter(
+      (note) => !(note.title === undefined || note.title === '' || note.content === undefined || note.content === '')
+    ) as { title: string; content: string }[]
+    const insertProgramNotes = filteredProgramNotes.length ? filteredProgramNotes : undefined
+
+    if (type !== 'REQUEST') {
+      return createErrorResponse('プログラムのタイプが違うため登録できません', 400)
+    }
+
+    await prisma.program.create({
+      data: {
+        id,
+        creatorId,
+        title,
+        description,
+        message,
+        imageUrl: '',
+        category,
+        type,
+        programFee,
+        isPublished,
+        gymPrograms: {
+          create: {
+            gymId,
+          },
+        },
+        notes: {
+          create: insertProgramNotes,
+        },
+      },
+    })
+
+    return createSuccessResponse(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS, 201)
+  } catch (error) {
+    console.error('[ERROR] createRequestProgram >>>', error)
+    return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)
+  }
+}

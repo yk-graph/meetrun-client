@@ -1,42 +1,42 @@
-import type { Metadata, Viewport } from 'next'
-import { ReactNode } from 'react'
-import { GoogleAnalytics } from '@next/third-parties/google'
-
-import { Inter } from 'next/font/google'
+import type { Metadata } from 'next'
+import { Gantari, Zen_Maru_Gothic } from 'next/font/google'
 import './globals.css'
 
-import { ConfettiProvider, ToastProvider } from '@/providers'
+import { ConfettiProvider, ModalProvider, ToastProvider } from '@/providers'
 
-const inter = Inter({ subsets: ['latin'] })
+// Tips: Google Fonts から複数のフォントを取得して反映させる方法
+const maru = Zen_Maru_Gothic({
+  subsets: ['latin'],
+  variable: '--font-maru',
+  display: 'swap',
+  weight: ['300', '400', '500', '700', '900'],
+})
 
-// [Tips] HTMLのviewportを設定する方法
-export const viewport: Viewport = {
-  width: 'device-width',
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-}
+const gantari = Gantari({
+  subsets: ['latin'],
+  variable: '--font-gantari',
+  display: 'swap',
+  weight: ['300', '400', '500', '700', '900'],
+})
 
 export const metadata: Metadata = {
-  title: 'MeetRun | 全世界で1000店舗突破!アウトドアフィットネスジム',
+  title: 'MeetRun | 全国4000ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
   description:
-    'ココロ、カラダ、トトノウをコンセプトに、月会費無料で自分の好きなジムに入会できるアウトドアフィットネスプログラム。仲間と一緒に楽しくフィットネス。そして実年齢マイナス10歳の実現を。',
-  openGraph: {
-    images: '/images/common/top-main.jpg',
-  },
+    'MeetRunは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できる日本初のアウトドアフィットネスジムです。ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。',
 }
 
-const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja">
-      <body className={inter.className}>
+    <html lang="ja" className={`${maru.variable} ${gantari.variable}`}>
+      <body>
+        {/* Providers */}
+        <ModalProvider />
         <ConfettiProvider />
         <ToastProvider />
+
+        {/* Body */}
         {children}
       </body>
-      <GoogleAnalytics gaId={process.env.GOOGLE_ANALYTICS_ID!} />
     </html>
   )
 }
-
-export default RootLayout

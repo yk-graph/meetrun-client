@@ -1,317 +1,326 @@
 generator client {
-  provider      = "prisma-client-js"
-  binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"] // [Error] これを指定しないと記事と同じエラーになる | https://github.com/prisma/prisma/discussions/22519
+  provider = "prisma-client-js"
 }
 
 datasource db {
-  provider      = "mysql"
-  url           = env("DATABASE_URL")
-  relationMode  = "prisma" // planetScaleでDBを構築する場合は "prisma" に設定しないとエラーが発生する
+  provider = "mysql"
+  url      = env("DATABASE_URL")
 }
 
-model MasterPrefecture {
-  id                    Int                       @id @default(autoincrement())
-  name                  String
-  // -- hasMany --
-  activeAreas           ActiveArea[]
-  cities                MasterCity[]
-  gym                   Gym[]
-  program               Program[]
+// 都道府県マスタ
+model Prefecture {
+  code                String            @id @db.VarChar(2)  // 文字列型で2文字で管理する | 日本郵便が作成しているデータを参照
+  name                String            @db.VarChar(4)  // 文字列型で最大4文字で管理する
+  // has_many
+  cities              City[]
+  activeAreas         ActiveArea[]
+  gyms                Gym[]
 
-  @@map("master_prefectures")
+  @@map("prefectures")
 }
 
-model MasterCity {
-  id                    Int                       @id @default(autoincrement())
-  prefectureId          Int                       @map("prefecture_id")
-  name                  String
-  // -- hasMany --
-  activeAreas           ActiveArea[]
-  gym                   Gym[]
-  program               Program[]
-  // -- belongsTo --
-  prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
+// 市区町村マスタ
+model City {
+  code                String            @id @db.VarChar(5)  // 文字列型で最大5文字で管理する | 日本郵便が作成しているデータを参照
+  prefectureCode      String            @db.VarChar(2) @map("prefecture_code")  // 文字列型で2文字で管理する | Prefectureのcodeと関連付ける
+  name                String            @db.VarChar(10) // 文字列型で最大10文字で管理する
+  // has_many
+  activeAreas         ActiveArea[]
+  gyms                Gym[]
+  // belongs_to
+  prefecture          Prefecture        @relation(fields: [prefectureCode], references: [code])
 
-  @@map("master_cities")
-  @@index([prefectureId], map: "master_cities_prefecture_id_fkey")
+  @@map("cities")
 }
 
-model MasterJob {
-  id                    Int                       @id @default(autoincrement())
-  label                 String
-  // -- hasMany --
-  jobs                  Job[]
-
-  @@map("master_jobs")
-}
-
+// ユーザーロール
 enum UserRole {
-  ADMIN
-  USER
+  ADMIN // 管理者
+  STAFF // ジムのスタッフ
+  USER // 一般
 }
+
+// 性別
+enum Gender {
+  MALE // 男性
+  FEMALE // 女性
+  OTHER // その他
+}
+
+// 年齢
+enum Age {
+  TEEN // 10代
+  TWENTIE // 20代
+  THIRTIE // 30代
+  FORTIE // 40代
+  FIFTIE // 50代
+  SIXTIE // 60代
+  SEVENTIE // 70代以上
+}
+
+// 職業
+enum Job {
+  EXECUTIVE // 経営者
+  EMPLOYEE // 会社員
+  GOVERNMENT // 公務員
+  PROFESSIONAL // 専門職
+  FREELANCE // フリーランス
+  PART // パート・アルバイト
+  STUDENT // 学生
+  OTHER // その他
+}
+
+// プログラムのカテゴリー
+enum Category {
+  RUNNING // ランニング
+  TRAINING // トレーニング
+  TOUR // ランニングツアー
+  PARSONAL // パーソナル
+  EVENT // スポーツイベント
+}
+
+// プログラムのタイプ
+enum ProgramType {
+  REGULAR // 定期開催するプログラム
+  REQUEST // リクエストを受け付けて日程を調整するプログラム
+  SPOT // 日程が確定しているプログラム
+}
+
+// イベントのエントリー状況
+enum EntryStatus {
+  ENTRY // エントリー
+  CANCEL // キャンセル
+}
+
 model User {
-  // --- 以下はアカウント作成時の必須項目 ---
-  id                    String                    @id @unique // nanoId で生成したユニークID
-  email                 String                    @unique
-  name                  String
-  password              String
-  role                  UserRole                  @default(USER)
-  // --- 以下は追加情報項目 ---
-  avatarUrl             String?                   @map("avatar_url")
-  coverImage            String?                   @map("cover_image")
-  gender                Int?
-  age                   Int?
-  profile               String?                   @db.Text // 200文字で制限
-  company               String?                   // 所属会社
-  position              String?                   // 役職
-  requireMatching       Boolean                   @default(true) @map("require_matching") // マッチングリクエストを受け取るかどうか
-  facebook              String?
-  twitter               String?
-  instagram             String?
-  threads               String?
-  // -- 以下はタイムスタンプ --
-  createdAt             DateTime                  @map("created_at")
-  updatedAt             DateTime                  @map("updated_at")
-  deletedAt             DateTime?                 @map("deleted_at")
-  // -- hasMany --
-  senders               Match[]                   @relation("MatchSender") // マッチングリクエストを送ったユーザー
-  receivers             Match[]                   @relation("MatchReceiver") // マッチングリクエストを受け取ったユーザー
-  activeAreas           ActiveArea[]              // ユーザーの活動エリア
-  jobs                  Job[]                     // ユーザーの職業
-  stories               Story[]                   // ユーザーのストーリー
-  ownerGyms             Gym[]                     // ジムの運営者
-  gymEntries            GymEntry[]                // ジムで実施するプログラムのエントリー
-  createdPrograms       Program[]                 // 作成したプログラム
-  programEntries        ProgramEntry[]            // イベント（プログラムに紐づく開催日程）のエントリー
+  id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
+  email               String            @unique // メールアドレス
+  password            String?           // パスワード
+  isVerified          Boolean           @default(false) @map("is_verified") // メールアドレスが確認済みかどうか
+  name                String?           // ユーザー名
+  role                UserRole          @default(USER) // ユーザーロール
+  avatarUrl           String?           @map("avatar_url") // アバター用の画像のURL
+  coverImage          String?           @map("cover_image") // カバー用の画像の文字列
+  gender              Gender?           // 性別
+  age                 Age?              // 年齢
+  job                 Job?              // 職業
+  profile             String?           @db.Text // プロフィール
+  company             String?           // 所属会社名
+  position            String?           // 役職
+  facebook            String?
+  twitter             String?
+  instagram           String?
+  threads             String?
+  requireMatching     Boolean           @default(true) @map("require_matching") // マッチングリクエストを受け取るかどうか
+  // timestamps
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime?         @updatedAt @map("updated_at")
+  deletedAt           DateTime?         @map("deleted_at")
+  // has_many
+  activateTokens      ActivateToken[]
+  passwordResetTokens PasswordResetToken[]
+  activeAreas         ActiveArea[]      // ユーザーの活動エリア
+  stories             UserStory[]       // ユーザーのストーリー
+  gymStaffs           GymStaff[]        // ジムのスタッフ
+  programs            Program[]         // 作成したプログラム
+  entries             Entry[]           // イベントの参加者
 
   @@map("users")
 }
 
-enum MatchStatus {
-  PENDING // 申請中
-  APPROVED // 承認済み
-  REJECTED // 却下
-}
-model Match {
-  id                    Int                       @id @default(autoincrement())
-  senderId              String                    @map("sender_id") // リクエストを送ったユーザー
-  receiverId            String                    @map("receiver_id") // リクエストを受け取ったユーザー
-  status                MatchStatus               @default(PENDING) // マッチングリクエストのステータス
-  isRead                Boolean                   @default(false) @map("is_read") // 既読かどうか
-  chatRoomUrl           String?                   @map("chat_room_url") // チャットルームのURL
-  // -- 以下はタイムスタンプ --
-  createdAt             DateTime                  @map("created_at")
-  approvedAt            DateTime?                 @map("approved_at")
-  // -- belongsTo --
-  sender                User                      @relation("MatchSender", fields: [senderId], references: [id], onDelete: Cascade)
-  receiver              User                      @relation("MatchReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+model ActivateToken {
+  id                  Int               @id @default(autoincrement())
+  userId              String            @db.VarChar(10) // ユーザーID
+  token               String            @unique
+  createdAt           DateTime          @default(now()) @map("created_at") // トークン作成日時
+  expiredAt           DateTime          @map("expired_at") // トークンの有効期限
+  activatedAt         DateTime?         @map("activated_at") // トークンがアクティベートされた日時
+  // belongs_to
+  user                User              @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index([receiverId], map: "matches_receiver_id_fkey")
-  @@index([senderId], map: "matches_sender_id_fkey")
-  @@map("matches")
+  @@map("activate_tokens")
 }
 
-// ユーザーの活動エリア
+model PasswordResetToken {
+  id                  Int               @id @default(autoincrement())
+  userId              String            @db.VarChar(10) // ユーザーID
+  token               String            @unique
+  createdAt           DateTime          @default(now()) @map("created_at") // トークン作成日時
+  expiredAt           DateTime          @map("expired_at") // トークンの有効期限
+  resetedAt           DateTime?         @map("reseted_at") // パスワードがリセットされた日時
+  // belongs_to
+  user                User              @relation(fields: [userId], references: [id])
+
+  @@map("password_reset_tokens")
+}
+
 model ActiveArea {
-  userId                String                    @map("user_id")
-  prefectureId          Int                       @map("prefecture_id")
-  cityId                Int                       @map("city_id")
-  // -- belongsTo --
-  user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
-  city                  MasterCity                @relation(fields: [cityId], references: [id])
+  userId              String            @db.VarChar(10) // ユーザーID
+  prefectureCode      String            @db.VarChar(2) @map("prefecture_code") // 都道府県コード
+  cityCode            String            @db.VarChar(5) @map("city_code") // 市区町村コード
+  // belongs_to
+  user                User              @relation(fields: [userId], references: [id])
+  prefecture          Prefecture        @relation(fields: [prefectureCode], references: [code])
+  city                City              @relation(fields: [cityCode], references: [code])
 
-  @@id([userId, prefectureId, cityId]) // 複合主キーとして定義する意味で @@id としている (指定されたフィールドの組み合わせがテーブル内で一意かつその組み合わせがテーブルの主キーとなることを意味している)
-  @@unique([userId, prefectureId, cityId]) // 複合ユニークキーとして定義する意味で @@unique としている (指定されたフィールドの組み合わせがテーブル内で一意であることを保証するための記述)
-  @@index([cityId], map: "active_areas_city_id_fkey")
-  @@index([prefectureId], map: "active_areas_prefecture_id_fkey")
+  @@id([userId, prefectureCode, cityCode]) // 複合主キーとして定義する意味で @@id としている (指定されたフィールドの組み合わせがテーブル内で一意かつその組み合わせがテーブルの主キーとなることを意味している)
+  @@unique([userId, prefectureCode, cityCode]) // 複合ユニークキーとして定義する意味で @@unique としている (指定されたフィールドの組み合わせがテーブル内で一意であることを保証するための記述)
   @@map("active_areas")
 }
 
-// ユーザーの職業
-model Job {
-  userId                String                    @map("user_id")
-  jobId                 Int                       @map("job_id")
-  // -- belongsTo --
-  user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  masterJob             MasterJob                 @relation(fields: [jobId], references: [id])
+model UserStory {
+  id                  Int               @id @default(autoincrement())
+  userId              String            @db.VarChar(10) // ユーザーID
+  title               String            @db.VarChar(50) // タイトル
+  content             String            @db.Text // 内容
+  // belongs_to
+  user                User              @relation(fields: [userId], references: [id])
 
-  @@id([userId, jobId])
-  @@unique([userId, jobId])
-  @@index([jobId], map: "jobs_job_id_fkey")
-  @@map("jobs")
+  @@map("user_stories")
 }
 
-// ユーザーのストーリー
-model Story {
-  id                    Int                       @id @default(autoincrement())
-  userId                String                    @map("user_id")
-  title                 String
-  body                  String                    @db.Text
-  // -- belongsTo --
-  user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId], map: "stories_user_id_fkey")
-  @@map("stories")
-}
-
-// ジム情報
 model Gym {
-  id                    String                    @id @unique // nanoId で生成したユニークID
-  ownerId               String?                   @map("owner_id") // ジムの運営者 | 存在しない場合は公式ジムとして扱う
-  prefectureId          Int                       @map("prefecture_id")
-  cityId                Int                       @map("city_id")
-  name                  String                    // ジム名
-  description           String                    // SEOのdescription
-  tagline               String?                   // タイトル下のキャッチコピー
-  imageUrl              String                    @map("image_url")
-  location              String?                   // ジムの集合場所や開催場所の情報
-  access                String?                   // 最寄りの駅や路線の情報
-  lat                   Float     
-  lng                   Float     
-  // -- 以下はタイムスタンプ --     
-  createdAt             DateTime                  @map("created_at")
-  updatedAt             DateTime                  @map("updated_at")
-  // -- hasMany --
-  entries               GymEntry[]
-  // -- blongsTo --
-  prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
-  city                  MasterCity                @relation(fields: [cityId], references: [id])
-  owner                 User?                     @relation(fields: [ownerId], references: [id])
+  id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
+  prefectureCode      String            @db.VarChar(2) @map("prefecture_code") // 都道府県コード
+  cityCode            String            @db.VarChar(5) @map("city_code") // 市区町村コード
+  name                String            // 最寄りの駅名や地名などが入る想定
+  tagline             String            // PR文
+  coverImage          String            @map("cover_image") // カバー用の画像の文字列
+  access              String            // 最寄りの駅からのアクセス情報
+  lat                 Float             @db.Double // 緯度
+  lng                 Float             @db.Double // 経度
+  // timestamps
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime          @updatedAt @map("updated_at")
+  // has_many
+  gymPrograms         GymProgram[]      // ジムで提供するプログラム
+  gymStaffs           GymStaff[]        // ジムのスタッフ
+  // belongs_to
+  prefecture          Prefecture        @relation(fields: [prefectureCode], references: [code])
+  city                City              @relation(fields: [cityCode], references: [code])
 
+  @@index([prefectureCode], name: "idx_prefecture")
+  @@index([cityCode], name: "idx_city")
   @@map("gyms")
-  @@index([cityId], map: "gyms_city_id_fkey")
-  @@index([prefectureId], map: "gyms_prefecture_id_fkey")
-  @@index([ownerId], map: "gyms_owner_id_fkey")
 }
 
-// ジムで実施するプログラムの登録管理 | キャンセルした場合はレコードを物理削除する
-enum GymEntryStatus {
-  PENDING // エントリー申請中 | デフォルト値
-  APPROVED // エントリー承認済み | ジムのオーナーもしくはMeetRunが変更する
-}
-model GymEntry {
-  id                    Int                       @id @default(autoincrement())
-  gymId                 String                    @map("gym_id")
-  userId                String                    @map("user_id")
-  status                GymEntryStatus            @default(PENDING) // エントリーのステータス
-  chatRoomUrl           String?                   @map("chat_room_url") // チャットルームのURL
-  // -- 以下はタイムスタンプ --
-  createdAt             DateTime                  @map("created_at") // エントリー登録日時
-  startDate             DateTime?                 @map("start_date") // ユーザーとジムのオーナー間でのエントリー日程が決まった時に設定する日付
-  // -- belongsTo --
-  gym                   Gym                       @relation(fields: [gymId], references: [id], onDelete: Cascade)
-  user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+model GymStaff { // ジムのスタッフは、該当のジムに紐づいているMeetRun公式プログラムを管理画面に入って編集することができる
+  gymId               String            @db.VarChar(10) // ジムID
+  userId              String            @db.VarChar(10) // ユーザーID
+  // belongs_to
+  gym                 Gym               @relation(fields: [gymId], references: [id])
+  user                User              @relation(fields: [userId], references: [id])
 
-  @@index([gymId], map: "gym_entries_gym_id_fkey")
-  @@index([userId], map: "gym_entries_user_id_fkey")
-  @@map("gym_entries")
+  @@id([gymId, userId])
+  @@unique([gymId, userId])
+  @@map("gym_staffs")
 }
 
-// プログラム情報 | 削除された場合はレコードを物理削除する
-enum ProgramType {
-  ACTIVE // 運動プログラム
-  BUSINESS // ビジネスプログラム
-}
-enum ProgramStatus {
-  DRAFT // 下書き
-  OPEN // 公開される
-}
-model Program {
-  id                    String                    @id @unique // 自由形式の文字列のID もしくは nanoId で生成したユニークID
-  creatorId             String                    @map("creator_id") // プログラム作成者
-  prefectureId          Int                       @map("prefecture_id")
-  cityId                Int                       @map("city_id")
-  type                  ProgramType               @default(ACTIVE) // プログラムの種類
-  status                ProgramStatus             @default(DRAFT) // プログラムのステータス
-  title                 String                    // プログラム名
-  description           String                    // SEOのdescription
-  tagline               String                    // タイトル下に表示される30〜40文字のPR文章
-  imageUrl              String                    @map("image_url")
-  isOnline              Boolean                   @default(false) @map("is_online") // オンラインプログラムかどうか
-  fee                   String                    // 参加費用 | 将来的にはポイント制を導入して Int型 になる想定
-  location              String?                   // 集合場所の情報
-  access                String?                   // 最寄りの駅や路線の情報
-  lat                   Float?     
-  lng                   Float?
-  // -- 以下はタイムスタンプ --
-  createdAt             DateTime                  @map("created_at")
-  updatedAt             DateTime                  @map("updated_at")
-  // -- hasMany --
-  entries               ProgramEntry[]            // プログラムのエントリー
-  timeTables            ProgramTimeTable[]        // プログラムのタイムテーブル
-  infos                 ProgramInfo[]             // プログラムの詳細情報
-  notes                 ProgramNote[]             // プログラムの注意事項
-  // -- belongsTo --
-  prefecture            MasterPrefecture          @relation(fields: [prefectureId], references: [id])
-  city                  MasterCity                @relation(fields: [cityId], references: [id])
-  creator               User                      @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+model Program { // プログラムはユーザーが作成することができる | 作成したプログラムはどのジムで提供できるかを設定する
+  id                  String            @id @db.VarChar(24) // 適当な文字列 *プログラムに関連する文字列を想定 | weekday-morning-fitness, weekend-afternoon-running など
+  creatorId           String            @db.VarChar(10) @map("creator_id") // プログラム作成者
+  title               String            // プログラム名
+  description         String            @db.Text // プログラムの内容を120文字以内で記述
+  message             String            @db.Text // プログラム提供者からのメッセージ
+  imageUrl            String            @map("image_url") // 画像のURL
+  category            Category          // カテゴリー
+  type                ProgramType       // プログラムのタイプ
+  programFee          String            @map("program_fee") // プログラムの参加費※自由入力 | フロントエンド側の実装でイベントの参加費が設定されている場合はイベントの参加費を優先する
+  isPublished         Boolean           @default(false) @map("is_published") // 公開されているかどうか
+  // timestamps
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime          @updatedAt @map("updated_at")
+  // has_many
+  gymPrograms         GymProgram[]      // ジムで提供するプログラム
+  schedules           ProgramSchedule[] // 定期開催プログラムのスケジュール
+  notes               ProgramNote[]     // プログラムの詳細情報
+  // belongs_to
+  creator             User              @relation(fields: [creatorId], references: [id], onDelete: Cascade)
 
-  @@index([prefectureId], map: "programs_prefecture_id_fkey")
-  @@index([cityId], map: "programs_city_id_fkey")
-  @@index([creatorId], map: "programs_creator_id_fkey")
+  @@index([creatorId], name: "idx_creator")
+  @@index([category], name: "idx_category")
+  @@index([type], name: "idx_type")
   @@map("programs")
 }
 
-// プログラムのエントリー | キャンセルした場合はレコードを物理削除する
-enum ProgramEntryStatus {
-  PENDING // エントリー申請中 | デフォルト値
-  APPROVED // エントリー承認済み | プログラム監修者もしくはMeetRunが変更する
-}
-model ProgramEntry {
-  id                    Int                       @id @default(autoincrement())
-  programId             String                    @map("program_id")
-  userId                String                    @map("user_id")
-  status                ProgramEntryStatus        @default(PENDING) // エントリーのステータス
-  chatRoomUrl           String?                   @map("chat_room_url") // チャットルームのURL
-  // -- 以下はタイムスタンプ --
-  createdAt             DateTime                  @map("created_at") // エントリー登録日時
-  startDate             DateTime?                 @map("start_date") // ユーザーとプログラム監修者間でのエントリー日程が決まった時に設定する日付
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-  user                  User                      @relation(fields: [userId], references: [id], onDelete: Cascade)
+model ProgramSchedule { // 定期開催プログラムのみに適用される
+  id                  Int               @id @default(autoincrement())
+  programId           String            @db.VarChar(24) // プログラムID
+  weekday             Int               // 曜日 | 1: 月曜日, 2: 火曜日, 3: 水曜日, 4: 木曜日, 5: 金曜日, 6: 土曜日, 7: 日曜日
+  // belongs_to
+  program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
 
-  @@index([programId], map: "program_entries_program_id_fkey")
-  @@index([userId], map: "program_entries_user_id_fkey")
-  @@map("program_entries")
+  @@index([programId], name: "idx_program")
+  @@map("program_schedules")
 }
 
-// プログラムのタイムテーブル
-model ProgramTimeTable {
-  id                    Int                       @id @default(autoincrement())
-  programId             String                    @map("program_id")
-  order                 Int                       // 順番
-  time                  String                    // 開始時間 or 所要時間
-  body                  String                    // 内容
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
+model ProgramNote { // プログラムの詳細情報
+  id                  Int               @id @default(autoincrement())
+  programId           String            @db.VarChar(24) // プログラムID
+  title               String            @db.VarChar(20) // タイトル
+  content             String            @db.Text // 内容
+  // belongs_to
+  program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
 
-  @@index([programId], map: "program_time_tables_program_id_fkey")
-  @@map("program_time_tables")
-}
-
-// プログラムの詳細情報
-model ProgramInfo {
-  id                    Int                       @id @default(autoincrement())
-  programId             String                    @map("program_id")
-  heading               String                    // 見出し
-  body                  String                    @db.Text // 内容
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-
-  @@index([programId], map: "program_infos_program_id_fkey")
-  @@map("program_infos")
-}
-
-// プログラムの注意事項
-model ProgramNote {
-  id                    Int                       @id @default(autoincrement())
-  programId             String                    @map("program_id")
-  heading               String                    // 見出し
-  body                  String                    @db.Text // 内容
-  // -- belongsTo --
-  program               Program                   @relation(fields: [programId], references: [id], onDelete: Cascade)
-
-  @@index([programId], map: "program_notes_program_id_fkey")
+  @@index([programId], name: "idx_program")
   @@map("program_notes")
+}
+
+model GymProgram { // ジムとプログラムの中間テーブル | ジムで提供するプログラムを管理する
+  gymId               String            @db.VarChar(10) // ジムID
+  programId           String            @db.VarChar(24) // プログラムID
+  // has_many
+  events              Event[]           // ジムで提供するプログラムのイベント
+  // belongs_to
+  gym                 Gym               @relation(fields: [gymId], references: [id])
+  program             Program           @relation(fields: [programId], references: [id])
+
+  @@id([gymId, programId])
+  @@unique([gymId, programId])
+  @@index([gymId], name: "idx_gym")
+  @@index([programId], name: "idx_program")
+  @@map("gym_programs")
+}
+
+model Event { // ジムプログラムの日時が決まっているもの・催行が決定したジムプログラムをイベントとして扱い管理する
+  id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
+  gymId               String            @db.VarChar(10) // ジムID
+  programId           String            @db.VarChar(24) // プログラムID
+  calenderCode        String            @db.VarChar(9) // カレンダーとして表示する時に使用するコード | '20241030a' -> 2024/10/30の朝の時間帯 のような形式で管理する | レコードがある場合はその日時はイベントが受付可能であると認識する
+  isFixed             Boolean           @default(false) @map("is_fixed") // 催行が確定しているかどうか
+  eventFee            Int               @map("event_fee") // イベントの参加費
+  // timestamps
+  startAt             DateTime          @map("start_at") // 開始日時
+  limitAt             DateTime          @map("limit_at") // エントリー締め切り日時
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime          @updatedAt @map("updated_at")
+  // has_many
+  entries             Entry[]           // イベントの参加者
+  // belongs_to
+  gymProgram           GymProgram       @relation(fields: [gymId, programId], references: [gymId, programId], onDelete: Cascade)
+
+  @@index([gymId], name: "idx_gym")
+  @@index([programId], name: "idx_program")
+  @@index([calenderCode], name: "idx_calender_code")
+  @@index([startAt], name: "idx_start_at")
+  @@map("events")
+}
+
+// イベントの参加者
+model Entry {
+  id                  Int               @id @default(autoincrement())
+  eventId             String            @db.VarChar(10) // イベントID
+  userId              String            @db.VarChar(10) // ユーザーID
+  entryStatus         EntryStatus       @default(ENTRY) @map("entry_status") // エントリー状況
+  // timestamps
+  entryAt             DateTime          @map("entry_at") // エントリー日時
+  canceledAt          DateTime?         @map("canceled_at") // キャンセル日時
+  // belongs_to
+  event               Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user                User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([eventId], name: "idx_event")
+  @@index([userId], name: "idx_user")
+  @@index([entryStatus], name: "idx_entry_status")
+  @@map("entries")
 }

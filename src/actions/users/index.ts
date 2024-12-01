@@ -1,7 +1,0 @@
-export { getAllUserIds } from './get-all-user-ids'
-export { getCurrentUser } from './get-current-user'
-export { getIndexUsers } from './get-index-users'
-export { getUserByEmail } from './get-user-by-email'
-export { getUserById } from './get-user-by-id'
-export { getUsers } from './get-users'
-export { getUsersByName } from './get-users-by-name'

@@ -1,56 +1,59 @@
 'use server'
 
-import bcrypt from 'bcryptjs'
-import * as z from 'zod'
+import jwt from 'jsonwebtoken'
 
 import { prisma } from '@/lib/prisma'
-import { ActionsReturnType } from '@/types'
-import { generateNanoId, formatJstDate } from '@/utils'
-import { RegisterSchema } from '@/validations'
+import { ActionResponse } from '@/types'
+import { generateNanoId, createErrorResponse, createSuccessResponse } from '@/utils'
+import { RegisterSchema, RegisterSchemaType } from '@/validations'
+import { RESPONSE_MESSAGE } from '@/constants'
 
-export const register = async (values: z.infer<typeof RegisterSchema>): Promise<ActionsReturnType> => {
-  const validatedFields = RegisterSchema.safeParse(values) // [Tips] valuesがRegisterSchemaに適合しているかをチェックする
+export const register = async (values: RegisterSchemaType): Promise<ActionResponse<string>> => {
+  try {
+    const validatedFields = RegisterSchema.safeParse(values) // Tips: valuesがRegisterSchemaに適合しているかをチェックする
 
-  // [Tips] 入力された値が正しいかを success メソッドで判定し、正しくない場合はエラーメッセージを返す
-  if (!validatedFields.success) {
-    return {
-      success: false,
-      message: '入力された値が正しくありません',
+    // Tips: 入力された値が正しいかを success メソッドで判定し、正しくない場合はエラーメッセージを返す
+    if (!validatedFields.success) {
+      return createErrorResponse('入力内容が正しくありません', 400)
     }
-  }
 
-  const { name, email, password } = validatedFields.data
+    const { email } = validatedFields.data
 
-  // [Tips] パスワードのハッシュ化
-  const hashedPassword = await bcrypt.hash(password, 10)
+    const existingUser = await prisma.user.findUnique({
+      where: { email },
+    })
 
-  // 既に登録されているユーザーがいる場合はエラーメッセージを返す
-  const existingUser = await prisma.user.findUnique({
-    where: { email },
-  })
-
-  if (existingUser) {
-    return {
-      success: false,
-      message: '既に登録されているユーザーです',
+    // すでに登録されているユーザーが存在する場合
+    if (existingUser) {
+      return createErrorResponse(RESPONSE_MESSAGE.USER_EXISTS, 409)
     }
-  }
 
-  // ユーザー登録処理
-  await prisma.user.create({
-    data: {
-      id: generateNanoId(),
-      name,
-      email,
-      coverImage: 'image-0.jpg',
-      password: hashedPassword,
-      createdAt: formatJstDate(new Date()),
-      updatedAt: formatJstDate(new Date()),
-    },
-  })
+    // ユーザーの登録
+    const createdUser = await prisma.user.create({
+      data: {
+        id: generateNanoId(10),
+        email,
+      },
+    })
 
-  return {
-    success: true,
-    message: '会員登録しました！',
+    // ActivateTokenテーブルのtokenを作成 -> payloadにemailの文字列を入れてJWTのtokenを作成
+    const payload = { email }
+    const token = jwt.sign(payload, process.env.JWT_SECRET as string)
+
+    // アクティベートトークンの登録
+    await prisma.activateToken.create({
+      data: {
+        userId: createdUser.id,
+        token,
+        expiredAt: new Date(Date.now() + 1000 * 60 * 60 * 24), // 24時間有効
+      },
+    })
+
+    // ユーザーとActivateTokenの作成が完了したらメールを送信
+    // ToDo: sendMail({ email, token })
+
+    return createSuccessResponse(RESPONSE_MESSAGE.REGISTRATION_SUCCESS, 201)
+  } catch (error) {
+    return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)
   }
 }

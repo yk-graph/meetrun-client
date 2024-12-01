@@ -1,6 +1,1 @@
-export { AdminModal } from './admin-modal'
-export { ContentModal } from './content-modal'
-export { EditModal } from './edit-modal'
-export { LoginModal } from './login-modal'
-export { RegisterModal } from './register-modal'
-export { TermSearchModal } from './term-search-modal'
+export { AuthModal } from './auth-modal'
