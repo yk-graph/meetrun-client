@@ -21,7 +21,6 @@ export const baseProgramSchema = (currentProgramIds: string[]) =>
     description: z.string().min(1, '説明を入力してください').max(120, '説明を120文字以内で入力してください'),
     // imageUrl: z.string().url({ message: '画像の選択をしてください' }),
     message: z.string().min(1, 'メッセージを入力してください').max(120, 'メッセージを120文字以内で入力してください'),
-    programFee: z.string().min(1, 'プログラム料金を入力してください'),
     programNotes: z.array(programNoteSchema),
     isPublished: z.boolean(),
   })

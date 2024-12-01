@@ -151,10 +151,35 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
         </CreateRequestProgramProvider>
       )}
 
-      {type === 'SPOT' && (
-        <section>
-          <Heading tag="h2" text="スポットプログラム" subText="Create Spot Program" />
-        </section>
+      {/* プログラムの種別がSPOT */}
+      {gymData && type === 'SPOT' && (
+        <CreateRequestProgramProvider
+          creatorId={currentUser.user.id}
+          gymId={gymData.id}
+          currentProgramIds={programIdsResult.data || []}
+        >
+          {/* クエリパラメータにisPreviewがあればプレビュー画面コンポーネントを表示する | なければフォームのコンポーネントを表示 */}
+          {isPreview ? (
+            <ProgramPreviewSection
+              previewContent={<ProgramPreviewContent gymData={gymData} />}
+              submitContent={<CreateRegularProgramButton />}
+            />
+          ) : (
+            <section>
+              <Heading
+                tag="h2"
+                text="スポットプログラム"
+                subText="Create Spot Program"
+                description={
+                  <p className="text-sm">
+                    日程を決めずプログラムを作成し、エントリーがあった場合にユーザーとメッセージをして日程を設定するプログラム
+                  </p>
+                }
+              />
+              <CreateRequestProgramForm />
+            </section>
+          )}
+        </CreateRequestProgramProvider>
       )}
     </PageContainer>
   )
