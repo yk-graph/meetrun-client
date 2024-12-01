@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -187,8 +187,8 @@ model Gym {
   tagline             String            // PR文
   coverImage          String            @map("cover_image") // カバー用の画像の文字列
   access              String            // 最寄りの駅からのアクセス情報
-  lat                 Float             @db.Double // 緯度
-  lng                 Float             @db.Double // 経度
+  lat                 Decimal           @db.Decimal(8,6) // 緯度
+  lng                 Decimal           @db.Decimal(9,6) // 経度
   // timestamps
   createdAt           DateTime          @default(now()) @map("created_at")
   updatedAt           DateTime          @updatedAt @map("updated_at")
@@ -250,7 +250,7 @@ model ProgramSchedule { // 定期開催プログラムのみに適用される
   // belongs_to
   program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
 
-  @@index([programId], name: "idx_program")
+  @@index([programId], name: "idx_program_schedule")
   @@map("program_schedules")
 }
 
@@ -262,7 +262,7 @@ model ProgramNote { // プログラムの詳細情報
   // belongs_to
   program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
 
-  @@index([programId], name: "idx_program")
+  @@index([programId], name: "idx_program_note")
   @@map("program_notes")
 }
 
@@ -277,8 +277,7 @@ model GymProgram { // ジムとプログラムの中間テーブル | ジムで�
 
   @@id([gymId, programId])
   @@unique([gymId, programId])
-  @@index([gymId], name: "idx_gym")
-  @@index([programId], name: "idx_program")
+  @@index([gymId, programId], name: "idx_gym_program")
   @@map("gym_programs")
 }
 

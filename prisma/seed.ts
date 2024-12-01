@@ -2,6 +2,7 @@ import { PrismaClient } from '@prisma/client'
 
 import prefectureData from '../data/prefecture.json'
 import cityData from '../data/city.json'
+import gymData from '../data/gym.json'
 
 const prisma = new PrismaClient()
 
@@ -23,10 +24,20 @@ async function createMasterCities() {
   }
 }
 
+// ジム情報のデータ
+async function createGyms() {
+  for (const data of gymData) {
+    await prisma.gym.create({
+      data,
+    })
+  }
+}
+
 // Tips: ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
-  await createMasterPrefectures()
-  await createMasterCities()
+  // await createMasterPrefectures()
+  // await createMasterCities()
+  await createGyms()
 }
 
 main()
