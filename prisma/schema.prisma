@@ -244,12 +244,12 @@ model Program { // プログラムはユーザーが作成することができ�
 }
 
 model ProgramSchedule { // 定期開催プログラムのみに適用される
-  id                  Int               @id @default(autoincrement())
   programId           String            @db.VarChar(24) // プログラムID
   weekday             Int               // 曜日 | 1: 月曜日, 2: 火曜日, 3: 水曜日, 4: 木曜日, 5: 金曜日, 6: 土曜日, 7: 日曜日
   // belongs_to
   program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
 
+  @@unique([programId, weekday])
   @@index([programId], name: "idx_program_schedule")
   @@map("program_schedules")
 }
