@@ -1,8 +1,9 @@
-import { PrismaClient } from '@prisma/client'
+import { Category, PrismaClient, ProgramType } from '@prisma/client'
 
 import prefectureData from '../data/prefecture.json'
 import cityData from '../data/city.json'
 import gymData from '../data/gym.json'
+import regularProgramData from '../data/regular-program.json'
 
 const prisma = new PrismaClient()
 
@@ -33,11 +34,53 @@ async function createGyms() {
   }
 }
 
+// 定期開催プログラムのデータ
+async function createRegularPrograms() {
+  for (const data of regularProgramData) {
+    await prisma.program.create({
+      data: {
+        ...data,
+        category: data.category as Category,
+        type: data.type as ProgramType,
+        schedules: {
+          create: data.schedules.weekdays.map((weekday) => ({
+            weekday,
+          })),
+        },
+        notes: {
+          create: data.notes.map((note) => ({
+            title: note.title,
+            content: note.content,
+          })),
+        },
+      },
+    })
+  }
+}
+
+// 定期開催のジムプログラム
+async function createRegularGymPrograms() {
+  const gymIds = gymData.map((gym) => gym.id)
+
+  for (const gymId of gymIds) {
+    for (const data of regularProgramData) {
+      await prisma.gymProgram.create({
+        data: {
+          gymId,
+          programId: data.id,
+        },
+      })
+    }
+  }
+}
+
 // Tips: ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
   // await createMasterPrefectures()
   // await createMasterCities()
-  await createGyms()
+  // await createGyms()
+  // await createRegularPrograms()
+  // await createRegularGymPrograms()
 }
 
 main()
