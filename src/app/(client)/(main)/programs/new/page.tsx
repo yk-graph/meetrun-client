@@ -14,6 +14,8 @@ import {
   CreateRegularProgramProvider,
   CreateRequestProgramForm,
   CreateRequestProgramProvider,
+  CreateSpotProgramForm,
+  CreateSpotProgramProvider,
 } from '@/components/form'
 import { MainPageContent, ProgramPreviewContent, ProgramPreviewSection } from '@/components/template'
 import { Button } from '@/components/ui/button'
@@ -153,7 +155,7 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
 
       {/* プログラムの種別がSPOT */}
       {gymData && type === 'SPOT' && (
-        <CreateRequestProgramProvider
+        <CreateSpotProgramProvider
           creatorId={currentUser.user.id}
           gymId={gymData.id}
           currentProgramIds={programIdsResult.data || []}
@@ -176,10 +178,10 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
                   </p>
                 }
               />
-              <CreateRequestProgramForm />
+              <CreateSpotProgramForm />
             </section>
           )}
-        </CreateRequestProgramProvider>
+        </CreateSpotProgramProvider>
       )}
     </PageContainer>
   )
