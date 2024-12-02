@@ -19,16 +19,12 @@ export const CreateSpotProgramForm = () => {
   // Tips: useFormContextを使うと、親コンポーネントで定義したFormProviderの値を取得できる
   const {
     formState: { isValid, errors },
-    getValues,
   } = useFormContext<SpotProgramSchemaType>()
 
   // Tips: React.memoを使うと、propsが変更されない限り再レンダリングされない
   const MemorizeCalenderDateInput = memo(CalenderDateInput)
 
-  console.log(errors)
-  console.log(getValues())
-
-  const limitDateError = errors.limitAt?.date?.message
+  const limitDateError = errors.limitAt?.message
 
   const handleClickBack = (value: 'gym' | 'type') => {
     if (value === 'gym') {

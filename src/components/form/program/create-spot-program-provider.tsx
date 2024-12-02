@@ -6,7 +6,7 @@ import { useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { createRequestProgram } from '@/actions'
+import { createSpotProgram } from '@/actions'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { useConfetti } from '@/stores'
 import { SpotProgramSchema, type SpotProgramSchemaType } from '@/validations'
@@ -61,7 +61,27 @@ export const CreateSpotProgramProvider = ({ creatorId, gymId, currentProgramIds,
     mode: 'onChange',
   })
 
-  const onSubmit = (values: SpotProgramSchemaType) => {}
+  const onSubmit = (values: SpotProgramSchemaType) => {
+    startTransition(() => {
+      createSpotProgram(values, currentProgramIds)
+        .then((result) => {
+          if (!result.success) {
+            toast.error(result.error)
+            return
+          }
+
+          router.push('/')
+          toast.success(result.data || RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
+          confetti.onOpen()
+        })
+        .catch(() => {
+          toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+        })
+        .finally(() => {
+          router.refresh()
+        })
+    })
+  }
 
   return (
     <FormProvider {...form}>

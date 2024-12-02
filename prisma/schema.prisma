@@ -286,7 +286,7 @@ model Event { // ジムプログラムの日時が決まっているもの・催
   gymId               String            @db.VarChar(10) // ジムID
   programId           String            @db.VarChar(24) // プログラムID
   isFixed             Boolean           @default(false) @map("is_fixed") // 催行が確定しているかどうか
-  eventFee            Int               @map("event_fee") // イベントの参加費
+  eventFee            String            @map("event_fee") // イベントの参加費※自由入力
   // timestamps
   startAt             DateTime          @map("start_at") // 開始日時
   limitAt             DateTime          @map("limit_at") // エントリー締め切り日時

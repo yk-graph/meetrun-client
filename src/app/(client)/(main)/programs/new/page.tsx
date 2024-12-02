@@ -14,6 +14,7 @@ import {
   CreateRegularProgramProvider,
   CreateRequestProgramForm,
   CreateRequestProgramProvider,
+  CreateSpotProgramButton,
   CreateSpotProgramForm,
   CreateSpotProgramProvider,
 } from '@/components/form'
@@ -164,7 +165,7 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
           {isPreview ? (
             <ProgramPreviewSection
               previewContent={<ProgramPreviewContent gymData={gymData} />}
-              submitContent={<CreateRegularProgramButton />}
+              submitContent={<CreateSpotProgramButton />}
             />
           ) : (
             <section>
