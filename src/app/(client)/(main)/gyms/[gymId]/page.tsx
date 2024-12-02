@@ -1,11 +1,12 @@
 import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { getGymById } from '@/actions'
+import { getGymById, getRegularGymPrograms, getRequestGymPrograms, getSpotGymPrograms } from '@/actions'
 import { ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { MainPageContent } from '@/components/template'
+import { PROGRAM_CATEGORY, WEEKDAY } from '@/constants'
 
 interface Props {
   params: { gymId: string }
@@ -21,7 +22,6 @@ async function fetchGym(gymId: string) {
 
 export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
   const { gymId } = params
-
   const gym = await fetchGym(gymId)
 
   if (!gym) {
@@ -41,12 +41,15 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
 
 export default async function GymPage({ params }: Props) {
   const { gymId } = params
-
   const gym = await fetchGym(gymId)
 
   if (!gym) {
     notFound()
   }
+
+  const regularGymPrograms = await getRegularGymPrograms(gymId)
+  const requestGymPrograms = await getRequestGymPrograms(gymId)
+  const spotGymsPrograms = await getSpotGymPrograms(gymId)
 
   return (
     <PageContainer
@@ -62,41 +65,101 @@ export default async function GymPage({ params }: Props) {
       }
     >
       <section>
-        <Heading tag="h2" text="提供中のプログラム一覧" subText="MeetRun Programs" />
-        <GridContainer minmax={320} gap={8}>
-          <ProgramIndexCard
-            imageUrl="/image/common/fitness-1.jpg"
-            imageAlt="プログラム"
-            tags={['定期開催', 'ランニング', '1回500円']}
-            title="タイトル：平日の朝7時からランニング"
-            description="説明：全てのジムで平日毎日開催しています！参加しやすいジムを探してエントリーをお待ちしています！"
-            href="/programs/weekday-morning-running"
-          />
-          <ProgramIndexCard
-            imageUrl="/image/common/fitness-2.jpg"
-            imageAlt="プログラム"
-            tags={['定期開催', 'ランニング', '1回500円']}
-            title="タイトル：週末の朝9時からランニング"
-            description="説明：全てのジムで平日毎日開催しています！参加しやすいジムを探してエントリーをお待ちしています！"
-            href="/programs/weekday-morning-running"
-          />
-          <ProgramIndexCard
-            imageUrl="/image/sample-post/1/image-2.jpg"
-            imageAlt="プログラム"
-            tags={['リクエスト受付中', 'ツアー', '1回1,000円']}
-            title="タイトル：ランニング"
-            description="説明：北千住おすすめスポット巡り"
-            href="/programs/weekday-morning-running"
-          />
-          <ProgramIndexCard
-            imageUrl="/image/common/fitness-1.jpg"
-            imageAlt="プログラム"
-            tags={['定期開催', 'ランニング', '1回500円']}
-            title="タイトル：平日の朝7時からランニング"
-            description="説明：全てのジムで平日毎日開催しています！参加しやすいジムを探してエントリーをお待ちしています！"
-            href="/programs/weekday-morning-running"
-          />
-        </GridContainer>
+        <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
+        <div className="flex flex-col gap-y-4 sm:gap-y-12">
+          {/* スポットプログラム | レコードが存在すれば表示する */}
+          {spotGymsPrograms.success && (
+            <div>
+              <Heading
+                tag="h3"
+                text="開催されるプログラム"
+                description={
+                  <p className="text-sm text-slate-500">
+                    日程が確定しているプログラムです。エントリーをお待ちしています！
+                  </p>
+                }
+              />
+              <GridContainer minmax={320} gap={8}>
+                <ProgramIndexCard
+                  imageUrl="/image/common/fitness-1.jpg"
+                  imageAlt="プログラム"
+                  tags={['定期開催', 'ランニング', '1回500円']}
+                  title="タイトル：平日の朝7時からランニング"
+                  description="説明：全てのジムで平日毎日開催しています！参加しやすいジムを探してエントリーをお待ちしています！"
+                  href="/programs/weekday-morning-running"
+                />
+              </GridContainer>
+            </div>
+          )}
+
+          {/* リクエストプログラム | レコードが存在すれば表示する */}
+          {requestGymPrograms.success && (
+            <div>
+              <Heading
+                tag="h3"
+                text="日程のリクエストを受付中のプログラム"
+                description={
+                  <p className="text-sm text-slate-500">
+                    参加できる日程をリクエストすることができます。
+                    <br />
+                    プログラム提供者とチャットで日程を調整してスケジュールを確定させます。
+                  </p>
+                }
+              />
+            </div>
+          )}
+
+          {/* 定期開催プログラム */}
+          <div>
+            <Heading
+              tag="h3"
+              text="定期開催中のプログラム"
+              description={
+                <p className="text-sm text-slate-500">
+                  表示されている曜日で開催します。詳細ページから希望の曜日を選択してエントリーしてください！
+                </p>
+              }
+            />
+            <GridContainer minmax={320} gap={8}>
+              {regularGymPrograms.success &&
+                regularGymPrograms.data.map((gymProgram) => (
+                  <ProgramIndexCard
+                    key={gymProgram.programId}
+                    imageUrl={`/image/sample-post/1/${gymProgram.program.imageUrl}`}
+                    imageAlt={gymProgram.program.title}
+                    tags={[
+                      `開催:${gymProgram.program.schedules.map(
+                        (schedule) => WEEKDAY[schedule.weekday as keyof typeof WEEKDAY] as string
+                      )}`,
+                      PROGRAM_CATEGORY[gymProgram.program.category],
+                      gymProgram.program.programFee,
+                    ]}
+                    title={gymProgram.program.title}
+                    description={gymProgram.program.description}
+                    href={`/gyms/${gymProgram.gymId}/${gymProgram.programId}`}
+                  />
+                ))}
+            </GridContainer>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <Heading tag="h2" text={`MeetRun${gym.name}について`} subText="About Gym" />
+        <p>ジムのスタッフ</p>
+        <p>ジムの情報</p>
+        <p>ジムの地図</p>
+      </section>
+
+      {/* Todo: 参加したユーザーが存在すれば表示する */}
+      <section>
+        <Heading tag="h2" text="プログラムに参加したユーザー" subText="Membership" />
+        <p>過去にジムプログラムに参加したメンバーを表示</p>
+      </section>
+
+      <section>
+        <Heading tag="h2" text="近くのジム" subText="Another Gyms" />
+        <p>同じエリアの別のジムを表示</p>
       </section>
     </PageContainer>
   )
