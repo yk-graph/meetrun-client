@@ -4,6 +4,7 @@ import { FieldValues, Path, useFormContext } from 'react-hook-form'
 
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { SelectOptionType } from '@/types'
 
 interface Props<T extends FieldValues> {
   name: Path<T>
@@ -11,10 +12,7 @@ interface Props<T extends FieldValues> {
   placeholder?: string
   description?: string
   disabled?: boolean
-  items: {
-    value: string
-    label: string
-  }[]
+  items: SelectOptionType[]
 }
 
 export const SelectInput = <T extends FieldValues>({
@@ -32,7 +30,7 @@ export const SelectInput = <T extends FieldValues>({
       control={control}
       name={name}
       render={({ field }) => (
-        <FormItem>
+        <FormItem className="w-full">
           <FormLabel>{label}</FormLabel>
           <Select onValueChange={field.onChange} defaultValue={field.value}>
             <FormControl>

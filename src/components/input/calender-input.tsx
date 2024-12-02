@@ -25,7 +25,7 @@ export const CalenderInput = <T extends FieldValues>({ name, label, description 
       control={control}
       name={name}
       render={({ field }) => (
-        <FormItem className="flex flex-col">
+        <FormItem>
           <FormLabel>{label}</FormLabel>
           <Popover>
             <PopoverTrigger asChild>

@@ -31,7 +31,7 @@ export const SpotProgramSchema = (currentProgramIds: string[]) =>
         return limitDateTime < startDateTime
       },
       {
-        message: '終了日時は開始日時よりも後に設定してください',
+        message: '開始日時よりも前に設定してください',
         path: ['limitAt'],
       }
     )
