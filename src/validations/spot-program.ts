@@ -5,7 +5,6 @@ import { baseProgramSchema } from './base-program'
 export const SpotProgramSchema = (currentProgramIds: string[]) =>
   z
     .object({
-      calenderCode: z.string().min(1, 'カレンダーコードを入力してください'),
       eventFee: z.string().min(1, 'イベント料金を入力してください'),
       startAt: z.object({
         date: z.date(), // Date型の値を受け取る

@@ -1,23 +1,19 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
-import { memo } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { Heading } from '@/components/common'
 import { FormInputContainer, GridContainer } from '@/components/container'
-import { CalenderInput, SelectCheckboxInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
+import { SelectInput, TextareaInput, TextInput } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
-import { PROGRAM_CATEGORY, WEEKDAY } from '@/constants'
+import { PROGRAM_CATEGORY } from '@/constants'
 import { type RequestProgramSchemaType } from '@/validations'
 
 export const CreateRequestProgramForm = () => {
   const router = useRouter()
   const searchParams = useSearchParams()
-
-  // Tips: React.memoを使うと、propsが変更されない限り再レンダリングされない
-  const MemorizeSelectCheckboxInput = memo(SelectCheckboxInput)
 
   // Tips: useFormContextを使うと、親コンポーネントで定義したFormProviderの値を取得できる
   const {

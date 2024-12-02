@@ -37,7 +37,6 @@ export const CreateSpotProgramProvider = ({ creatorId, gymId, currentProgramIds,
       // imageUrl: '',
       programNotes: undefined,
       isPublished: false,
-      calenderCode: '',
       eventFee: '',
       startAt: {
         // Tips: defaultValueに無名関数を使うことで、初期値を設定するテクニック
