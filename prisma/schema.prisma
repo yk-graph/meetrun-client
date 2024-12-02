@@ -285,7 +285,6 @@ model Event { // ジムプログラムの日時が決まっているもの・催
   id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
   gymId               String            @db.VarChar(10) // ジムID
   programId           String            @db.VarChar(24) // プログラムID
-  calenderCode        String            @db.VarChar(9) // カレンダーとして表示する時に使用するコード | '20241030a' -> 2024/10/30の朝の時間帯 のような形式で管理する | レコードがある場合はその日時はイベントが受付可能であると認識する
   isFixed             Boolean           @default(false) @map("is_fixed") // 催行が確定しているかどうか
   eventFee            Int               @map("event_fee") // イベントの参加費
   // timestamps
@@ -300,7 +299,6 @@ model Event { // ジムプログラムの日時が決まっているもの・催
 
   @@index([gymId], name: "idx_gym")
   @@index([programId], name: "idx_program")
-  @@index([calenderCode], name: "idx_calender_code")
   @@index([startAt], name: "idx_start_at")
   @@map("events")
 }
