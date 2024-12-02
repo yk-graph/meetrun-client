@@ -4,6 +4,8 @@ export { login } from './auth/login'
 export { logout } from './auth/logout'
 export { register } from './auth/register'
 
+export { getRegularGymPrograms, getRequestGymPrograms, getSpotGymPrograms } from './gym-programs/get-gym-programs'
+
 export { getGymById, getGymLocations } from './gyms/get-gyms'
 
 export { getProgramIds } from './programs/get-programs'
