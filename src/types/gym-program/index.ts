@@ -14,11 +14,3 @@ export type RequestGymProgramResult = GymProgram & {
     notes: ProgramNote[]
   }
 }
-
-export type SpotGymProgramResult = GymProgram & {
-  program: Program & {
-    creator: User
-    notes: ProgramNote[]
-  }
-  events: Event[]
-}

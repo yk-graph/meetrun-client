@@ -3,7 +3,7 @@
 import { prisma } from '@/lib/prisma'
 
 import { ActionResponse } from '@/types'
-import { RegularGymProgramResult, RequestGymProgramResult, SpotGymProgramResult } from '@/types'
+import { RegularGymProgramResult, RequestGymProgramResult } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 
 // ジムに紐づくレギュラープログラムの取得
@@ -13,6 +13,7 @@ export const getRegularGymPrograms = async (gymId: string): Promise<ActionRespon
       where: {
         gymId,
         program: {
+          isPublished: true,
           type: 'REGULAR',
         },
       },
@@ -45,6 +46,7 @@ export const getRequestGymPrograms = async (gymId: string): Promise<ActionRespon
       where: {
         gymId,
         program: {
+          isPublished: true,
           type: 'REQUEST',
         },
       },
@@ -65,38 +67,6 @@ export const getRequestGymPrograms = async (gymId: string): Promise<ActionRespon
     return createSuccessResponse(requestGymPrograms)
   } catch (error) {
     console.error('[ERROR] getRequestGymPrograms >>>', error)
-    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
-  }
-}
-
-// ジムに紐づくスポットプログラムとイベント情報の取得
-export const getSpotGymPrograms = async (gymId: string): Promise<ActionResponse<SpotGymProgramResult[]>> => {
-  try {
-    const spotGymPrograms = await prisma.gymProgram.findMany({
-      where: {
-        gymId,
-        program: {
-          type: 'SPOT',
-        },
-      },
-      include: {
-        program: {
-          include: {
-            creator: true,
-            notes: true,
-          },
-        },
-        events: true,
-      },
-    })
-
-    if (spotGymPrograms.length === 0) {
-      return createErrorResponse('該当するプログラムはありません', 404)
-    }
-
-    return createSuccessResponse(spotGymPrograms)
-  } catch (error) {
-    console.error('[ERROR] getspotGymPrograms >>>', error)
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
