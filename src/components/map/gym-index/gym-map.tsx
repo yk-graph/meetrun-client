@@ -19,7 +19,7 @@ const GymMap = ({ gymLocations, buttonLabel, prefixHref }: Props) => {
         defaultCenter={{ lat: 35.647129, lng: 139.7019526 }}
         defaultZoom={10}
         disableDefaultUI
-        className="h-[480px] rounded-md overflow-hidden"
+        className="h-[480px] rounded-lg overflow-hidden"
       >
         {<ClusteredMarkers gymLocations={gymLocations} buttonLabel={buttonLabel} prefixHref={prefixHref} />}
       </Map>

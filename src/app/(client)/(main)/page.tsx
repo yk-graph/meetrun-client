@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     'MeetRunは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できる日本初のアウトドアフィットネスジムです。ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。',
 }
 
-const GymMap = dynamic(() => import('@/components/map/gym/gym-map'), {
+const GymMap = dynamic(() => import('@/components/map/gym-index/gym-map'), {
   ssr: false,
 })
 

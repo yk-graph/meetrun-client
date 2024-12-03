@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   description: 'MeetRunのプログラム新規作成ページです。アカウントがあれば誰でもプログラムを作成することができます。',
 }
 
-const GymMap = dynamic(() => import('@/components/map/gym/gym-map'), {
+const GymMap = dynamic(() => import('@/components/map/gym-index/gym-map'), {
   ssr: false,
 })
 

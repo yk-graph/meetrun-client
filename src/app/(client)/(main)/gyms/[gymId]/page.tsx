@@ -1,12 +1,15 @@
 import type { Metadata, ResolvingMetadata } from 'next'
+import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 
-import { getGymById, getRegularGymPrograms, getRequestGymPrograms, getEventsByGymId } from '@/actions'
+import { getEventsByGymId, getGymById, getRegularGymPrograms, getRequestGymPrograms } from '@/actions'
 import { ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
+import { HeadingRowWithUnderline } from '@/components/row'
 import { MainPageContent } from '@/components/template'
 import { PROGRAM_CATEGORY, WEEKDAY } from '@/constants'
+import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
 interface Props {
   params: { gymId: string }
@@ -38,6 +41,10 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
     },
   }
 }
+
+const InfoMap = dynamic(() => import('@/components/map/single/info-map'), {
+  ssr: false,
+})
 
 export default async function GymPage({ params }: Props) {
   const { gymId } = params
@@ -151,9 +158,17 @@ export default async function GymPage({ params }: Props) {
 
       <section>
         <Heading tag="h2" text={`MeetRun${gym.name}について`} subText="About Gym" />
-        <p>ジムのスタッフ</p>
-        <p>ジムの情報</p>
-        <p>ジムの地図</p>
+        <div className="space-y-4">
+          {/* ジム所在地 */}
+          <HeadingRowWithUnderline
+            title="ジム所在地"
+            content={`${convertPrefectureCodeToName(gym.prefectureCode)} ${convertCityCodeToName(gym.cityCode)}`}
+          />
+          {/* アクセス */}
+          <HeadingRowWithUnderline title="アクセス" content={gym.access} />
+          {/* MAP */}
+          <InfoMap lat={Number(gym.lat)} lng={Number(gym.lng)} />
+        </div>
       </section>
 
       {/* Todo: 参加したユーザーが存在すれば表示する */}
