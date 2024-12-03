@@ -54,7 +54,7 @@ export default async function TopPage() {
             {/* Service1 */}
             <TopServiceCard
               title="運動プログラムに参加できる"
-              description="入会（無料）すると公開されている全ての運動プログラムに参加することができます"
+              description="近くのジムを探して気になった運動プログラムに参加することができます"
               imageUrl="/image/common/fitness-1.jpg"
               linkText="プログラムを見る"
               href="/programs"
@@ -72,7 +72,7 @@ export default async function TopPage() {
             {/* Service3 */}
             <TopServiceCard
               title="運動プログラムに出品できる"
-              description="自分で提供したいプログラムを作ってMeetRunのジム内で提供することができます"
+              description="自分でプログラムを作ってMeetRunのジム内で提供し収益を得ることができます"
               imageUrl="/image/common/fitness-2.jpg"
               linkText="プログラムを作る"
               href="/programs/about"
