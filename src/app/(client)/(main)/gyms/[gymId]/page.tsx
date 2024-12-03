@@ -1,3 +1,4 @@
+import { User } from '@prisma/client'
 import type { Metadata, ResolvingMetadata } from 'next'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
@@ -49,6 +50,8 @@ const InfoMap = dynamic(() => import('@/components/map/single/info-map'), {
 })
 
 export default async function GymPage({ params }: Props) {
+  let entryUsers: User[] = [] // 過去にこのジムのプログラムに参加したユーザー
+
   const { gymId } = params
   const gym = await fetchGym(gymId)
 
@@ -59,6 +62,13 @@ export default async function GymPage({ params }: Props) {
   const regularGymPrograms = await getRegularGymPrograms(gymId)
   const requestGymPrograms = await getRequestGymPrograms(gymId)
   const events = await getEventsByGymId(gymId)
+
+  // イベントにエントリーしたユーザーを取得
+  if (events.success) {
+    entryUsers = events.data.flatMap(({ entries }) =>
+      entries.filter((entry) => entry.entryStatus === 'ENTRY').map((entry) => entry.user)
+    )
+  }
 
   return (
     <PageContainer
@@ -194,11 +204,19 @@ export default async function GymPage({ params }: Props) {
         )}
       </section>
 
-      {/* Todo: 参加したユーザーが存在すれば表示する */}
-      <section>
-        <Heading tag="h2" text="プログラムに参加したユーザー" subText="Membership" />
-        <p>過去にジムプログラムに参加したメンバーを表示</p>
-      </section>
+      {events.success && !!entryUsers.length && (
+        <section>
+          <Heading tag="h2" text="プログラムに参加したユーザー" subText="Membership" />
+          <GridContainer minmax={120} gap={8}>
+            {entryUsers.map((user) => (
+              <Link key={user.id} href={`/users/${user.id}`} className="flex flex-col gap-y-2 items-center">
+                <Avatar src={user.avatarUrl || '/image/common/default-user.png'} alt={user.name!} size="2xl" />
+                <p className="text-sm text-slate-500 font-bold">{user.name}</p>
+              </Link>
+            ))}
+          </GridContainer>
+        </section>
+      )}
 
       <section>
         <Heading tag="h2" text="近くのジム" subText="Another Gyms" />
