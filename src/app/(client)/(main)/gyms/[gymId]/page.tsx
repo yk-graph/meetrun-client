@@ -1,7 +1,7 @@
 import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { getGymById, getRegularGymPrograms, getRequestGymPrograms, getSpotGymPrograms } from '@/actions'
+import { getGymById, getRegularGymPrograms, getRequestGymPrograms, getEventsByGymId } from '@/actions'
 import { ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
@@ -49,7 +49,7 @@ export default async function GymPage({ params }: Props) {
 
   const regularGymPrograms = await getRegularGymPrograms(gymId)
   const requestGymPrograms = await getRequestGymPrograms(gymId)
-  const spotGymsPrograms = await getSpotGymPrograms(gymId)
+  const events = await getEventsByGymId(gymId)
 
   return (
     <PageContainer
@@ -68,7 +68,7 @@ export default async function GymPage({ params }: Props) {
         <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
         <div className="flex flex-col gap-y-4 sm:gap-y-12">
           {/* スポットプログラム | レコードが存在すれば表示する */}
-          {spotGymsPrograms.success && (
+          {events.success && (
             <div>
               <Heading
                 tag="h3"
@@ -80,14 +80,19 @@ export default async function GymPage({ params }: Props) {
                 }
               />
               <GridContainer minmax={320} gap={8}>
-                <ProgramIndexCard
-                  imageUrl="/image/common/fitness-1.jpg"
-                  imageAlt="プログラム"
-                  tags={['定期開催', 'ランニング', '1回500円']}
-                  title="タイトル：平日の朝7時からランニング"
-                  description="説明：全てのジムで平日毎日開催しています！参加しやすいジムを探してエントリーをお待ちしています！"
-                  href="/programs/weekday-morning-running"
-                />
+                {events.success &&
+                  events.data.map((event) => (
+                    <ProgramIndexCard
+                      key={event.id}
+                      imageUrl={event.gymProgram.program.imageUrl} // Todo: imageUrlの取得方法を修正
+                      imageAlt={event.gymProgram.program.title}
+                      tags={[PROGRAM_CATEGORY[event.gymProgram.program.category], event.gymProgram.program.programFee]}
+                      title={event.gymProgram.program.title}
+                      description={event.gymProgram.program.description}
+                      href={`/gyms/${event.gymId}/${event.programId}`}
+                      date={event.startAt}
+                    />
+                  ))}
               </GridContainer>
             </div>
           )}
@@ -97,7 +102,7 @@ export default async function GymPage({ params }: Props) {
             <div>
               <Heading
                 tag="h3"
-                text="日程のリクエストを受付中のプログラム"
+                text="日程のリクエストを受付中"
                 description={
                   <p className="text-sm text-slate-500">
                     参加できる日程をリクエストすることができます。
@@ -125,7 +130,7 @@ export default async function GymPage({ params }: Props) {
                 regularGymPrograms.data.map((gymProgram) => (
                   <ProgramIndexCard
                     key={gymProgram.programId}
-                    imageUrl={`/image/sample-post/1/${gymProgram.program.imageUrl}`}
+                    imageUrl={`/image/sample-post/1/${gymProgram.program.imageUrl}`} // Todo: imageUrlの取得方法を修正
                     imageAlt={gymProgram.program.title}
                     tags={[
                       `開催:${gymProgram.program.schedules.map(
