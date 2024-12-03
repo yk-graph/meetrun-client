@@ -51,7 +51,7 @@ export const CreateRequestProgramProvider = ({ creatorId, gymId, currentProgramI
             return
           }
 
-          router.push('/')
+          router.push(`/gyms/${gymId}`)
           toast.success(result.data || RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
           confetti.onOpen()
         })

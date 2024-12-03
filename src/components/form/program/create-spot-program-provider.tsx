@@ -70,7 +70,7 @@ export const CreateSpotProgramProvider = ({ creatorId, gymId, currentProgramIds,
             return
           }
 
-          router.push('/')
+          router.push(`/gyms/${gymId}`)
           toast.success(result.data || RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
           confetti.onOpen()
         })

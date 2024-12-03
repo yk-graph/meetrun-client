@@ -1,17 +1,17 @@
 import type { Metadata, ResolvingMetadata } from 'next'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { getEventsByGymId, getGymById, getRegularGymPrograms, getRequestGymPrograms } from '@/actions'
 import { ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
+import { Avatar } from '@/components/image'
 import { HeadingRowWithUnderline } from '@/components/row'
 import { MainPageContent } from '@/components/template'
 import { PROGRAM_CATEGORY, WEEKDAY } from '@/constants'
 import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
-import { Avatar } from '@/components/image'
-import Link from 'next/link'
 
 interface Props {
   params: { gymId: string }
