@@ -17,7 +17,7 @@ export const getEventsByGymId = async (gymId: string): Promise<ActionResponse<Ev
       },
     })
 
-    if (programIds.length === 0) {
+    if (!programIds.length) {
       return createErrorResponse('該当するプログラムはありません', 404)
     }
 
@@ -25,10 +25,15 @@ export const getEventsByGymId = async (gymId: string): Promise<ActionResponse<Ev
       where: {
         gymId,
         programId: {
-          in: programIds.map((program) => program.programId),
+          in: programIds.map((program) => program.programId), // Tips: 指定した配列の中に含まれる値のいずれかに一致するレコードを検索する方法 | programIdsという配列の中のprogramIdのいずれかに一致するprogramIdを持つEventを検索する
         },
       },
       include: {
+        entries: {
+          include: {
+            user: true,
+          },
+        },
         gymProgram: {
           include: {
             program: true,
@@ -37,7 +42,7 @@ export const getEventsByGymId = async (gymId: string): Promise<ActionResponse<Ev
       },
     })
 
-    if (events.length === 0) {
+    if (!events.length) {
       return createErrorResponse('該当するイベントはありません', 404)
     }
 

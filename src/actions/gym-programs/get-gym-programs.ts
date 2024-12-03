@@ -28,7 +28,7 @@ export const getRegularGymPrograms = async (gymId: string): Promise<ActionRespon
       },
     })
 
-    if (regularGymPrograms.length === 0) {
+    if (!regularGymPrograms.length) {
       return createErrorResponse('該当するプログラムはありません', 404)
     }
 
@@ -60,7 +60,7 @@ export const getRequestGymPrograms = async (gymId: string): Promise<ActionRespon
       },
     })
 
-    if (requestGymPrograms.length === 0) {
+    if (!requestGymPrograms.length) {
       return createErrorResponse('該当するプログラムはありません', 404)
     }
 
