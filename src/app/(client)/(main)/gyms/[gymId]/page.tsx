@@ -4,8 +4,8 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { getEventsByGymId, getGymById, getRegularGymPrograms, getRequestGymPrograms } from '@/actions'
-import { ProgramIndexCard } from '@/components/card'
+import { getEventsByGymId, getGymById, getNearbyGyms, getRegularGymPrograms, getRequestGymPrograms } from '@/actions'
+import { GymIndexCard, ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
@@ -62,6 +62,7 @@ export default async function GymPage({ params }: Props) {
   const regularGymPrograms = await getRegularGymPrograms(gymId)
   const requestGymPrograms = await getRequestGymPrograms(gymId)
   const events = await getEventsByGymId(gymId)
+  const nearGyms = await getNearbyGyms(Number(gym.lat), Number(gym.lng), gymId)
 
   // イベントにエントリーしたユーザーを取得
   if (events.success) {
@@ -103,7 +104,7 @@ export default async function GymPage({ params }: Props) {
                   events.data.map((event) => (
                     <ProgramIndexCard
                       key={event.id}
-                      imageUrl={event.gymProgram.program.imageUrl} // Todo: imageUrlの取得方法を修正
+                      imageUrl={event.gymProgram.program.imageUrl}
                       imageAlt={event.gymProgram.program.title}
                       tags={[PROGRAM_CATEGORY[event.gymProgram.program.category], event.gymProgram.program.programFee]}
                       title={event.gymProgram.program.title}
@@ -149,7 +150,7 @@ export default async function GymPage({ params }: Props) {
                 regularGymPrograms.data.map((gymProgram) => (
                   <ProgramIndexCard
                     key={gymProgram.programId}
-                    imageUrl={`/image/sample-post/1/${gymProgram.program.imageUrl}`} // Todo: imageUrlの取得方法を修正
+                    imageUrl={gymProgram.program.imageUrl}
                     imageAlt={gymProgram.program.title}
                     tags={[
                       `開催:${gymProgram.program.schedules.map(
@@ -220,7 +221,17 @@ export default async function GymPage({ params }: Props) {
 
       <section>
         <Heading tag="h2" text="近くのジム" subText="Another Gyms" />
-        <p>同じエリアの別のジムを表示</p>
+        <GridContainer minmax={160} gap={8}>
+          {nearGyms.success &&
+            nearGyms.data.map((nearGym) => (
+              <GymIndexCard
+                key={nearGym.id}
+                href={`/gyms/${nearGym.id}`}
+                src={`/image/gym/${nearGym.coverImage}`}
+                heading={nearGym.name}
+              />
+            ))}
+        </GridContainer>
       </section>
     </PageContainer>
   )
