@@ -43,6 +43,11 @@ export const getGymById = async (id: string): Promise<ActionResponse<GetGymResul
       where: { id },
       include: {
         gymPrograms: true,
+        gymStaffs: {
+          include: {
+            user: true,
+          },
+        },
       },
     })
 

@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 interface Props {
   src: string
   alt: string
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl'
   pointer?: boolean
   scale?: boolean
 }
@@ -21,7 +21,8 @@ const Avatar = React.forwardRef<HTMLImageElement, Props>(({ src, alt, size = 'sm
         size === 'md' && 'w-12 h-12',
         size === 'lg' && 'w-16 h-16',
         size === 'xl' && 'w-20 h-20',
-        size === '2xl' && 'w-32 h-32'
+        size === '2xl' && 'w-[120px] h-[120px]',
+        size === '3xl' && 'w-40 h-40'
       )}
     >
       <Image

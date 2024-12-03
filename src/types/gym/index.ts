@@ -1,4 +1,4 @@
-import { Gym, GymProgram } from '@prisma/client'
+import { Gym, GymProgram, User } from '@prisma/client'
 
 import { PositionType } from '@/types'
 
@@ -14,4 +14,9 @@ export type GetGymLocationsResult = {
   success: boolean
 }
 
-export type GetGymResult = Gym & { gymPrograms: GymProgram[] }
+export type GetGymResult = Gym & {
+  gymPrograms: GymProgram[]
+  gymStaffs: {
+    user: User
+  }[]
+}
