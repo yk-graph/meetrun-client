@@ -74,6 +74,20 @@ async function createRegularGymPrograms() {
   }
 }
 
+// ジムスタッフのデータ
+async function createGymStaff() {
+  const gymIds = gymData.map((gym) => gym.id)
+
+  for (const gymId of gymIds) {
+    await prisma.gymStaff.create({
+      data: {
+        gymId,
+        userId: 'MeetRun',
+      },
+    })
+  }
+}
+
 // Tips: ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
   // await createMasterPrefectures()
@@ -81,6 +95,7 @@ async function main() {
   // await createGyms()
   // await createRegularPrograms()
   // await createRegularGymPrograms()
+  // await createGymStaff()
 }
 
 main()
