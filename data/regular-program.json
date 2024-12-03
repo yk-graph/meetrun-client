@@ -9,6 +9,7 @@
     "category": "TRAINING",
     "type": "REGULAR",
     "programFee": "初回無料",
+    "isPublished": true,
     "schedules": {
       "weekdays": [1, 2, 3, 4, 5]
     },
@@ -35,6 +36,7 @@
     "category": "TRAINING",
     "type": "REGULAR",
     "programFee": "初回無料",
+    "isPublished": true,
     "schedules": {
       "weekdays": [6, 7]
     },
