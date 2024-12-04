@@ -14,7 +14,7 @@ export const ProgramAboutCard = ({ step, title, description, children }: Props) 
       </div>
       <div className="flex-1 py-4 px-6 space-y-2">
         <h3 className="font-bold">{title}</h3>
-        <p className="text-sm">{description}</p>
+        <p className="text-sm whitespace-pre-wrap">{description}</p>
         {children}
       </div>
     </div>

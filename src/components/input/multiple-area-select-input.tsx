@@ -20,7 +20,7 @@ interface Props<T extends FieldValues> {
 
 export const MultipleAreaSelectInput = <T extends FieldValues>({ name, label, placeholder, description }: Props<T>) => {
   const { control, watch } = useFormContext<T>()
-  const { selectedPrefecture, setPrefecture, displayPrefectureList, displayCityList } = useAreaList()
+  const { setPrefecture, displayPrefectureList, displayCityList } = useAreaList()
 
   const selectedValues = watch(name) as string[]
 
