@@ -24,20 +24,18 @@ export const CreateSpotProgramProvider = ({ creatorId, gymId, currentProgramIds,
   const router = useRouter()
 
   const form = useForm<SpotProgramSchemaType>({
-    resolver: zodResolver(SpotProgramSchema(currentProgramIds)),
+    resolver: zodResolver(SpotProgramSchema),
     defaultValues: {
       creatorId,
       gymId,
       type: 'SPOT',
       category: undefined,
-      id: '',
       title: '',
       description: '',
       message: '',
       // imageUrl: '',
       programNotes: undefined,
       isPublished: false,
-      eventFee: '',
       startAt: {
         // Tips: defaultValueに無名関数を使うことで、初期値を設定するテクニック
         date: (() => {

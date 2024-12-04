@@ -24,19 +24,20 @@ export const CreateRegularProgramProvider = ({ creatorId, gymId, currentProgramI
   const router = useRouter()
 
   const form = useForm<RegularProgramSchemaType>({
-    resolver: zodResolver(RegularProgramSchema(currentProgramIds)),
+    resolver: zodResolver(RegularProgramSchema),
     defaultValues: {
       creatorId,
       gymId,
       type: 'REGULAR',
       category: undefined,
-      id: '',
       title: '',
       description: '',
       message: '',
       // imageUrl: '',
       programFee: '',
       weekdays: [],
+      startHour: '',
+      startMinute: '',
       programNotes: undefined,
       isPublished: false,
     },

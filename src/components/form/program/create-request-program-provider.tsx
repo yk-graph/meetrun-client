@@ -24,13 +24,12 @@ export const CreateRequestProgramProvider = ({ creatorId, gymId, currentProgramI
   const router = useRouter()
 
   const form = useForm<RequestProgramSchemaType>({
-    resolver: zodResolver(RequestProgramSchema(currentProgramIds)),
+    resolver: zodResolver(RequestProgramSchema),
     defaultValues: {
       creatorId,
       gymId,
       type: 'REQUEST',
       category: undefined,
-      id: '',
       title: '',
       description: '',
       message: '',
