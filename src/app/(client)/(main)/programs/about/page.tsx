@@ -1,15 +1,11 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
 
 import { Handshake, PartyPopper } from 'lucide-react'
 
-import { getCurrentUser } from '@/actions'
-import { UserRegisterButton } from '@/components/action'
 import { ProgramAboutCard } from '@/components/card'
 import { AccordionMenu, Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
 import { MainPageContent } from '@/components/template'
-import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
   title: 'MeetRun | プログラム作成について',
@@ -35,8 +31,6 @@ const qaData = [
 ]
 
 export default async function ProgramsAboutPage() {
-  const currentUser = await getCurrentUser()
-
   return (
     <PageContainer
       containerSize="sm"
@@ -49,28 +43,16 @@ export default async function ProgramsAboutPage() {
       }
     >
       <section>
-        <Heading tag="h2" text="プログラムを作成する5ステップ" subText="How To Create Program" />
+        <Heading tag="h2" text="プログラムを作成する3ステップ" subText="How To Create Program" />
         <div className="space-y-8">
           <ProgramAboutCard
             step={1}
-            title="アカウントを作成する"
-            description="MeetRunでアカウント登録がされているメンバーは手数料なしでプログラムを作成することができます。"
-          >
-            <UserRegisterButton isLogin={currentUser.success} />
-          </ProgramAboutCard>
+            title="活動する場所（ジム）を選択する"
+            description="プログラムを実施する場所をMeetRunのジムから選択してください。"
+          />
 
           <ProgramAboutCard
             step={2}
-            title="活動する場所（ジム）を選択する"
-            description="プログラムを実施する場所をMeetRunのジムから選択してください。"
-          >
-            <Button size={'sm'}>
-              <Link href="/programs/new">ジムを探す</Link>
-            </Button>
-          </ProgramAboutCard>
-
-          <ProgramAboutCard
-            step={3}
             title="プログラムの種別を選択する"
             description="プログラムの種別は3つあります。いずれかを選択してください。"
           >
@@ -93,15 +75,9 @@ export default async function ProgramsAboutPage() {
           </ProgramAboutCard>
 
           <ProgramAboutCard
-            step={4}
-            title="必要項目を入力する"
-            description="プログラムを作成する上で必要な項目を入力してください。"
-          />
-
-          <ProgramAboutCard
-            step={5}
-            title="プログラムを公開する"
-            description="入力した内容を保存すると「下書き」状態になります。「プログラムを公開する」ボタンを押してプログラムが公開されます。"
+            step={3}
+            title="必要項目を入力して公開する"
+            description={`プログラムを作成する上で必要な項目を入力してください。\n入力した内容を保存すると「下書き」として保存されます。\nメニューの「プログラム管理」から作成したプログラムのページに進んで「プログラムを公開する」ボタンを押すと公開されます。`}
           />
 
           <div className="w-full space-y-2">
