@@ -1,20 +1,25 @@
 'use client'
 
 import { ProgramType } from '@prisma/client'
-import { useRouter } from 'next/navigation'
 
-import { Button } from '@/components/ui/button'
 import { PROGRAM_TYPE } from '@/constants'
+import { cn } from '@/lib/utils'
 
 interface Props {
   type: ProgramType
+  selectedType?: ProgramType
+  onSelect: (type: ProgramType) => void
 }
 
-export const ProgramTypeCard = ({ type }: Props) => {
-  const router = useRouter()
-
+export const ProgramTypeCard = ({ type, selectedType, onSelect }: Props) => {
   return (
-    <div className="h-full w-full flex flex-col sm:flex-row items-start sm:items-center gap-4 border border-slate-300 rounded-lg p-4">
+    <div
+      className={cn(
+        'h-full w-full flex items-center gap-4 border border-slate-300 rounded-lg p-4 cursor-pointer hover:bg-slate-50 duration-150',
+        type === selectedType && 'border-slate-700 bg-slate-100'
+      )}
+      onClick={() => onSelect(type)}
+    >
       <div className="w-full sm:w-28 sm:border-r border-slate-300 flex flex-col justify-center items-centertext-sm text-slate-500 font-bold">
         {PROGRAM_TYPE[type]}
       </div>
@@ -28,13 +33,6 @@ export const ProgramTypeCard = ({ type }: Props) => {
             `開催日程を設定してエントリーを募集するプログラム。\n開催日程は複数作成することができます。`}
         </p>
       </div>
-      <Button
-        size={'sm'}
-        className="w-full sm:w-fit"
-        onClick={() => router.push(`${window.location.href}&type=${type}`)}
-      >
-        選択する
-      </Button>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { Suspense, useState } from 'react'
+import { Suspense, useCallback, useState } from 'react'
 
 import { LoadingDot } from '@/components/common'
 import { SelectAreaDropdown, SelectGymRadioGroup } from '@/components/select'
@@ -22,9 +22,9 @@ export const ProgramCreateSelectGymSection = () => {
     setCity(value)
   }
 
-  const handleGymChange = (value: string) => {
-    setGym(value)
-  }
+  const handleGymSelect = useCallback((gymId: string) => {
+    setGym(gymId)
+  }, [])
 
   const handleSubmit = () => {
     if (!selectedGym) return
@@ -33,7 +33,7 @@ export const ProgramCreateSelectGymSection = () => {
   }
 
   return (
-    <div className="flex flex-col gap-y-4">
+    <div className="space-y-4">
       <SelectAreaDropdown
         selectedPrefecture={selectedPrefecture}
         handlePrefectureChange={handlePrefectureChange}
@@ -44,7 +44,7 @@ export const ProgramCreateSelectGymSection = () => {
 
       {/* Tips: Suspenseを使用して非同期データを取得する方法 | Suspenseでラップされている中でデータをfetchするPromiseの処理を実行する */}
       <Suspense fallback={<LoadingDot />}>
-        {selectedCity && <SelectGymRadioGroup cityCode={selectedCity} setGym={handleGymChange} />}
+        {selectedCity && <SelectGymRadioGroup cityCode={selectedCity} setGym={handleGymSelect} />}
       </Suspense>
 
       <div className="flex justify-end">
