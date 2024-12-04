@@ -8,7 +8,7 @@ export { getEventsByGymId } from './events/get-events'
 
 export { getRegularGymPrograms, getRequestGymPrograms } from './gym-programs/get-gym-programs'
 
-export { getGymById, getGymLocations, getNearbyGyms } from './gyms/get-gyms'
+export { getGymById, getGymLocations, getNearbyGyms, getGymByCityCode } from './gyms/get-gyms'
 
 export { getProgramIds } from './programs/get-programs'
 export { createRegularProgram, createRequestProgram, createSpotProgram } from './programs/post-program'

@@ -88,3 +88,18 @@ export const getNearbyGyms = async (lat: number, lng: number, gymId: string): Pr
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
+
+export const getGymByCityCode = async (cityCode: string): Promise<ActionResponse<Gym[]>> => {
+  try {
+    const gyms = await prisma.gym.findMany({
+      where: {
+        cityCode,
+      },
+    })
+
+    return createSuccessResponse(gyms)
+  } catch (error) {
+    console.error('[ERROR] getGymByCityCode >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
+  }
+}
