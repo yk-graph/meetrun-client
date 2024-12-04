@@ -1,5 +1,6 @@
 export { CalenderDateInput } from './calender-date-input'
 export { CalenderInput } from './calender-input'
+export { ImageInput } from './image-input'
 export { MultipleAreaSelectInput } from './multiple-area-select-input'
 export { PasswordInput } from './password-input'
 export { SelectCheckboxInput } from './select-checkbox-input'
