@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ChevronsDown } from 'lucide-react'
 
 import { EventSearch } from '@/components/search'
+import { UserRegisterButton } from '@/components/action'
 
 interface Props {
   isLogin: boolean
@@ -45,7 +46,7 @@ export const TopPageSection = ({ isLogin }: Props) => {
           <p className="text-xs">収益を得ませんか？</p>
         </div>
         <div className="flex items-center justify-center h-8 w-40 bg-slate-700 rounded-b-lg text-xs text-center text-white cursor-pointer">
-          <Link href="programs/about">詳細はこちら</Link>
+          <UserRegisterButton isLogin={isLogin} text="プログラム作成" linkTo="/programs/new" />
         </div>
       </div>
     </section>

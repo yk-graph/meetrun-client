@@ -1,26 +1,34 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
+
 import { RegisterForm } from '@/components/form'
-import { Button, type ButtonProps } from '@/components/ui/button'
 import { useAuthModal } from '@/stores'
 
 interface Props {
-  variant?: ButtonProps['variant']
-  size?: ButtonProps['size']
+  text: string
+  linkTo: string
   isLogin: boolean
+  className?: string
 }
 
-export const UserRegisterButton = ({ variant = 'default', size = 'sm', isLogin }: Props) => {
+export const UserRegisterButton = ({ text, linkTo, isLogin, className }: Props) => {
   const { onOpen, setContent } = useAuthModal()
+  const router = useRouter()
 
   const handleClick = () => {
-    setContent(<RegisterForm />)
-    onOpen()
+    if (isLogin) {
+      router.push(linkTo)
+    } else {
+      alert(`${text}にはアカウント登録が必要です\n※ 既にアカウントをお持ちの方はログインしてください`)
+      setContent(<RegisterForm />)
+      onOpen()
+    }
   }
 
   return (
-    <Button variant={variant} size={size} onClick={handleClick} disabled={isLogin}>
-      {isLogin ? 'アカウント作成済み' : 'アカウント作成'}
-    </Button>
+    <button onClick={handleClick} className={className}>
+      {text}
+    </button>
   )
 }
