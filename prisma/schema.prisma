@@ -287,6 +287,7 @@ model Event { // ジムプログラムの日時が決まっているもの・催
   id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
   gymId               String            @db.VarChar(10) // ジムID
   programId           String            @db.VarChar(10) // プログラムID
+  isFixed             Boolean           @default(false) @map("is_fixed") // イベントが確定しているかどうか
   // timestamps
   startAt             DateTime          @map("start_at") // 開始日時
   limitAt             DateTime          @map("limit_at") // エントリー締め切り日時
