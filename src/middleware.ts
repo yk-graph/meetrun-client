@@ -3,6 +3,7 @@ import { NextResponse, NextRequest } from 'next/server'
 import { auth } from '@/lib/auth'
 
 const accountRoutes = '/account' // アカウントに関連するルートのプレフィックス
+const myProgramsRoutes = '/my-programs' // マイプログラムに関連するルートのプレフィックス
 const adminRoutes = '/admin' // アドミンに関連するルートのプレフィックス
 const apiAuthPrefix = '/api/auth' // 	API認証に使用されるルートのプレフィックス
 const invalidRoutes = ['/programs/new', '/programs/edit'] // 無効なルートのリスト
@@ -17,14 +18,15 @@ export async function middleware(request: NextRequest) {
 
   const isApiAuthRoute = nextUrl.pathname.startsWith(apiAuthPrefix)
   const isAccountRoute = nextUrl.pathname.startsWith(accountRoutes)
+  const isMyProgramsRoute = nextUrl.pathname.startsWith(myProgramsRoutes)
   const isAdminRoute = nextUrl.pathname.startsWith(adminRoutes)
 
   if (isApiAuthRoute) {
     return null
   }
 
-  // ログインしていない場合で、アカウントルートに該当するページにアクセスした場合の制御
-  if (!isLoggedIn && isAccountRoute) {
+  // ログインしていない場合で、アカウントルートもしくはマイプログラムルートにアクセスした場合の制御
+  if (!isLoggedIn && (isAccountRoute || isMyProgramsRoute)) {
     return NextResponse.redirect(new URL('/', request.url))
   }
 
