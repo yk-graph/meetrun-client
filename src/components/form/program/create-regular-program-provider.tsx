@@ -14,11 +14,10 @@ import { RegularProgramSchema, type RegularProgramSchemaType } from '@/validatio
 interface Props {
   creatorId: string
   gymId: string
-  currentProgramIds: string[]
   children: React.ReactNode
 }
 
-export const CreateRegularProgramProvider = ({ creatorId, gymId, currentProgramIds, children }: Props) => {
+export const CreateRegularProgramProvider = ({ creatorId, gymId, children }: Props) => {
   const [_, startTransition] = useTransition()
   const confetti = useConfetti()
   const router = useRouter()
@@ -45,8 +44,10 @@ export const CreateRegularProgramProvider = ({ creatorId, gymId, currentProgramI
   })
 
   const onSubmit = (values: RegularProgramSchemaType) => {
+    console.log(values)
+
     startTransition(() => {
-      createRegularProgram(values, currentProgramIds)
+      createRegularProgram(values)
         .then((result) => {
           if (!result.success) {
             toast.error(result.error)

@@ -14,12 +14,9 @@ import {
 } from '@/validations'
 
 // 定期開催プログラムの登録処理
-export const createRegularProgram = async (
-  values: RegularProgramSchemaType,
-  currentProgramIds: string[]
-): Promise<ActionResponse<string>> => {
+export const createRegularProgram = async (values: RegularProgramSchemaType): Promise<ActionResponse<string>> => {
   try {
-    const validatedFields = RegularProgramSchema(currentProgramIds).safeParse(values)
+    const validatedFields = RegularProgramSchema.safeParse(values)
 
     // サーバーサイド側でエラーを検知してメッセージを返す処理
     if (!validatedFields.success) {
@@ -31,7 +28,6 @@ export const createRegularProgram = async (
       gymId,
       type,
       category,
-      id,
       title,
       description,
       message,
@@ -39,6 +35,8 @@ export const createRegularProgram = async (
       programNotes,
       isPublished,
       weekdays,
+      startHour,
+      startMinute,
     } = validatedFields.data
 
     // ProgramNotesの値が存在するオブジェクトのみを登録する
@@ -50,6 +48,8 @@ export const createRegularProgram = async (
     // 定期開催の曜日の情報を整形する
     const insertWeekdays = weekdays.map((weekday) => ({
       weekday: Number(weekday),
+      startHour,
+      startMinute,
     }))
 
     if (type !== 'REGULAR') {
@@ -58,7 +58,7 @@ export const createRegularProgram = async (
 
     await prisma.program.create({
       data: {
-        id,
+        id: generateNanoId(),
         creatorId,
         title,
         description,
@@ -102,7 +102,7 @@ export const createRequestProgram = async (
       return createErrorResponse('入力内容が正しくありません', 400)
     }
 
-    const { creatorId, gymId, type, category, id, title, description, message, programFee, programNotes, isPublished } =
+    const { creatorId, gymId, type, category, title, description, message, programFee, programNotes, isPublished } =
       validatedFields.data
 
     // ProgramNotesの値が存在するオブジェクトのみを登録する
@@ -117,7 +117,7 @@ export const createRequestProgram = async (
 
     await prisma.program.create({
       data: {
-        id,
+        id: generateNanoId(),
         creatorId,
         title,
         description,
@@ -163,7 +163,6 @@ export const createSpotProgram = async (
       gymId,
       type,
       category,
-      id,
       title,
       description,
       message,
@@ -190,7 +189,7 @@ export const createSpotProgram = async (
 
     await prisma.program.create({
       data: {
-        id,
+        id: generateNanoId(),
         creatorId,
         title,
         description,

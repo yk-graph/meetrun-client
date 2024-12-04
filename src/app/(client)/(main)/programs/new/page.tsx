@@ -98,28 +98,16 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
 
       {/* プログラムの種別がREGULAR */}
       {gymData && type === 'REGULAR' && (
-        <CreateRegularProgramProvider
-          creatorId={currentUser.user.id}
-          gymId={gymData.id}
-          currentProgramIds={programIdsResult.data || []}
-        >
-          {/* クエリパラメータにisPreviewがあればプレビュー画面コンポーネントを表示する | なければフォームのコンポーネントを表示 */}
-          {isPreview ? (
-            <ProgramPreviewSection
-              previewContent={<ProgramPreviewContent gymData={gymData} />}
-              submitContent={<CreateRegularProgramButton />}
+        <CreateRegularProgramProvider creatorId={currentUser.user.id} gymId={gymData.id}>
+          <section>
+            <Heading
+              tag="h2"
+              text="定期開催プログラム"
+              subText="Create Regular Program"
+              description={<p className="text-sm text-slate-500 font-bold">STEP 3 / 3</p>}
             />
-          ) : (
-            <section>
-              <Heading
-                tag="h2"
-                text="定期開催プログラム"
-                subText="Create Regular Program"
-                description={<p className="text-sm text-slate-500 font-bold">STEP 3 / 3</p>}
-              />
-              <CreateRegularProgramForm />
-            </section>
-          )}
+            <CreateRegularProgramForm />
+          </section>
         </CreateRegularProgramProvider>
       )}
 

@@ -6,7 +6,7 @@ import { useFormContext } from 'react-hook-form'
 
 import { Heading } from '@/components/common'
 import { FormInputContainer, GridContainer } from '@/components/container'
-import { SelectCheckboxInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
+import { SelectCheckboxInput, SelectInput, SwitchToggleInput, TextareaInput, TextInput } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { PROGRAM_CATEGORY, WEEKDAY } from '@/constants'
@@ -24,34 +24,13 @@ export const CreateRegularProgramForm = () => {
     formState: { isValid },
   } = useFormContext<RegularProgramSchemaType>()
 
-  const handleClickBack = (value: 'gym' | 'type') => {
-    if (value === 'gym') {
-      const res = confirm('ジムを選択する画面に遷移します。今までの入力内容は保存されませんがよろしいですか？')
-      if (!res) return
-
-      router.push('/programs/new')
-    } else {
-      confirm('プログラムの種別を選択する画面に遷移します。今までの入力内容は保存されませんがよろしいですか？')
-      router.push(`/programs/new?gymId=${searchParams.get('gymId')}`)
-    }
-  }
-
-  const handleClickNext = () => {
-    router.replace(
-      `/programs/new?gymId=${searchParams.get('gymId')}&type=${searchParams.get('type')}&isPreview=true#preview`
-    )
+  const handleClickBack = () => {
+    confirm('今までの入力内容は保存されませんがよろしいですか？')
+    router.push(`/programs/new?gymId=${searchParams.get('gymId')}`)
   }
 
   return (
     <FormInputContainer>
-      {/* id */}
-      <TextInput
-        name="id"
-        label="プログラムのID"
-        placeholder="例）mid-night-running"
-        description="4文字以上24文字以内で小文字英数字とハイフンのみ使用可能*プログラムのURLに使用されます"
-      />
-
       {/* title */}
       <TextInput
         name="title"
@@ -109,6 +88,26 @@ export const CreateRegularProgramForm = () => {
         items={Object.entries(WEEKDAY).map(([key, value]) => ({ value: key, label: value }))}
       />
 
+      {/* startHour, startMinute */}
+      <div className="flex gap-x-4">
+        <SelectInput
+          name="startHour"
+          label="開始時刻"
+          items={Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0')).map((hour) => ({
+            value: hour,
+            label: hour,
+          }))}
+        />
+        <SelectInput
+          name="startMinute"
+          label="開始分"
+          items={Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, '0')).map((minute) => ({
+            value: minute,
+            label: minute,
+          }))}
+        />
+      </div>
+
       <Separator />
 
       <Heading
@@ -165,31 +164,25 @@ export const CreateRegularProgramForm = () => {
         />
       </div>
 
+      <Separator />
+
+      {/* 公開について */}
+      <div className="p-3 bg-secondary rounded-md space-y-1">
+        <p className="text-sm text-white">入力した内容で問題なければ「下書き保存」ボタンを押して保存してください。</p>
+        <p className="text-sm text-white">
+          下書き保存されたプログラムはメニューから「プログラム管理」をクリックすると表示されます。
+        </p>
+        <p className="text-sm text-white">内容を確認し「公開」ボタンをクリックするとプログラムが公開されます。</p>
+      </div>
+
       {/* Button */}
-      <div className="flex flex-col sm:flex-row-reverse gap-y-4 sm:justify-between">
-        <Button size={'sm'} type={'reset'} disabled={!isValid} onClick={handleClickNext}>
-          プレビュー画面へ
+      <div className="flex items-center justify-between">
+        <Button size={'sm'} type={'reset'} variant={'outline'} onClick={handleClickBack}>
+          戻る
         </Button>
-        <div className="w-full sm:w-fit flex gap-x-4">
-          <Button
-            size={'sm'}
-            type={'reset'}
-            variant={'outline'}
-            className="w-full"
-            onClick={() => handleClickBack('gym')}
-          >
-            ジムを選択する
-          </Button>
-          <Button
-            size={'sm'}
-            type={'reset'}
-            variant={'outline'}
-            className="w-full"
-            onClick={() => handleClickBack('type')}
-          >
-            種別を選択する
-          </Button>
-        </div>
+        <Button size={'sm'} type={'submit'} disabled={!isValid}>
+          下書き保存
+        </Button>
       </div>
     </FormInputContainer>
   )
