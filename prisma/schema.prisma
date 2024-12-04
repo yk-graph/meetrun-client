@@ -217,7 +217,7 @@ model GymStaff { // ジムのスタッフは、該当のジムに紐づいてい
 }
 
 model Program { // プログラムはユーザーが作成することができる | 作成したプログラムはどのジムで提供できるかを設定する
-  id                  String            @id @db.VarChar(24) // 適当な文字列 *プログラムに関連する文字列を想定 | weekday-morning-fitness, weekend-afternoon-running など
+  id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
   creatorId           String            @db.VarChar(10) @map("creator_id") // プログラム作成者
   title               String            // プログラム名
   description         String            @db.Text // プログラムの内容を120文字以内で記述
@@ -225,7 +225,7 @@ model Program { // プログラムはユーザーが作成することができ�
   imageUrl            String            @map("image_url") // 画像のURL
   category            Category          // カテゴリー
   type                ProgramType       // プログラムのタイプ
-  programFee          String            @map("program_fee") // プログラムの参加費※自由入力 | フロントエンド側の実装でイベントの参加費が設定されている場合はイベントの参加費を優先する
+  programFee          String            @map("program_fee") // プログラムの参加費※自由入力
   isPublished         Boolean           @default(false) @map("is_published") // 公開されているかどうか
   // timestamps
   createdAt           DateTime          @default(now()) @map("created_at")
@@ -244,8 +244,10 @@ model Program { // プログラムはユーザーが作成することができ�
 }
 
 model ProgramSchedule { // 定期開催プログラムのみに適用される
-  programId           String            @db.VarChar(24) // プログラムID
+  programId           String            @db.VarChar(10) // プログラムID
   weekday             Int               // 曜日 | 1: 月曜日, 2: 火曜日, 3: 水曜日, 4: 木曜日, 5: 金曜日, 6: 土曜日, 7: 日曜日
+  startHour           Int               @map("start_hour") // 開始時刻
+  startMinute         Int               @map("start_minute") // 開始分
   // belongs_to
   program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
 
@@ -256,7 +258,7 @@ model ProgramSchedule { // 定期開催プログラムのみに適用される
 
 model ProgramNote { // プログラムの詳細情報
   id                  Int               @id @default(autoincrement())
-  programId           String            @db.VarChar(24) // プログラムID
+  programId           String            @db.VarChar(10) // プログラムID
   title               String            @db.VarChar(20) // タイトル
   content             String            @db.Text // 内容
   // belongs_to
@@ -268,7 +270,7 @@ model ProgramNote { // プログラムの詳細情報
 
 model GymProgram { // ジムとプログラムの中間テーブル | ジムで提供するプログラムを管理する
   gymId               String            @db.VarChar(10) // ジムID
-  programId           String            @db.VarChar(24) // プログラムID
+  programId           String            @db.VarChar(10) // プログラムID
   // has_many
   events              Event[]           // ジムで提供するプログラムのイベント
   // belongs_to
@@ -284,9 +286,7 @@ model GymProgram { // ジムとプログラムの中間テーブル | ジムで�
 model Event { // ジムプログラムの日時が決まっているもの・催行が決定したジムプログラムをイベントとして扱い管理する
   id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
   gymId               String            @db.VarChar(10) // ジムID
-  programId           String            @db.VarChar(24) // プログラムID
-  isFixed             Boolean           @default(false) @map("is_fixed") // 催行が確定しているかどうか
-  eventFee            String            @map("event_fee") // イベントの参加費※自由入力
+  programId           String            @db.VarChar(10) // プログラムID
   // timestamps
   startAt             DateTime          @map("start_at") // 開始日時
   limitAt             DateTime          @map("limit_at") // エントリー締め切り日時
