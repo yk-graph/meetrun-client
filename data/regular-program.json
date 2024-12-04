@@ -1,6 +1,6 @@
 [
   {
-    "id": "weekday-morning-fitness",
+    "id": "WeekDayFit",
     "creatorId": "MeetRun",
     "title": "平日6時からアウトドアトレーニング！",
     "description": "アウトドアで60分間の\n有酸素運動と自重トレーニングで\nダイエットとアンチエイジングを実現します！",
@@ -11,7 +11,9 @@
     "programFee": "初回無料",
     "isPublished": true,
     "schedules": {
-      "weekdays": [1, 2, 3, 4, 5]
+      "weekdays": [1, 2, 3, 4, 5],
+      "startHour": 6,
+      "startMinute": 0
     },
     "notes": [
       { "title": "タイムテーブル", "content": "15min: ストレッチ\n30min: 有酸素運動\n15min: 自重トレーニング" },
@@ -27,7 +29,7 @@
     ]
   },
   {
-    "id": "weekend-morning-fitness",
+    "id": "WeekEndFit",
     "creatorId": "MeetRun",
     "title": "週末8時からアウトドアトレーニング！",
     "description": "アウトドアで60分間の\n有酸素運動と自重トレーニングで\nダイエットとアンチエイジングを実現します！",
@@ -38,7 +40,9 @@
     "programFee": "初回無料",
     "isPublished": true,
     "schedules": {
-      "weekdays": [6, 7]
+      "weekdays": [6, 7],
+      "startHour": 8,
+      "startMinute": 0
     },
     "notes": [
       { "title": "タイムテーブル", "content": "15min: ストレッチ\n30min: 有酸素運動\n15min: 自重トレーニング" },

@@ -45,6 +45,8 @@ async function createRegularPrograms() {
         schedules: {
           create: data.schedules.weekdays.map((weekday) => ({
             weekday,
+            startHour: data.schedules.startHour,
+            startMinute: data.schedules.startMinute,
           })),
         },
         notes: {
