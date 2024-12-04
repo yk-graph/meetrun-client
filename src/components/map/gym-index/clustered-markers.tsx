@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { SuperClusterAlgorithm, type Marker, MarkerClusterer, GridAlgorithm } from '@googlemaps/markerclusterer'
+import { MarkerClusterer, SuperClusterAlgorithm, type Marker } from '@googlemaps/markerclusterer'
 import { InfoWindow, useMap } from '@vis.gl/react-google-maps'
 
 import { GymLocationType } from '@/types'
@@ -34,7 +34,7 @@ export const ClusteredMarkers = ({ gymLocations, buttonLabel, prefixHref }: Prop
 
     return new MarkerClusterer({
       map,
-      algorithm: new GridAlgorithm({ maxDistance: 4000, gridSize: 200 }),
+      algorithm: new SuperClusterAlgorithm({ radius: 200 }),
     })
     // return new MarkerClusterer({ map })
   }, [map])
