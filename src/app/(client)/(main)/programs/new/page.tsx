@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
-import { getCurrentUser, getGymById, getProgramIds } from '@/actions'
+import { getCurrentUser, getGymById } from '@/actions'
 import { Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
 import {
@@ -44,7 +44,6 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
   const { gymId, type, isPreview } = searchParams
 
   const currentUser = await getCurrentUser()
-  const programIdsResult = await getProgramIds()
 
   if (!currentUser.success || !currentUser.user) {
     redirect('/')

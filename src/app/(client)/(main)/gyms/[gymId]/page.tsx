@@ -4,7 +4,13 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { getEventsByGymId, getGymById, getNearbyGyms, getRegularGymPrograms, getRequestGymPrograms } from '@/actions'
+import {
+  getEventsByGymId,
+  getGymById,
+  getNearbyGyms,
+  getRegularGymProgramsByGymId,
+  getRequestGymProgramsByGymId,
+} from '@/actions'
 import { GymIndexCard, ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
@@ -59,8 +65,8 @@ export default async function GymPage({ params }: Props) {
     notFound()
   }
 
-  const regularGymPrograms = await getRegularGymPrograms(gymId)
-  const requestGymPrograms = await getRequestGymPrograms(gymId)
+  const regularGymPrograms = await getRegularGymProgramsByGymId(gymId)
+  const requestGymPrograms = await getRequestGymProgramsByGymId(gymId)
   const events = await getEventsByGymId(gymId)
   const nearGyms = await getNearbyGyms(Number(gym.lat), Number(gym.lng), gymId)
 

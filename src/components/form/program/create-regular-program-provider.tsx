@@ -54,7 +54,7 @@ export const CreateRegularProgramProvider = ({ creatorId, gymId, children }: Pro
             return
           }
 
-          router.push(`/gyms/${gymId}`)
+          router.push(`/my-programs/${result.data}`)
           toast.success(result.data || RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
           confetti.onOpen()
         })

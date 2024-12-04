@@ -181,7 +181,7 @@ export const CreateRegularProgramForm = () => {
           戻る
         </Button>
         <Button size={'sm'} type={'submit'} disabled={!isValid}>
-          下書き保存
+          作成する
         </Button>
       </div>
     </FormInputContainer>
