@@ -1,6 +1,10 @@
-import { Program } from '@prisma/client'
+import { Gym, Program, ProgramNote, ProgramSchedule, User } from '@prisma/client'
 
-export type GetProgramsResult = {
-  data: Program[] | []
-  success: boolean
+export type GetProgramsResult = Program & {
+  gymPrograms: {
+    gym: Gym
+  }[]
+  schedules: ProgramSchedule[]
+  notes: ProgramNote[]
+  creator: User
 }
