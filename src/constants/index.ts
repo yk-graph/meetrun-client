@@ -23,6 +23,8 @@ export const RESPONSE_MESSAGE = {
   PROGRAM_CREATE_FAILED: 'プログラムの作成に失敗しました',
   PROGRAM_UPDATE_SUCCESS: 'プログラムを更新しました',
   PROGRAM_UPDATE_FAILED: 'プログラムの更新に失敗しました',
+
+  IMAGE_UPLOAD_FAILED: '画像のアップロードに失敗しました',
 } as const
 
 export const GENDER = {

@@ -5,8 +5,7 @@ import { prisma } from '@/lib/prisma'
 import { ActionResponse } from '@/types'
 import { createErrorResponse, createSuccessResponse, generateNanoId } from '@/utils'
 import {
-  RegularProgramSchema,
-  type RegularProgramSchemaType,
+  type RegularProgramSchemaTypeWithoutImageFile,
   RequestProgramSchema,
   type RequestProgramSchemaType,
   SpotProgramSchema,
@@ -14,15 +13,12 @@ import {
 } from '@/validations'
 
 // 定期開催プログラムの登録処理
-export const createRegularProgram = async (values: RegularProgramSchemaType): Promise<ActionResponse<string>> => {
+export const createRegularProgram = async (
+  values: RegularProgramSchemaTypeWithoutImageFile
+): Promise<ActionResponse<string>> => {
+  console.log('values >>>>>>>>>', values)
+
   try {
-    const validatedFields = RegularProgramSchema.safeParse(values)
-
-    // サーバーサイド側でエラーを検知してメッセージを返す処理
-    if (!validatedFields.success) {
-      return createErrorResponse('入力内容が正しくありません', 400)
-    }
-
     const {
       creatorId,
       gymId,
@@ -31,13 +27,18 @@ export const createRegularProgram = async (values: RegularProgramSchemaType): Pr
       title,
       description,
       message,
+      imageUrl,
       programFee,
       programNotes,
       isPublished,
       weekdays,
       startHour,
       startMinute,
-    } = validatedFields.data
+    } = values
+
+    if (!imageUrl || imageUrl === undefined || imageUrl === '') {
+      return createErrorResponse('画像がアップロードされていません', 400)
+    }
 
     // ProgramNotesの値が存在するオブジェクトのみを登録する
     const filteredProgramNotes = programNotes.filter(
@@ -63,7 +64,7 @@ export const createRegularProgram = async (values: RegularProgramSchemaType): Pr
         title,
         description,
         message,
-        imageUrl: '',
+        imageUrl,
         category,
         type,
         programFee,

@@ -6,7 +6,7 @@ import { useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { createRegularProgram } from '@/actions'
+import { createRegularProgram, uploadGoogleStorage } from '@/actions'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { useConfetti } from '@/stores'
 import { RegularProgramSchema, type RegularProgramSchemaType } from '@/validations'
@@ -33,6 +33,7 @@ export const CreateRegularProgramProvider = ({ creatorId, gymId, children }: Pro
       description: '',
       message: '',
       imageFile: undefined, // 実際に保存する値は imageUrl カラムにGoogleCloudStorageのURLを保存する
+      imageUrl: '', // 画像ファイルのGoogleCloudStorageのURL
       programFee: '',
       weekdays: [],
       startHour: '',
@@ -44,22 +45,36 @@ export const CreateRegularProgramProvider = ({ creatorId, gymId, children }: Pro
   })
 
   const onSubmit = (values: RegularProgramSchemaType) => {
-    console.log(values)
-
     startTransition(() => {
-      createRegularProgram(values)
-        .then((result) => {
-          if (!result.success) {
-            toast.error(result.error)
-            return
+      // 1. 画像ファイルをGoogleCloudStorageにアップロードする
+      uploadGoogleStorage({ file: values.imageFile, dirName: 'programs' })
+        .then((storageResult) => {
+          if (!storageResult.success) {
+            toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
+            throw new Error('Image upload failed')
           }
 
-          router.push(`/my-programs/${result.data}?type=private#private`)
-          toast.success(result.data || RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
+          // 2. imageUrlにGoogleCloudStorageのURLをセットする | Tips: serverAction にはFileオブジェクトが渡せないためimageFileは削除する
+          const { imageFile, ...updateValues } = values
+          updateValues.imageUrl = storageResult.data
+
+          // 3. プログラムを作成する
+          return createRegularProgram(updateValues)
+        })
+        .then((programResult) => {
+          if (!programResult.success) {
+            toast.error(programResult.error)
+            throw new Error('Program create failed')
+          }
+
+          router.push('/my-programs?type=private#private')
+          toast.success(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
           confetti.onOpen()
         })
-        .catch(() => {
-          toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+        .catch((error) => {
+          if (error.message !== 'Image upload failed' && error.message !== 'Program create failed') {
+            toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+          }
         })
         .finally(() => {
           router.refresh()
