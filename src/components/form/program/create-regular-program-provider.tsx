@@ -32,7 +32,7 @@ export const CreateRegularProgramProvider = ({ creatorId, gymId, children }: Pro
       title: '',
       description: '',
       message: '',
-      // imageUrl: '',
+      imageFile: undefined, // 実際に保存する値は imageUrl カラムにGoogleCloudStorageのURLを保存する
       programFee: '',
       weekdays: [],
       startHour: '',
@@ -54,7 +54,7 @@ export const CreateRegularProgramProvider = ({ creatorId, gymId, children }: Pro
             return
           }
 
-          router.push(`/my-programs/${result.data}`)
+          router.push(`/my-programs/${result.data}?type=private#private`)
           toast.success(result.data || RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
           confetti.onOpen()
         })

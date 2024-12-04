@@ -50,7 +50,7 @@ export const ImageInput = <T extends FieldValues>({ name, label, description }: 
   const watchValue: File | undefined = watch(name)
 
   return (
-    <GridContainer minmax={320} gap={4}>
+    <>
       <FormField
         control={control}
         name={name}
@@ -77,6 +77,6 @@ export const ImageInput = <T extends FieldValues>({ name, label, description }: 
       <Suspense fallback={<LoadingDot />}>
         <ImagePreview file={watchValue} />
       </Suspense>
-    </GridContainer>
+    </>
   )
 }

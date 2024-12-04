@@ -6,7 +6,7 @@ import { useFormContext } from 'react-hook-form'
 
 import { Heading } from '@/components/common'
 import { FormInputContainer, GridContainer } from '@/components/container'
-import { SelectCheckboxInput, SelectInput, SwitchToggleInput, TextareaInput, TextInput } from '@/components/input'
+import { ImageInput, SelectCheckboxInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { PROGRAM_CATEGORY, WEEKDAY } from '@/constants'
@@ -71,6 +71,11 @@ export const CreateRegularProgramForm = () => {
           placeholder="例）1,000円 , 初回無料 など"
           description="参加者に分かりやすい表記で入力してください"
         />
+      </GridContainer>
+
+      {/* imageFile */}
+      <GridContainer minmax={320} gap={4}>
+        <ImageInput name="imageFile" label="プログラム画像" description="5MB以下 JPEGまたはPNG画像" />
       </GridContainer>
 
       <Separator />
