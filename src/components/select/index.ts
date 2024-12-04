@@ -1,1 +1,2 @@
-export { SelectAreaToGym } from './select-area-to-gym'
+export { SelectGymRadioGroup } from './select-gym-radio-group'
+export { SelectAreaDropdown } from './select-area-dropdown'
