@@ -168,9 +168,9 @@ export const CreateRegularProgramForm = () => {
 
       {/* 公開について */}
       <div className="p-3 bg-secondary rounded-md space-y-1">
-        <p className="text-sm text-white">入力した内容で問題なければ「下書き保存」ボタンを押して保存してください。</p>
+        <p className="text-sm text-white">作成したプログラムは「非公開」状態として保存されます。</p>
         <p className="text-sm text-white">
-          下書き保存されたプログラムはメニューから「プログラム管理」をクリックすると表示されます。
+          画面右上のメニューから「プログラム管理」をクリックすると作成したプログラム一覧を確認できます。
         </p>
         <p className="text-sm text-white">内容を確認し「公開」ボタンをクリックするとプログラムが公開されます。</p>
       </div>
