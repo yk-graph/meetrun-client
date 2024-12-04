@@ -56,7 +56,7 @@ export const createRegularProgram = async (values: RegularProgramSchemaType): Pr
       return createErrorResponse('プログラムのタイプが違うため登録できません', 400)
     }
 
-    await prisma.program.create({
+    const program = await prisma.program.create({
       data: {
         id: generateNanoId(),
         creatorId,
@@ -82,7 +82,7 @@ export const createRegularProgram = async (values: RegularProgramSchemaType): Pr
       },
     })
 
-    return createSuccessResponse(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS, 201)
+    return createSuccessResponse(program.id, 201)
   } catch (error) {
     console.error('[ERROR] createRegularProgram >>>', error)
     return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)
