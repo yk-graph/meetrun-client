@@ -1,4 +1,4 @@
-import { Entry, Event, Program, User } from '@prisma/client'
+import { Entry, Event, Gym, Program, User } from '@prisma/client'
 
 export type EventResult = Event & {
   entries: (Entry & {
@@ -6,5 +6,6 @@ export type EventResult = Event & {
   })[]
   gymProgram: {
     program: Program
+    gym: Gym
   }
 }
