@@ -12,7 +12,7 @@ export function useImage() {
     }
 
     // FileReaderを使ってfileをbase64に変換する
-    let reader = new FileReader()
+    const reader = new FileReader()
     reader.readAsDataURL(file)
 
     // Tips: Promiseを使って読み込みが完了するまで待つ
