@@ -27,14 +27,6 @@ export const CreateRequestProgramForm = () => {
 
   return (
     <FormInputContainer>
-      {/* id */}
-      <TextInput
-        name="id"
-        label="プログラムのID"
-        placeholder="例）mid-night-running"
-        description="4文字以上24文字以内で小文字英数字とハイフンのみ使用可能*プログラムのURLに使用されます"
-      />
-
       {/* title */}
       <TextInput
         name="title"
