@@ -7,22 +7,15 @@ import { getCurrentUser, getGymById } from '@/actions'
 import { Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
 import {
-  CreateRegularProgramButton,
   CreateRegularProgramForm,
   CreateRegularProgramProvider,
   CreateRequestProgramForm,
   CreateRequestProgramProvider,
-  CreateSpotProgramButton,
   CreateSpotProgramForm,
   CreateSpotProgramProvider,
 } from '@/components/form'
-import {
-  MainPageContent,
-  ProgramCreateSelectGymSection,
-  ProgramCreateSelectTypeSection,
-  ProgramPreviewContent,
-  ProgramPreviewSection,
-} from '@/components/template'
+import { ProgramCreateSelectGymSection, ProgramCreateSelectTypeSection } from '@/components/section'
+import { MainPageContent } from '@/components/template'
 import { Button } from '@/components/ui/button'
 import { GetGymResult } from '@/types'
 

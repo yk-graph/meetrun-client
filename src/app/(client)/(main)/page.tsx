@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic'
 import { getCurrentUser, getGymLocations } from '@/actions'
 import { TopServiceCard } from '@/components/card'
 import { Heading } from '@/components/common'
-import { TopPageSection } from '@/components/template'
+import { TopPageSection } from '@/components/section'
 
 export const metadata: Metadata = {
   title: 'MeetRun | 全国4000ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
