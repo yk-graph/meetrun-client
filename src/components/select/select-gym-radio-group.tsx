@@ -13,7 +13,7 @@ interface Props {
 }
 
 // Tips: Suspenseを使用して非同期データを取得する方法 | Suspenseでラップされている中でデータをfetchするPromiseの処理を実行する
-export const SelectGymRadioGroup = memo(({ cityCode, setGym }: Props) => {
+const SelectGymRadioGroupComponent = ({ cityCode, setGym }: Props) => {
   // Tips: useを使用してPromiseを直接扱う | https://ja.react.dev/reference/react/use
   const gymLists = use(getGymByCityCode(cityCode))
 
@@ -29,4 +29,8 @@ export const SelectGymRadioGroup = memo(({ cityCode, setGym }: Props) => {
       </GridContainer>
     </RadioGroup>
   )
-})
+}
+
+SelectGymRadioGroupComponent.displayName = 'SelectGymRadioGroup'
+
+export const SelectGymRadioGroup = memo(SelectGymRadioGroupComponent)
