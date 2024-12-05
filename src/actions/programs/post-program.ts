@@ -5,8 +5,7 @@ import { prisma } from '@/lib/prisma'
 import { ActionResponse } from '@/types'
 import { createErrorResponse, createSuccessResponse, generateNanoId } from '@/utils'
 import {
-  type RegularProgramSchemaTypeWithoutImageFile,
-  RequestProgramSchema,
+  type RegularProgramSchemaType,
   type RequestProgramSchemaType,
   SpotProgramSchema,
   SpotProgramSchemaType,
@@ -14,10 +13,8 @@ import {
 
 // 定期開催プログラムの登録処理
 export const createRegularProgram = async (
-  values: RegularProgramSchemaTypeWithoutImageFile
+  values: Omit<RegularProgramSchemaType, 'imageFile'>
 ): Promise<ActionResponse<string>> => {
-  console.log('values >>>>>>>>>', values)
-
   try {
     const {
       creatorId,
@@ -92,19 +89,26 @@ export const createRegularProgram = async (
 
 // リクエストプログラムの登録処理
 export const createRequestProgram = async (
-  values: RequestProgramSchemaType,
-  currentProgramIds: string[]
+  values: Omit<RequestProgramSchemaType, 'imageFile'>
 ): Promise<ActionResponse<string>> => {
   try {
-    const validatedFields = RequestProgramSchema(currentProgramIds).safeParse(values)
+    const {
+      creatorId,
+      gymId,
+      type,
+      category,
+      title,
+      description,
+      message,
+      imageUrl,
+      programFee,
+      programNotes,
+      isPublished,
+    } = values
 
-    // サーバーサイド側でエラーを検知してメッセージを返す処理
-    if (!validatedFields.success) {
-      return createErrorResponse('入力内容が正しくありません', 400)
+    if (!imageUrl || imageUrl === undefined || imageUrl === '') {
+      return createErrorResponse('画像がアップロードされていません', 400)
     }
-
-    const { creatorId, gymId, type, category, title, description, message, programFee, programNotes, isPublished } =
-      validatedFields.data
 
     // ProgramNotesの値が存在するオブジェクトのみを登録する
     const filteredProgramNotes = programNotes.filter(
@@ -116,14 +120,14 @@ export const createRequestProgram = async (
       return createErrorResponse('プログラムのタイプが違うため登録できません', 400)
     }
 
-    await prisma.program.create({
+    const program = await prisma.program.create({
       data: {
         id: generateNanoId(),
         creatorId,
         title,
         description,
         message,
-        imageUrl: '',
+        imageUrl,
         category,
         type,
         programFee,
@@ -139,7 +143,7 @@ export const createRequestProgram = async (
       },
     })
 
-    return createSuccessResponse(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS, 201)
+    return createSuccessResponse(program.id, 201)
   } catch (error) {
     console.error('[ERROR] createRequestProgram >>>', error)
     return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)

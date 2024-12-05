@@ -26,6 +26,3 @@ export const RegularProgramSchema = z.object({
 })
 
 export type RegularProgramSchemaType = z.infer<typeof RegularProgramSchema>
-
-// RegularProgramSchemaからimageFileを削除した型
-export type RegularProgramSchemaTypeWithoutImageFile = Omit<RegularProgramSchemaType, 'imageFile'>

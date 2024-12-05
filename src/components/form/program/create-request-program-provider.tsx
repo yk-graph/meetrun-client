@@ -6,7 +6,7 @@ import { useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { createRequestProgram } from '@/actions'
+import { createRequestProgram, uploadGoogleStorage } from '@/actions'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { useConfetti } from '@/stores'
 import { RequestProgramSchema, type RequestProgramSchemaType } from '@/validations'
@@ -14,11 +14,10 @@ import { RequestProgramSchema, type RequestProgramSchemaType } from '@/validatio
 interface Props {
   creatorId: string
   gymId: string
-  currentProgramIds: string[]
   children: React.ReactNode
 }
 
-export const CreateRequestProgramProvider = ({ creatorId, gymId, currentProgramIds, children }: Props) => {
+export const CreateRequestProgramProvider = ({ creatorId, gymId, children }: Props) => {
   const [_, startTransition] = useTransition()
   const confetti = useConfetti()
   const router = useRouter()
@@ -33,7 +32,8 @@ export const CreateRequestProgramProvider = ({ creatorId, gymId, currentProgramI
       title: '',
       description: '',
       message: '',
-      // imageUrl: '',
+      imageFile: undefined, // 実際に保存する値は imageUrl カラムにGoogleCloudStorageのURLを保存する
+      imageUrl: '', // 画像ファイルのGoogleCloudStorageのURL
       programFee: '',
       programNotes: undefined,
       isPublished: false,
@@ -43,19 +43,35 @@ export const CreateRequestProgramProvider = ({ creatorId, gymId, currentProgramI
 
   const onSubmit = (values: RequestProgramSchemaType) => {
     startTransition(() => {
-      createRequestProgram(values, currentProgramIds)
-        .then((result) => {
-          if (!result.success) {
-            toast.error(result.error)
-            return
+      // 1. 画像ファイルをGoogleCloudStorageにアップロードする
+      uploadGoogleStorage({ file: values.imageFile, dirName: 'programs' })
+        .then((storageResult) => {
+          if (!storageResult.success) {
+            toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
+            throw new Error('Image upload failed')
           }
 
-          router.push(`/gyms/${gymId}`)
-          toast.success(result.data || RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
+          // 2. imageUrlにGoogleCloudStorageのURLをセットする | Tips: serverAction にはFileオブジェクトが渡せないためimageFileは削除する
+          const { imageFile, ...updateValues } = values
+          updateValues.imageUrl = storageResult.data
+
+          // 3. プログラムを作成する
+          return createRequestProgram(updateValues)
+        })
+        .then((programResult) => {
+          if (!programResult.success) {
+            toast.error(programResult.error)
+            throw new Error('Program create failed')
+          }
+
+          router.push('/my-programs?type=public')
+          toast.success(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
           confetti.onOpen()
         })
-        .catch(() => {
-          toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+        .catch((error) => {
+          if (error.message !== 'Image upload failed' && error.message !== 'Program create failed') {
+            toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+          }
         })
         .finally(() => {
           router.refresh()
