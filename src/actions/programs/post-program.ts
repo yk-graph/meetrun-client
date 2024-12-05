@@ -152,17 +152,9 @@ export const createRequestProgram = async (
 
 // 定期開催プログラムの登録処理
 export const createSpotProgram = async (
-  values: SpotProgramSchemaType,
-  currentProgramIds: string[]
+  values: Omit<SpotProgramSchemaType, 'imageFile'>
 ): Promise<ActionResponse<string>> => {
   try {
-    const validatedFields = SpotProgramSchema(currentProgramIds).safeParse(values)
-
-    // サーバーサイド側でエラーを検知してメッセージを返す処理
-    if (!validatedFields.success) {
-      return createErrorResponse('入力内容が正しくありません', 400)
-    }
-
     const {
       creatorId,
       gymId,
@@ -171,12 +163,17 @@ export const createSpotProgram = async (
       title,
       description,
       message,
+      imageUrl,
+      programFee,
       programNotes,
       isPublished,
-      eventFee,
       startAt,
       limitAt,
-    } = validatedFields.data
+    } = values
+
+    if (!imageUrl || imageUrl === undefined || imageUrl === '') {
+      return createErrorResponse('画像がアップロードされていません', 400)
+    }
 
     // ProgramNotesの値が存在するオブジェクトのみを登録する
     const filteredProgramNotes = programNotes.filter(
@@ -192,17 +189,17 @@ export const createSpotProgram = async (
       return createErrorResponse('プログラムのタイプが違うため登録できません', 400)
     }
 
-    await prisma.program.create({
+    const program = await prisma.program.create({
       data: {
         id: generateNanoId(),
         creatorId,
         title,
         description,
         message,
-        imageUrl: '',
+        imageUrl,
         category,
         type,
-        programFee: eventFee,
+        programFee,
         isPublished,
         gymPrograms: {
           create: {
@@ -210,7 +207,6 @@ export const createSpotProgram = async (
             events: {
               create: {
                 id: generateNanoId(),
-                eventFee,
                 startAt: insertStartAt,
                 limitAt: insertLimitAt,
               },
@@ -223,7 +219,7 @@ export const createSpotProgram = async (
       },
     })
 
-    return createSuccessResponse(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS, 201)
+    return createSuccessResponse(program.id, 201)
   } catch (error) {
     console.error('[ERROR] createRegularProgram >>>', error)
     return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)

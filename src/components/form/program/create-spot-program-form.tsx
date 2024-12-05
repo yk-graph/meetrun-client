@@ -1,12 +1,12 @@
 'use client'
 
-import { memo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { memo } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { Heading } from '@/components/common'
 import { FormInputContainer, GridContainer } from '@/components/container'
-import { CalenderDateInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
+import { CalenderDateInput, ImageInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { PROGRAM_CATEGORY } from '@/constants'
@@ -23,37 +23,17 @@ export const CreateSpotProgramForm = () => {
 
   // Tips: React.memoを使うと、propsが変更されない限り再レンダリングされない
   const MemorizeCalenderDateInput = memo(CalenderDateInput)
+  const MemorizeImageInput = memo(ImageInput)
 
   const limitDateError = errors.limitAt?.message
 
-  const handleClickBack = (value: 'gym' | 'type') => {
-    if (value === 'gym') {
-      const res = confirm('ジムを選択する画面に遷移します。今までの入力内容は保存されませんがよろしいですか？')
-      if (!res) return
-
-      router.push('/programs/new')
-    } else {
-      confirm('プログラムの種別を選択する画面に遷移します。今までの入力内容は保存されませんがよろしいですか？')
-      router.push(`/programs/new?gymId=${searchParams.get('gymId')}`)
-    }
-  }
-
-  const handleClickNext = () => {
-    router.replace(
-      `/programs/new?gymId=${searchParams.get('gymId')}&type=${searchParams.get('type')}&isPreview=true#preview`
-    )
+  const handleClickBack = () => {
+    confirm('今までの入力内容は保存されませんがよろしいですか？')
+    router.push(`/programs/new?gymId=${searchParams.get('gymId')}`)
   }
 
   return (
     <FormInputContainer>
-      {/* id */}
-      <TextInput
-        name="id"
-        label="プログラムのID"
-        placeholder="例）mid-night-running"
-        description="4文字以上24文字以内で小文字英数字とハイフンのみ使用可能*プログラムのURLに使用されます"
-      />
-
       {/* title */}
       <TextInput
         name="title"
@@ -87,13 +67,18 @@ export const CreateSpotProgramForm = () => {
           items={Object.entries(PROGRAM_CATEGORY).map(([key, value]) => ({ value: key, label: value }))}
         />
 
-        {/* eventFee - 登録時には同じ値が Program.programFee にも入る */}
+        {/* programFee */}
         <TextInput
-          name="eventFee"
+          name="programFee"
           label="プログラム費用"
           placeholder="例）1,000円 , 初回無料 など"
           description="参加者に分かりやすい表記で入力してください"
         />
+      </GridContainer>
+
+      {/* imageFile */}
+      <GridContainer minmax={320} gap={4}>
+        <MemorizeImageInput name="imageFile" label="プログラム画像" description="5MB以下 JPEGまたはPNG画像" />
       </GridContainer>
 
       <Separator />
@@ -185,31 +170,25 @@ export const CreateSpotProgramForm = () => {
         />
       </div>
 
+      <Separator />
+
+      {/* 公開について */}
+      <div className="p-3 bg-secondary rounded-md space-y-1">
+        <p className="text-sm text-white">作成したプログラムは「非公開」状態として保存されます。</p>
+        <p className="text-sm text-white">
+          画面右上のメニューから「プログラム管理」をクリックすると作成したプログラム一覧を確認できます。
+        </p>
+        <p className="text-sm text-white">内容を確認し「公開」ボタンをクリックするとプログラムが公開されます。</p>
+      </div>
+
       {/* Button */}
-      <div className="flex flex-col sm:flex-row-reverse gap-y-4 sm:justify-between">
-        <Button size={'sm'} type={'reset'} disabled={!isValid} onClick={handleClickNext}>
-          プレビュー画面へ
+      <div className="flex items-center justify-between">
+        <Button size={'sm'} type={'reset'} variant={'outline'} onClick={handleClickBack}>
+          戻る
         </Button>
-        <div className="w-full sm:w-fit flex gap-x-4">
-          <Button
-            size={'sm'}
-            type={'reset'}
-            variant={'outline'}
-            className="w-full"
-            onClick={() => handleClickBack('gym')}
-          >
-            ジムを選択する
-          </Button>
-          <Button
-            size={'sm'}
-            type={'reset'}
-            variant={'outline'}
-            className="w-full"
-            onClick={() => handleClickBack('type')}
-          >
-            種別を選択する
-          </Button>
-        </div>
+        <Button size={'sm'} type={'submit'} disabled={!isValid}>
+          作成する
+        </Button>
       </div>
     </FormInputContainer>
   )
