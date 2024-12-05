@@ -67,7 +67,7 @@ export const CreateRegularProgramProvider = ({ creatorId, gymId, children }: Pro
             throw new Error('Program create failed')
           }
 
-          router.push('/my-programs?type=private')
+          router.push('/my-programs?type=private#regular')
           toast.success(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
           confetti.onOpen()
         })

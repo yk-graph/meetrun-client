@@ -83,7 +83,7 @@ export const CreateSpotProgramProvider = ({ creatorId, gymId, children }: Props)
             throw new Error('Program create failed')
           }
 
-          router.push('/my-programs?type=fixed')
+          router.push('/my-programs?type=private#spot')
           toast.success(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
           confetti.onOpen()
         })
