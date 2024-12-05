@@ -21,7 +21,7 @@ export const Header = ({ currentUser }: Props) => {
   return (
     <header
       className={cn(
-        'l-container h-14 w-full fixed flex justify-between items-center z-50',
+        'l-container h-14 w-full fixed flex justify-between items-center z-20',
         SWITCH_OFFSET_HEIGHT < pageOffsetTop && 'bg-white shadow-md'
       )}
       ref={headerRef}
