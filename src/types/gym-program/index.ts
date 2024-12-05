@@ -1,4 +1,4 @@
-import { Gym, GymProgram, Program, ProgramNote, ProgramSchedule, User } from '@prisma/client'
+import { Event, Gym, GymProgram, Program, ProgramNote, ProgramSchedule, User } from '@prisma/client'
 
 export type RegularGymProgramResult = GymProgram & {
   program: Program & {
@@ -14,4 +14,14 @@ export type RequestGymProgramResult = GymProgram & {
     creator: User
     notes: ProgramNote[]
   }
+  gym: Gym
+}
+
+export type SpotGymProgramResult = GymProgram & {
+  program: Program & {
+    creator: User
+    notes: ProgramNote[]
+  }
+  gym: Gym
+  events: Event[]
 }

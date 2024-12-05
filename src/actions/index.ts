@@ -4,12 +4,13 @@ export { login } from './auth/login'
 export { logout } from './auth/logout'
 export { register } from './auth/register'
 
-export { getEventsByGymId } from './events/get-events'
+export { getEventsByGymId, getEventsByUserId } from './events/get-events'
 
 export {
   getRegularGymProgramsByGymId,
   getRegularGymProgramsByUserId,
   getRequestGymProgramsByGymId,
+  getRequestGymProgramsByUserId,
 } from './gym-programs/get-gym-programs'
 
 export { getGymById, getGymLocations, getNearbyGyms, getGymByCityCode } from './gyms/get-gyms'

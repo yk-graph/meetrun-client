@@ -1,8 +1,7 @@
 'use server'
 
 import { prisma } from '@/lib/prisma'
-import { ActionResponse } from '@/types'
-import { RegularGymProgramResult, RequestGymProgramResult } from '@/types'
+import { ActionResponse, RegularGymProgramResult, RequestGymProgramResult, SpotGymProgramResult } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 
 // ジムに紐づくレギュラープログラムの取得(gymId)
@@ -76,7 +75,7 @@ export const getRegularGymProgramsByUserId = async (
   }
 }
 
-// ジムに紐づリクエストプログラムの取得(gymId)
+// ジムに紐づくリクエストプログラムの取得(gymId)
 export const getRequestGymProgramsByGymId = async (
   gymId: string
 ): Promise<ActionResponse<RequestGymProgramResult[]>> => {
@@ -96,6 +95,7 @@ export const getRequestGymProgramsByGymId = async (
             notes: true,
           },
         },
+        gym: true,
       },
     })
 
@@ -106,6 +106,41 @@ export const getRequestGymProgramsByGymId = async (
     return createSuccessResponse(requestGymPrograms)
   } catch (error) {
     console.error('[ERROR] getRequestGymProgramsByGymId >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
+  }
+}
+
+// ジムに紐づくリクエストプログラムの取得(userId)
+export const getRequestGymProgramsByUserId = async (
+  userId: string
+): Promise<ActionResponse<RegularGymProgramResult[]>> => {
+  try {
+    const requestGymPrograms = await prisma.gymProgram.findMany({
+      where: {
+        program: {
+          creatorId: userId,
+          type: 'REQUEST',
+        },
+      },
+      include: {
+        program: {
+          include: {
+            creator: true,
+            schedules: true,
+            notes: true,
+          },
+        },
+        gym: true,
+      },
+    })
+
+    if (!requestGymPrograms.length) {
+      return createErrorResponse('該当するプログラムはありません', 404)
+    }
+
+    return createSuccessResponse(requestGymPrograms)
+  } catch (error) {
+    console.error('[ERROR] getRequestGymProgramsByUserId >>>', error)
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
