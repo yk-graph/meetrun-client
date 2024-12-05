@@ -1,16 +1,18 @@
-import { format } from 'date-fns'
-import { ja } from 'date-fns/locale'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
 import { getCurrentUser, getEventsByUserId, getGymProgramsByUserId } from '@/actions'
-import { RegularProgramEllipsisButton } from '@/components/action'
-import { MyProgramCard } from '@/components/card'
-import { Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
 import { MainPageContent } from '@/components/template'
 import { Button } from '@/components/ui/button'
-import { WEEKDAY } from '@/constants'
+
+import { FixedGymProgramsSection } from './_sections/fixed-gym-programs-section'
+import { RegularPrivateGymProgramsSection } from './_sections/regular-private-gym-programs-section'
+import { RegularPublicGymProgramsSection } from './_sections/regular-public-gym-programs-section'
+import { ReguestPrivateGymProgramsSection } from './_sections/request-private-gym-programs-section'
+import { RequestPublicGymProgramsSection } from './_sections/request-public-gym-programs-section'
+import { SpotPrivateGymProgramsSection } from './_sections/spot-private-gym-programs-section'
+import { SpotPublicGymProgramsSection } from './_sections/spot-public-gym-programs-section'
 
 export default async function MyProgramPage({
   searchParams,
@@ -95,77 +97,39 @@ export default async function MyProgramPage({
         />
       }
     >
-      {type === 'fixed' && (
-        <section id="fixed">
-          <Heading tag="h2" text="日程が確定しているプログラム" />
-        </section>
+      {/* 日程確定プログラム */}
+      {type === 'fixed' && fixedGymPrograms && !!fixedGymPrograms.length && (
+        <FixedGymProgramsSection programs={fixedGymPrograms} />
       )}
 
-      {type === 'public' && (
-        <section id="public">
-          <Heading tag="h2" text="公開中のプログラム" />
-        </section>
+      {/* 公開 | 定期開催 */}
+      {type === 'public' && regularPublicGymPrograms && !!regularPublicGymPrograms.length && (
+        <RegularPublicGymProgramsSection programs={regularPublicGymPrograms} />
+      )}
+
+      {/* 公開 | リクエストプログラム */}
+      {type === 'public' && requestPublicGymPrograms && !!requestPublicGymPrograms.length && (
+        <RequestPublicGymProgramsSection programs={requestPublicGymPrograms} />
+      )}
+
+      {/* 公開 | スポットプログラム */}
+      {type === 'public' && spotPublicGymPrograms && !!spotPublicGymPrograms.length && (
+        <SpotPublicGymProgramsSection programs={spotPublicGymPrograms} />
       )}
 
       {/* 非公開 | 定期開催 */}
       {type === 'private' && regularPrivateGymPrograms && !!regularPrivateGymPrograms.length && (
-        <section id="regular">
-          <Heading tag="h2" text="定期開催プログラム" subText="Regular Program" />
-          <div className="space-y-4">
-            {regularPrivateGymPrograms.map(({ gym, program }) => (
-              <MyProgramCard
-                key={program.id}
-                imageUrl={program.imageUrl}
-                imageAlt={program.title}
-                title={program.title}
-                gymName={gym.name}
-                schedule={`${program.schedules
-                  .map(({ weekday }) => WEEKDAY[weekday as keyof typeof WEEKDAY])
-                  .join(',')} ${program.schedules[0].startHour}:${program.schedules[0].startMinute}~`}
-                actionContent={<RegularProgramEllipsisButton programId={program.id} />}
-              />
-            ))}
-          </div>
-        </section>
+        <RegularPrivateGymProgramsSection programs={regularPrivateGymPrograms} />
       )}
 
       {/* 非公開 | リクエストプログラム */}
       {type === 'private' && requestPrivateGymPrograms && !!requestPrivateGymPrograms.length && (
-        <section id="request">
-          <Heading tag="h2" text="リクエストプログラム" subText="Request Program" />
-          <div className="space-y-4">
-            {requestPrivateGymPrograms.map(({ gym, program }) => (
-              <MyProgramCard
-                key={program.id}
-                imageUrl={program.imageUrl}
-                imageAlt={program.title}
-                title={program.title}
-                gymName={gym.name}
-                schedule="公開するとプログラム受付中として表示"
-              />
-            ))}
-          </div>
-        </section>
+        <ReguestPrivateGymProgramsSection programs={requestPrivateGymPrograms} />
       )}
 
       {/* 非公開 | スポットプログラム */}
       {type === 'private' && spotPrivateGymPrograms && !!spotPrivateGymPrograms.length && (
-        <section id="spot">
-          <Heading tag="h2" text="スポットプログラム" subText="Spot Program" />
-          <div className="space-y-4">
-            {spotPrivateGymPrograms.map(({ gymProgram, startAt }) => (
-              <MyProgramCard
-                key={gymProgram.program.id}
-                imageUrl={gymProgram.program.imageUrl}
-                imageAlt={gymProgram.program.title}
-                title={gymProgram.program.title}
-                gymName={gymProgram.gym.name}
-                schedule={format(startAt, 'MM/dd HH:mm (E)', { locale: ja })}
-                actionContent={<RegularProgramEllipsisButton programId={gymProgram.program.id} />}
-              />
-            ))}
-          </div>
-        </section>
+        <SpotPrivateGymProgramsSection programs={spotPrivateGymPrograms} />
       )}
     </PageContainer>
   )

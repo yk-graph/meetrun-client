@@ -22,7 +22,7 @@ export const MyProgramCard = ({ imageUrl, imageAlt, title, gymName, schedule, ac
             <br />
             <span className="text-sm font-bold">MeetRun{gymName}</span>
           </h3>
-          <p className="text-sm text-gray-500">{schedule}</p>
+          <p className="text-sm text-gray-500 font-bold">{schedule}</p>
         </div>
         {actionContent}
       </div>

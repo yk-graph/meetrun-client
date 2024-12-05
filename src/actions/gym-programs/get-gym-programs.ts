@@ -1,11 +1,11 @@
 'use server'
 
 import { prisma } from '@/lib/prisma'
-import { ActionResponse, RegularGymProgramResult, RequestGymProgramResult } from '@/types'
+import { ActionResponse, GymProgramResult } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 
 // ジムに紐づくレギュラープログラムの取得(gymId)
-export const getGymProgramsByGymId = async (gymId: string): Promise<ActionResponse<RegularGymProgramResult[]>> => {
+export const getGymProgramsByGymId = async (gymId: string): Promise<ActionResponse<GymProgramResult[]>> => {
   try {
     const gymPrograms = await prisma.gymProgram.findMany({
       where: {
@@ -35,7 +35,7 @@ export const getGymProgramsByGymId = async (gymId: string): Promise<ActionRespon
 }
 
 // ジムに紐づくレギュラープログラムの取得(userId)
-export const getGymProgramsByUserId = async (userId: string): Promise<ActionResponse<RegularGymProgramResult[]>> => {
+export const getGymProgramsByUserId = async (userId: string): Promise<ActionResponse<GymProgramResult[]>> => {
   try {
     const gymPrograms = await prisma.gymProgram.findMany({
       where: {
