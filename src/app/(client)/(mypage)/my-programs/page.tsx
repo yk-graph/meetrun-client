@@ -1,7 +1,9 @@
+import { format } from 'date-fns'
+import { ja } from 'date-fns/locale'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
-import { getCurrentUser, getRegularGymProgramsByUserId } from '@/actions'
+import { getCurrentUser, getEventsByUserId, getGymProgramsByUserId } from '@/actions'
 import { RegularProgramEllipsisButton } from '@/components/action'
 import { MyProgramCard } from '@/components/card'
 import { Heading } from '@/components/common'
@@ -23,7 +25,41 @@ export default async function MyProgramPage({
     redirect('/')
   }
 
-  const regularGymPrograms = await getRegularGymProgramsByUserId(currentUser.user.id)
+  const gymPrograms = await getGymProgramsByUserId(currentUser.user.id)
+  const events = await getEventsByUserId(currentUser.user.id)
+
+  // 非公開,定期開催プログラム | Eventテーブルにレコードは存在しない
+  const regularPrivateGymPrograms = gymPrograms.data?.filter(
+    ({ program }) => program.type === 'REGULAR' && !program.isPublished
+  )
+
+  // 公開,定期開催プログラム | Eventテーブルにレコードは存在しない
+  const regularPublicGymPrograms = gymPrograms.data?.filter(
+    ({ program }) => program.type === 'REGULAR' && program.isPublished
+  )
+
+  // 非公開,リクエストプログラム | Eventテーブルにレコードは存在しない
+  const requestPrivateGymPrograms = gymPrograms.data?.filter(
+    ({ program }) => program.type === 'REQUEST' && !program.isPublished
+  )
+
+  // 公開,リクエストプログラム | Eventテーブルにレコードは存在しない
+  const requestPublicGymPrograms = gymPrograms.data?.filter(
+    ({ program }) => program.type === 'REQUEST' && program.isPublished
+  )
+
+  // 非公開,スポットプログラム | Eventテーブルにレコードは存在する
+  const spotPrivateGymPrograms = events.success
+    ? events.data.filter(({ gymProgram: { program } }) => program.type === 'SPOT' && !program.isPublished)
+    : null
+
+  // 公開,スポットプログラム | Eventテーブルにレコードは存在する
+  const spotPublicGymPrograms = events.success
+    ? events.data.filter(({ gymProgram: { program } }) => program.type === 'SPOT' && program.isPublished)
+    : null
+
+  // Eventテーブルで催行が確定しているイベント | 表示場は催行が確定しているプログラムと表記
+  const fixedGymPrograms = events.success ? events.data.filter(({ isFixed }) => isFixed) : null
 
   return (
     <PageContainer
@@ -71,24 +107,63 @@ export default async function MyProgramPage({
         </section>
       )}
 
-      {type === 'private' && (
-        <section id="private">
+      {/* 非公開 | 定期開催 */}
+      {type === 'private' && regularPrivateGymPrograms && !!regularPrivateGymPrograms.length && (
+        <section id="regular">
           <Heading tag="h2" text="定期開催プログラム" subText="Regular Program" />
           <div className="space-y-4">
-            {regularGymPrograms.success &&
-              regularGymPrograms.data.map(({ gym, program }) => (
-                <MyProgramCard
-                  key={program.id}
-                  imageUrl={program.imageUrl}
-                  imageAlt={program.title}
-                  title={program.title}
-                  gymName={gym.name}
-                  schedule={`${program.schedules
-                    .map(({ weekday }) => WEEKDAY[weekday as keyof typeof WEEKDAY])
-                    .join(',')} ${program.schedules[0].startHour}:${program.schedules[0].startMinute}~`}
-                  actionContent={<RegularProgramEllipsisButton programId={program.id} />}
-                />
-              ))}
+            {regularPrivateGymPrograms.map(({ gym, program }) => (
+              <MyProgramCard
+                key={program.id}
+                imageUrl={program.imageUrl}
+                imageAlt={program.title}
+                title={program.title}
+                gymName={gym.name}
+                schedule={`${program.schedules
+                  .map(({ weekday }) => WEEKDAY[weekday as keyof typeof WEEKDAY])
+                  .join(',')} ${program.schedules[0].startHour}:${program.schedules[0].startMinute}~`}
+                actionContent={<RegularProgramEllipsisButton programId={program.id} />}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 非公開 | リクエストプログラム */}
+      {type === 'private' && requestPrivateGymPrograms && !!requestPrivateGymPrograms.length && (
+        <section id="request">
+          <Heading tag="h2" text="リクエストプログラム" subText="Request Program" />
+          <div className="space-y-4">
+            {requestPrivateGymPrograms.map(({ gym, program }) => (
+              <MyProgramCard
+                key={program.id}
+                imageUrl={program.imageUrl}
+                imageAlt={program.title}
+                title={program.title}
+                gymName={gym.name}
+                schedule="公開するとプログラム受付中として表示"
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 非公開 | スポットプログラム */}
+      {type === 'private' && spotPrivateGymPrograms && !!spotPrivateGymPrograms.length && (
+        <section id="spot">
+          <Heading tag="h2" text="スポットプログラム" subText="Spot Program" />
+          <div className="space-y-4">
+            {spotPrivateGymPrograms.map(({ gymProgram, startAt }) => (
+              <MyProgramCard
+                key={gymProgram.program.id}
+                imageUrl={gymProgram.program.imageUrl}
+                imageAlt={gymProgram.program.title}
+                title={gymProgram.program.title}
+                gymName={gymProgram.gym.name}
+                schedule={format(startAt, 'MM/dd HH:mm (E)', { locale: ja })}
+                actionContent={<RegularProgramEllipsisButton programId={gymProgram.program.id} />}
+              />
+            ))}
           </div>
         </section>
       )}

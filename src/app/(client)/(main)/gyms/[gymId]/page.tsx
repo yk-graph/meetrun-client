@@ -4,13 +4,7 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import {
-  getEventsByGymId,
-  getGymById,
-  getNearbyGyms,
-  getRegularGymProgramsByGymId,
-  getRequestGymProgramsByGymId,
-} from '@/actions'
+import { getEventsByGymId, getGymById, getNearbyGyms, getGymProgramsByGymId } from '@/actions'
 import { GymIndexCard, ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
@@ -56,8 +50,6 @@ const InfoMap = dynamic(() => import('@/components/map/single/info-map'), {
 })
 
 export default async function GymPage({ params }: Props) {
-  let entryUsers: User[] = [] // 過去にこのジムのプログラムに参加したユーザー
-
   const { gymId } = params
   const gym = await fetchGym(gymId)
 
@@ -65,17 +57,27 @@ export default async function GymPage({ params }: Props) {
     notFound()
   }
 
-  const regularGymPrograms = await getRegularGymProgramsByGymId(gymId)
-  const requestGymPrograms = await getRequestGymProgramsByGymId(gymId)
+  const gymPrograms = await getGymProgramsByGymId(gymId)
   const events = await getEventsByGymId(gymId)
   const nearGyms = await getNearbyGyms(Number(gym.lat), Number(gym.lng), gymId)
 
-  // イベントにエントリーしたユーザーを取得
-  if (events.success) {
-    entryUsers = events.data.flatMap(({ entries }) =>
-      entries.filter((entry) => entry.entryStatus === 'ENTRY').map((entry) => entry.user)
-    )
-  }
+  const regularGymPrograms = gymPrograms.success
+    ? gymPrograms.data.filter(({ program }) => program.type === 'REGULAR' && program.isPublished)
+    : null
+
+  const requestGymPrograms = gymPrograms.success
+    ? gymPrograms.data.filter(({ program }) => program.type === 'REQUEST' && program.isPublished)
+    : null
+
+  const spotGymPrograms = events.success
+    ? events.data.filter(({ gymProgram: { program } }) => program.type === 'SPOT' && program.isPublished)
+    : null
+
+  const entryUsers = events.success
+    ? events.data.flatMap(({ entries }) =>
+        entries.filter((entry) => entry.entryStatus === 'ENTRY').map((entry) => entry.user)
+      )
+    : null
 
   return (
     <PageContainer
@@ -93,8 +95,8 @@ export default async function GymPage({ params }: Props) {
       <section>
         <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
         <div className="flex flex-col gap-y-4 sm:gap-y-12">
-          {/* スポットプログラム | レコードが存在すれば表示する */}
-          {events.success && (
+          {/* スポットプログラム | event.isFixed: true, program.type: SPOT, program.isPublished: true */}
+          {spotGymPrograms && (
             <div>
               <Heading
                 tag="h3"
@@ -106,25 +108,24 @@ export default async function GymPage({ params }: Props) {
                 }
               />
               <GridContainer minmax={320} gap={8}>
-                {events.success &&
-                  events.data.map((event) => (
-                    <ProgramIndexCard
-                      key={event.id}
-                      imageUrl={event.gymProgram.program.imageUrl}
-                      imageAlt={event.gymProgram.program.title}
-                      tags={[PROGRAM_CATEGORY[event.gymProgram.program.category], event.gymProgram.program.programFee]}
-                      title={event.gymProgram.program.title}
-                      description={event.gymProgram.program.description}
-                      href={`/gyms/${event.gymId}/${event.programId}`}
-                      date={event.startAt}
-                    />
-                  ))}
+                {spotGymPrograms.map((event) => (
+                  <ProgramIndexCard
+                    key={event.id}
+                    imageUrl={event.gymProgram.program.imageUrl}
+                    imageAlt={event.gymProgram.program.title}
+                    tags={[PROGRAM_CATEGORY[event.gymProgram.program.category], event.gymProgram.program.programFee]}
+                    title={event.gymProgram.program.title}
+                    description={event.gymProgram.program.description}
+                    href={`/gyms/${event.gymId}/${event.programId}`}
+                    date={event.startAt}
+                  />
+                ))}
               </GridContainer>
             </div>
           )}
 
-          {/* リクエストプログラム | レコードが存在すれば表示する */}
-          {requestGymPrograms.success && (
+          {/* リクエストプログラム | program.type: REQUEST, program.isPublished: true  */}
+          {requestGymPrograms && (
             <div>
               <Heading
                 tag="h3"
@@ -140,20 +141,20 @@ export default async function GymPage({ params }: Props) {
             </div>
           )}
 
-          {/* 定期開催プログラム */}
-          <div>
-            <Heading
-              tag="h3"
-              text="定期開催中のプログラム"
-              description={
-                <p className="text-sm text-slate-500">
-                  表示されている曜日で開催します。詳細ページから希望の曜日を選択してエントリーしてください！
-                </p>
-              }
-            />
-            <GridContainer minmax={320} gap={8}>
-              {regularGymPrograms.success &&
-                regularGymPrograms.data.map((gymProgram) => (
+          {/* 定期開催プログラム | program.type: REGULAR, program.isPublished: true  */}
+          {regularGymPrograms && (
+            <div>
+              <Heading
+                tag="h3"
+                text="定期開催中のプログラム"
+                description={
+                  <p className="text-sm text-slate-500">
+                    表示されている曜日で開催します。詳細ページから希望の曜日を選択してエントリーしてください！
+                  </p>
+                }
+              />
+              <GridContainer minmax={320} gap={8}>
+                {regularGymPrograms.map((gymProgram) => (
                   <ProgramIndexCard
                     key={gymProgram.programId}
                     imageUrl={gymProgram.program.imageUrl}
@@ -170,8 +171,9 @@ export default async function GymPage({ params }: Props) {
                     href={`/gyms/${gymProgram.gymId}/${gymProgram.programId}`}
                   />
                 ))}
-            </GridContainer>
-          </div>
+              </GridContainer>
+            </div>
+          )}
         </div>
       </section>
 
@@ -211,7 +213,7 @@ export default async function GymPage({ params }: Props) {
         )}
       </section>
 
-      {events.success && !!entryUsers.length && (
+      {entryUsers && (
         <section>
           <Heading tag="h2" text="プログラムに参加したユーザー" subText="Membership" />
           <GridContainer minmax={120} gap={8}>
