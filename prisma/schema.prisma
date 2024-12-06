@@ -75,8 +75,9 @@ enum Category {
   RUNNING // ランニング
   TRAINING // トレーニング
   TOUR // ランニングツアー
-  PARSONAL // パーソナル
   EVENT // スポーツイベント
+  PARSONAL // パーソナル
+  BALL // ボールスポーツ
 }
 
 // プログラムのタイプ
@@ -245,7 +246,7 @@ model Program { // プログラムはユーザーが作成することができ�
 
 model ProgramSchedule { // 定期開催プログラムのみに適用される
   programId           String            @db.VarChar(10) // プログラムID
-  weekday             Int               // 曜日 | 1: 月曜日, 2: 火曜日, 3: 水曜日, 4: 木曜日, 5: 金曜日, 6: 土曜日, 7: 日曜日
+  weekday             Int               // 曜日 | 0: 日曜日, 1: 月曜日, 2: 火曜日, 3: 水曜日, 4: 木曜日, 5: 金曜日, 6: 土曜日
   startHour           String            @map("start_hour") // 開始時刻 | '00'で表記
   startMinute         String            @map("start_minute") // 開始分 | '00'で表記
   // belongs_to

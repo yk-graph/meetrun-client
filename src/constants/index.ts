@@ -58,8 +58,9 @@ export const PROGRAM_CATEGORY = {
   RUNNING: 'ランニング',
   TRAINING: 'トレーニング',
   TOUR: 'ランニングツアー',
-  PARSONAL: 'パーソナル',
   EVENT: 'スポーツイベント',
+  PARSONAL: 'パーソナル',
+  BALL: 'ボールスポーツ',
 } as const
 
 export const PROGRAM_TYPE = {
@@ -69,11 +70,11 @@ export const PROGRAM_TYPE = {
 } as const
 
 export const WEEKDAY = {
+  0: '日',
   1: '月',
   2: '火',
   3: '水',
   4: '木',
   5: '金',
   6: '土',
-  7: '日',
 } as const

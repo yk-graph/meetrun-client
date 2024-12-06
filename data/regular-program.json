@@ -40,7 +40,7 @@
     "programFee": "初回無料",
     "isPublished": true,
     "schedules": {
-      "weekdays": [6, 7],
+      "weekdays": [6, 0],
       "startHour": "08",
       "startMinute": "00"
     },
