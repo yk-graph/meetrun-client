@@ -8,3 +8,9 @@ export type GymProgramResult = GymProgram & {
   }
   gym: Gym
 }
+
+export type PublishGymProgramsResult = Program & {
+  creator: User
+  startAt: Date | null
+  limitAt: Date | null
+}
