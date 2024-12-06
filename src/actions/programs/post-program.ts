@@ -207,6 +207,7 @@ export const createSpotProgram = async (
             events: {
               create: {
                 id: generateNanoId(),
+                isFixed: true,
                 startAt: insertStartAt,
                 limitAt: insertLimitAt,
               },

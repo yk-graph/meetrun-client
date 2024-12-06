@@ -36,7 +36,7 @@ export const CreateSpotProgramProvider = ({ creatorId, gymId, children }: Props)
       imageUrl: '', // 画像ファイルのGoogleCloudStorageのURL
       programFee: '',
       programNotes: undefined,
-      isPublished: true,
+      isPublished: false,
       startAt: {
         // Tips: defaultValueに無名関数を使うことで、初期値を設定するテクニック
         date: (() => {
