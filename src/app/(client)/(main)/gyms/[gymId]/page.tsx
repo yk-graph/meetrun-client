@@ -85,7 +85,7 @@ export default async function GymPage({ params }: Props) {
     >
       <section>
         <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
-        <GridContainer minmax={360} gap={8}>
+        <GridContainer minmax={420} gap={8}>
           {programs.success && programs.data.map((program) => <ProgramIndexCard key={program.id} program={program} />)}
         </GridContainer>
       </section>
@@ -142,7 +142,7 @@ export default async function GymPage({ params }: Props) {
 
       <section>
         <Heading tag="h2" text="近くのジム" subText="Another Gyms" />
-        <GridContainer minmax={160} gap={8}>
+        <GridContainer minmax={160} gap={4}>
           {nearGyms.success &&
             nearGyms.data.map((nearGym) => (
               <GymIndexCard

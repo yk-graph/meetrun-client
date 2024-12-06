@@ -181,6 +181,7 @@ export const getPublishGymPrograms = async (gymId: string): Promise<ActionRespon
     const eventLists = events
       .map((event) => ({
         ...event.gymProgram.program,
+        event,
         gymId,
         startAt: event.startAt,
         limitAt: event.limitAt,
@@ -189,7 +190,7 @@ export const getPublishGymPrograms = async (gymId: string): Promise<ActionRespon
       .filter((program) => program.limitAt && program.limitAt >= new Date())
 
     // Tips: 重複する2つの配列を結合する処理
-    const mergedPrograms = [...eventLists, ...regularProgramLists]
+    const mergedPrograms = [...regularProgramLists, ...eventLists]
       .filter((item, index, self) => index === self.findIndex((element) => element.startAt === item.startAt))
       .sort((a, b) => {
         if (!a.startAt) return 1 // aがnullの場合は後ろへ

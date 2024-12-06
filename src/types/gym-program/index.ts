@@ -1,4 +1,4 @@
-import { Category, Gym, GymProgram, Program, ProgramNote, ProgramSchedule, ProgramType, User } from '@prisma/client'
+import { Event, Gym, GymProgram, Program, ProgramNote, ProgramSchedule, User } from '@prisma/client'
 
 export type GymProgramResult = GymProgram & {
   program: Program & {
@@ -10,6 +10,7 @@ export type GymProgramResult = GymProgram & {
 }
 
 export type PublishGymProgramsResult = Program & {
+  event?: Event
   creator: User
   gymId: string
   startAt: Date | null

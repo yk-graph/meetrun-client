@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 interface Props {
-  minmax: 40 | 80 | 120 | 160 | 200 | 240 | 280 | 320 | 360
+  minmax: 40 | 80 | 120 | 160 | 200 | 240 | 280 | 320 | 360 | 420 | 480
   gap: 4 | 6 | 8 | 10 | 12
   children: React.ReactNode
 }
@@ -24,7 +24,12 @@ export const GridContainer = ({ minmax, gap, children }: Props) => {
         minmax === 240 && 'grid-cols-[repeat(auto-fill,minmax(240px,1fr))]',
         minmax === 280 && 'grid-cols-[repeat(auto-fill,minmax(280px,1fr))]',
         minmax === 320 && 'grid-cols-[repeat(auto-fill,minmax(320px,1fr))]',
-        minmax === 360 && 'grid-cols-[repeat(auto-fill,minmax(360px,1fr))]'
+        minmax === 360 &&
+          'grid-cols-[repeat(auto-fill,minmax(343px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(360px,1fr))]',
+        minmax === 420 &&
+          'grid-cols-[repeat(auto-fill,minmax(343px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(420px,1fr))]',
+        minmax === 480 &&
+          'grid-cols-[repeat(auto-fill,minmax(343px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(480px,1fr))]'
       )}
     >
       {children}
