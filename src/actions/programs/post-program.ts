@@ -48,6 +48,8 @@ export const createRegularProgram = async (
       weekday: Number(weekday),
       startHour,
       startMinute,
+      limitHour: '00', // 受付締切時刻は当日の00:00に設定（マイページから変更可能）
+      limitMinute: '00',
     }))
 
     if (type !== 'REGULAR') {

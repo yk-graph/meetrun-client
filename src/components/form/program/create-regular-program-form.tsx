@@ -83,7 +83,14 @@ export const CreateRegularProgramForm = () => {
       <Heading
         tag="h3"
         text="プログラムの定期開催情報"
-        description={<p className="text-sm text-slate-500">開催曜日を1つ以上選択してください。</p>}
+        description={
+          <p className="text-sm text-slate-500">
+            開催曜日を1つ以上選択してください。
+            <br />
+            ※受付の締め切り時刻は当日の<span className="font-bold">0:00まで</span>
+            となります。変更する場合はマイページの「プログラム管理」から変更してください。
+          </p>
+        }
       />
 
       {/* weekdays */}
