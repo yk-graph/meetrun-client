@@ -1,6 +1,7 @@
 'use client'
 
 import { User } from '@prisma/client'
+import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRef } from 'react'
@@ -16,6 +17,7 @@ interface Props {
 
 export const Header = ({ currentUser }: Props) => {
   const headerRef = useRef(null)
+  const pathname = usePathname()
   const { pageOffsetTop } = useOffsetTop(headerRef)
 
   return (
@@ -28,8 +30,20 @@ export const Header = ({ currentUser }: Props) => {
     >
       {/* Logo */}
       <Link href="/" className="relative w-28 md:w-32 h-5 md:h-6">
-        {SWITCH_OFFSET_HEIGHT < pageOffsetTop && (
+        {pathname === '/' ? (
+          SWITCH_OFFSET_HEIGHT < pageOffsetTop && (
+            <Image src="/logo/main-logo.svg" fill alt="MeetRun" priority className="cursor-pointer object-contain" />
+          )
+        ) : SWITCH_OFFSET_HEIGHT < pageOffsetTop ? (
           <Image src="/logo/main-logo.svg" fill alt="MeetRun" priority className="cursor-pointer object-contain" />
+        ) : (
+          <Image
+            src="/logo/main-logo-white.svg"
+            fill
+            alt="MeetRun"
+            priority
+            className="cursor-pointer object-contain"
+          />
         )}
       </Link>
 
