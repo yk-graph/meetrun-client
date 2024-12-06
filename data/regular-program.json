@@ -13,7 +13,9 @@
     "schedules": {
       "weekdays": [1, 2, 3, 4, 5],
       "startHour": "06",
-      "startMinute": "00"
+      "startMinute": "00",
+      "limitHour": "00",
+      "limitMinute": "00"
     },
     "notes": [
       { "title": "タイムテーブル", "content": "15min: ストレッチ\n30min: 有酸素運動\n15min: 自重トレーニング" },
@@ -42,7 +44,9 @@
     "schedules": {
       "weekdays": [6, 0],
       "startHour": "08",
-      "startMinute": "00"
+      "startMinute": "00",
+      "limitHour": "00",
+      "limitMinute": "00"
     },
     "notes": [
       { "title": "タイムテーブル", "content": "15min: ストレッチ\n30min: 有酸素運動\n15min: 自重トレーニング" },

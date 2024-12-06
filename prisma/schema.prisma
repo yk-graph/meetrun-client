@@ -249,6 +249,8 @@ model ProgramSchedule { // 定期開催プログラムのみに適用される
   weekday             Int               // 曜日 | 0: 日曜日, 1: 月曜日, 2: 火曜日, 3: 水曜日, 4: 木曜日, 5: 金曜日, 6: 土曜日
   startHour           String            @map("start_hour") // 開始時刻 | '00'で表記
   startMinute         String            @map("start_minute") // 開始分 | '00'で表記
+  limitHour           String            @map("limit_hour") // エントリー締め切り時刻 | '00'で表記
+  limitMinute         String            @map("limit_minute") // エントリー締め切り分 | '00'で表記
   // belongs_to
   program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
 

@@ -47,6 +47,8 @@ async function createRegularPrograms() {
             weekday,
             startHour: data.schedules.startHour,
             startMinute: data.schedules.startMinute,
+            limitHour: data.schedules.limitHour,
+            limitMinute: data.schedules.limitMinute,
           })),
         },
         notes: {
