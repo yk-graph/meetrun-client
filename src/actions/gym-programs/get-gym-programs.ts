@@ -162,6 +162,7 @@ export const getPublishGymPrograms = async (gymId: string): Promise<ActionRespon
 
           return {
             ...program,
+            gymId,
             startAt,
             limitAt,
           }
@@ -172,15 +173,20 @@ export const getPublishGymPrograms = async (gymId: string): Promise<ActionRespon
 
     const requestProgramLists = requestPrograms.map(({ program }) => ({
       ...program,
+      gymId,
       startAt: null,
       limitAt: null,
     }))
 
-    const eventLists = events.map((event) => ({
-      ...event.gymProgram.program,
-      startAt: event.startAt,
-      limitAt: event.limitAt,
-    }))
+    const eventLists = events
+      .map((event) => ({
+        ...event.gymProgram.program,
+        gymId,
+        startAt: event.startAt,
+        limitAt: event.limitAt,
+      }))
+      // エントリー締め切りが過ぎているプログラムを除外
+      .filter((program) => program.limitAt && program.limitAt >= new Date())
 
     // Tips: 重複する2つの配列を結合する処理
     const mergedPrograms = [...eventLists, ...regularProgramLists]
@@ -190,8 +196,6 @@ export const getPublishGymPrograms = async (gymId: string): Promise<ActionRespon
         if (!b.startAt) return -1 // bがnullの場合は後ろへ
         return +new Date(a.startAt) - +new Date(b.startAt)
       })
-
-    console.log('requestPrograms >>>>>>>>>>>>>', requestPrograms)
 
     const resultData = [...mergedPrograms, ...requestProgramLists]
 
