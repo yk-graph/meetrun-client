@@ -4,16 +4,13 @@ export { login } from './auth/login'
 export { logout } from './auth/logout'
 export { register } from './auth/register'
 
+export { getEvent } from './events/get-event'
 export { getEventsByGymId, getEventsByUserId } from './events/get-events'
 
-export {
-  getGymProgram,
-  getGymProgramsByGymId,
-  getGymProgramsByUserId,
-  getPublishGymPrograms,
-} from './gym-programs/get-gym-programs'
+export { getGymProgram } from './gym-programs/get-gym-program'
+export { getGymProgramsByGymId, getGymProgramsByUserId, getPublishGymPrograms } from './gym-programs/get-gym-programs'
 
-export { getGymById, getGymLocations, getNearbyGyms, getGymByCityCode } from './gyms/get-gyms'
+export { getGymByCityCode, getGymById, getGymLocations, getNearbyGyms } from './gyms/get-gyms'
 
 export { uploadGoogleStorage } from './image/upload-google-storage'
 

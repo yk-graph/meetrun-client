@@ -10,6 +10,7 @@ import { Avatar } from '@/components/image'
 import { HeadingRowWithUnderline } from '@/components/row'
 import { ProgramPageContent } from '@/components/template'
 import { WEEKDAY } from '@/constants'
+import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
 interface Props {
   params: { gymId: string; programId: string }
@@ -118,7 +119,9 @@ export default async function GymProgramPage({ params, searchParams }: Props) {
           {/* ジム情報 */}
           <HeadingRowWithUnderline
             title="ジム情報"
-            content={`MeetRun${gymProgram.gym.name}`}
+            content={`MeetRun${gymProgram.gym.name} | ${convertPrefectureCodeToName(
+              gymProgram.gym.prefectureCode
+            )} ${convertCityCodeToName(gymProgram.gym.cityCode)}`}
             href={`/gyms/${gymProgram.gymId}`}
           />
           {/* MAP */}
