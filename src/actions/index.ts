@@ -6,7 +6,12 @@ export { register } from './auth/register'
 
 export { getEventsByGymId, getEventsByUserId } from './events/get-events'
 
-export { getGymProgramsByGymId, getGymProgramsByUserId } from './gym-programs/get-gym-programs'
+export {
+  getGymProgram,
+  getGymProgramsByGymId,
+  getGymProgramsByUserId,
+  getPublishGymPrograms,
+} from './gym-programs/get-gym-programs'
 
 export { getGymById, getGymLocations, getNearbyGyms, getGymByCityCode } from './gyms/get-gyms'
 
