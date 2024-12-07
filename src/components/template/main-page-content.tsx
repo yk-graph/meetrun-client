@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-interface MainPageContainerProps {
+interface Props {
   coverImage: string
   title: string
   tagline?: string
@@ -19,7 +19,7 @@ export const MainPageContent = ({
   bottomContents,
   addProgram,
   gymId,
-}: MainPageContainerProps) => {
+}: Props) => {
   return (
     <div className="h-96 w-full relative">
       <Image
