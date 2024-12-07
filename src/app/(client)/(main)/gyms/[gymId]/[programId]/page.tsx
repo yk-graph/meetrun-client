@@ -1,8 +1,13 @@
-import type { Metadata, ResolvingMetadata } from 'next'
 import { getGymProgram } from '@/actions'
+import type { Metadata, ResolvingMetadata } from 'next'
+import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 
+import { EntryProgramButton } from '@/components/action'
+import { Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
+import { Avatar } from '@/components/image'
+import { HeadingRowWithUnderline } from '@/components/row'
 import { ProgramPageContent } from '@/components/template'
 import { WEEKDAY } from '@/constants'
 
@@ -37,6 +42,10 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   }
 }
 
+const InfoMap = dynamic(() => import('@/components/map/single/info-map'), {
+  ssr: false,
+})
+
 export default async function GymProgramPage({ params, searchParams }: Props) {
   const { gymId, programId } = params
   const { type, date, week, time } = searchParams
@@ -48,7 +57,7 @@ export default async function GymProgramPage({ params, searchParams }: Props) {
 
   return (
     <PageContainer
-      containerSize="md"
+      containerSize="sm"
       topContent={
         <ProgramPageContent
           coverImage={gymProgram.program.imageUrl}
@@ -61,12 +70,53 @@ export default async function GymProgramPage({ params, searchParams }: Props) {
               : ''
           }
           description={gymProgram.program.description}
-          bottomContents={<button>ぼたん！！</button>}
+          bottomContents={<EntryProgramButton />}
         />
       }
     >
-      <div>Now Building...!!</div>
-      <div>ここでプログラムの詳細情報とエントリーができる</div>
+      <section>
+        <Heading tag="h2" text="メッセージ" subText="Message" />
+        <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-center">
+          <div className="w-[120px] flex flex-col items-center gap-y-1">
+            <Avatar
+              src={gymProgram.program.creator.avatarUrl || '/image/common/default-user.png'}
+              alt={gymProgram.program.creator.name!}
+              size="2xl"
+            />
+            <p className="text-sm text-slate-500 font-bold">{gymProgram.program.creator.name}</p>
+          </div>
+          <div className="flex-1">
+            <p className="whitespace-pre-wrap">{gymProgram.program.message}</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <Heading tag="h2" text="プログラム詳細" subText="Program Detail" />
+        <div className="space-y-4">
+          {/* 日程 */}
+          <HeadingRowWithUnderline
+            title="日程"
+            content={`${date.replace(/-/g, '/')} (${
+              WEEKDAY[Number(week) as keyof typeof WEEKDAY]
+            }) ${time}~ *開始時間は相談可能です`}
+          />
+          {/* 費用 */}
+          <HeadingRowWithUnderline title="費用" content={gymProgram.program.programFee} />
+          {gymProgram.program.notes &&
+            gymProgram.program.notes.map((note) => (
+              <HeadingRowWithUnderline key={note.id} title={note.title} content={note.content} />
+            ))}
+          {/* ジム情報 */}
+          <HeadingRowWithUnderline
+            title="ジム情報"
+            content={`MeetRun${gymProgram.gym.name}`}
+            href={`/gyms/${gymProgram.gymId}`}
+          />
+          {/* MAP */}
+          <InfoMap lat={Number(gymProgram.gym.lat)} lng={Number(gymProgram.gym.lng)} />
+        </div>
+      </section>
     </PageContainer>
   )
 }
