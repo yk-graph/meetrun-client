@@ -13,13 +13,22 @@ interface Props {
 }
 
 export const ProgramIndexCard = ({ program }: Props) => {
+  const queruParams = program.startAt
+    ? `type=regular&date=${
+        program.startAt.getMonth() + 1
+      }-${program.startAt.getDate()}&week=${program.startAt.getDay()}&time=${program.startAt
+        .getHours()
+        .toString()
+        .padStart(2, '0')}:${program.startAt.getMinutes().toString().padStart(2, '0')}`
+    : `type=request`
+
   return (
     <div className="relative min-h-40 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
       <Link
         href={
           program.event
             ? `/gyms/${program.gymId}/${program.id}/${program.event.id}`
-            : `/gyms/${program.gymId}/${program.id}`
+            : `/gyms/${program.gymId}/${program.id}?${queruParams}`
         }
       >
         <Image
