@@ -3,8 +3,7 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { getEventsByGymId, getGymById, getNearbyGyms } from '@/actions'
-import { getPublishGymPrograms } from '@/actions/gym-programs/get-gym-programs'
+import { getEventsByGymId, getGymById, getNearbyGyms, getPublishGymPrograms } from '@/actions'
 import { GymIndexCard, ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
@@ -19,9 +18,7 @@ interface Props {
 
 async function fetchGym(gymId: string) {
   const result = await getGymById(gymId)
-
   if (!result.success) return undefined
-
   return result.data
 }
 
