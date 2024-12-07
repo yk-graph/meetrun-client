@@ -3,7 +3,7 @@ import type { Metadata, ResolvingMetadata } from 'next'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 
-import { EntryProgramButton } from '@/components/action'
+import { EntryProgramButton, RequestProgramButton } from '@/components/action'
 import { Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
@@ -70,7 +70,9 @@ export default async function GymProgramPage({ params, searchParams }: Props) {
               : ''
           }
           description={gymProgram.program.description}
-          bottomContents={<EntryProgramButton />}
+          bottomContents={
+            type === 'regular' ? <EntryProgramButton /> : type === 'request' ? <RequestProgramButton /> : null
+          }
         />
       }
     >
@@ -97,9 +99,15 @@ export default async function GymProgramPage({ params, searchParams }: Props) {
           {/* 日程 */}
           <HeadingRowWithUnderline
             title="日程"
-            content={`${date.replace(/-/g, '/')} (${
-              WEEKDAY[Number(week) as keyof typeof WEEKDAY]
-            }) ${time}~ *開始時間は相談可能です`}
+            content={
+              type === 'regular'
+                ? `${date.replace(/-/g, '/')} (${
+                    WEEKDAY[Number(week) as keyof typeof WEEKDAY]
+                  } ${time}~ *開始時間は相談可能です`
+                : type === 'request'
+                ? `リクエスト受付中\n*日程はプログラム主催者とチャットで決めていただきます`
+                : 'ここに日程が入ります'
+            }
           />
           {/* 費用 */}
           <HeadingRowWithUnderline title="費用" content={gymProgram.program.programFee} />
