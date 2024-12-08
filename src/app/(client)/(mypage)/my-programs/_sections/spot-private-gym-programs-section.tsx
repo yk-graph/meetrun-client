@@ -23,7 +23,7 @@ export const SpotPrivateGymProgramsSection = ({ programs }: Props) => {
             title={gymProgram.program.title}
             gymName={gymProgram.gym.name}
             schedule={format(startAt, 'MM/dd HH:mm (E)', { locale: ja })}
-            actionContent={<RegularProgramEllipsisButton programId={gymProgram.program.id} />}
+            actionContent={<RegularProgramEllipsisButton gymId={gymProgram.gym.id} programId={gymProgram.program.id} />}
           />
         ))}
       </div>

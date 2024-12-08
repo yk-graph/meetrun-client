@@ -23,7 +23,7 @@ export const RegularPrivateGymProgramsSection = ({ programs }: Props) => {
             schedule={`${program.schedules.map(({ weekday }) => WEEKDAY[weekday as keyof typeof WEEKDAY]).join(',')} ${
               program.schedules[0].startHour
             }:${program.schedules[0].startMinute}~`}
-            actionContent={<RegularProgramEllipsisButton programId={program.id} />}
+            actionContent={<RegularProgramEllipsisButton gymId={gym.id} programId={program.id} />}
           />
         ))}
       </div>

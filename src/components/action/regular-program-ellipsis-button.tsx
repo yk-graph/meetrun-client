@@ -13,10 +13,11 @@ import {
 } from '@/components/ui/dropdown-menu'
 
 interface Props {
+  gymId: string
   programId: string
 }
 
-export const RegularProgramEllipsisButton = ({ programId }: Props) => {
+export const RegularProgramEllipsisButton = ({ gymId, programId }: Props) => {
   const router = useRouter()
 
   return (
@@ -26,7 +27,11 @@ export const RegularProgramEllipsisButton = ({ programId }: Props) => {
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-32" align={'end'}>
         <DropdownMenuGroup>
-          <DropdownMenuItem onClick={() => router.push(`/my-programs/${programId}/preview`)}>
+          <DropdownMenuItem
+            onClick={() =>
+              router.push(`/my-programs/${programId}/preview?gymId=${gymId}&programId=${programId}&type=regular`)
+            }
+          >
             プレビュー
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => router.push(`/my-programs/${programId}/edit`)}>編集</DropdownMenuItem>
