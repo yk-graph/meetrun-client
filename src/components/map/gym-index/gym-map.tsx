@@ -18,7 +18,10 @@ const GymMap = ({ gymLocations, buttonLabel, prefixHref }: Props) => {
         mapId="meetrun-gym-map"
         defaultCenter={{ lat: 35.647129, lng: 139.7019526 }}
         defaultZoom={9}
-        disableDefaultUI
+        // disableDefaultUI // コントロールパネルを非表示にしたい時はコメントアウトを外す
+        mapTypeControl={false}
+        fullscreenControl={false}
+        streetViewControl={false}
         className="h-[480px] rounded-lg overflow-hidden"
       >
         {<ClusteredMarkers gymLocations={gymLocations} buttonLabel={buttonLabel} prefixHref={prefixHref} />}

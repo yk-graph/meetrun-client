@@ -34,9 +34,7 @@ export default async function TopPage() {
             description={
               <p className="text-sm text-slate-500">
                 MeetRunでは全国の公園や広場を<span className="font-bold">&quot;アウトドアフィットネスジム&quot;</span>
-                として活用し
-                <span className="font-bold">1400ヵ所以上</span>
-                で様々なプログラムを提供しています。
+                様々なプログラムを提供しています。
                 <br />
                 自宅や職場の近くのジムを探して気になる運動プログラムに参加してみましょう！
               </p>
