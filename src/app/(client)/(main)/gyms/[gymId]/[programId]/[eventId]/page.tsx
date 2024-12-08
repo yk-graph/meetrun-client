@@ -6,7 +6,7 @@ import { ja } from 'date-fns/locale'
 
 import { EntryProgramButton } from '@/components/action'
 import { getEvent } from '@/actions'
-import { ProgramPageContent } from '@/components/template'
+import { ProgramPageTopContent } from '@/components/template'
 import { PageContainer } from '@/components/container'
 
 interface Props {
@@ -55,7 +55,7 @@ export default async function GymEventPage({ params }: Props) {
     <PageContainer
       containerSize="sm"
       topContent={
-        <ProgramPageContent
+        <ProgramPageTopContent
           coverImage={event.gymProgram.program.imageUrl}
           title={event.gymProgram.program.title}
           headline={format(event.startAt, 'MM/dd HH:mm (E)', { locale: ja })}

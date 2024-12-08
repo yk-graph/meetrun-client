@@ -8,7 +8,7 @@ interface Props {
   bottomContents?: React.ReactNode
 }
 
-export const ProgramPageContent = ({ coverImage, title, headline, description, bottomContents }: Props) => {
+export const ProgramPageTopContent = ({ coverImage, title, headline, description, bottomContents }: Props) => {
   return (
     <div className="h-96 w-full relative">
       <Image
