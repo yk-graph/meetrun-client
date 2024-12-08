@@ -16,7 +16,6 @@ export const getGymProgram = async (
         gymId,
         programId,
         program: {
-          isPublished: true,
           // Tips: 条件にマッチする曜日のプログラムがある場合はクエリを発行して、ない場合は空オブジェクトを返す
           ...(week ? { schedules: { some: { weekday: Number(week) } } } : {}),
         },

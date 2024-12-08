@@ -74,8 +74,7 @@ export default async function MyProgramPage({
             <p className="text-white whitespace-pre-wrap text-center">
               {type === 'fixed' && 'プログラムのステータスを選択'}
               {type === 'public' && '公開中のプログラムの一覧となります'}
-              {type === 'private' &&
-                '非公開のプログラムの一覧となります\nプレビュー画面で内容を確認・編集・公開をすることができます'}
+              {type === 'private' && '非公開のプログラムの一覧となります\n公開ボタンを押すとプログラムが公開されます'}
             </p>
           }
           bottomContents={
