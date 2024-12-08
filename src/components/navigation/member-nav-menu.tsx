@@ -38,7 +38,9 @@ export const MemberNavMenu = ({ currentUser }: Props) => {
       <DropdownMenuCheckboxItem onClick={() => router.push('/programs')}>プログラム一覧</DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={() => router.push('/account/profile')}>プロフィール</DropdownMenuCheckboxItem>
-      <DropdownMenuCheckboxItem onClick={() => router.push('/my-programs')}>プログラム管理</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem onClick={() => router.push('/my-programs?type=fixed')}>
+        プログラム管理
+      </DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={handleLogout}>ログアウト</DropdownMenuCheckboxItem>
     </>
