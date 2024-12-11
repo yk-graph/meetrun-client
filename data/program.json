@@ -8,15 +8,6 @@
     "imageUrl": "/image/sample-post/1/image-2.jpg",
     "category": "TRAINING",
     "type": "REGULAR",
-    "programFee": "初回無料",
-    "isPublished": true,
-    "schedules": {
-      "weekdays": [1, 2, 3, 4, 5],
-      "startHour": "06",
-      "startMinute": "00",
-      "limitHour": "00",
-      "limitMinute": "00"
-    },
     "notes": [
       { "title": "タイムテーブル", "content": "15min: ストレッチ\n30min: 有酸素運動\n15min: 自重トレーニング" },
       {
@@ -39,15 +30,6 @@
     "imageUrl": "/image/sample-post/1/image-1.jpg",
     "category": "TRAINING",
     "type": "REGULAR",
-    "programFee": "初回無料",
-    "isPublished": true,
-    "schedules": {
-      "weekdays": [6, 0],
-      "startHour": "08",
-      "startMinute": "00",
-      "limitHour": "00",
-      "limitMinute": "00"
-    },
     "notes": [
       { "title": "タイムテーブル", "content": "15min: ストレッチ\n30min: 有酸素運動\n15min: 自重トレーニング" },
       {

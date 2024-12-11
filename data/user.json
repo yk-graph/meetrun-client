@@ -1,0 +1,18 @@
+[
+  {
+    "id": "MeetRun",
+    "email": "meetrun@gmail.com",
+    "password": "$2a$10$Ll9bWeOrBBEixNsTD80obeARXg/6p9STcOZfV0TEBLIppwQ7hefU2",
+    "isVerified": true,
+    "name": "MeetRun公式",
+    "role": "ADMIN",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-dev/users/c5e91d93-5380-4830-a94c-b1d7959c161f",
+    "coverImage": "",
+    "gender": "MALE",
+    "age": "THIRTIE",
+    "job": "EXECUTIVE",
+    "profile": "MeetRun公式アカウントです。",
+    "company": "MeetRun株式会社",
+    "position": "公式"
+  }
+]

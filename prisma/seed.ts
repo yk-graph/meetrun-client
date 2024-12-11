@@ -1,9 +1,14 @@
-import { Category, PrismaClient, ProgramType } from '@prisma/client'
+import { Age, Category, EventStatus, Gender, Job, PrismaClient, ProgramType, UserRole } from '@prisma/client'
+import { parseISO, setHours, setMinutes, setSeconds, setMilliseconds } from 'date-fns'
 
 import prefectureData from '../data/prefecture.json'
 import cityData from '../data/city.json'
+import userData from '../data/user.json'
+import activeAreaData from '../data/active-area.json'
 import gymData from '../data/gym.json'
-import regularProgramData from '../data/regular-program.json'
+import programData from '../data/program.json'
+import eventData from '../data/event-date.json'
+import { generateNanoId } from '../src/utils'
 
 const prisma = new PrismaClient()
 
@@ -25,6 +30,30 @@ async function createMasterCities() {
   }
 }
 
+// ユーザー情報
+async function createUsers() {
+  for (const data of userData) {
+    await prisma.user.create({
+      data: {
+        ...data,
+        role: data.role as UserRole,
+        gender: data.gender as Gender,
+        age: data.age as Age,
+        job: data.job as Job,
+      },
+    })
+  }
+}
+
+// 活動エリア情報
+async function createActiveAreas() {
+  for (const data of activeAreaData) {
+    await prisma.activeArea.create({
+      data,
+    })
+  }
+}
+
 // ジム情報のデータ
 async function createGyms() {
   for (const data of gymData) {
@@ -34,23 +63,14 @@ async function createGyms() {
   }
 }
 
-// 定期開催プログラムのデータ
-async function createRegularPrograms() {
-  for (const data of regularProgramData) {
+// プログラムのデータ
+async function createPrograms() {
+  for (const data of programData) {
     await prisma.program.create({
       data: {
         ...data,
         category: data.category as Category,
         type: data.type as ProgramType,
-        schedules: {
-          create: data.schedules.weekdays.map((weekday) => ({
-            weekday,
-            startHour: data.schedules.startHour,
-            startMinute: data.schedules.startMinute,
-            limitHour: data.schedules.limitHour,
-            limitMinute: data.schedules.limitMinute,
-          })),
-        },
         notes: {
           create: data.notes.map((note) => ({
             title: note.title,
@@ -63,11 +83,11 @@ async function createRegularPrograms() {
 }
 
 // 定期開催のジムプログラム
-async function createRegularGymPrograms() {
+async function createGymPrograms() {
   const gymIds = gymData.map((gym) => gym.id)
 
   for (const gymId of gymIds) {
-    for (const data of regularProgramData) {
+    for (const data of programData) {
       await prisma.gymProgram.create({
         data: {
           gymId,
@@ -79,11 +99,11 @@ async function createRegularGymPrograms() {
 }
 
 // ジムスタッフのデータ
-async function createGymStaff() {
+async function createStaff() {
   const gymIds = gymData.map((gym) => gym.id)
 
   for (const gymId of gymIds) {
-    await prisma.gymStaff.create({
+    await prisma.staff.create({
       data: {
         gymId,
         userId: 'MeetRun',
@@ -92,14 +112,64 @@ async function createGymStaff() {
   }
 }
 
+async function createEvents() {
+  // まず全てのGymProgramを取得
+  const gymPrograms = await prisma.gymProgram.findMany({
+    select: {
+      gymId: true,
+      programId: true,
+    },
+  })
+
+  // イベントデータの作成
+  const eventRecords = []
+
+  for (const gymProgram of gymPrograms) {
+    for (const dateStr of eventData) {
+      // 日本時間の日付文字列を作成
+      const startJSTString = `${dateStr}T08:00:00+09:00`
+      const limitJSTString = `${dateStr}T00:00:00+09:00`
+
+      eventRecords.push({
+        id: generateNanoId(),
+        gymId: gymProgram.gymId,
+        programId: gymProgram.programId,
+        calenderCode: dateStr,
+        eventFee: '500円',
+        status: 'DRAFT' as EventStatus,
+        startAt: new Date(startJSTString),
+        limitAt: new Date(limitJSTString),
+      })
+    }
+  }
+
+  // バッチサイズの設定
+  const batchSize = 100
+
+  // トランザクション内でバッチ処理を実行
+  for (let i = 0; i < eventRecords.length; i += batchSize) {
+    const batch = eventRecords.slice(i, i + batchSize)
+
+    await prisma.$transaction(async (tx) => {
+      await tx.event.createMany({
+        data: batch,
+        skipDuplicates: true,
+      })
+    })
+  }
+}
+
 // Tips: ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
   // await createMasterPrefectures()
   // await createMasterCities()
+  // await createUsers()
+  // await createActiveAreas()
   // await createGyms()
-  // await createRegularPrograms()
-  // await createRegularGymPrograms()
-  // await createGymStaff()
+  // await createPrograms()
+  // await createGymPrograms()
+  // await createStaff()
+  await createEvents()
 }
 
 main()
