@@ -6,7 +6,8 @@ import userData from '../data/user.json'
 import activeAreaData from '../data/active-area.json'
 import gymData from '../data/gym.json'
 import programData from '../data/program.json'
-import eventData from '../data/event-date.json'
+import weekdayData from '../data/weekday-date.json'
+import weekendData from '../data/weekend-date.json'
 import { generateNanoId } from '../src/utils'
 
 const prisma = new PrismaClient()
@@ -122,6 +123,10 @@ async function createStaff() {
 async function createEvents() {
   // まず全てのGymProgramを取得
   const gymPrograms = await prisma.gymProgram.findMany({
+    where: {
+      // programId: 'WeekDayFit',
+      programId: 'WeekEndFit',
+    },
     select: {
       gymId: true,
       programId: true,
@@ -132,7 +137,7 @@ async function createEvents() {
   const eventRecords = []
 
   for (const gymProgram of gymPrograms) {
-    for (const dateStr of eventData) {
+    for (const dateStr of weekendData) {
       // 日本時間の日付文字列を作成
       const startJSTString = `${dateStr}T08:00:00+09:00`
       const limitJSTString = `${dateStr}T00:00:00+09:00`
