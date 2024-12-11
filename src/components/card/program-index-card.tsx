@@ -1,36 +1,24 @@
-import { format } from 'date-fns'
-import { ja } from 'date-fns/locale'
 import Image from 'next/image'
 import Link from 'next/link'
+
+import { Program } from '@prisma/client'
+import { format } from 'date-fns'
+import { ja } from 'date-fns/locale'
 
 import { Avatar } from '@/components/image'
 import { Badge } from '@/components/ui/badge'
 import { PROGRAM_CATEGORY } from '@/constants'
-import { PublishGymProgramsResult } from '@/types'
+import { GymProgramResult } from '@/types'
 
 interface Props {
-  program: PublishGymProgramsResult
+  gymProgram: GymProgramResult
+  startAt?: Date | null
 }
 
-export const ProgramIndexCard = ({ program }: Props) => {
-  const queruParams = program.startAt
-    ? `type=regular&date=${
-        program.startAt.getMonth() + 1
-      }-${program.startAt.getDate()}&week=${program.startAt.getDay()}&time=${program.startAt
-        .getHours()
-        .toString()
-        .padStart(2, '0')}:${program.startAt.getMinutes().toString().padStart(2, '0')}`
-    : `type=request`
-
+export const ProgramIndexCard = ({ gymProgram: { gym, program }, startAt }: Props) => {
   return (
     <div className="relative min-h-40 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
-      <Link
-        href={
-          program.event
-            ? `/gyms/${program.gymId}/${program.id}/${program.event.id}`
-            : `/gyms/${program.gymId}/${program.id}?${queruParams}`
-        }
-      >
+      <Link href={`/gyms/${gym.id}/${program.id}`}>
         <Image
           src={program.imageUrl}
           alt={program.title}
@@ -42,11 +30,11 @@ export const ProgramIndexCard = ({ program }: Props) => {
         <div className="absolute inset-0 bg-black/25" />
         <div className="absolute z-10 right-2 top-2 flex justify-end flex-wrap gap-2">
           <Badge variant={'white'}>{PROGRAM_CATEGORY[program.category]}</Badge>
-          <Badge variant={'white'}>{program.programFee}</Badge>
         </div>
         <div className="absolute z-10 inset-y-0 left-4 bottom-6 h-fit w-fit m-auto flex flex-col gap-y-1">
           <p className="text-white font-bold">
-            {program.startAt ? format(program.startAt, 'MM/dd HH:mm (E)', { locale: ja }) : '参加リクエスト受付中！'}
+            {(program.type === 'REGULAR' || program.type === 'REQUEST') && !startAt && 'リクエスト受付中'}
+            {program.type === 'SPOT' && startAt && format(startAt, 'MM/dd HH:mm (E)', { locale: ja })}
           </p>
           <div className="w-20 border" />
           <h3 className="text-white font-bold">{program.title}</h3>

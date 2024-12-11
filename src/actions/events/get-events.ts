@@ -19,7 +19,12 @@ export const getEventsByGymId = async (gymId: string): Promise<ActionResponse<Ev
         },
         gymProgram: {
           include: {
-            program: true,
+            program: {
+              include: {
+                creator: true,
+                notes: true,
+              },
+            },
             gym: true,
           },
         },
@@ -55,7 +60,12 @@ export const getEventsByUserId = async (userId: string): Promise<ActionResponse<
         },
         gymProgram: {
           include: {
-            program: true,
+            program: {
+              include: {
+                creator: true,
+                notes: true,
+              },
+            },
             gym: true,
           },
         },
@@ -69,6 +79,50 @@ export const getEventsByUserId = async (userId: string): Promise<ActionResponse<
     return createSuccessResponse(events)
   } catch (error) {
     console.error('[ERROR] getEventsByUserId >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
+  }
+}
+
+// ジムの詳細ページで表示するリクエストプログラムとスポットプログラムのイベントを取得
+export const getGymProgramEvent = async (gymId: string): Promise<ActionResponse<EventResult[]>> => {
+  try {
+    const events = await prisma.event.findMany({
+      where: {
+        gymProgram: {
+          program: {
+            type: {
+              in: ['REQUEST', 'SPOT'],
+            },
+          },
+        },
+      },
+      include: {
+        entries: {
+          include: {
+            user: true,
+          },
+        },
+        gymProgram: {
+          include: {
+            program: {
+              include: {
+                creator: true,
+                notes: true,
+              },
+            },
+            gym: true,
+          },
+        },
+      },
+    })
+
+    if (!events.length) {
+      return createErrorResponse('該当するイベントはありません', 404)
+    }
+
+    return createSuccessResponse(events)
+  } catch (error) {
+    console.error('[ERROR] getGymProgramEvent >>>', error)
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }

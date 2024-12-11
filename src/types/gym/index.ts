@@ -16,7 +16,7 @@ export type GetGymLocationsResult = {
 
 export type GetGymResult = Gym & {
   gymPrograms: GymProgram[]
-  gymStaffs: {
+  staffs: {
     user: User
   }[]
 }

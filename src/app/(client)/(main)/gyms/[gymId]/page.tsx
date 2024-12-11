@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { getEventsByGymId, getGymById, getNearbyGyms, getPublishGymPrograms } from '@/actions'
+import { getGymById, getGymProgramsByGymId, getNearbyGyms, getGymProgramEvent } from '@/actions'
 import { GymIndexCard, ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
@@ -54,22 +54,19 @@ export default async function GymPage({ params }: Props) {
     notFound()
   }
 
-  const programs = await getPublishGymPrograms(gymId)
-  const events = await getEventsByGymId(gymId)
-  const nearGyms = await getNearbyGyms(Number(gym.lat), Number(gym.lng), gymId)
+  const gymPrograms = await getGymProgramsByGymId(gymId).then((res) => (res.success && res.data) || null)
+  const events = await getGymProgramEvent(gymId).then((res) => (res.success && res.data) || null)
+  const nearGyms = await getNearbyGyms(Number(gym.lat), Number(gym.lng), gymId).then(
+    (res) => (res.success && res.data) || null
+  )
 
   const entryUsers =
-    events.success && !events.data.length
-      ? events.data.flatMap(({ entries }) =>
-          entries.filter((entry) => entry.entryStatus === 'ENTRY').map((entry) => entry.user)
-        )
-      : null
-
-  console.log('entryUsers', entryUsers)
+    events &&
+    events.flatMap(({ entries }) => entries.filter((entry) => entry.entryStatus === 'ENTRY').map((entry) => entry.user))
 
   return (
     <PageContainer
-      containerSize="md"
+      containerSize="sm"
       topContent={
         <MainPageContent
           coverImage={`/image/gym/${gym.coverImage}`}
@@ -82,9 +79,21 @@ export default async function GymPage({ params }: Props) {
     >
       <section>
         <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
-        <GridContainer minmax={420} gap={8}>
-          {programs.success && programs.data.map((program) => <ProgramIndexCard key={program.id} program={program} />)}
-        </GridContainer>
+        <div className="flex flex-col gap-y-8">
+          {/* リクエストプログラムとスポットプログラムのイベント */}
+          {events &&
+            events.map((event) => (
+              <ProgramIndexCard
+                key={event.gymProgram.program.id}
+                gymProgram={event.gymProgram}
+                startAt={event.startAt}
+              />
+            ))}
+
+          {/* 定期開催プログラムとリクエストプログラム */}
+          {gymPrograms &&
+            gymPrograms.map((gymProgram) => <ProgramIndexCard key={gymProgram.programId} gymProgram={gymProgram} />)}
+        </div>
       </section>
 
       <section>
@@ -109,9 +118,9 @@ export default async function GymPage({ params }: Props) {
           subText="Gym Staffs"
           description="ジムの運営を手伝ってくれるスタッフを募集中！詳しくは公式アカウントLINEからお問合せください！"
         />
-        {!!gym.gymStaffs ? (
+        {!!gym.staffs ? (
           <GridContainer minmax={120} gap={8}>
-            {gym.gymStaffs.map(({ user }) => (
+            {gym.staffs.map(({ user }) => (
               <Link key={user.id} href={`/users/${user.id}`} className="flex flex-col gap-y-2 items-center">
                 <Avatar src={user.avatarUrl || '/image/common/default-user.png'} alt={user.name!} size="2xl" />
                 <p className="text-sm text-slate-500 font-bold">{user.name}</p>
@@ -140,8 +149,8 @@ export default async function GymPage({ params }: Props) {
       <section>
         <Heading tag="h2" text="近くのジム" subText="Another Gyms" />
         <GridContainer minmax={160} gap={4}>
-          {nearGyms.success &&
-            nearGyms.data.map((nearGym) => (
+          {nearGyms &&
+            nearGyms.map((nearGym) => (
               <GymIndexCard
                 key={nearGym.id}
                 href={`/gyms/${nearGym.id}`}

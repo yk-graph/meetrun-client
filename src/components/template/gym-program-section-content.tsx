@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Gym, Program, ProgramNote, User } from '@prisma/client'
+import { Gym, Program, Note, User } from '@prisma/client'
 import dynamic from 'next/dynamic'
 
 import { Heading } from '@/components/common'
@@ -16,7 +16,7 @@ interface Props {
   creator: User
   gym: Gym
   program: Program
-  notes?: ProgramNote[]
+  notes?: Note[]
 }
 
 const InfoMap = dynamic(() => import('@/components/map/single/info-map'), {

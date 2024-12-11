@@ -5,10 +5,10 @@ export { logout } from './auth/logout'
 export { register } from './auth/register'
 
 export { getEvent } from './events/get-event'
-export { getEventsByGymId, getEventsByUserId } from './events/get-events'
+export { getEventsByGymId, getEventsByUserId, getGymProgramEvent } from './events/get-events'
 
 export { getGymProgram } from './gym-programs/get-gym-program'
-export { getGymProgramsByGymId, getGymProgramsByUserId, getPublishGymPrograms } from './gym-programs/get-gym-programs'
+export { getGymProgramsByGymId, getGymProgramsByUserId } from './gym-programs/get-gym-programs'
 
 export { getGymByCityCode, getGymById, getGymLocations, getNearbyGyms } from './gyms/get-gyms'
 
