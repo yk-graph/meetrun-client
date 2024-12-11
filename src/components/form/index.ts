@@ -10,5 +10,6 @@ export { CreateRequestProgramProvider } from './program/create-request-program-p
 export { CreateSpotProgramButton } from './program/create-spot-program-button'
 export { CreateSpotProgramForm } from './program/create-spot-program-form'
 export { CreateSpotProgramProvider } from './program/create-spot-program-provider'
+export { UpdateRegularProgramProvider } from './program/update-regular-program-provider'
 
 export { RegisterForm } from './register/register-form'

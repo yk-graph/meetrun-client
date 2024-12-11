@@ -14,6 +14,7 @@ export { getGymByCityCode, getGymById, getGymLocations, getNearbyGyms } from './
 
 export { uploadGoogleStorage } from './image/upload-google-storage'
 
+export { getProgram } from './programs/get-program'
 export { createRegularProgram, createRequestProgram, createSpotProgram } from './programs/post-program'
 
 export { getCurrentUser } from './users/get-current-user'
