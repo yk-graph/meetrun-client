@@ -19,7 +19,14 @@
         "title": "注意事項",
         "content": "怪我や事故の防止のため、運動前にウォーミングアップを行ってください。\nまた、運動中に体調が悪くなった場合はすぐに休憩してください。\n貴重品の管理は各自でお願いします。"
       }
-    ]
+    ],
+    "schedule": {
+      "id": 1,
+      "programId": "WeekDayFit",
+      "weekdays": [1, 2, 3, 4, 5],
+      "startHour": "06",
+      "startMinute": "00"
+    }
   },
   {
     "id": "WeekEndFit",
@@ -41,6 +48,13 @@
         "title": "注意事項",
         "content": "怪我や事故の防止のため、運動前にウォーミングアップを行ってください。\nまた、運動中に体調が悪くなった場合はすぐに休憩してください。\n貴重品の管理は各自でお願いします。"
       }
-    ]
+    ],
+    "schedule": {
+      "id": 2,
+      "programId": "WeekEndFit",
+      "weekdays": [0, 6],
+      "startHour": "08",
+      "startMinute": "00"
+    }
   }
 ]

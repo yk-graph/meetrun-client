@@ -1,5 +1,4 @@
 import { Age, Category, EventStatus, Gender, Job, PrismaClient, ProgramType, UserRole } from '@prisma/client'
-import { parseISO, setHours, setMinutes, setSeconds, setMilliseconds } from 'date-fns'
 
 import prefectureData from '../data/prefecture.json'
 import cityData from '../data/city.json'
@@ -77,6 +76,14 @@ async function createPrograms() {
             content: note.content,
           })),
         },
+        schedule: {
+          create: {
+            id: data.schedule.id,
+            weekdays: data.schedule.weekdays,
+            startHour: data.schedule.startHour,
+            startMinute: data.schedule.startMinute,
+          },
+        },
       },
     })
   }
@@ -136,7 +143,7 @@ async function createEvents() {
         programId: gymProgram.programId,
         calenderCode: dateStr,
         eventFee: '500円',
-        status: 'DRAFT' as EventStatus,
+        status: 'OPEN' as EventStatus,
         startAt: new Date(startJSTString),
         limitAt: new Date(limitJSTString),
       })
@@ -169,7 +176,7 @@ async function main() {
   // await createPrograms()
   // await createGymPrograms()
   // await createStaff()
-  await createEvents()
+  // await createEvents()
 }
 
 main()

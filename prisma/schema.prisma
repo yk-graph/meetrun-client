@@ -89,10 +89,9 @@ enum ProgramType {
 
 // イベントのステータス
 enum EventStatus {
-  DRAFT // 下書き
   OPEN // 受付中
+  CLOSE // 受付停止
   FIXED // 確定
-  CANCELED // キャンセル
 }
 
 // イベントのエントリー状況
@@ -237,11 +236,24 @@ model Program { // プログラムはユーザーが作成することができ�
   // has_many
   gymPrograms         GymProgram[]      // ジムで提供するプログラム
   notes               Note[]            // プログラムの詳細情報
+  // has_one
+  schedule            Schedule?         // 1:1の関係を定義（任意）
   // belongs_to
   creator             User              @relation(fields: [creatorId], references: [id], onDelete: Cascade)
 
   @@index([category]) // カテゴリーでの検索用
   @@index([type]) // プログラムタイプでの検索用
+}
+
+model Schedule { // 定期開催プログラムを選択したときのみ登録する
+  id                  Int               @id @default(autoincrement())
+  programId           String            @unique @db.VarChar(10) @map("program_id") // @uniqueで1:1の関係を保証
+  weekdays            Int[]             // 曜日 | 0: 日曜日, 1: 月曜日, 2: 火曜日, 3: 水曜日, 4: 木曜日, 5: 金曜日, 6: 土曜日
+  startHour           String            @map("start_hour") // 開始時刻 | '00'で表記
+  startMinute         String            @map("start_minute") // 開始分 | '00'で表記
+
+  // belongs_to
+  program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
 }
 
 model Note { // プログラムの詳細情報
@@ -275,7 +287,7 @@ model Event { // ジムプログラムの日時が決まっているもの・催
   programId           String            @db.VarChar(10) // プログラムID
   calenderCode        String            @db.VarChar(10) @map("calender_code") // 2024-01-01 のように日付の形式で管理する
   eventFee            String            @map("event_fee") // イベントの参加費※自由入力
-  status              EventStatus       @default(DRAFT) // イベントのステータス
+  status              EventStatus       @default(OPEN) // イベントのステータス
   // timestamps
   startAt             DateTime?         @map("start_at") // 開始日時
   limitAt             DateTime?         @map("limit_at") // エントリー締め切り日時
