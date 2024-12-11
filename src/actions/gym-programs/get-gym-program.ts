@@ -5,27 +5,19 @@ import { ActionResponse, GymProgramResult } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 
 // ジムプログラムの取得
-export const getGymProgram = async (
-  gymId: string,
-  programId: string,
-  week?: string
-): Promise<ActionResponse<GymProgramResult>> => {
+export const getGymProgram = async (gymId: string, programId: string): Promise<ActionResponse<GymProgramResult>> => {
   try {
     const gymProgram = await prisma.gymProgram.findFirst({
       where: {
         gymId,
         programId,
-        program: {
-          // Tips: 条件にマッチする曜日のプログラムがある場合はクエリを発行して、ない場合は空オブジェクトを返す
-          ...(week ? { schedules: { some: { weekday: Number(week) } } } : {}),
-        },
       },
       include: {
         program: {
           include: {
             creator: true,
-            schedules: true,
             notes: true,
+            schedule: true,
           },
         },
         gym: true,

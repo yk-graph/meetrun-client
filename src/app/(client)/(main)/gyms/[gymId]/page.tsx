@@ -83,11 +83,7 @@ export default async function GymPage({ params }: Props) {
           {/* リクエストプログラムとスポットプログラムのイベント */}
           {events &&
             events.map((event) => (
-              <ProgramIndexCard
-                key={event.gymProgram.program.id}
-                gymProgram={event.gymProgram}
-                startAt={event.startAt}
-              />
+              <ProgramIndexCard key={event.gymProgram.program.id} gymProgram={event.gymProgram} event={event} />
             ))}
 
           {/* 定期開催プログラムとリクエストプログラム */}

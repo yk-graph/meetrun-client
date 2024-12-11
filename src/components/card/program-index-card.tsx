@@ -1,21 +1,28 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Program } from '@prisma/client'
+import { Event } from '@prisma/client'
 import { format } from 'date-fns'
 import { ja } from 'date-fns/locale'
 
 import { Avatar } from '@/components/image'
 import { Badge } from '@/components/ui/badge'
-import { PROGRAM_CATEGORY } from '@/constants'
+import { PROGRAM_CATEGORY, WEEKDAY } from '@/constants'
 import { GymProgramResult } from '@/types'
 
 interface Props {
   gymProgram: GymProgramResult
-  startAt?: Date | null
+  event?: Event
 }
 
-export const ProgramIndexCard = ({ gymProgram: { gym, program }, startAt }: Props) => {
+export const ProgramIndexCard = ({ gymProgram: { gym, program }, event }: Props) => {
+  const linkTo =
+    (program.type === 'REGULAR' || program.type === 'REQUEST') && !event
+      ? `/gyms/${gym.id}/${program.id}`
+      : (program.type === 'REQUEST' || program.type === 'SPOT') && event
+      ? `/gyms/${gym.id}/${program.id}/${event.calenderCode}`
+      : null
+
   return (
     <div className="relative min-h-40 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
       <Link href={`/gyms/${gym.id}/${program.id}`}>
@@ -33,8 +40,16 @@ export const ProgramIndexCard = ({ gymProgram: { gym, program }, startAt }: Prop
         </div>
         <div className="absolute z-10 inset-y-0 left-4 bottom-6 h-fit w-fit m-auto flex flex-col gap-y-1">
           <p className="text-white font-bold">
-            {(program.type === 'REGULAR' || program.type === 'REQUEST') && !startAt && 'リクエスト受付中'}
-            {program.type === 'SPOT' && startAt && format(startAt, 'MM/dd HH:mm (E)', { locale: ja })}
+            {program.type === 'REGULAR' &&
+              program.schedule &&
+              !event &&
+              `毎週 ${program.schedule.weekdays
+                .map((week) => WEEKDAY[week as keyof typeof WEEKDAY])
+                .join(',')} 曜日開催`}
+            {program.type === 'REQUEST' && !event && 'リクエスト受付中'}
+            {(program.type === 'REQUEST' || program.type === 'SPOT') &&
+              event &&
+              format(event.startAt!, 'MM/dd HH:mm (E)', { locale: ja })}
           </p>
           <div className="w-20 border" />
           <h3 className="text-white font-bold">{program.title}</h3>
