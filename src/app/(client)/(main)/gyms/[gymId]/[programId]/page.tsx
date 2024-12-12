@@ -2,16 +2,13 @@ import type { Metadata, ResolvingMetadata } from 'next'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 
-import { format } from 'date-fns'
-import { ja } from 'date-fns/locale'
-
-import { getEvents, getGymProgram } from '@/actions'
+import { getCurrentUser, getEvents, getGymProgram } from '@/actions'
+import { EntryProgramButton } from '@/components/action'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
 import { HeadingRowWithUnderline } from '@/components/row'
 import { MainTopContent } from '@/components/template'
-import { Button } from '@/components/ui/button'
 import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
 interface Props {
@@ -52,6 +49,7 @@ export default async function GymProgramPage({ params }: Props) {
   const { gymId, programId } = params
   const gymProgram = await fetchGymProgram(gymId, programId)
   const events = await getEvents(gymId, programId).then((res) => (res.success && res.data) || null)
+  const currentUser = await getCurrentUser()
 
   const now = new Date()
 
@@ -60,7 +58,7 @@ export default async function GymProgramPage({ params }: Props) {
   }
 
   // 受付医開始日時が現在時刻より後のもの、かつ2週間以内のものを表示
-  const displayEvent =
+  const schedules =
     events &&
     events.filter(
       (event) => event.limitAt! > now && event.limitAt! < new Date(now.getTime() + 1000 * 60 * 60 * 24 * 14)
@@ -77,16 +75,6 @@ export default async function GymProgramPage({ params }: Props) {
         />
       }
     >
-      {/* <GymProgramSectionContent
-        type={type}
-        date={date}
-        week={week}
-        time={time}
-        creator={gymProgram.program.creator}
-        gym={gymProgram.gym}
-        program={gymProgram.program}
-        notes={gymProgram.program.notes}
-      /> */}
       <section>
         <Heading
           tag="h2"
@@ -95,16 +83,17 @@ export default async function GymProgramPage({ params }: Props) {
           description={<p className="text-sm text-slate-500">参加したい日程を選択してください</p>}
         />
 
-        {displayEvent && (
+        {schedules && (
           <GridContainer minmax={120} gap={4}>
-            {displayEvent.map((event) => (
-              <Button key={event.id} className="h-fit p-2">
-                {format(event.startAt!, 'MM/dd (E)', { locale: ja })}
-                <br />
-                {format(event.startAt!, 'HH:mm', { locale: ja })}
-                <br />
-                {event.eventFee}
-              </Button>
+            {schedules.map((event) => (
+              <EntryProgramButton
+                isLogin={currentUser.success}
+                isEntry={event.entries.some((entry) => entry.userId === currentUser.user?.id)}
+                calenderCode={event.calenderCode}
+                startAt={event.startAt!}
+                fee={event.eventFee}
+                entries={event.entries.length}
+              />
             ))}
           </GridContainer>
         )}
@@ -130,8 +119,7 @@ export default async function GymProgramPage({ params }: Props) {
       <section>
         <Heading tag="h2" text="プログラム詳細" subText="Program Detail" />
         <div className="space-y-4">
-          {/* 日程 */}
-          <HeadingRowWithUnderline title="日程" content={'リクエスト受付中'} />
+          {/* プログラム詳細 */}
           {gymProgram.program.notes &&
             gymProgram.program.notes.map((note) => (
               <HeadingRowWithUnderline key={note.id} title={note.title} content={note.content} />

@@ -5,7 +5,7 @@ export { logout } from './auth/logout'
 export { register } from './auth/register'
 
 export { getEvent } from './events/get-event'
-export { getEvents, getEventsByGymId, getEventsByUserId, getGymProgramEvent } from './events/get-events'
+export { getEvents, getEventsByGymId, getEventsByUserId } from './events/get-events'
 
 export { getGymProgram } from './gym-programs/get-gym-program'
 export { getGymProgramsByGymId, getGymProgramsByUserId } from './gym-programs/get-gym-programs'
