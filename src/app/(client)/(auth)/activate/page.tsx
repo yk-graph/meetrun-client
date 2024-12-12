@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { getUserByToken } from '@/actions'
 import { PageContainer } from '@/components/container'
 import { ActivateForm } from '@/components/form'
-import { TopContent } from '@/components/template'
+import { AuthTopContent } from '@/components/template'
 import { GetUserResult } from '@/types'
 
 export default async function ActivatePage({ searchParams }: { searchParams: { token: string } }) {
@@ -24,7 +24,7 @@ export default async function ActivatePage({ searchParams }: { searchParams: { t
     <PageContainer
       containerSize="sm"
       topContent={
-        <TopContent
+        <AuthTopContent
           title="MeetRunにようこそ"
           description={`ユーザーの有効化に成功しました！\n下記の項目を入力してユーザー情報の登録をしてください！`}
         />
