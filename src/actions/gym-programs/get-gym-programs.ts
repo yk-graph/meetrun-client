@@ -16,7 +16,6 @@ export const getGymProgramsByGymId = async (gymId: string): Promise<ActionRespon
           include: {
             creator: true,
             notes: true,
-            schedule: true,
           },
         },
         gym: true,
@@ -48,7 +47,6 @@ export const getGymProgramsByUserId = async (userId: string): Promise<ActionResp
           include: {
             creator: true,
             notes: true,
-            schedule: true,
           },
         },
         gym: true,

@@ -17,7 +17,6 @@ export const getGymProgram = async (gymId: string, programId: string): Promise<A
           include: {
             creator: true,
             notes: true,
-            schedule: true,
           },
         },
         gym: true,
