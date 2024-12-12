@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
-import { MainPageContent } from '@/components/template'
+import { MainTopContent } from '@/components/template'
 import { ProgramIndexCard } from '@/components/card'
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export default function ProgramsPage() {
     <PageContainer
       containerSize="md"
       topContent={
-        <MainPageContent
+        <MainTopContent
           coverImage="/image/common/fitness-1.jpg"
           title="プログラム一覧"
           tagline={`MeetRunではランニングやウォーキングなど様々なプログラムを提供しています。`}

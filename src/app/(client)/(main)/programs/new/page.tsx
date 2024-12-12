@@ -15,7 +15,7 @@ import {
   CreateSpotProgramProvider,
 } from '@/components/form'
 import { ProgramCreateSelectGymSection, ProgramCreateSelectTypeSection } from '@/components/section'
-import { MainPageContent } from '@/components/template'
+import { MainTopContent } from '@/components/template'
 import { Button } from '@/components/ui/button'
 import { GetGymResult } from '@/types'
 
@@ -51,7 +51,7 @@ export default async function ProgramsCreatePage({ searchParams }: SearchParamsP
     <PageContainer
       containerSize="sm"
       topContent={
-        <MainPageContent
+        <MainTopContent
           coverImage="/image/common/fitness-2.jpg"
           title={gymData ? `MeetRun${gymData.name}でプログラムを作成する` : 'プログラムを作成する'}
           headContents={

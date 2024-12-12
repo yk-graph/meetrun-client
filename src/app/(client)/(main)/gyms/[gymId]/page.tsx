@@ -9,7 +9,7 @@ import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
 import { HeadingRowWithUnderline } from '@/components/row'
-import { MainPageContent } from '@/components/template'
+import { MainTopContent } from '@/components/template'
 import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
 interface Props {
@@ -68,7 +68,7 @@ export default async function GymPage({ params }: Props) {
     <PageContainer
       containerSize="sm"
       topContent={
-        <MainPageContent
+        <MainTopContent
           coverImage={`/image/gym/${gym.coverImage}`}
           title={`MeetRun${gym.name}`}
           tagline={gym.tagline}

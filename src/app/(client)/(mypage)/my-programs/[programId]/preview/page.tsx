@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { getGymProgram } from '@/actions'
 import { EntryProgramButton, RequestProgramButton } from '@/components/action'
 import { PageContainer } from '@/components/container'
-import { GymProgramSectionContent, ProgramPageTopContent } from '@/components/template'
+import { GymProgramSectionContent, MainTopContent } from '@/components/template'
 
 async function fetchGymProgram(gymId: string, programId: string) {
   const result = await getGymProgram(gymId, programId)
@@ -33,7 +33,7 @@ export default async function MyPreviewEditPage({ searchParams }: Props) {
     <PageContainer
       containerSize="sm"
       topContent={
-        <ProgramPageTopContent
+        <MainTopContent
           coverImage={gymProgram.program.imageUrl}
           title={gymProgram.program.title}
           headline={type === 'regular' ? '※ここに開催日程が入ります' : type === 'request' ? 'リクエスト受付中！' : ''}

@@ -10,10 +10,9 @@ import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
 import { HeadingRowWithUnderline } from '@/components/row'
-import { ProgramPageTopContent } from '@/components/template'
-import { WEEKDAY } from '@/constants'
-import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
+import { MainTopContent } from '@/components/template'
 import { Button } from '@/components/ui/button'
+import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
 interface Props {
   params: { gymId: string; programId: string }
@@ -71,11 +70,10 @@ export default async function GymProgramPage({ params }: Props) {
     <PageContainer
       containerSize="sm"
       topContent={
-        <ProgramPageTopContent
+        <MainTopContent
           coverImage={gymProgram.program.imageUrl}
           title={gymProgram.program.title}
-          headline={'リクエスト受付中'}
-          description={gymProgram.program.description}
+          tagline={gymProgram.program.description}
         />
       }
     >

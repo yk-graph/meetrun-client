@@ -11,7 +11,7 @@ interface Props {
   gymId?: string
 }
 
-export const MainPageContent = ({
+export const MainTopContent = ({
   coverImage,
   title,
   tagline,

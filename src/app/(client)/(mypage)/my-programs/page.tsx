@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 
 import { getCurrentUser, getEventsByUserId, getGymProgramsByUserId } from '@/actions'
 import { PageContainer } from '@/components/container'
-import { MainPageContent } from '@/components/template'
+import { MainTopContent } from '@/components/template'
 import { Button } from '@/components/ui/button'
 
 import { FixedGymProgramsSection } from './_sections/fixed-gym-programs-section'
@@ -67,7 +67,7 @@ export default async function MyProgramPage({
     <PageContainer
       containerSize="sm"
       topContent={
-        <MainPageContent
+        <MainTopContent
           coverImage="/image/common/fitness-2.jpg"
           title="プログラム管理"
           headContents={

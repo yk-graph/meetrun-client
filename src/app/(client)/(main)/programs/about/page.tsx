@@ -5,7 +5,7 @@ import { Handshake, PartyPopper } from 'lucide-react'
 import { ProgramAboutCard } from '@/components/card'
 import { AccordionMenu, Heading } from '@/components/common'
 import { PageContainer } from '@/components/container'
-import { MainPageContent } from '@/components/template'
+import { MainTopContent } from '@/components/template'
 
 export const metadata: Metadata = {
   title: 'MeetRun | プログラム作成について',
@@ -35,7 +35,7 @@ export default async function ProgramsAboutPage() {
     <PageContainer
       containerSize="sm"
       topContent={
-        <MainPageContent
+        <MainTopContent
           coverImage="/image/common/fitness-2.jpg"
           title="プログラム作成について"
           tagline="MeetRunでプログラムを作成して提供する方法"
