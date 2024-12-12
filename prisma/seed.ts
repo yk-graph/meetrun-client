@@ -1,4 +1,4 @@
-import { Age, Category, EventStatus, Gender, Job, PrismaClient, ProgramType, UserRole } from '@prisma/client'
+import { Age, Category, EventStatus, Gender, Job, PrismaClient, UserRole } from '@prisma/client'
 
 import prefectureData from '../data/prefecture.json'
 import cityData from '../data/city.json'
@@ -6,8 +6,8 @@ import userData from '../data/user.json'
 import activeAreaData from '../data/active-area.json'
 import gymData from '../data/gym.json'
 import programData from '../data/program.json'
-import weekdayData from '../data/weekday-date.json'
-import weekendData from '../data/weekend-date.json'
+// import eventData from '../data/weekend-date.json'
+import eventData from '../data/weekday-date.json'
 import { generateNanoId } from '../src/utils'
 
 const prisma = new PrismaClient()
@@ -70,20 +70,11 @@ async function createPrograms() {
       data: {
         ...data,
         category: data.category as Category,
-        type: data.type as ProgramType,
         notes: {
           create: data.notes.map((note) => ({
             title: note.title,
             content: note.content,
           })),
-        },
-        schedule: {
-          create: {
-            id: data.schedule.id,
-            weekdays: data.schedule.weekdays,
-            startHour: data.schedule.startHour,
-            startMinute: data.schedule.startMinute,
-          },
         },
       },
     })
@@ -124,8 +115,8 @@ async function createEvents() {
   // まず全てのGymProgramを取得
   const gymPrograms = await prisma.gymProgram.findMany({
     where: {
-      // programId: 'WeekDayFit',
-      programId: 'WeekEndFit',
+      programId: 'WeekDayFit',
+      // programId: 'WeekEndFit',
     },
     select: {
       gymId: true,
@@ -137,7 +128,7 @@ async function createEvents() {
   const eventRecords = []
 
   for (const gymProgram of gymPrograms) {
-    for (const dateStr of weekendData) {
+    for (const dateStr of eventData) {
       // 日本時間の日付文字列を作成
       const startJSTString = `${dateStr}T08:00:00+09:00`
       const limitJSTString = `${dateStr}T00:00:00+09:00`

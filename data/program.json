@@ -7,7 +7,8 @@
     "message": "平日毎日開催するMeetRun公式プログラムです！\n開始時間は柔軟に変更できるので、興味のある方はお気軽にエントリーしてください！\n皆様のエントリーをお待ちしております！",
     "imageUrl": "/image/sample-post/1/image-2.jpg",
     "category": "TRAINING",
-    "type": "REGULAR",
+    "isOfficial": true,
+    "isSpecial": false,
     "notes": [
       { "title": "タイムテーブル", "content": "15min: ストレッチ\n30min: 有酸素運動\n15min: 自重トレーニング" },
       {
@@ -19,14 +20,7 @@
         "title": "注意事項",
         "content": "怪我や事故の防止のため、運動前にウォーミングアップを行ってください。\nまた、運動中に体調が悪くなった場合はすぐに休憩してください。\n貴重品の管理は各自でお願いします。"
       }
-    ],
-    "schedule": {
-      "id": 1,
-      "programId": "WeekDayFit",
-      "weekdays": [1, 2, 3, 4, 5],
-      "startHour": "06",
-      "startMinute": "00"
-    }
+    ]
   },
   {
     "id": "WeekEndFit",
@@ -36,7 +30,8 @@
     "message": "毎週末開催するMeetRun公式プログラムです！\n開始時間は柔軟に変更できるので、興味のある方はお気軽にエントリーしてください！\n皆様のエントリーをお待ちしております！",
     "imageUrl": "/image/sample-post/1/image-1.jpg",
     "category": "TRAINING",
-    "type": "REGULAR",
+    "isOfficial": true,
+    "isSpecial": false,
     "notes": [
       { "title": "タイムテーブル", "content": "15min: ストレッチ\n30min: 有酸素運動\n15min: 自重トレーニング" },
       {
@@ -48,13 +43,6 @@
         "title": "注意事項",
         "content": "怪我や事故の防止のため、運動前にウォーミングアップを行ってください。\nまた、運動中に体調が悪くなった場合はすぐに休憩してください。\n貴重品の管理は各自でお願いします。"
       }
-    ],
-    "schedule": {
-      "id": 2,
-      "programId": "WeekEndFit",
-      "weekdays": [0, 6],
-      "startHour": "08",
-      "startMinute": "00"
-    }
+    ]
   }
 ]

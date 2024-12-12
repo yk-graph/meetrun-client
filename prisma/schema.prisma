@@ -80,13 +80,6 @@ enum Category {
   BALL // ボールスポーツ
 }
 
-// プログラムのタイプ
-enum ProgramType {
-  REGULAR // 定期開催するプログラム
-  REQUEST // リクエストを受け付けて日程を調整するプログラム
-  SPOT // 日程が確定しているプログラム
-}
-
 // イベントのステータス
 enum EventStatus {
   OPEN // 受付中
@@ -229,31 +222,18 @@ model Program { // プログラムはユーザーが作成することができ�
   message             String            @db.Text // プログラム提供者からのメッセージ
   imageUrl            String            @map("image_url") // 画像のURL
   category            Category          // カテゴリー
-  type                ProgramType       // プログラムのタイプ
+  isOfficial          Boolean           @default(false) @map("is_official") // MeetRun公式プログラムかどうか
+  isSpecial           Boolean           @default(false) @map("is_special") // 特別プログラムかどうか
   // timestamps
   createdAt           DateTime          @default(now()) @map("created_at")
   updatedAt           DateTime          @updatedAt @map("updated_at")
   // has_many
   gymPrograms         GymProgram[]      // ジムで提供するプログラム
   notes               Note[]            // プログラムの詳細情報
-  // has_one
-  schedule            Schedule?         // 1:1の関係を定義（任意）
   // belongs_to
   creator             User              @relation(fields: [creatorId], references: [id], onDelete: Cascade)
 
   @@index([category]) // カテゴリーでの検索用
-  @@index([type]) // プログラムタイプでの検索用
-}
-
-model Schedule { // 定期開催プログラムを選択したときのみ登録する
-  id                  Int               @id @default(autoincrement())
-  programId           String            @unique @db.VarChar(10) @map("program_id") // @uniqueで1:1の関係を保証
-  weekdays            Int[]             // 曜日 | 0: 日曜日, 1: 月曜日, 2: 火曜日, 3: 水曜日, 4: 木曜日, 5: 金曜日, 6: 土曜日
-  startHour           String            @map("start_hour") // 開始時刻 | '00'で表記
-  startMinute         String            @map("start_minute") // 開始分 | '00'で表記
-
-  // belongs_to
-  program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
 }
 
 model Note { // プログラムの詳細情報
