@@ -14,7 +14,6 @@ export const getProgram = async (programId: string): Promise<ActionResponse<GymP
         program: {
           include: {
             creator: true,
-            schedules: true,
             notes: true,
           },
         },

@@ -4,12 +4,7 @@ import { RESPONSE_MESSAGE } from '@/constants'
 import { prisma } from '@/lib/prisma'
 import { ActionResponse } from '@/types'
 import { createErrorResponse, createSuccessResponse, generateNanoId } from '@/utils'
-import {
-  type RegularProgramSchemaType,
-  type RequestProgramSchemaType,
-  SpotProgramSchema,
-  SpotProgramSchemaType,
-} from '@/validations'
+import { type RegularProgramSchemaType, type RequestProgramSchemaType, SpotProgramSchemaType } from '@/validations'
 
 // 定期開催プログラムの登録処理
 export const createRegularProgram = async (
@@ -65,9 +60,6 @@ export const createRegularProgram = async (
         message,
         imageUrl,
         category,
-        type,
-        programFee,
-        isPublished,
         gymPrograms: {
           create: {
             gymId,
@@ -75,9 +67,6 @@ export const createRegularProgram = async (
         },
         notes: {
           create: insertProgramNotes,
-        },
-        schedules: {
-          create: insertWeekdays,
         },
       },
     })
@@ -131,9 +120,6 @@ export const createRequestProgram = async (
         message,
         imageUrl,
         category,
-        type,
-        programFee,
-        isPublished,
         gymPrograms: {
           create: {
             gymId,
@@ -200,18 +186,16 @@ export const createSpotProgram = async (
         message,
         imageUrl,
         category,
-        type,
-        programFee,
-        isPublished,
         gymPrograms: {
           create: {
             gymId,
             events: {
               create: {
                 id: generateNanoId(),
-                isFixed: true,
                 startAt: insertStartAt,
                 limitAt: insertLimitAt,
+                calenderCode: generateNanoId(),
+                eventFee: programFee,
               },
             },
           },

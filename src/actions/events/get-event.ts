@@ -25,7 +25,12 @@ export const getEvent = async (
         },
         gymProgram: {
           include: {
-            program: true,
+            program: {
+              include: {
+                creator: true,
+                notes: true,
+              },
+            },
             gym: true,
           },
         },
