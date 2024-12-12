@@ -80,13 +80,6 @@ export default async function GymPage({ params }: Props) {
       <section>
         <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
         <div className="flex flex-col gap-y-8">
-          {/* リクエストプログラムとスポットプログラムのイベント */}
-          {events &&
-            events.map((event) => (
-              <ProgramIndexCard key={event.gymProgram.program.id} gymProgram={event.gymProgram} event={event} />
-            ))}
-
-          {/* 定期開催プログラムとリクエストプログラム */}
           {gymPrograms &&
             gymPrograms.map((gymProgram) => <ProgramIndexCard key={gymProgram.programId} gymProgram={gymProgram} />)}
         </div>

@@ -60,20 +60,12 @@ export default async function GymProgramPage({ params }: Props) {
     notFound()
   }
 
-  // 定期開催のプログラムのイベントは受付医開始日時が現在時刻より後のもの、かつ2週間以内のものを表示
-  const displayRegularEvent =
-    gymProgram.program.type === 'REGULAR' &&
+  // 受付医開始日時が現在時刻より後のもの、かつ2週間以内のものを表示
+  const displayEvent =
     events &&
     events.filter(
       (event) => event.limitAt! > now && event.limitAt! < new Date(now.getTime() + 1000 * 60 * 60 * 24 * 14)
     )
-
-  const scheduleText =
-    gymProgram.program.type === 'REGULAR' && gymProgram.program.schedule
-      ? `毎週 ${gymProgram.program.schedule.weekdays
-          .map((week) => WEEKDAY[week as keyof typeof WEEKDAY])
-          .join(',')} 曜日開催`
-      : 'リクエスト受付中'
 
   return (
     <PageContainer
@@ -82,7 +74,7 @@ export default async function GymProgramPage({ params }: Props) {
         <ProgramPageTopContent
           coverImage={gymProgram.program.imageUrl}
           title={gymProgram.program.title}
-          headline={scheduleText}
+          headline={'リクエスト受付中'}
           description={gymProgram.program.description}
         />
       }
@@ -105,9 +97,9 @@ export default async function GymProgramPage({ params }: Props) {
           description={<p className="text-sm text-slate-500">参加したい日程を選択してください</p>}
         />
 
-        {displayRegularEvent && (
+        {displayEvent && (
           <GridContainer minmax={120} gap={4}>
-            {displayRegularEvent.map((event) => (
+            {displayEvent.map((event) => (
               <Button key={event.id} className="h-fit p-2">
                 {format(event.startAt!, 'MM/dd (E)', { locale: ja })}
                 <br />
@@ -141,7 +133,7 @@ export default async function GymProgramPage({ params }: Props) {
         <Heading tag="h2" text="プログラム詳細" subText="Program Detail" />
         <div className="space-y-4">
           {/* 日程 */}
-          <HeadingRowWithUnderline title="日程" content={scheduleText} />
+          <HeadingRowWithUnderline title="日程" content={'リクエスト受付中'} />
           {gymProgram.program.notes &&
             gymProgram.program.notes.map((note) => (
               <HeadingRowWithUnderline key={note.id} title={note.title} content={note.content} />
