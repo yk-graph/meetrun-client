@@ -6,8 +6,8 @@ import userData from '../data/user.json'
 import activeAreaData from '../data/active-area.json'
 import gymData from '../data/gym.json'
 import programData from '../data/program.json'
-// import eventData from '../data/weekend-date.json'
 import eventData from '../data/weekday-date.json'
+// import eventData from '../data/weekend-date.json'
 import { generateNanoId } from '../src/utils'
 
 const prisma = new PrismaClient()

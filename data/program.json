@@ -44,5 +44,28 @@
         "content": "怪我や事故の防止のため、運動前にウォーミングアップを行ってください。\nまた、運動中に体調が悪くなった場合はすぐに休憩してください。\n貴重品の管理は各自でお願いします。"
       }
     ]
+  },
+  {
+    "id": "CatchBall",
+    "creatorId": "YkGraph",
+    "title": "キャッチボールで楽しく運動！",
+    "description": "公園でひたすらキャッチボールをするプログラム！\nボールはこちらで用意するので、グローブだけ持ってお越しください！",
+    "message": "週末の午前中を予定しています！\n開始時間は柔軟に調整できます！\n当方野球経験は中学の3年間だけなので、ガチ感はゼロです。\n興味ある方はお気軽に参加してください！",
+    "imageUrl": "https://storage.googleapis.com/meetrun-dev/programs/jose-morales-3k_FcShH0jY-unsplash.jpg",
+    "category": "BALL",
+    "isOfficial": false,
+    "isSpecial": false,
+    "notes": [
+      { "title": "タイムテーブル", "content": "15min: キャッチボール\n15min: 遠投\n30min: ピッチング" },
+      {
+        "title": "集合場所",
+        "content": "ジムの所在地の近くに集合となります。\n詳細はエントリー後にプログラムのチャット欄で告知します。"
+      },
+      { "title": "持ち物", "content": "グローブ" },
+      {
+        "title": "注意事項",
+        "content": "怪我や事故の防止のため、運動前にウォーミングアップを行ってください。"
+      }
+    ]
   }
 ]
