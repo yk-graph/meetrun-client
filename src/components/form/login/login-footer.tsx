@@ -23,7 +23,7 @@ export const LoginFooter = () => {
   return (
     <div className="w-full space-y-2">
       <Button form="login-form" type={'submit'} disabled={isDisabled} size={'sm'} className="w-full">
-        登録
+        ログイン
       </Button>
       <div className="text-sm text-center">
         会員登録は

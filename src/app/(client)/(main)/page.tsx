@@ -56,7 +56,7 @@ export default async function TopPage() {
               title="運動プログラムに参加できる"
               description="近くのジムを探して気になった運動プログラムに参加することができます"
               imageUrl="/image/common/fitness-1.jpg"
-              linkText="プログラムを見る"
+              linkText="プログラムを探す"
               href="/programs"
             />
 
