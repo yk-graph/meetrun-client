@@ -117,6 +117,7 @@ async function createEvents() {
     where: {
       programId: 'WeekDayFit',
       // programId: 'WeekEndFit',
+      // programId: 'CatchBall',
     },
     select: {
       gymId: true,
@@ -172,7 +173,7 @@ async function main() {
   // await createPrograms()
   // await createGymPrograms()
   // await createStaff()
-  // await createEvents()
+  await createEvents()
 }
 
 main()

@@ -9,6 +9,7 @@
     "category": "TRAINING",
     "isOfficial": true,
     "isSpecial": false,
+    "isFixed": true,
     "notes": [
       { "title": "タイムテーブル", "content": "15min: ストレッチ\n30min: 有酸素運動\n15min: 自重トレーニング" },
       {
@@ -32,6 +33,7 @@
     "category": "TRAINING",
     "isOfficial": true,
     "isSpecial": false,
+    "isFixed": true,
     "notes": [
       { "title": "タイムテーブル", "content": "15min: ストレッチ\n30min: 有酸素運動\n15min: 自重トレーニング" },
       {
@@ -55,6 +57,7 @@
     "category": "BALL",
     "isOfficial": false,
     "isSpecial": false,
+    "isFixed": true,
     "notes": [
       { "title": "タイムテーブル", "content": "15min: キャッチボール\n15min: 遠投\n30min: ピッチング" },
       {
