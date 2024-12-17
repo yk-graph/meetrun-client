@@ -18,6 +18,7 @@ export const getProgram = async (programId: string): Promise<ActionResponse<GymP
           },
         },
         gym: true,
+        events: true,
       },
     })
 

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 
-import { Heading } from '@/components/common'
-import { GridContainer, PageContainer } from '@/components/container'
-import { MainTopContent } from '@/components/template'
+import { getPrograms } from '@/actions'
 import { ProgramIndexCard } from '@/components/card'
+import { Heading } from '@/components/common'
+import { PageContainer } from '@/components/container'
+import { MainTopContent } from '@/components/template'
 
 export const metadata: Metadata = {
   title: 'MeetRun | プログラム一覧',
@@ -11,21 +12,32 @@ export const metadata: Metadata = {
     'ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。MeetRunは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
 }
 
-export default function ProgramsPage() {
+const fetchPrograms = async () => {
+  const programs = await getPrograms().then((res) => res.data)
+  return programs
+}
+
+export default async function ProgramsPage() {
+  const programs = await fetchPrograms()
+
   return (
     <PageContainer
-      containerSize="md"
+      containerSize="sm"
       topContent={
         <MainTopContent
           coverImage="/image/common/fitness-1.jpg"
           title="プログラム一覧"
-          tagline={`MeetRunではランニングやウォーキングなど様々なプログラムを提供しています。`}
+          tagline={
+            programs ? `現在${programs.length}件のプログラムを提供中！` : '現在提供しているプログラムはありません'
+          }
         />
       }
     >
       <section>
         <Heading tag="h2" text="提供中のプログラム一覧" subText="MeetRun Programs" />
-        now buulding...
+        <div className="space-y-4">
+          {programs && programs.map((program) => <ProgramIndexCard key={program.id} program={program} />)}
+        </div>
       </section>
     </PageContainer>
   )

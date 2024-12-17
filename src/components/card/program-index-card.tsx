@@ -1,22 +1,23 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Event } from '@prisma/client'
+import { Event, Gym } from '@prisma/client'
 
 import { Avatar } from '@/components/image'
 import { Badge } from '@/components/ui/badge'
 import { PROGRAM_CATEGORY } from '@/constants'
-import { GymProgramResult } from '@/types'
+import { GetProgramsResult } from '@/types'
 
 interface Props {
-  gymProgram: GymProgramResult
+  program: GetProgramsResult
+  gym?: Gym
   event?: Event
 }
 
-export const ProgramIndexCard = ({ gymProgram: { gym, program } }: Props) => {
+export const ProgramIndexCard = ({ gym, program }: Props) => {
   return (
     <div className="relative min-h-32 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
-      <Link href={`/gyms/${gym.id}/${program.id}`}>
+      <Link href={gym ? `/gyms/${gym.id}/${program.id}` : '/'}>
         <Image
           src={program.imageUrl}
           alt={program.title}

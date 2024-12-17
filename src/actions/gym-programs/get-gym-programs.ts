@@ -19,6 +19,7 @@ export const getGymProgramsByGymId = async (gymId: string): Promise<ActionRespon
           },
         },
         gym: true,
+        events: true,
       },
     })
 
@@ -50,6 +51,7 @@ export const getGymProgramsByUserId = async (userId: string): Promise<ActionResp
           },
         },
         gym: true,
+        events: true,
       },
     })
 
