@@ -82,7 +82,7 @@ export const CreateProgramProvider = ({ creatorId, children }: Props) => {
         {children}
 
         <div className="flex items-center justify-end">
-          <Button size={'sm'} type={'submit'} disabled={isPending}>
+          <Button size={'sm'} type={'submit'} disabled={!form.formState.isValid || isPending}>
             プログラムを作成する
           </Button>
         </div>

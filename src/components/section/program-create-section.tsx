@@ -41,23 +41,13 @@ export const ProgramCreateSection = () => {
         description="プログラム提供者からのメッセージを120文字以内で入力してください"
       />
 
-      <GridContainer minmax={320} gap={4}>
-        {/* category */}
-        <SelectInput
-          name="category"
-          label="カテゴリー"
-          description="プログラムのカテゴリーを選択してください"
-          items={Object.entries(PROGRAM_CATEGORY).map(([key, value]) => ({ value: key, label: value }))}
-        />
-
-        {/* programFee */}
-        <TextInput
-          name="programFee"
-          label="プログラム費用"
-          placeholder="例）1,000円 , 初回無料 など"
-          description="参加者に分かりやすい表記で入力してください"
-        />
-      </GridContainer>
+      {/* category */}
+      <SelectInput
+        name="category"
+        label="カテゴリー"
+        description="プログラムのカテゴリーを選択してください"
+        items={Object.entries(PROGRAM_CATEGORY).map(([key, value]) => ({ value: key, label: value }))}
+      />
 
       {/* imageFile */}
       <GridContainer minmax={320} gap={4}>

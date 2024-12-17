@@ -75,7 +75,7 @@ export default async function TopPage() {
               description="自分でプログラムを作ってMeetRunのジム内で提供し収益を得ることができます"
               imageUrl="/image/common/fitness-2.jpg"
               linkText="プログラムを作る"
-              href="/programs/about"
+              href="/programs/new"
             />
           </div>
         </div>
