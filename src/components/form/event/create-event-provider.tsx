@@ -14,12 +14,13 @@ import { useConfetti } from '@/stores'
 import { EventSchema, type EventSchemaType } from '@/validations'
 
 interface Props {
+  userId: string
   gymId: string
   programId: string
   children: React.ReactNode
 }
 
-export const CreateEventProvider = ({ gymId, programId, children }: Props) => {
+export const CreateEventProvider = ({ userId, gymId, programId, children }: Props) => {
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
   const confetti = useConfetti()
@@ -43,7 +44,7 @@ export const CreateEventProvider = ({ gymId, programId, children }: Props) => {
 
   const onSubmit = (values: EventSchemaType) => {
     startTransition(() => {
-      createEvents(values, gymId, programId)
+      createEvents(values, userId, gymId, programId)
         .then((eventResult) => {
           if (!eventResult.success) {
             toast.error(eventResult.error)

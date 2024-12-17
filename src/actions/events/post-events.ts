@@ -9,6 +9,7 @@ import { EventSchema, type EventSchemaType } from '@/validations'
 // イベントの新規登録処理
 export const createEvents = async (
   values: EventSchemaType,
+  userId: string,
   gymId: string,
   programId: string
 ): Promise<ActionResponse<string>> => {
@@ -42,10 +43,16 @@ export const createEvents = async (
       }
     })
 
-    console.log('insertEvents', insertEvents)
-
     await prisma.event.createMany({
       data: insertEvents,
+    })
+
+    // イベントの新規登録が完了したら、ユーザーの権限をCREATORに変更する
+    await prisma.user.update({
+      where: { id: userId },
+      data: {
+        role: 'CREATOR',
+      },
     })
 
     return createSuccessResponse(RESPONSE_MESSAGE.EVENT_CREATE_SUCCESS, 201)

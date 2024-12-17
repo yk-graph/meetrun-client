@@ -45,7 +45,7 @@ export default async function EventCreatePage({ params }: Props) {
       }
     >
       {/* ジムが選択されている場合はプログラムの必要項目を入力するコンポーネントを表示 */}
-      <CreateEventProvider gymId={gymId} programId={programId}>
+      <CreateEventProvider userId={currentUser.user.id} gymId={gymId} programId={programId}>
         <section>
           <Heading
             tag="h2"
