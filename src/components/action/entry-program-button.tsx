@@ -24,8 +24,6 @@ export const EntryProgramButton = ({ isLogin, isEntry, calenderCode, startAt, fe
   const { gymId, programId } = useParams()
   const { onOpen, setContent } = useAuthModal()
 
-  console.log('params', gymId, programId)
-
   const handleClick = () => {
     if (!isLogin) {
       alert('ログインしてください')

@@ -12,6 +12,7 @@ interface Props<T extends FieldValues> {
   placeholder?: string
   description?: string
   disabled?: boolean
+  defaultValues?: string
   items: SelectOptionType[]
 }
 
@@ -21,6 +22,7 @@ export const SelectInput = <T extends FieldValues>({
   placeholder,
   description,
   disabled,
+  defaultValues,
   items,
 }: Props<T>) => {
   const { control } = useFormContext<T>()
@@ -32,7 +34,7 @@ export const SelectInput = <T extends FieldValues>({
       render={({ field }) => (
         <FormItem className="w-full">
           <FormLabel>{label}</FormLabel>
-          <Select onValueChange={field.onChange} defaultValue={field.value}>
+          <Select onValueChange={field.onChange} defaultValue={defaultValues}>
             <FormControl>
               <SelectTrigger>
                 <SelectValue placeholder={placeholder} />

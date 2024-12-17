@@ -6,6 +6,7 @@ export { register } from './auth/register'
 
 export { getEvent } from './events/get-event'
 export { getEvents, getEventsByGymId, getEventsByUserId } from './events/get-events'
+export { createEvents } from './events/post-events'
 
 export { getGymProgram } from './gym-programs/get-gym-program'
 export { getGymProgramsByGymId, getGymProgramsByUserId } from './gym-programs/get-gym-programs'
@@ -15,7 +16,7 @@ export { getGymByCityCode, getGymById, getGymLocations, getNearbyGyms } from './
 export { uploadGoogleStorage } from './image/upload-google-storage'
 
 export { getProgram } from './programs/get-program'
-export { createRegularProgram, createRequestProgram, createSpotProgram } from './programs/post-program'
+export { createProgram } from './programs/post-program'
 
 export { getCurrentUser } from './users/get-current-user'
 export { getUserByEmail, getUserById, getUserByToken } from './users/get-user'

@@ -36,6 +36,7 @@ model City {
 // ユーザーロール
 enum UserRole {
   ADMIN // 管理者
+  CREATOR // プログラムのクリエイター
   STAFF // ジムのスタッフ
   USER // 一般
 }
@@ -224,7 +225,6 @@ model Program { // プログラムはユーザーが作成することができ�
   category            Category          // カテゴリー
   isOfficial          Boolean           @default(false) @map("is_official") // MeetRun公式プログラムかどうか
   isSpecial           Boolean           @default(false) @map("is_special") // 特別プログラム（限定コンテンツ）にするかどうかの判定フラグ
-  isFixed             Boolean           @default(false) @map("is_fixed") // プログラムに紐づくジムとイベントを作成する際にプログラムが確定しているかどうかの判定フラグ
   // timestamps
   createdAt           DateTime          @default(now()) @map("created_at")
   updatedAt           DateTime          @updatedAt @map("updated_at")
@@ -266,7 +266,7 @@ model Event { // ジムプログラムの日時が決まっているもの・催
   id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
   gymId               String            @db.VarChar(10) // ジムID
   programId           String            @db.VarChar(10) // プログラムID
-  calenderCode        String            @db.VarChar(10) @map("calender_code") // 2024-01-01 のように日付の形式で管理する
+  calenderCode        String            @db.VarChar(8) @map("calender_code") // 20240101 のように日付の形式で管理する
   eventFee            String            @map("event_fee") // イベントの参加費※自由入力
   status              EventStatus       @default(OPEN) // イベントのステータス
   // timestamps

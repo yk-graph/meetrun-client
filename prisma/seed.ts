@@ -6,8 +6,16 @@ import userData from '../data/user.json'
 import activeAreaData from '../data/active-area.json'
 import gymData from '../data/gym.json'
 import programData from '../data/program.json'
-import eventData from '../data/weekday-date.json'
-// import eventData from '../data/weekend-date.json'
+import eventData from '../data/date/weekday-date.json' // 平日
+// import eventData from '../data/date/weekend-date.json' // 週末
+// import eventData from '../data/date/monday-date.json' // 月曜日
+// import eventData from '../data/date/tuesday-date.json' // 火曜日
+// import eventData from '../data/date/wednesday-date.json' // 水曜日
+// import eventData from '../data/date/thursday-date.json' // 木曜日
+// import eventData from '../data/date/friday-date.json' // 金曜日
+// import eventData from '../data/date/saturday-date.json' // 土曜日
+// import eventData from '../data/date/sunday-date.json' // 日曜日
+
 import { generateNanoId } from '../src/utils'
 
 const prisma = new PrismaClient()
@@ -138,7 +146,7 @@ async function createEvents() {
         id: generateNanoId(),
         gymId: gymProgram.gymId,
         programId: gymProgram.programId,
-        calenderCode: dateStr,
+        calenderCode: dateStr.replace(/-/g, ''),
         eventFee: '500円',
         status: 'OPEN' as EventStatus,
         startAt: new Date(startJSTString),

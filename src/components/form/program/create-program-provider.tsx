@@ -6,61 +6,40 @@ import { useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { createSpotProgram, uploadGoogleStorage } from '@/actions'
+import { createProgram, uploadGoogleStorage } from '@/actions'
+import { Button } from '@/components/ui/button'
 import { RESPONSE_MESSAGE } from '@/constants'
-import { useConfetti } from '@/stores'
-import { SpotProgramSchema, type SpotProgramSchemaType } from '@/validations'
+import { ProgramSchema, type ProgramSchemaType } from '@/validations'
 
 interface Props {
   creatorId: string
-  gymId: string
   children: React.ReactNode
 }
 
-export const CreateSpotProgramProvider = ({ creatorId, gymId, children }: Props) => {
-  const [_, startTransition] = useTransition()
-  const confetti = useConfetti()
+export const CreateProgramProvider = ({ creatorId, children }: Props) => {
+  const [isPending, startTransition] = useTransition()
   const router = useRouter()
 
-  const form = useForm<SpotProgramSchemaType>({
-    resolver: zodResolver(SpotProgramSchema),
+  const form = useForm<ProgramSchemaType>({
+    resolver: zodResolver(ProgramSchema),
     defaultValues: {
       creatorId,
-      gymId,
-      type: 'SPOT',
-      category: undefined,
+      gymId: '',
       title: '',
       description: '',
       message: '',
       imageFile: undefined, // 実際に保存する値は imageUrl カラムにGoogleCloudStorageのURLを保存する
       imageUrl: '', // 画像ファイルのGoogleCloudStorageのURL
-      programFee: '',
+      category: undefined,
+      isOfficial: false,
+      isSpecial: false,
+      isFixed: false,
       programNotes: undefined,
-      isPublished: false,
-      startAt: {
-        // Tips: defaultValueに無名関数を使うことで、初期値を設定するテクニック
-        date: (() => {
-          const tomorrow = new Date()
-          tomorrow.setDate(tomorrow.getDate() + 1)
-          return tomorrow
-        })(),
-        hour: '08',
-        minute: '00',
-      },
-      limitAt: {
-        date: (() => {
-          const tomorrow = new Date()
-          tomorrow.setDate(tomorrow.getDate() + 1)
-          return tomorrow
-        })(),
-        hour: '00',
-        minute: '00',
-      },
     },
     mode: 'onChange',
   })
 
-  const onSubmit = (values: SpotProgramSchemaType) => {
+  const onSubmit = (values: ProgramSchemaType) => {
     startTransition(() => {
       // 1. 画像ファイルをGoogleCloudStorageにアップロードする
       uploadGoogleStorage({ file: values.imageFile, dirName: 'programs' })
@@ -75,7 +54,7 @@ export const CreateSpotProgramProvider = ({ creatorId, gymId, children }: Props)
           updateValues.imageUrl = storageResult.data
 
           // 3. プログラムを作成する
-          return createSpotProgram(updateValues)
+          return createProgram(updateValues)
         })
         .then((programResult) => {
           if (!programResult.success) {
@@ -83,9 +62,8 @@ export const CreateSpotProgramProvider = ({ creatorId, gymId, children }: Props)
             throw new Error('Program create failed')
           }
 
-          router.push('/my-programs?type=private#spot')
-          toast.success(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
-          confetti.onOpen()
+          router.push(`/gyms/${values.gymId}/${programResult.data}/new`)
+          toast.success(`${RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS}。\nプログラムの開催日と時間を入力してください`)
         })
         .catch((error) => {
           if (error.message !== 'Image upload failed' && error.message !== 'Program create failed') {
@@ -100,7 +78,15 @@ export const CreateSpotProgramProvider = ({ creatorId, gymId, children }: Props)
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)}>{children}</form>
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        {children}
+
+        <div className="flex items-center justify-end">
+          <Button size={'sm'} type={'submit'} disabled={isPending}>
+            プログラムを作成する
+          </Button>
+        </div>
+      </form>
     </FormProvider>
   )
 }

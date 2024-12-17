@@ -20,6 +20,11 @@ export const getGymProgram = async (gymId: string, programId: string): Promise<A
           },
         },
         gym: true,
+        events: {
+          orderBy: {
+            startAt: 'asc',
+          },
+        },
       },
     })
 

@@ -1,6 +1,7 @@
 'use client'
 
 import { format } from 'date-fns'
+import { ja } from 'date-fns/locale'
 import { FieldValues, Path, useFormContext } from 'react-hook-form'
 
 import { CalendarIcon } from 'lucide-react'
@@ -15,9 +16,10 @@ interface Props<T extends FieldValues> {
   name: Path<T>
   label: string
   description?: string
+  toDate?: Date
 }
 
-export const CalenderInput = <T extends FieldValues>({ name, label, description }: Props<T>) => {
+export const CalenderInput = <T extends FieldValues>({ name, label, description, toDate }: Props<T>) => {
   const { control } = useFormContext<T>()
 
   return (
@@ -42,9 +44,12 @@ export const CalenderInput = <T extends FieldValues>({ name, label, description 
             <PopoverContent className="w-auto p-0" align="start">
               <Calendar
                 mode="single"
+                locale={ja} // Tips: date-fns/locale から ja をインポートして指定する
+                ISOWeek={true} // Tips: 月曜始まりにする場合は true を指定する
                 selected={field.value}
                 onSelect={field.onChange}
-                disabled={(date) => date <= new Date()}
+                disabled={(date) => date <= new Date()} // Tips: 今日以前の日付を選択不可にする
+                toDate={toDate} // Tips: 範囲を指定する場合は toDate にDate型の日付を指定する
                 initialFocus
               />
             </PopoverContent>

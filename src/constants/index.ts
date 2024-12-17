@@ -24,7 +24,12 @@ export const RESPONSE_MESSAGE = {
   PROGRAM_UPDATE_SUCCESS: 'プログラムを更新しました',
   PROGRAM_UPDATE_FAILED: 'プログラムの更新に失敗しました',
 
+  EVENT_CREATE_SUCCESS: 'イベントを作成しました',
+  EVENT_CREATE_FAILED: 'イベントの作成に失敗しました',
+  DUPLICATE_CALENDAR_CODE: 'カレンダーコードが重複しています',
+
   IMAGE_UPLOAD_FAILED: '画像のアップロードに失敗しました',
+  INVALID_REQUEST: '入力された値が正しくありません',
 } as const
 
 export const GENDER = {

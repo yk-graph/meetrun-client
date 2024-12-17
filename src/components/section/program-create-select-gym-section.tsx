@@ -1,17 +1,18 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { Suspense, useCallback, useState } from 'react'
+import { useFormContext } from 'react-hook-form'
 
 import { LoadingDot } from '@/components/common'
 import { SelectAreaDropdown, SelectGymRadioGroup } from '@/components/select'
-import { Button } from '@/components/ui/button'
+import { ProgramSchemaType } from '@/validations'
 
 export const ProgramCreateSelectGymSection = () => {
-  const router = useRouter()
   const [selectedPrefecture, setPrefecture] = useState<string>()
   const [selectedCity, setCity] = useState<string>()
-  const [selectedGym, setGym] = useState<string>()
+
+  // Tips: useFormContextを使うと、親コンポーネントで定義したFormProviderの値を取得できる
+  const { setValue } = useFormContext<ProgramSchemaType>()
 
   const handlePrefectureChange = (value: string) => {
     setPrefecture(value)
@@ -23,14 +24,8 @@ export const ProgramCreateSelectGymSection = () => {
   }
 
   const handleGymSelect = useCallback((gymId: string) => {
-    setGym(gymId)
+    setValue('gymId', gymId)
   }, [])
-
-  const handleSubmit = () => {
-    if (!selectedGym) return
-
-    router.push(`/programs/new?gymId=${selectedGym}`)
-  }
 
   return (
     <div className="space-y-4">
@@ -46,12 +41,6 @@ export const ProgramCreateSelectGymSection = () => {
       <Suspense fallback={<LoadingDot />}>
         {selectedCity && <SelectGymRadioGroup cityCode={selectedCity} setGym={handleGymSelect} />}
       </Suspense>
-
-      <div className="flex justify-end">
-        <Button size={'sm'} disabled={!selectedGym} onClick={handleSubmit}>
-          次へ
-        </Button>
-      </div>
     </div>
   )
 }

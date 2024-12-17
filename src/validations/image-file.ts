@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+// Tips: Fileオブジェクトのバリデーションを行う方法
 export const fileSchema = z.custom<File>((file) => {
   if (!(file instanceof File || file instanceof Blob)) {
     return false
