@@ -116,7 +116,12 @@ export const CreateEventForm = () => {
           </div>
           <div className="flex gap-x-2">
             <div className="flex-1">
-              <TextInput name={`eventData.${itemCount}.eventFee`} label="参加費" placeholder="例）500円" />
+              <TextInput
+                name={`eventData.${itemCount}.eventFee`}
+                label="参加費"
+                placeholder="例）1,000円 , 初回無料 など"
+                description="参加者に分かりやすい表記で入力してください"
+              />
             </div>
             <div className="flex-1">
               <SelectInput
