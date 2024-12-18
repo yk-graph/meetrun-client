@@ -216,7 +216,7 @@ model Staff { // ジムのスタッフは、該当のジムに紐づいている
 }
 
 model Program { // プログラムはユーザーが作成することができる | 作成したプログラムはどのジムで提供できるかを設定する
-  id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
+  id                  String            @id @db.VarChar(24) // nanoId で生成したユニークID もしくは 自由に設定できる文字列
   creatorId           String            @db.VarChar(10) @map("creator_id") // プログラム作成者
   title               String            // プログラム名
   description         String            @db.Text // プログラムの内容を120文字以内で記述
@@ -239,7 +239,7 @@ model Program { // プログラムはユーザーが作成することができ�
 
 model Note { // プログラムの詳細情報
   id                  Int               @id @default(autoincrement())
-  programId           String            @db.VarChar(10) // プログラムID
+  programId           String            @db.VarChar(24) // プログラムID
   title               String            @db.VarChar(20) // タイトル
   content             String            @db.Text // 内容
   // belongs_to
@@ -248,7 +248,7 @@ model Note { // プログラムの詳細情報
 
 model GymProgram { // ジムとプログラムの中間テーブル | ジムで提供するプログラムを管理する
   gymId               String            @db.VarChar(10) // ジムID
-  programId           String            @db.VarChar(10) // プログラムID
+  programId           String            @db.VarChar(24) // プログラムID
   // has_many
   events              Event[]           // ジムで提供するプログラムのイベント
   // belongs_to
@@ -265,7 +265,7 @@ model GymProgram { // ジムとプログラムの中間テーブル | ジムで�
 model Event { // ジムプログラムの日時が決まっているもの・催行が決定したジムプログラムをイベントとして扱い管理する
   id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
   gymId               String            @db.VarChar(10) // ジムID
-  programId           String            @db.VarChar(10) // プログラムID
+  programId           String            @db.VarChar(24) // プログラムID
   calenderCode        String            @db.VarChar(8) @map("calender_code") // 20240101 のように日付の形式で管理する
   eventFee            String            @map("event_fee") // イベントの参加費※自由入力
   status              EventStatus       @default(OPEN) // イベントのステータス

@@ -3,10 +3,9 @@ import { Age, Category, EventStatus, Gender, Job, PrismaClient, UserRole } from 
 import prefectureData from '../data/prefecture.json'
 import cityData from '../data/city.json'
 import userData from '../data/user.json'
-import activeAreaData from '../data/active-area.json'
 import gymData from '../data/gym.json'
 import programData from '../data/program.json'
-import eventData from '../data/date/weekday-date.json' // 平日
+// import eventData from '../data/date/weekday-date.json' // 平日
 // import eventData from '../data/date/weekend-date.json' // 週末
 // import eventData from '../data/date/monday-date.json' // 月曜日
 // import eventData from '../data/date/tuesday-date.json' // 火曜日
@@ -15,6 +14,7 @@ import eventData from '../data/date/weekday-date.json' // 平日
 // import eventData from '../data/date/friday-date.json' // 金曜日
 // import eventData from '../data/date/saturday-date.json' // 土曜日
 // import eventData from '../data/date/sunday-date.json' // 日曜日
+import eventData from '../data/date/origin-date.json' // オリジナル
 
 import { generateNanoId } from '../src/utils'
 
@@ -55,9 +55,16 @@ async function createUsers() {
 
 // 活動エリア情報
 async function createActiveAreas() {
-  for (const data of activeAreaData) {
+  const userIds = userData.map((user) => user.id)
+  const tokyoCityCodes = cityData.filter((city) => city.prefectureCode === '13').map((city) => city.code)
+
+  for (const id of userIds) {
     await prisma.activeArea.create({
-      data,
+      data: {
+        userId: id,
+        prefectureCode: '13',
+        cityCode: tokyoCityCodes[Math.floor(Math.random() * tokyoCityCodes.length)],
+      },
     })
   }
 }
@@ -91,14 +98,69 @@ async function createPrograms() {
 
 // 定期開催のジムプログラム
 async function createGymPrograms() {
-  const gymIds = gymData.map((gym) => gym.id)
+  const gymIds = gymData.map((gym) => gym.id) // 全てのジム
+  // const gymIds = gymData.filter((gym) => gym.cityCode === '13106').map((gym) => gym.id) // 東京都台東区のジム
+  // const gymIds = gymData.filter((gym) => gym.cityCode === '13121').map((gym) => gym.id) // 東京都足立区のジム
+  // const gymIds = gymData.filter((gym) => gym.cityCode === '13103').map((gym) => gym.id) // 東京都港区のジム
+  // const gymIds = gymData.filter((gym) => gym.cityCode === '13113').map((gym) => gym.id) // 東京都渋谷区のジム
+  // const gymIds = ['4T4U5Bx9Fk'] // MeetRun東京
+  // const gymIds = ['NKot8z60v2'] // MeetRun北千住
+  // const gymIds = ['m3Cr4AT9IJ'] // MeetRun高尾
+  // const gymIds = ['KXqsRdrhj6'] // MeetRun上野
+  // const gymIds = ['StVAOvNGJK'] // MeetRun浅草
+  // const gymIds = ['eCKb0s9xXe'] // MeetRun蔵前
+  // const gymIds = [
+  //   'T5Tt4LlJOv',
+  //   'ZfDHND9ntx',
+  //   '4tpOFmPl3p',
+  //   '86KGSYZx4X',
+  //   '7LWEKKCZVh',
+  //   'YJsGcbbrR9',
+  //   'OZ4xDYUgww',
+  //   'Tfp4IDSaxc',
+  //   'HmEqZqip5n',
+  //   '4T4U5Bx9Fk',
+  //   'V8sjggO1tZ',
+  //   '9uOIAO0Dj6',
+  //   'aNCrW8PO6m',
+  //   'KXqsRdrhj6',
+  //   'VMQhyvkifB',
+  //   '5GMWUhaE1h',
+  //   'JJxVV4HXAa',
+  //   '4pB5hgqwhk',
+  //   'UNrEGoDw6k',
+  //   'Ez8RHIjHri',
+  //   'lYeuiwLeX2',
+  //   'OUANY2I2pF',
+  //   '7o4FFAMWhL',
+  //   'Z4NIDbm3ak',
+  //   'mAQiyFn8Ty',
+  //   '7HxdtwSM8r',
+  //   'CAN4qwWR7k',
+  // ] // 山手線駅名のジム（代々木と浜松町がない）
 
   for (const gymId of gymIds) {
-    for (const data of programData) {
+    // for (const data of programData) {
+    for (const data of [
+      'weekday-morning-fitness',
+      'weekday-noon-fitness',
+      'weekday-noon-catchball',
+      'nfl-talking-run',
+      'personal-outdoor-fitness',
+    ]) {
       await prisma.gymProgram.create({
         data: {
           gymId,
-          programId: data.id,
+          programId: data,
+          // programId: 'denmark-running',
+          // programId: 'baseball-catch',
+          // programId: 'new-year-marathon',
+          // programId: 'urban-tokyo-running',
+          // programId: 'kitasenju-running-tour',
+          // programId: 'arakawa-to-tokyosea',
+          // programId: 'takao-trail-running',
+          // programId: 'midnight-tokyo-running',
+          // programId: 'ueno-sauna-running',
         },
       })
     }
@@ -113,19 +175,31 @@ async function createStaff() {
     await prisma.staff.create({
       data: {
         gymId,
-        userId: 'MeetRun',
+        userId: 'MKitamura',
       },
     })
   }
 }
 
+// イベントのデータ
 async function createEvents() {
   // まず全てのGymProgramを取得
   const gymPrograms = await prisma.gymProgram.findMany({
     where: {
-      programId: 'WeekDayFit',
-      // programId: 'WeekEndFit',
-      // programId: 'CatchBall',
+      // programId: 'weekday-morning-fitness',
+      // programId: 'weekday-noon-fitness',
+      // programId: 'weekday-noon-catchball',
+      // programId: 'denmark-running',
+      // programId: 'nfl-talking-run',
+      // programId: 'personal-outdoor-fitness',
+      // programId: 'baseball-catch',
+      // programId: 'new-year-marathon',
+      // programId: 'urban-tokyo-running',
+      // programId: 'kitasenju-running-tour',
+      // programId: 'arakawa-to-tokyosea',
+      // programId: 'takao-trail-running',
+      // programId: 'midnight-tokyo-running',
+      programId: 'ueno-sauna-running',
     },
     select: {
       gymId: true,
@@ -139,8 +213,8 @@ async function createEvents() {
   for (const gymProgram of gymPrograms) {
     for (const dateStr of eventData) {
       // 日本時間の日付文字列を作成
-      const startJSTString = `${dateStr}T08:00:00+09:00`
-      const limitJSTString = `${dateStr}T00:00:00+09:00`
+      const startJSTString = `${dateStr}T18:00:00+09:00`
+      const limitJSTString = `${dateStr}T15:00:00+09:00`
 
       eventRecords.push({
         id: generateNanoId(),
