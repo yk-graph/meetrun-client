@@ -3,8 +3,9 @@ import type { Metadata } from 'next'
 import { getPrograms } from '@/actions'
 import { ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
-import { PageContainer } from '@/components/container'
+import { GridContainer, PageContainer } from '@/components/container'
 import { MainTopContent } from '@/components/template'
+import { GetProgramsResult } from '@/types'
 
 export const metadata: Metadata = {
   title: 'MeetRun | プログラム一覧',
@@ -12,9 +13,11 @@ export const metadata: Metadata = {
     'ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。MeetRunは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
 }
 
-const fetchPrograms = async () => {
+const fetchPrograms = async (): Promise<GetProgramsResult[] | null> => {
   const programs = await getPrograms().then((res) => res.data)
-  return programs
+
+  // プログラムが存在する場合はカテゴリーごとにソートして表示させる
+  return programs ? programs.sort((a, b) => (a.category < b.category ? 1 : -1)) : null
 }
 
 export default async function ProgramsPage() {
@@ -22,7 +25,7 @@ export default async function ProgramsPage() {
 
   return (
     <PageContainer
-      containerSize="sm"
+      containerSize="md"
       topContent={
         <MainTopContent
           coverImage="/image/common/fitness-1.jpg"
@@ -35,9 +38,15 @@ export default async function ProgramsPage() {
     >
       <section>
         <Heading tag="h2" text="提供中のプログラム一覧" subText="MeetRun Programs" />
-        <div className="space-y-4">
-          {programs && programs.map((program) => <ProgramIndexCard key={program.id} program={program} />)}
-        </div>
+        {programs ? (
+          <GridContainer minmax={360} gap={4}>
+            {programs.map((program) => (
+              <ProgramIndexCard key={program.id} program={program} />
+            ))}
+          </GridContainer>
+        ) : (
+          <p className="text-sm text-slate-500">現在提供しているプログラムはありません</p>
+        )}
       </section>
     </PageContainer>
   )

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { getEventsByGymId, getGymById, getGymProgramsByGymId, getNearbyGyms } from '@/actions'
-import { GymIndexCard, ProgramIndexCard } from '@/components/card'
+import { GymIndexCard, GymProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
@@ -81,9 +81,7 @@ export default async function GymPage({ params }: Props) {
         <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
         <div className="flex flex-col gap-y-8">
           {gymPrograms &&
-            gymPrograms.map((gymProgram) => (
-              <ProgramIndexCard key={gymProgram.programId} gym={gymProgram.gym} program={gymProgram.program} />
-            ))}
+            gymPrograms.map((gymProgram) => <GymProgramIndexCard key={gymProgram.programId} gymProgram={gymProgram} />)}
         </div>
       </section>
 
