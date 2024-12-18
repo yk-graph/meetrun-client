@@ -60,8 +60,6 @@ export const GymProgramSectionContent = ({ type, date, week, time, creator, gym,
         <div className="space-y-4">
           {/* 日程 */}
           <HeadingRowWithUnderline title="日程" content={displayScheduleContent} />
-          {/* 費用 */}
-          <HeadingRowWithUnderline title="費用" content={program.programFee} />
           {notes &&
             notes.map((note) => <HeadingRowWithUnderline key={note.id} title={note.title} content={note.content} />)}
           {/* ジム情報 */}

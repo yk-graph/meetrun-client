@@ -61,7 +61,7 @@ export const CreateEventForm = () => {
         eventFee: prevValues?.eventFee || '',
       })
     }
-  }, [itemCount])
+  }, [itemCount, getValues, setValue])
 
   const handleClickAddDate = () => {
     const { date, hour, minute, eventFee } = getValues(`eventData.${itemCount}`)

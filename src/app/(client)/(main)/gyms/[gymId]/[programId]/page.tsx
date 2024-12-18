@@ -87,6 +87,7 @@ export default async function GymProgramPage({ params }: Props) {
           <GridContainer minmax={120} gap={4}>
             {schedules.map((event) => (
               <EntryProgramButton
+                key={event.id}
                 isLogin={currentUser.success}
                 isEntry={event.entries.some((entry) => entry.userId === currentUser.user?.id)}
                 calenderCode={event.calenderCode}

@@ -1,13 +1,11 @@
 import type { Metadata, ResolvingMetadata } from 'next'
-import { notFound } from 'next/navigation'
 import dynamic from 'next/dynamic'
-import { format } from 'date-fns'
-import { ja } from 'date-fns/locale'
+import { notFound } from 'next/navigation'
 
-import { EntryProgramButton } from '@/components/action'
 import { getEvent } from '@/actions'
-import { MainTopContent } from '@/components/template'
+import { EntryProgramButton } from '@/components/action'
 import { PageContainer } from '@/components/container'
+import { MainTopContent } from '@/components/template'
 
 interface Props {
   params: { gymId: string; programId: string; eventId: string }
@@ -60,7 +58,6 @@ export default async function GymEventPage({ params }: Props) {
           title={event.gymProgram.program.title}
           // headline={format(event.startAt, 'MM/dd HH:mm (E)', { locale: ja })}
           tagline={event.gymProgram.program.description}
-          bottomContents={<EntryProgramButton />}
         />
       }
     >

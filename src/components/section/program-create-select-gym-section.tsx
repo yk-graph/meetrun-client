@@ -23,9 +23,12 @@ export const ProgramCreateSelectGymSection = () => {
     setCity(value)
   }
 
-  const handleGymSelect = useCallback((gymId: string) => {
-    setValue('gymId', gymId)
-  }, [])
+  const handleGymSelect = useCallback(
+    (gymId: string) => {
+      setValue('gymId', gymId)
+    },
+    [setValue]
+  )
 
   return (
     <div className="space-y-4">
