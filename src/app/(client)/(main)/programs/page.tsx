@@ -37,7 +37,7 @@ export default async function ProgramsPage() {
       }
     >
       <section>
-        <Heading tag="h2" text="提供中のプログラム一覧" subText="MeetRun Programs" />
+        <Heading tag="h2" text="提供プログラム一覧" subText="MeetRun Programs" />
         {programs ? (
           <GridContainer minmax={360} gap={4}>
             {programs.map((program) => (

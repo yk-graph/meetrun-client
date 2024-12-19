@@ -1,10 +1,19 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 
-import { getCurrentUser, getGymCounts, getGymLocations } from '@/actions'
-import { GymCountCard, TopServiceCard } from '@/components/card'
+import {
+  getCurrentUser,
+  getEventsInEventCategory,
+  getEventsInTourCategory,
+  getGymCounts,
+  getGymLocations,
+} from '@/actions'
+import { EventIndexCard, GymCountCard, TopServiceCard } from '@/components/card'
 import { Heading } from '@/components/common'
+import { GridContainer } from '@/components/container'
 import { TopPageSection } from '@/components/section'
+import { Button } from '@/components/ui/button'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'MeetRun | 全国4000ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
@@ -20,6 +29,10 @@ export default async function TopPage() {
   const currentUser = await getCurrentUser()
   const gymLocationResult = await getGymLocations()
   const gymPrefecutureCount = await getGymCounts()
+  const tourCategoryEvents = await getEventsInTourCategory()
+  const eventCategoryEvents = await getEventsInEventCategory()
+
+  console.log('tourCategoryEvents', tourCategoryEvents)
 
   return (
     <>
@@ -104,6 +117,22 @@ export default async function TopPage() {
       <section className="py-8 sm:py-16 bg-slate-50">
         <div className="m-container mx-auto">
           <Heading tag="h2" text="ランニングツアー" subText="Runing Tour" />
+          {tourCategoryEvents.success ? (
+            <div className="flex flex-col gap-y-8">
+              <GridContainer minmax={320} gap={8}>
+                {tourCategoryEvents.data.map((event, index) => (
+                  <EventIndexCard key={index} event={event} />
+                ))}
+              </GridContainer>
+              <div className="flex justify-center">
+                <Button size={'sm'} variant={'outline'}>
+                  <Link href="/events">その他のツアーを探す</Link>
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <p>Coming Soon...!</p>
+          )}
         </div>
       </section>
 
@@ -111,6 +140,22 @@ export default async function TopPage() {
       <section className="py-8 sm:py-16">
         <div className="m-container mx-auto">
           <Heading tag="h2" text="スポーツイベント" subText="Sports Event" />
+          {eventCategoryEvents.success ? (
+            <div className="flex flex-col gap-y-8">
+              <GridContainer minmax={320} gap={8}>
+                {eventCategoryEvents.data.map((event, index) => (
+                  <EventIndexCard key={index} event={event} />
+                ))}
+              </GridContainer>
+              <div className="flex justify-center">
+                <Button size={'sm'} variant={'outline'}>
+                  その他のイベントを探す
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <p>Coming Soon...!</p>
+          )}
         </div>
       </section>
     </>

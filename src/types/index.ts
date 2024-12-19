@@ -1,4 +1,5 @@
 export { type ActionResponse } from './action'
+export { type EventResult } from './event'
 export { type GetGymLocationsResult, type GetGymResult, type GymLocationType } from './gym'
 export { type GymProgramResult } from './gym-program'
 export { type PositionType } from './map'

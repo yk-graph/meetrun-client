@@ -2,7 +2,7 @@
 
 import { prisma } from '@/lib/prisma'
 import { ActionResponse } from '@/types'
-import { EventResult } from '@/types/event'
+import { EventResult } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 
 export const getEvent = async (
@@ -160,6 +160,140 @@ export const getEventsByUserId = async (userId: string): Promise<ActionResponse<
     return createSuccessResponse(events)
   } catch (error) {
     console.error('[ERROR] getEventsByUserId >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
+  }
+}
+
+export const getEventsInTourCategory = async (): Promise<ActionResponse<EventResult[]>> => {
+  try {
+    const events = await prisma.event.findMany({
+      where: {
+        status: {
+          in: ['OPEN', 'FIXED'],
+        },
+        limitAt: {
+          gte: new Date(),
+        },
+        gymProgram: {
+          program: {
+            category: 'TOUR',
+          },
+        },
+      },
+      include: {
+        entries: {
+          include: {
+            user: true,
+          },
+        },
+        gymProgram: {
+          include: {
+            program: {
+              include: {
+                creator: true,
+                notes: true,
+              },
+            },
+            gym: true,
+          },
+        },
+      },
+      orderBy: {
+        startAt: 'asc',
+      },
+    })
+
+    if (!events.length) {
+      return createErrorResponse('該当するイベントはありません', 404)
+    }
+
+    // 取得したイベントの中から同じプログラム・同じジムのイベントをグループ化する
+    const groups: Record<string, EventResult[]> = {}
+
+    // Tips: キーを作成してグループ化する方法
+    events.forEach((event) => {
+      const key = `${event.gymId}-${event.programId}`
+      if (!groups[key]) {
+        groups[key] = []
+      }
+      groups[key].push(event)
+    })
+
+    const groupedEvents = Object.values(groups)
+
+    // 各グループの中から最も近い日付のイベントを取得する
+    const mostRecentEvents = groupedEvents.flatMap((group) => group[0])
+
+    return createSuccessResponse(mostRecentEvents)
+  } catch (error) {
+    console.error('[ERROR] getEventsInTourCategory >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
+  }
+}
+
+export const getEventsInEventCategory = async (): Promise<ActionResponse<EventResult[]>> => {
+  try {
+    const events = await prisma.event.findMany({
+      where: {
+        status: {
+          in: ['OPEN', 'FIXED'],
+        },
+        limitAt: {
+          gte: new Date(),
+        },
+        gymProgram: {
+          program: {
+            category: 'EVENT',
+          },
+        },
+      },
+      include: {
+        entries: {
+          include: {
+            user: true,
+          },
+        },
+        gymProgram: {
+          include: {
+            program: {
+              include: {
+                creator: true,
+                notes: true,
+              },
+            },
+            gym: true,
+          },
+        },
+      },
+      orderBy: {
+        startAt: 'asc',
+      },
+    })
+
+    if (!events.length) {
+      return createErrorResponse('該当するイベントはありません', 404)
+    }
+
+    // 取得したイベントの中から同じプログラム・同じジムのイベントをグループ化する
+    const groups: Record<string, EventResult[]> = {}
+
+    // Tips: キーを作成してグループ化する方法
+    events.forEach((event) => {
+      const key = `${event.gymId}-${event.programId}`
+      if (!groups[key]) {
+        groups[key] = []
+      }
+      groups[key].push(event)
+    })
+
+    const groupedEvents = Object.values(groups)
+
+    // 各グループの中から最も近い日付のイベントを取得する
+    const mostRecentEvents = groupedEvents.flatMap((group) => group[0])
+
+    return createSuccessResponse(mostRecentEvents)
+  } catch (error) {
+    console.error('[ERROR] getEventsInEventCategory >>>', error)
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
