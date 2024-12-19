@@ -41,7 +41,7 @@ export default async function ProgramsPage() {
         {programs ? (
           <GridContainer minmax={360} gap={4}>
             {programs.map((program) => (
-              <ProgramIndexCard key={program.id} program={program} />
+              <ProgramIndexCard key={program.id} program={program} href={`/programs/${program.id}`} />
             ))}
           </GridContainer>
         ) : (

@@ -1,8 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Event, Gym } from '@prisma/client'
-
 import { Avatar } from '@/components/image'
 import { Badge } from '@/components/ui/badge'
 import { PROGRAM_CATEGORY } from '@/constants'
@@ -10,12 +8,13 @@ import { GetProgramsResult } from '@/types'
 
 interface Props {
   program: GetProgramsResult
+  href: string
 }
 
-export const ProgramIndexCard = ({ program }: Props) => {
+export const ProgramIndexCard = ({ program, href }: Props) => {
   return (
-    <div className="relative min-h-48 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
-      <Link href={`/programs/${program.id}`}>
+    <div className="relative min-h-40 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
+      <Link href={href}>
         <Image
           src={program.imageUrl}
           alt={program.title}
@@ -35,7 +34,7 @@ export const ProgramIndexCard = ({ program }: Props) => {
           <Avatar
             src={program.creator.avatarUrl || '/image/common/default-user.png'}
             alt={program.creator.name!}
-            size="md"
+            size="sm"
           />
           <div className="flex-1 text-sm text-white">
             <p>{program.creator.name!}</p>

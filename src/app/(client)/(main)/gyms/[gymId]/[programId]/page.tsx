@@ -66,7 +66,7 @@ export default async function GymProgramPage({ params }: Props) {
 
   return (
     <PageContainer
-      containerSize="sm"
+      containerSize="md"
       topContent={
         <MainTopContent
           coverImage={gymProgram.program.imageUrl}

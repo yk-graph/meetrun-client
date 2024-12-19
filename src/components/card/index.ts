@@ -1,7 +1,6 @@
 export { EventIndexCard } from './event-index-card'
 export { GymCountCard } from './gym-count-card'
 export { GymIndexCard } from './gym-index-card'
-export { GymProgramIndexCard } from './gym-program-index-card'
 export { MyProgramCard } from './my-program-card'
 export { ProgramAboutCard } from './program-about-card'
 export { ProgramIndexCard } from './program-index-card'
