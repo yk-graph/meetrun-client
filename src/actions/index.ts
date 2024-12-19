@@ -23,5 +23,4 @@ export { uploadGoogleStorage } from './image/upload-google-storage'
 export { getProgram, getPrograms } from './programs/get-programs'
 export { createProgram } from './programs/post-program'
 
-export { getCurrentUser } from './users/get-current-user'
-export { getUserByEmail, getUserById, getUserByToken } from './users/get-user'
+export { getCurrentUser, getUserByEmail, getUserById, getUserByToken } from './users/get-users'
