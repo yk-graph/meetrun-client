@@ -14,7 +14,7 @@ interface Props {
 
 export const ProgramIndexCard = ({ program }: Props) => {
   return (
-    <div className="relative min-h-60 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
+    <div className="relative min-h-48 sm:min-h-60 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
       <Link href={`/programs/${program.id}`}>
         <Image
           src={program.imageUrl}

@@ -17,7 +17,7 @@ const GymMap = ({ gymLocations, buttonLabel, prefixHref }: Props) => {
       <Map
         mapId="meetrun-gym-map"
         defaultCenter={{ lat: 35.647129, lng: 139.7019526 }}
-        defaultZoom={9}
+        defaultZoom={10}
         // disableDefaultUI // コントロールパネルを非表示にしたい時はコメントアウトを外す
         mapTypeControl={false}
         fullscreenControl={false}

@@ -6,6 +6,8 @@ import { prisma } from '@/lib/prisma'
 import { ActionResponse, GetGymLocationsResult, GetGymResult } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 
+import PrefectureData from '../../../data/prefecture.json'
+
 export const getGymLocations = async (): Promise<GetGymLocationsResult> => {
   try {
     const gyms = await prisma.gym.findMany({
@@ -100,6 +102,30 @@ export const getGymByCityCode = async (cityCode: string): Promise<ActionResponse
     return createSuccessResponse(gyms)
   } catch (error) {
     console.error('[ERROR] getGymByCityCode >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
+  }
+}
+
+export const getGymCounts = async (): Promise<ActionResponse<{ name: string; fileName: string; count: number }[]>> => {
+  try {
+    const gymPrefectureCode = await prisma.gym.findMany().then((res) =>
+      res.map((gym) => ({
+        prefectureCode: gym.prefectureCode,
+      }))
+    )
+
+    // Tips: new Set() で重複を削除する方法 | Tips: スプレッド構文で配列を展開する方法 | Tips: tsconfig.json で target を esnext にするとスプレッド構文が使える
+    const prefectureCodes = [...new Set(gymPrefectureCode.map((gym) => gym.prefectureCode))]
+
+    const gymPrefectureCounts = prefectureCodes.map((prefectureCode) => ({
+      name: PrefectureData.find((prefecture) => prefecture.code === prefectureCode)!.name,
+      fileName: `prefecture-image-${prefectureCode}.jpg`,
+      count: gymPrefectureCode.filter((gym) => gym.prefectureCode === prefectureCode).length,
+    }))
+
+    return createSuccessResponse(gymPrefectureCounts, 200)
+  } catch (error) {
+    console.error('[ERROR] getGymCounts >>>', error)
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }

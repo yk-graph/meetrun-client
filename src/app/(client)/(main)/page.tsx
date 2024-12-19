@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 
-import { getCurrentUser, getGymLocations } from '@/actions'
-import { TopServiceCard } from '@/components/card'
+import { getCurrentUser, getGymCounts, getGymLocations } from '@/actions'
+import { GymCountCard, TopServiceCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { TopPageSection } from '@/components/section'
 
@@ -19,6 +19,7 @@ const GymMap = dynamic(() => import('@/components/map/gym-index/gym-map'), {
 export default async function TopPage() {
   const currentUser = await getCurrentUser()
   const gymLocationResult = await getGymLocations()
+  const gymPrefecutureCount = await getGymCounts()
 
   return (
     <>
@@ -40,6 +41,17 @@ export default async function TopPage() {
               </p>
             }
           />
+
+          <div className="mb-4">
+            {gymPrefecutureCount.success && (
+              <div className="flex flex-wrap sm:flex-nowrap gap-4">
+                {gymPrefecutureCount.data.map((gym, index) => (
+                  <GymCountCard key={index} prefecture={gym.name} fileName={gym.fileName} count={gym.count} />
+                ))}
+              </div>
+            )}
+          </div>
+
           {gymLocationResult.success && (
             <GymMap gymLocations={gymLocationResult.data} buttonLabel="詳細を見る" prefixHref="/gyms/" />
           )}

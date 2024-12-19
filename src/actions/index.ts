@@ -11,7 +11,7 @@ export { createEvents } from './events/post-events'
 export { getGymProgram } from './gym-programs/get-gym-program'
 export { getGymProgramsByGymId, getGymProgramsByUserId } from './gym-programs/get-gym-programs'
 
-export { getGymByCityCode, getGymById, getGymLocations, getNearbyGyms } from './gyms/get-gyms'
+export { getGymByCityCode, getGymById, getGymLocations, getNearbyGyms, getGymCounts } from './gyms/get-gyms'
 
 export { uploadGoogleStorage } from './image/upload-google-storage'
 

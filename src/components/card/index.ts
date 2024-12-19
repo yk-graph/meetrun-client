@@ -1,3 +1,4 @@
+export { GymCountCard } from './gym-count-card'
 export { GymIndexCard } from './gym-index-card'
 export { GymProgramIndexCard } from './gym-program-index-card'
 export { MyProgramCard } from './my-program-card'
