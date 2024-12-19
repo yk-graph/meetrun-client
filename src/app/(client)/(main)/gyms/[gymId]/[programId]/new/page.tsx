@@ -25,7 +25,7 @@ export default async function EventCreatePage({ params }: Props) {
   const currentUser = await getCurrentUser()
   const gymProgram = await getGymProgram(gymId, programId).then((res) => res.data)
 
-  if (!currentUser.success || !currentUser.user) {
+  if (!currentUser.success || !currentUser.data) {
     redirect('/')
   }
 
@@ -45,7 +45,7 @@ export default async function EventCreatePage({ params }: Props) {
       }
     >
       {/* ジムが選択されている場合はプログラムの必要項目を入力するコンポーネントを表示 */}
-      <CreateEventProvider userId={currentUser.user.id} gymId={gymId} programId={programId}>
+      <CreateEventProvider userId={currentUser.data.id} gymId={gymId} programId={programId}>
         <section>
           <Heading
             tag="h2"

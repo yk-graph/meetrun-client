@@ -5,7 +5,7 @@ import { GuestNavMenu, MemberNavMenu } from '@/components/navigation'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 
 interface Props {
-  currentUser: User | null
+  currentUser?: User | null
 }
 
 export const UserNav = ({ currentUser }: Props) => {

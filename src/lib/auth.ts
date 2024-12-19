@@ -38,13 +38,13 @@ export const {
       // tokenの中身 ->　sub(id), name, email, iat, exp, jti のプロパティが含まるオブジェクトがtokenに含まれている
       if (!token.sub) return token
 
-      const existingUser = await getUserById(token.sub)
+      const existingUser = await getUserById(token.sub).then((res) => res.data)
 
-      if (!existingUser.user) return token
+      if (!existingUser) return token
 
-      token.name = existingUser.user.name
-      token.email = existingUser.user.email
-      token.role = existingUser.user.role
+      token.name = existingUser.name
+      token.email = existingUser.email
+      token.role = existingUser.role
 
       // ここでreturnされたtokenの値が上述してる session の token へ渡る
       return token
@@ -59,7 +59,7 @@ export const {
         if (validatedFields.success) {
           const { email, password } = validatedFields.data
 
-          const { user } = await getUserByEmail(email)
+          const user = await getUserByEmail(email).then((res) => res.data)
           // ユーザーが存在しない、パスワードが存在しない、またはユーザーが認証されていない場合は、null を返す
           if (!user || !user.password || !user.isVerified) return null
 

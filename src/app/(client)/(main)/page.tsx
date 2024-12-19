@@ -7,6 +7,7 @@ import {
   getEventsInTourCategory,
   getGymCounts,
   getGymLocations,
+  getUsersByTake,
 } from '@/actions'
 import { EventIndexCard, GymCountCard, TopServiceCard } from '@/components/card'
 import { Heading } from '@/components/common'
@@ -27,12 +28,13 @@ const GymMap = dynamic(() => import('@/components/map/gym-index/gym-map'), {
 
 export default async function TopPage() {
   const currentUser = await getCurrentUser()
+  const users = await getUsersByTake()
   const gymLocationResult = await getGymLocations()
   const gymPrefecutureCount = await getGymCounts()
   const tourCategoryEvents = await getEventsInTourCategory()
   const eventCategoryEvents = await getEventsInEventCategory()
 
-  console.log('tourCategoryEvents', tourCategoryEvents)
+  console.log('users', users)
 
   return (
     <>

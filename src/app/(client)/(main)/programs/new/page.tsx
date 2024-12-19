@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default async function ProgramCreatePage() {
   const currentUser = await getCurrentUser()
 
-  if (!currentUser.success || !currentUser.user) {
+  if (!currentUser.success || !currentUser.data) {
     redirect('/')
   }
 
@@ -37,7 +37,7 @@ export default async function ProgramCreatePage() {
       }
     >
       {/* ジムが選択されている場合はプログラムの必要項目を入力するコンポーネントを表示 */}
-      <CreateProgramProvider creatorId={currentUser.user.id}>
+      <CreateProgramProvider creatorId={currentUser.data.id}>
         <section>
           <Heading tag="h2" text="プログラム作成" subText="Create Regular Program" />
           <CreateProgramForm />

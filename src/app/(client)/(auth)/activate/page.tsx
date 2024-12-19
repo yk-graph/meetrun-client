@@ -4,19 +4,18 @@ import { getUserByToken } from '@/actions'
 import { PageContainer } from '@/components/container'
 import { ActivateForm } from '@/components/form'
 import { AuthTopContent } from '@/components/template'
-import { GetUserResult } from '@/types'
 
 export default async function ActivatePage({ searchParams }: { searchParams: { token: string } }) {
   const { token } = searchParams
-  const result: GetUserResult = await getUserByToken(token)
+  const result = await getUserByToken(token)
 
   // 既にアクティベートされているユーザーの場合は TOPページ にリダイレクト
-  if (result.user?.isVerified) {
+  if (result.success && result.data.isVerified) {
     redirect('/')
   }
 
   // 1.パラメーターのtokenが存在しないケース 2.トークンの有効期限が切れているケース 3.ユーザーのメールアドレスが一致しないケース は notFound にリダイレクト
-  if (!result.success || !result.user) {
+  if (!result.success || !result.data) {
     redirect(`/activate/resend?token=${token}`)
   }
 
@@ -35,7 +34,7 @@ export default async function ActivatePage({ searchParams }: { searchParams: { t
         <p className="text-sm">
           更に情報を入力したい場合は、メニューから「アカウント」を選択し「プロフィールの更新」画面から行ってください。
         </p>
-        <ActivateForm userId={result.user.id} email={result.user.email} token={token} />
+        <ActivateForm userId={result.data.id} email={result.data.email} token={token} />
       </section>
     </PageContainer>
   )

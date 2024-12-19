@@ -4,17 +4,15 @@ import jwt from 'jsonwebtoken'
 
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { GetUserResult } from '@/types'
+import { ActionResponse, GetUserResult } from '@/types'
+import { createErrorResponse, createSuccessResponse } from '@/utils'
 
-export const getCurrentUser = async (): Promise<GetUserResult> => {
+export const getCurrentUser = async (): Promise<ActionResponse<GetUserResult>> => {
   const session = await auth()
   const userId = session?.user?.id
 
   if (!userId) {
-    return {
-      user: null,
-      success: false,
-    }
+    return createErrorResponse('ユーザーが見つかりませんでした', 404)
   }
 
   try {
@@ -24,19 +22,18 @@ export const getCurrentUser = async (): Promise<GetUserResult> => {
       },
     })
 
-    return {
-      user,
-      success: true,
+    if (!user) {
+      return createErrorResponse('ユーザーが見つかりませんでした', 404)
     }
-  } catch {
-    return {
-      user: null,
-      success: false,
-    }
+
+    return createSuccessResponse(user)
+  } catch (error) {
+    console.error('[ERROR] getCurrentUser >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
 
-export const getUserByEmail = async (email: string): Promise<GetUserResult> => {
+export const getUserByEmail = async (email: string): Promise<ActionResponse<GetUserResult>> => {
   try {
     const user = await prisma.user.findUnique({
       where: {
@@ -44,37 +41,35 @@ export const getUserByEmail = async (email: string): Promise<GetUserResult> => {
       },
     })
 
-    return {
-      user,
-      success: true,
+    if (!user) {
+      return createErrorResponse('ユーザーが見つかりませんでした', 404)
     }
-  } catch {
-    return {
-      user: null,
-      success: false,
-    }
+
+    return createSuccessResponse(user)
+  } catch (error) {
+    console.error('[ERROR] getUserByEmail >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
 
-export const getUserById = async (id: string): Promise<GetUserResult> => {
+export const getUserById = async (id: string): Promise<ActionResponse<GetUserResult>> => {
   try {
     const user = await prisma.user.findUnique({
       where: { id },
     })
 
-    return {
-      user,
-      success: true,
+    if (!user) {
+      return createErrorResponse('ユーザーが見つかりませんでした', 404)
     }
-  } catch {
-    return {
-      user: null,
-      success: false,
-    }
+
+    return createSuccessResponse(user)
+  } catch (error) {
+    console.error('[ERROR] getUserById >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
 
-export const getUserByToken = async (token: string): Promise<GetUserResult> => {
+export const getUserByToken = async (token: string): Promise<ActionResponse<GetUserResult>> => {
   try {
     const now = new Date()
 
@@ -89,18 +84,12 @@ export const getUserByToken = async (token: string): Promise<GetUserResult> => {
 
     // パラメーターのtokenが存在しないケース
     if (!activateToken) {
-      return {
-        user: null,
-        success: false,
-      }
+      return createErrorResponse('トークンが見つかりませんでした', 404)
     }
 
     // トークンの有効期限が切れているケース
     if (activateToken.expiredAt <= now) {
-      return {
-        user: null,
-        success: false,
-      }
+      return createErrorResponse('トークンの有効期限が切れています', 400)
     }
 
     // Tips: tokenをdecodeして、payloadに含まれている email の値を取得する ★重要!!API側のsecretと同じ値を指定する
@@ -108,21 +97,34 @@ export const getUserByToken = async (token: string): Promise<GetUserResult> => {
 
     // ユーザーのメールアドレスが一致しないケース
     if (decoded.email !== activateToken.user.email) {
-      return {
-        user: null,
-        success: false,
-      }
+      return createErrorResponse('トークンが一致しませんでした', 400)
     }
 
-    return {
-      user: activateToken.user,
-      success: true,
-    }
+    return createSuccessResponse(activateToken.user)
   } catch (error) {
     console.error('[ERROR] getUserByToken >>>', error)
-    return {
-      user: null,
-      success: false,
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
+  }
+}
+
+export const getUsersByTake = async (take: number = 12): Promise<ActionResponse<GetUserResult[]>> => {
+  try {
+    // Tips: ランダムにユーザーを取得するテクニック
+    const userCount = await prisma.user.count()
+    const skip = Math.floor(Math.random() * userCount)
+
+    const users = await prisma.user.findMany({
+      take,
+      skip,
+    })
+
+    if (!users) {
+      return createErrorResponse('ユーザーが見つかりませんでした', 404)
     }
+
+    return createSuccessResponse(users)
+  } catch (error) {
+    console.error('[ERROR] getUsersByTake >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }

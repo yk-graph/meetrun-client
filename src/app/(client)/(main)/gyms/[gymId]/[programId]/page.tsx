@@ -89,7 +89,7 @@ export default async function GymProgramPage({ params }: Props) {
               <EntryProgramButton
                 key={event.id}
                 isLogin={currentUser.success}
-                isEntry={event.entries.some((entry) => entry.userId === currentUser.user?.id)}
+                isEntry={event.entries.some((entry) => entry.userId === currentUser.data?.id)}
                 calenderCode={event.calenderCode}
                 startAt={event.startAt!}
                 fee={event.eventFee}

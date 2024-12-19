@@ -6,7 +6,7 @@ export default async function ClientLayout({ children }: { children: React.React
 
   return (
     <div className="min-h-full flex flex-col">
-      <Header currentUser={currentUser.user} />
+      <Header currentUser={currentUser.data} />
       <div className="flex-1">{children}</div>
       <Footer />
     </div>

@@ -3,14 +3,13 @@ import { redirect } from 'next/navigation'
 import { getUserByToken } from '@/actions'
 import { PageContainer } from '@/components/container'
 import { Button } from '@/components/ui/button'
-import { GetUserResult } from '@/types'
 
 export default async function ResendPage({ searchParams }: { searchParams: { token: string } }) {
   const { token } = searchParams
-  const result: GetUserResult = await getUserByToken(token)
+  const result = await getUserByToken(token)
 
   // 既にアクティベートされているユーザーの場合は TOPページ にリダイレクト
-  if (result.user?.isVerified) {
+  if (result.success && result.data.isVerified) {
     redirect('/')
   }
 

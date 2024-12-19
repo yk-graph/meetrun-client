@@ -12,7 +12,7 @@ import { useOffsetTop } from '@/hooks'
 import { cn } from '@/lib/utils'
 
 interface Props {
-  currentUser: User | null
+  currentUser?: User | null
 }
 
 export const Header = ({ currentUser }: Props) => {
