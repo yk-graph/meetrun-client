@@ -4,9 +4,7 @@ import { Gym } from '@prisma/client'
 
 import { prisma } from '@/lib/prisma'
 import { ActionResponse, GetGymLocationsResult, GetGymResult } from '@/types'
-import { createErrorResponse, createSuccessResponse } from '@/utils'
-
-import PrefectureData from '../../../data/prefecture.json'
+import { convertPrefectureCodeToName, createErrorResponse, createSuccessResponse } from '@/utils'
 
 export const getGymLocations = async (): Promise<GetGymLocationsResult> => {
   try {
@@ -118,7 +116,7 @@ export const getGymCounts = async (): Promise<ActionResponse<{ name: string; fil
     const prefectureCodes = [...new Set(gymPrefectureCode.map((gym) => gym.prefectureCode))]
 
     const gymPrefectureCounts = prefectureCodes.map((prefectureCode) => ({
-      name: PrefectureData.find((prefecture) => prefecture.code === prefectureCode)!.name,
+      name: convertPrefectureCodeToName(prefectureCode)!,
       fileName: `prefecture-image-${prefectureCode}.jpg`,
       count: gymPrefectureCode.filter((gym) => gym.prefectureCode === prefectureCode).length,
     }))

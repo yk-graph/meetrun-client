@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 
 import {
   getCurrentUser,
@@ -9,12 +10,11 @@ import {
   getGymLocations,
   getUsersByTake,
 } from '@/actions'
-import { EventIndexCard, GymCountCard, TopServiceCard } from '@/components/card'
+import { EventIndexCard, GymCountCard, TopServiceCard, UserIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer } from '@/components/container'
 import { TopPageSection } from '@/components/section'
 import { Button } from '@/components/ui/button'
-import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'MeetRun | 全国4000ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
@@ -28,13 +28,11 @@ const GymMap = dynamic(() => import('@/components/map/gym-index/gym-map'), {
 
 export default async function TopPage() {
   const currentUser = await getCurrentUser()
-  const users = await getUsersByTake()
+  const users = await getUsersByTake(6)
   const gymLocationResult = await getGymLocations()
   const gymPrefecutureCount = await getGymCounts()
   const tourCategoryEvents = await getEventsInTourCategory()
   const eventCategoryEvents = await getEventsInEventCategory()
-
-  console.log('users', users)
 
   return (
     <>
@@ -112,6 +110,22 @@ export default async function TopPage() {
       <section className="py-8 sm:py-16">
         <div className="m-container mx-auto">
           <Heading tag="h2" text="参加中のメンバー" subText="MeetRun Member" />
+          {users.success ? (
+            <div className="flex flex-col gap-y-8">
+              <GridContainer minmax={240} gap={4}>
+                {users.data.map((user) => (
+                  <UserIndexCard key={user.id} user={user} />
+                ))}
+              </GridContainer>
+              <div className="flex justify-center">
+                <Button size={'sm'} variant={'outline'}>
+                  <Link href="/users">その他のメンバーを探す</Link>
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <p>Coming Soon...!</p>
+          )}
         </div>
       </section>
 

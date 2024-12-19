@@ -1,3 +1,5 @@
-import { User } from '@prisma/client'
+import { ActiveArea, User } from '@prisma/client'
 
-export type GetUserResult = User
+export type GetUserResult = User & {
+  activeAreas: ActiveArea[]
+}

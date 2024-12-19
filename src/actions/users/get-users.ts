@@ -1,13 +1,14 @@
 'use server'
 
 import jwt from 'jsonwebtoken'
+import { User } from '@prisma/client'
 
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import { ActionResponse, GetUserResult } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 
-export const getCurrentUser = async (): Promise<ActionResponse<GetUserResult>> => {
+export const getCurrentUser = async (): Promise<ActionResponse<User>> => {
   const session = await auth()
   const userId = session?.user?.id
 
@@ -33,7 +34,7 @@ export const getCurrentUser = async (): Promise<ActionResponse<GetUserResult>> =
   }
 }
 
-export const getUserByEmail = async (email: string): Promise<ActionResponse<GetUserResult>> => {
+export const getUserByEmail = async (email: string): Promise<ActionResponse<User>> => {
   try {
     const user = await prisma.user.findUnique({
       where: {
@@ -52,7 +53,7 @@ export const getUserByEmail = async (email: string): Promise<ActionResponse<GetU
   }
 }
 
-export const getUserById = async (id: string): Promise<ActionResponse<GetUserResult>> => {
+export const getUserById = async (id: string): Promise<ActionResponse<User>> => {
   try {
     const user = await prisma.user.findUnique({
       where: { id },
@@ -69,7 +70,7 @@ export const getUserById = async (id: string): Promise<ActionResponse<GetUserRes
   }
 }
 
-export const getUserByToken = async (token: string): Promise<ActionResponse<GetUserResult>> => {
+export const getUserByToken = async (token: string): Promise<ActionResponse<User>> => {
   try {
     const now = new Date()
 
@@ -116,6 +117,9 @@ export const getUsersByTake = async (take: number = 12): Promise<ActionResponse<
     const users = await prisma.user.findMany({
       take,
       skip,
+      include: {
+        activeAreas: true,
+      },
     })
 
     if (!users) {
