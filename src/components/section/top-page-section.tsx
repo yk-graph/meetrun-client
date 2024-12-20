@@ -1,10 +1,9 @@
 import Image from 'next/image'
-import Link from 'next/link'
 
 import { ChevronsDown } from 'lucide-react'
 
+import { EventSearchButton, EventSeatchResetButton, UserRegisterButton } from '@/components/action'
 import { EventSearch } from '@/components/search'
-import { UserRegisterButton } from '@/components/action'
 
 interface Props {
   isLogin: boolean
@@ -29,7 +28,11 @@ export const TopPageSection = ({ isLogin }: Props) => {
         {/* イベント検索 */}
         <div className="mt-10 flex flex-col items-center gap-y-2">
           <h3 className="text-white font-bold">運動プログラムを探す</h3>
-          <EventSearch />
+          <div className="flex flex-col items-center gap-y-4">
+            <EventSearch />
+            <EventSearchButton />
+            <EventSeatchResetButton />
+          </div>
         </div>
       </div>
 
