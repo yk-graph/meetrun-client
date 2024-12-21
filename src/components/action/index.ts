@@ -1,4 +1,5 @@
 export { EntryProgramButton } from './entry-program-button'
+export { EventModalButtom } from './event-modal-buttom'
 export { EventSearchButton } from './event-search-button'
 export { EventSeatchResetButton } from './event-search-reset-button'
 export { RegularProgramEllipsisButton } from './regular-program-ellipsis-button'

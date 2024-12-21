@@ -16,8 +16,6 @@ export const {
 } = NextAuth({
   adapter: PrismaAdapter(prisma),
 
-  session: { strategy: 'jwt' },
-
   callbacks: {
     async session({ token, session }) {
       // tokenの中身 ->　jwtでreturnしたtokenの情報がそのままtokenに入る
@@ -77,4 +75,6 @@ export const {
       },
     }),
   ],
+
+  session: { strategy: 'jwt' },
 })

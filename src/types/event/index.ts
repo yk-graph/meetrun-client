@@ -1,4 +1,12 @@
-import { Entry, Event, Gym, Note, Program, User } from '@prisma/client'
+import { Category, Entry, Event, Gym, Note, Program, User } from '@prisma/client'
+
+export type EventSearchParams = {
+  searchParams: {
+    date?: string
+    cityCode?: string
+    category?: Category
+  }
+}
 
 export type EventResult = Event & {
   entries: (Entry & {

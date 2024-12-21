@@ -1,0 +1,92 @@
+import type { Metadata } from 'next'
+
+import { getEvents } from '@/actions'
+import { EventModalButtom } from '@/components/action'
+import { EventResultCard } from '@/components/card'
+import { Heading } from '@/components/common'
+import { GridContainer, PageContainer } from '@/components/container'
+import { MainTopContent } from '@/components/template'
+import { PROGRAM_CATEGORY } from '@/constants'
+import { EventSearchParams } from '@/types/event'
+import { convertCityCodeToName } from '@/utils'
+
+async function fetchEvents({ searchParams }: EventSearchParams) {
+  const result = await getEvents({ searchParams })
+  if (!result.success) return undefined
+  return result.data
+}
+
+const replaceDate = (date: string) => `${date.slice(4, 6)}月${date.slice(6, 8)}日`
+
+export async function generateMetadata({ searchParams }: EventSearchParams): Promise<Metadata> {
+  const { date } = searchParams
+
+  return {
+    title: date ? `MeetRun | ${replaceDate(date)}に実施するプログラム一覧` : 'MeetRun | プログラム一覧',
+    description:
+      'ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。MeetRunは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
+  }
+}
+
+export default async function EventsPage({ searchParams }: EventSearchParams) {
+  const events = await fetchEvents({ searchParams })
+  const { date, cityCode, category } = searchParams
+
+  const hasQuery = !!date || !!cityCode || !!category
+
+  return (
+    <PageContainer
+      containerSize="md"
+      topContent={
+        <MainTopContent
+          coverImage={'/image/common/fitness-1.jpg'}
+          title={'開催プログラム一覧'}
+          headContents={
+            <div className="flex flex-col gap-y-4 items-center">
+              {/* クエリパラメータがある場合は検索条件を表示 | ない場合は検索するように誘導 */}
+              {hasQuery ? (
+                <div className="flex flex-col items-center text-white font-bold">
+                  <div className="flex justify-center gap-x-2">
+                    {date && <p>{replaceDate(date)}</p>}
+                    {cityCode && <p>{convertCityCodeToName(cityCode)}</p>}
+                    {category && <p>{PROGRAM_CATEGORY[category]}</p>}
+                  </div>
+                  {(date || cityCode || category) && (
+                    <p>
+                      {events && !!events.length
+                        ? `${events.length}件のプログラムがヒットしました`
+                        : 'ヒットしたプログラムはありませんでした'}
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <p className="text-white">検索条件を入力してください</p>
+              )}
+              <EventModalButtom searchParams={searchParams} />
+            </div>
+          }
+        />
+      }
+    >
+      <section>
+        <Heading
+          tag="h2"
+          text="プログラム一覧"
+          subText="MeetRun Programs"
+          description={
+            (date || cityCode || category) && (
+              <p className="text-sm text-slate-500">
+                {events && !!events.length
+                  ? `${events.length}件のプログラムがヒットしました`
+                  : 'ヒットしたプログラムはありませんでした'}
+              </p>
+            )
+          }
+        />
+        <GridContainer minmax={160} gap={4}>
+          {events && events.map((event) => <EventResultCard key={event.id} event={event} />)}
+        </GridContainer>
+      </section>
+    </PageContainer>
+  )
+}

@@ -2,7 +2,7 @@ import type { Metadata, ResolvingMetadata } from 'next'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 
-import { getCurrentUser, getEvents, getGymProgram } from '@/actions'
+import { getCurrentUser, getEventsByGymProgramId, getGymProgram } from '@/actions'
 import { EntryProgramButton } from '@/components/action'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
@@ -48,7 +48,7 @@ const InfoMap = dynamic(() => import('@/components/map/single/info-map'), {
 export default async function GymProgramPage({ params }: Props) {
   const { gymId, programId } = params
   const gymProgram = await fetchGymProgram(gymId, programId)
-  const events = await getEvents(gymId, programId).then((res) => (res.success && res.data) || null)
+  const events = await getEventsByGymProgramId(gymId, programId).then((res) => (res.success && res.data) || null)
   const currentUser = await getCurrentUser()
 
   const now = new Date()

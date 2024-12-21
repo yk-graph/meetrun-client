@@ -8,6 +8,7 @@ export {
   getEvent,
   getEvents,
   getEventsByGymId,
+  getEventsByGymProgramId,
   getEventsByUserId,
   getEventsInEventCategory,
   getEventsInTourCategory,
