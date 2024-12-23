@@ -2,6 +2,7 @@
 
 import { EventStatus } from '@prisma/client'
 
+import { FETCH_EVENT_LIMIT } from '@/constants'
 import { prisma } from '@/lib/prisma'
 import { ActionResponse, EventResult, EventSearchParams, EventSearchResult } from '@/types'
 import { convertStringToDate, createErrorResponse, createSuccessResponse } from '@/utils'
@@ -50,14 +51,16 @@ export const getEvent = async (
 }
 
 export const getEvents = async ({ searchParams }: EventSearchParams): Promise<ActionResponse<EventSearchResult>> => {
-  const { date, prefectureCode, cityCode, category } = searchParams
+  const { date, prefectureCode, cityCode, category, page } = searchParams
+
+  const skip = page ? (page - 1) * FETCH_EVENT_LIMIT : undefined // 指定した件数ごとにページネーションする
 
   // Tips: 日付指定で検索する場合、該当日の00:00:00から23:59:59までのイベントを取得する
   const startDate = date && convertStringToDate(date)
   const endDate = startDate && new Date(startDate.getTime() + 24 * 60 * 60 * 1000)
 
-  try {
-    const query = {
+  const query = {
+    where: {
       status: {
         in: ['OPEN', 'FIXED'] as EventStatus[],
       },
@@ -77,14 +80,16 @@ export const getEvents = async ({ searchParams }: EventSearchParams): Promise<Ac
           category,
         },
       },
-    }
+    },
+  }
 
-    const count = await prisma.event.count({
-      where: query,
-    })
+  try {
+    const count = await prisma.event.count({ ...query })
 
     const events = await prisma.event.findMany({
-      where: query,
+      ...query,
+      take: FETCH_EVENT_LIMIT, // 1ページに表示する件数の指定
+      skip, // 何件目から取得するかの指定
       include: {
         entries: {
           include: {
@@ -106,7 +111,6 @@ export const getEvents = async ({ searchParams }: EventSearchParams): Promise<Ac
       orderBy: {
         startAt: 'asc',
       },
-      take: 40,
     })
 
     if (!events.length) {

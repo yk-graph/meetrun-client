@@ -3,10 +3,10 @@ import type { Metadata } from 'next'
 import { getEvents } from '@/actions'
 import { EventModalButtom } from '@/components/action'
 import { EventResultCard } from '@/components/card'
-import { Heading } from '@/components/common'
+import { Heading, Pagination } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { MainTopContent } from '@/components/template'
-import { PROGRAM_CATEGORY } from '@/constants'
+import { FETCH_EVENT_LIMIT, PROGRAM_CATEGORY } from '@/constants'
 import { EventSearchParams } from '@/types'
 import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ searchParams }: EventSearchParams): Pro
 
 export default async function EventsPage({ searchParams }: EventSearchParams) {
   const { count, events } = await fetchEventsAndCount({ searchParams })
-  const { date, prefectureCode, cityCode, category } = searchParams
+  const { date, prefectureCode, cityCode, category, page } = searchParams
 
   const hasQuery = !!date || !!prefectureCode || !!cityCode || !!category
 
@@ -47,25 +47,22 @@ export default async function EventsPage({ searchParams }: EventSearchParams) {
           title={'開催プログラム一覧'}
           headContents={
             <div className="flex flex-col gap-y-4 items-center">
-              {/* クエリパラメータがある場合は検索条件を表示 | ない場合は検索するように誘導 */}
-              {hasQuery ? (
-                <div className="flex flex-col items-center text-white font-bold">
-                  <div className="flex justify-center gap-x-2">
-                    {date && <p>{replaceDate(date)}</p>}
-                    {prefectureCode && cityCode ? (
-                      <p>{convertCityCodeToName(cityCode)}</p>
-                    ) : prefectureCode ? (
-                      convertPrefectureCodeToName(prefectureCode)
-                    ) : cityCode ? (
-                      convertCityCodeToName(cityCode)
-                    ) : null}
-                    {category && <p>{PROGRAM_CATEGORY[category]}</p>}
-                  </div>
-                  {(date || prefectureCode || cityCode || category) && <p>{count}件のプログラムがヒットしました</p>}
+              <div className="flex flex-col items-center text-white font-bold">
+                <div className="flex justify-center gap-x-2">
+                  {date && <p>{replaceDate(date)}</p>}
+                  {prefectureCode && cityCode ? (
+                    <p>{convertCityCodeToName(cityCode)}</p>
+                  ) : prefectureCode ? (
+                    convertPrefectureCodeToName(prefectureCode)
+                  ) : cityCode ? (
+                    convertCityCodeToName(cityCode)
+                  ) : null}
+                  {category && <p>{PROGRAM_CATEGORY[category]}</p>}
                 </div>
-              ) : (
-                <p className="text-white">検索条件を入力してください</p>
-              )}
+                <p>{count}件のプログラムがヒットしました</p>
+                {!hasQuery && <p>検索条件を絞ってください</p>}
+              </div>
+
               <EventModalButtom searchParams={searchParams} />
             </div>
           }
@@ -86,6 +83,9 @@ export default async function EventsPage({ searchParams }: EventSearchParams) {
         <GridContainer minmax={160} gap={4}>
           {events && events.map((event) => <EventResultCard key={event.id} event={event} />)}
         </GridContainer>
+      </section>
+      <section>
+        <Pagination currentPage={page ? Number(page) : 1} totalPage={Math.ceil(count / FETCH_EVENT_LIMIT)} />
       </section>
     </PageContainer>
   )
