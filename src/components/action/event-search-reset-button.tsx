@@ -3,17 +3,10 @@
 import { useEventSearch } from '@/stores'
 
 export const EventSeatchResetButton = () => {
-  const { setWhen, setDate, setCityCode, setCategory } = useEventSearch()
-
-  const handleClickReset = () => {
-    setWhen(undefined)
-    setDate(undefined)
-    setCityCode(undefined)
-    setCategory(undefined)
-  }
+  const { reset } = useEventSearch()
 
   return (
-    <button className="text-white text-xs" onClick={handleClickReset}>
+    <button className="text-white text-xs" onClick={() => reset()}>
       条件クリア
     </button>
   )

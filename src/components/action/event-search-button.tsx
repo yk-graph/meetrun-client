@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 
 export const EventSearchButton = () => {
   const router = useRouter()
-  const { date, cityCode, category } = useEventSearch()
+  const { date, prefectureCode, cityCode, category } = useEventSearch()
 
   const handleClickSearch = () => {
     const query = qs.stringify({
@@ -18,6 +18,7 @@ export const EventSearchButton = () => {
             '0'
           )}`
         : undefined,
+      prefectureCode,
       cityCode,
       category,
     })

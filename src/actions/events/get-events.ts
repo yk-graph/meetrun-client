@@ -1,10 +1,10 @@
 'use server'
 
+import { EventStatus } from '@prisma/client'
+
 import { prisma } from '@/lib/prisma'
-import { ActionResponse, EventResult } from '@/types'
-import { EventSearchParams } from '@/types/event'
-import { createErrorResponse, createSuccessResponse } from '@/utils'
-import { convertStringToDate } from '@/utils'
+import { ActionResponse, EventResult, EventSearchParams, EventSearchResult } from '@/types'
+import { convertStringToDate, createErrorResponse, createSuccessResponse } from '@/utils'
 
 export const getEvent = async (
   gymId: string,
@@ -49,35 +49,42 @@ export const getEvent = async (
   }
 }
 
-export const getEvents = async ({ searchParams }: EventSearchParams): Promise<ActionResponse<EventResult[]>> => {
-  const { date, cityCode, category } = searchParams
+export const getEvents = async ({ searchParams }: EventSearchParams): Promise<ActionResponse<EventSearchResult>> => {
+  const { date, prefectureCode, cityCode, category } = searchParams
 
   // Tips: 日付指定で検索する場合、該当日の00:00:00から23:59:59までのイベントを取得する
   const startDate = date && convertStringToDate(date)
   const endDate = startDate && new Date(startDate.getTime() + 24 * 60 * 60 * 1000)
 
   try {
-    const events = await prisma.event.findMany({
-      where: {
-        status: {
-          in: ['OPEN', 'FIXED'],
+    const query = {
+      status: {
+        in: ['OPEN', 'FIXED'] as EventStatus[],
+      },
+      limitAt: {
+        gte: new Date(),
+      },
+      startAt: {
+        gte: startDate, // 指定日付の00:00:00
+        lt: endDate, // 翌日の00:00:00 | lt は未満なので当日の23:59:59
+      },
+      gymProgram: {
+        gym: {
+          prefectureCode: prefectureCode ? prefectureCode : undefined,
+          cityCode: cityCode ? cityCode : undefined,
         },
-        limitAt: {
-          gte: new Date(),
-        },
-        startAt: {
-          gte: startDate, // 指定日付の00:00:00
-          lt: endDate, // 翌日の00:00:00 | lt は未満なので当日の23:59:59
-        },
-        gymProgram: {
-          gym: {
-            cityCode,
-          },
-          program: {
-            category,
-          },
+        program: {
+          category,
         },
       },
+    }
+
+    const count = await prisma.event.count({
+      where: query,
+    })
+
+    const events = await prisma.event.findMany({
+      where: query,
       include: {
         entries: {
           include: {
@@ -106,7 +113,12 @@ export const getEvents = async ({ searchParams }: EventSearchParams): Promise<Ac
       return createErrorResponse('該当するイベントはありません', 404)
     }
 
-    return createSuccessResponse(events)
+    const result = {
+      count,
+      events,
+    }
+
+    return createSuccessResponse(result)
   } catch (error) {
     console.error('[ERROR] getEvents >>>', error)
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)

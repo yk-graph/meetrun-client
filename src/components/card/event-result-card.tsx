@@ -1,12 +1,11 @@
-import Link from 'next/link'
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { format } from 'date-fns'
 import { ja } from 'date-fns/locale'
 
-import { EventResult } from '@/types'
-import { Avatar } from '@/components/image'
 import { Badge } from '@/components/ui/badge'
+import { EventResult } from '@/types'
 
 interface Props {
   event: EventResult
@@ -35,7 +34,7 @@ export const EventResultCard = ({
         </div>
         <div className="absolute z-10 bottom-0 h-32 w-fit m-auto p-2 flex flex-col">
           <p className="text-white text-xs font-bold">{format(event.startAt!, 'MM/dd HH:mm (E)', { locale: ja })}</p>
-          <div className="h-[1px] w-20 bg-white" />
+          <div className="h-[1px] w-20 bg-white my-0.5" />
           <h3 className="text-white text-sm font-bold whitespace-pre-wrap line-clamp-3">{program.title}</h3>
           <p className="text-white text-xs">@MeetRun{gym.name}</p>
         </div>

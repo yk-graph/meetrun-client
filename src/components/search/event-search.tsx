@@ -4,16 +4,26 @@ import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Separator } from '@/components/ui/separator'
 import { PROGRAM_CATEGORY } from '@/constants'
-import { useAreaList } from '@/hooks'
-import { useEventSearch, whenOptions, categoryOptions } from '@/stores'
+import { categoryOptions, useEventSearch, whenOptions } from '@/stores'
 import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
 export const EventSearch = () => {
-  const { selectedPrefecture, setPrefecture, displayPrefectureList, displayCityList } = useAreaList()
-  const { when, setWhen, cityCode, setCityCode, category, setCategory } = useEventSearch()
+  const {
+    when,
+    setWhen,
+    prefectureCode,
+    setPrefectureCode,
+    cityCode,
+    setCityCode,
+    category,
+    setCategory,
+    displayPrefectureList,
+    displayCityList,
+  } = useEventSearch()
 
   return (
     <div className="w-fit flex items-center gap-0 sm:gap-2 bg-white px-2 rounded-md">
+      {/* when */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button size="sm" variant="ghost" className="text-slate-500 text-xs sm:text-sm max-w-24 px-1">
@@ -33,24 +43,26 @@ export const EventSearch = () => {
 
       <Separator orientation={'vertical'} className="border-slate-500 h-4" />
 
+      {/* prefectureCode */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button size="sm" variant="ghost" className="text-slate-500 text-xs sm:text-sm max-w-24 px-1">
             <span className="text-ellipsis overflow-hidden">
-              {selectedPrefecture ? convertPrefectureCodeToName(selectedPrefecture) : 'どこで'}
+              {prefectureCode ? convertPrefectureCodeToName(prefectureCode) : 'どこで'}
             </span>
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-20 max-h-60 overflow-y-scroll">
           {displayPrefectureList.map((prefecture) => (
-            <DropdownMenuItem key={prefecture.value} onSelect={() => setPrefecture(prefecture.value)}>
+            <DropdownMenuItem key={prefecture.value} onSelect={() => setPrefectureCode(prefecture.value)}>
               {prefecture.label}
             </DropdownMenuItem>
           ))}
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {selectedPrefecture && (
+      {/* cityCode */}
+      {prefectureCode && (
         <>
           <Separator orientation={'vertical'} className="border-slate-500 h-4" />
 
@@ -75,6 +87,7 @@ export const EventSearch = () => {
 
       <Separator orientation={'vertical'} className="border-slate-500 h-4" />
 
+      {/* category */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button size="sm" variant="ghost" className="text-slate-500 text-xs sm:text-sm max-w-24 px-1">

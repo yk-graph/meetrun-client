@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { EventSearchParams } from '@/types/event'
+import { EventSearchParams } from '@/types'
 
 export const EventModalButtom = ({ searchParams }: EventSearchParams) => {
   return (

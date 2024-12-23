@@ -3,6 +3,7 @@ import { Category, Entry, Event, Gym, Note, Program, User } from '@prisma/client
 export type EventSearchParams = {
   searchParams: {
     date?: string
+    prefectureCode?: string
     cityCode?: string
     category?: Category
   }
@@ -19,4 +20,9 @@ export type EventResult = Event & {
     }
     gym: Gym
   }
+}
+
+export type EventSearchResult = {
+  count: number
+  events: EventResult[]
 }

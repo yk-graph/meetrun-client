@@ -7,12 +7,16 @@ import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { MainTopContent } from '@/components/template'
 import { PROGRAM_CATEGORY } from '@/constants'
-import { EventSearchParams } from '@/types/event'
-import { convertCityCodeToName } from '@/utils'
+import { EventSearchParams } from '@/types'
+import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
-async function fetchEvents({ searchParams }: EventSearchParams) {
+async function fetchEventsAndCount({ searchParams }: EventSearchParams) {
   const result = await getEvents({ searchParams })
-  if (!result.success) return undefined
+  if (!result.success)
+    return {
+      count: 0,
+      events: undefined,
+    }
   return result.data
 }
 
@@ -29,10 +33,10 @@ export async function generateMetadata({ searchParams }: EventSearchParams): Pro
 }
 
 export default async function EventsPage({ searchParams }: EventSearchParams) {
-  const events = await fetchEvents({ searchParams })
-  const { date, cityCode, category } = searchParams
+  const { count, events } = await fetchEventsAndCount({ searchParams })
+  const { date, prefectureCode, cityCode, category } = searchParams
 
-  const hasQuery = !!date || !!cityCode || !!category
+  const hasQuery = !!date || !!prefectureCode || !!cityCode || !!category
 
   return (
     <PageContainer
@@ -48,16 +52,16 @@ export default async function EventsPage({ searchParams }: EventSearchParams) {
                 <div className="flex flex-col items-center text-white font-bold">
                   <div className="flex justify-center gap-x-2">
                     {date && <p>{replaceDate(date)}</p>}
-                    {cityCode && <p>{convertCityCodeToName(cityCode)}</p>}
+                    {prefectureCode && cityCode ? (
+                      <p>{convertCityCodeToName(cityCode)}</p>
+                    ) : prefectureCode ? (
+                      convertPrefectureCodeToName(prefectureCode)
+                    ) : cityCode ? (
+                      convertCityCodeToName(cityCode)
+                    ) : null}
                     {category && <p>{PROGRAM_CATEGORY[category]}</p>}
                   </div>
-                  {(date || cityCode || category) && (
-                    <p>
-                      {events && !!events.length
-                        ? `${events.length}件のプログラムがヒットしました`
-                        : 'ヒットしたプログラムはありませんでした'}
-                    </p>
-                  )}
+                  {(date || prefectureCode || cityCode || category) && <p>{count}件のプログラムがヒットしました</p>}
                 </div>
               ) : (
                 <p className="text-white">検索条件を入力してください</p>
@@ -74,12 +78,8 @@ export default async function EventsPage({ searchParams }: EventSearchParams) {
           text="プログラム一覧"
           subText="MeetRun Programs"
           description={
-            (date || cityCode || category) && (
-              <p className="text-sm text-slate-500">
-                {events && !!events.length
-                  ? `${events.length}件のプログラムがヒットしました`
-                  : 'ヒットしたプログラムはありませんでした'}
-              </p>
+            (date || !!prefectureCode || cityCode || category) && (
+              <p className="text-sm text-slate-500">{count}件のプログラムがヒットしました</p>
             )
           }
         />
