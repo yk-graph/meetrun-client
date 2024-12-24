@@ -126,11 +126,13 @@ model User {
   staffs              Staff[]           // ジムのスタッフ
   programs            Program[]         // 作成したプログラム
   entries             Entry[]           // イベントの参加者
+
+  @@map("users")
 }
 
 model ActivateToken {
   id                  Int               @id @default(autoincrement())
-  userId              String            @db.VarChar(10) // ユーザーID
+  userId              String            @db.VarChar(10) @map("user_id") // ユーザーID
   token               String            @unique
   createdAt           DateTime          @default(now()) @map("created_at") // トークン作成日時
   expiredAt           DateTime          @map("expired_at") // トークンの有効期限
@@ -143,7 +145,7 @@ model ActivateToken {
 
 model PasswordResetToken {
   id                  Int               @id @default(autoincrement())
-  userId              String            @db.VarChar(10) // ユーザーID
+  userId              String            @db.VarChar(10) @map("user_id") // ユーザーID
   token               String            @unique
   createdAt           DateTime          @default(now()) @map("created_at") // トークン作成日時
   expiredAt           DateTime          @map("expired_at") // トークンの有効期限
@@ -155,7 +157,7 @@ model PasswordResetToken {
 }
 
 model ActiveArea {
-  userId              String            @db.VarChar(10) // ユーザーID
+  userId              String            @db.VarChar(10) @map("user_id") // ユーザーID
   prefectureCode      String            @db.VarChar(2) @map("prefecture_code") // 都道府県コード
   cityCode            String            @db.VarChar(5) @map("city_code") // 市区町村コード
   // belongs_to
@@ -170,13 +172,13 @@ model ActiveArea {
 
 model Story {
   id                  Int               @id @default(autoincrement())
-  userId              String            @db.VarChar(10) // ユーザーID
+  userId              String            @db.VarChar(10) @map("user_id") // ユーザーID
   title               String            @db.VarChar(50) // タイトル
   content             String            @db.Text // 内容
   // belongs_to
   user                User              @relation(fields: [userId], references: [id])
 
-  @@map("user_stories")
+  @@map("stories")
 }
 
 model Gym {
@@ -187,6 +189,7 @@ model Gym {
   tagline             String            // PR文
   coverImage          String            @map("cover_image") // カバー用の画像の文字列
   access              String            // 最寄りの駅からのアクセス情報
+  location            String            // 公園名や施設名など
   lat                 Decimal           @db.Decimal(8,6) // 緯度
   lng                 Decimal           @db.Decimal(9,6) // 経度
   // timestamps
@@ -202,17 +205,19 @@ model Gym {
   @@index([prefectureCode, cityCode]) // 地域での検索用
   @@index([lat, lng]) // 位置情報での検索用
   @@index([name]) // ジム名での検索用
+  @@map("gyms")
 }
 
 model Staff { // ジムのスタッフは、該当のジムに紐づいているMeetRun公式プログラムを管理画面に入って編集することができる
-  gymId               String            @db.VarChar(10) // ジムID
-  userId              String            @db.VarChar(10) // ユーザーID
+  gymId               String            @db.VarChar(10) @map("gym_id") // ジムID
+  userId              String            @db.VarChar(10) @map("user_id") // ユーザーID
   // belongs_to
   gym                 Gym               @relation(fields: [gymId], references: [id])
   user                User              @relation(fields: [userId], references: [id])
 
   @@id([gymId, userId])
   @@unique([gymId, userId])
+  @@map("staffs")
 }
 
 model Program { // プログラムはユーザーが作成することができる | 作成したプログラムはどのジムで提供できるかを設定する
@@ -235,20 +240,23 @@ model Program { // プログラムはユーザーが作成することができ�
   creator             User              @relation(fields: [creatorId], references: [id], onDelete: Cascade)
 
   @@index([category]) // カテゴリーでの検索用
+  @@map("programs")
 }
 
 model Note { // プログラムの詳細情報
   id                  Int               @id @default(autoincrement())
-  programId           String            @db.VarChar(24) // プログラムID
+  programId           String            @db.VarChar(24) @map("program_id") // プログラムID
   title               String            @db.VarChar(20) // タイトル
   content             String            @db.Text // 内容
   // belongs_to
   program             Program           @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@map("notes")
 }
 
 model GymProgram { // ジムとプログラムの中間テーブル | ジムで提供するプログラムを管理する
-  gymId               String            @db.VarChar(10) // ジムID
-  programId           String            @db.VarChar(24) // プログラムID
+  gymId               String            @db.VarChar(10) @map("gym_id") // ジムID
+  programId           String            @db.VarChar(24) @map("program_id") // プログラムID
   // has_many
   events              Event[]           // ジムで提供するプログラムのイベント
   // belongs_to
@@ -256,16 +264,15 @@ model GymProgram { // ジムとプログラムの中間テーブル | ジムで�
   program             Program           @relation(fields: [programId], references: [id])
 
   @@id([gymId, programId])
-  @@map("gym_programs")
-
   @@index([gymId]) // ジムごとのプログラム一覧取得用
   @@index([programId]) // プログラムごとの提供ジム一覧取得用
+  @@map("gym_programs")
 }
 
 model Event { // ジムプログラムの日時が決まっているもの・催行が決定したジムプログラムをイベントとして扱い管理する
   id                  String            @id @db.VarChar(10) // nanoId で生成したユニークID
-  gymId               String            @db.VarChar(10) // ジムID
-  programId           String            @db.VarChar(24) // プログラムID
+  gymId               String            @db.VarChar(10) @map("gym_id") // ジムID
+  programId           String            @db.VarChar(24) @map("program_id") // プログラムID
   calenderCode        String            @db.VarChar(8) @map("calender_code") // 20240101 のように日付の形式で管理する
   eventFee            String            @map("event_fee") // イベントの参加費※自由入力
   status              EventStatus       @default(OPEN) // イベントのステータス
@@ -283,13 +290,14 @@ model Event { // ジムプログラムの日時が決まっているもの・催
   @@index([startAt]) // 開催日時での検索用
   @@index([status]) // ステータスでの検索用
   @@index([gymId, programId, status]) // ジムプログラムごとのイベント一覧取得用（ステータスでの絞り込みも考慮）
+  @@map("events")
 }
 
 // イベントの参加者
 model Entry {
   id                  Int               @id @default(autoincrement())
-  eventId             String            @db.VarChar(10) // イベントID
-  userId              String            @db.VarChar(10) // ユーザーID
+  eventId             String            @db.VarChar(10) @map("event_id") // イベントID
+  userId              String            @db.VarChar(10) @map("user_id") // ユーザーID
   entryStatus         EntryStatus       @default(ENTRY) @map("entry_status") // エントリー状況
   // timestamps
   createdAt           DateTime          @default(now()) @map("created_at")
@@ -304,4 +312,5 @@ model Entry {
   @@index([userId]) // ユーザーごとの参加イベント一覧取得用
   @@index([entryStatus]) // エントリーステータスでの検索用
   @@unique([eventId, userId]) // 重複エントリー防止用
+  @@map("entries")
 }
