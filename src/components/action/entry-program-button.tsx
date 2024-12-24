@@ -8,7 +8,6 @@ import { ja } from 'date-fns/locale'
 import { LoginForm } from '@/components/form'
 import { cn } from '@/lib/utils'
 import { useAuthModal } from '@/stores'
-import { use } from 'react'
 
 interface Props {
   isLogin: boolean

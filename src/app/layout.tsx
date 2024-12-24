@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Gantari, Zen_Maru_Gothic } from 'next/font/google'
 import './globals.css'
 
-import { ConfettiProvider, ModalProvider, ToastProvider } from '@/providers'
+import { AuthModalProvider, ConfettiProvider, ToastProvider } from '@/providers'
 
 // Tips: Google Fonts から複数のフォントを取得して反映させる方法
 const maru = Zen_Maru_Gothic({
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ja" className={`${maru.variable} ${gantari.variable}`}>
       <body>
         {/* Providers */}
-        <ModalProvider />
+        <AuthModalProvider />
         <ConfettiProvider />
         <ToastProvider />
 

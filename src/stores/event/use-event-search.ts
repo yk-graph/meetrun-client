@@ -71,8 +71,6 @@ type EventSearch = {
   setWhen: (when: (typeof whenOptions)[number]['value'] | undefined) => void
   date?: Date // 選択した日付のDateオブジェクト
   setDate: (date: Date | undefined) => void
-  prefKey: number // Tips: セレクトボックスを初期状態に戻すためのキー
-  setPrefKey: (prefKey: number) => void
   prefectureCode?: string // 選択した都道府県のコード
   setPrefectureCode: (prefectureCode: string | undefined) => void
   cityCode?: string // 選択した市区町村のコード
@@ -104,8 +102,6 @@ export const useEventSearch = create<EventSearch>((set, get) => ({
   },
   date: undefined,
   setDate: (date) => set({ date }),
-  prefKey: +new Date(),
-  setPrefKey: () => set({ prefKey: +new Date() }),
   prefectureCode: undefined,
   setPrefectureCode: (prefectureCode) => {
     const { cityCode } = get()
@@ -133,7 +129,6 @@ export const useEventSearch = create<EventSearch>((set, get) => ({
     set({
       when: undefined,
       date: undefined,
-      prefKey: +new Date(),
       prefectureCode: undefined,
       cityCode: undefined,
       category: undefined,

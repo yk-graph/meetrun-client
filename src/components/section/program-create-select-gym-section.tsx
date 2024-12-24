@@ -36,6 +36,7 @@ export const ProgramCreateSelectGymSection = () => {
         selectedPrefecture={selectedPrefecture}
         handlePrefectureChange={handlePrefectureChange}
         handleCityChange={handleCityChange}
+        label
       />
 
       <p className="text-sm mb-1">都道府県と市区町村を選択するとジムが表示されるので選択してください</p>

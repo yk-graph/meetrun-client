@@ -3,7 +3,7 @@
 import { Dialog } from '@/components/ui/dialog'
 import { useAuthModal } from '@/stores'
 
-export const ModalProvider = () => {
+export const AuthModalProvider = () => {
   const { isOpen, onOpen, onClose, content } = useAuthModal()
 
   const onChange = (open: boolean) => {
