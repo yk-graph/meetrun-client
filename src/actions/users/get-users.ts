@@ -1,11 +1,12 @@
 'use server'
 
-import jwt from 'jsonwebtoken'
 import { User } from '@prisma/client'
+import jwt from 'jsonwebtoken'
 
+import { FETCH_USER_LIMIT } from '@/constants'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { ActionResponse, GetUserResult } from '@/types'
+import { ActionResponse, GetUserResult, UserSearchParams, UserSearchResult } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 
 export const getCurrentUser = async (): Promise<ActionResponse<User>> => {
@@ -30,6 +31,60 @@ export const getCurrentUser = async (): Promise<ActionResponse<User>> => {
     return createSuccessResponse(user)
   } catch (error) {
     console.error('[ERROR] getCurrentUser >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
+  }
+}
+
+export const getUsers = async ({ searchParams }: UserSearchParams): Promise<ActionResponse<UserSearchResult>> => {
+  const { gender, age, job, requireMatching, keyword, prefectureCode, cityCode, page } = searchParams
+
+  const skip = page ? (page - 1) * FETCH_USER_LIMIT : undefined // 指定した件数ごとにページネーションする
+
+  const query = {
+    where: {
+      gender: gender ? gender : undefined,
+      job: job ? job : undefined,
+      age: age ? age : undefined,
+      requireMatching: requireMatching ? requireMatching : undefined,
+      activeAreas: {
+        some: {
+          prefectureCode: prefectureCode ? prefectureCode : undefined,
+          cityCode: cityCode ? cityCode : undefined,
+        },
+      },
+      OR: [
+        { name: { contains: keyword || '' } },
+        { profile: { contains: keyword || '' } },
+        { company: { contains: keyword || '' } },
+        { position: { contains: keyword || '' } },
+      ],
+    },
+  }
+
+  try {
+    const count = await prisma.user.count({ ...query })
+
+    const users = await prisma.user.findMany({
+      ...query,
+      take: FETCH_USER_LIMIT, // 1ページに表示する件数の指定
+      skip, // 何件目から取得するかの指定
+      include: {
+        activeAreas: true,
+      },
+    })
+
+    if (!users.length) {
+      return createErrorResponse('該当するイベントはありません', 404)
+    }
+
+    const result = {
+      count,
+      users,
+    }
+
+    return createSuccessResponse(result)
+  } catch (error) {
+    console.error('[ERROR] getUsers >>>', error)
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }

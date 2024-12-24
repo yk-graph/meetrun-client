@@ -19,10 +19,12 @@ type EventModal = {
   setPrefectureCode: (prefectureCode: string | undefined) => void
   cityCode?: string // 選択した市区町村のコード
   setCityCode: (cityCode: string | undefined) => void
+  categoryKey: number // カテゴリのセレクトボックスをリセットするためのキー
+  setCategoryKey: (categoryKey: number) => void
   category?: Category // 選択したカテゴリ
   setCategory: (category: Category | undefined) => void
-  keyword?: string // キーワード
-  setKeyword: (keyword: string | undefined) => void
+  keyword: string // キーワード
+  setKeyword: (keyword: string) => void
 
   displayPrefectureList: SelectOptionType[] // 都道府県の選択肢
   displayCityList: SelectOptionType[] // 市区町村の選択肢
@@ -72,9 +74,12 @@ export const useEventModal = create<EventModal>((set, get) => ({
   },
   cityCode: undefined,
   setCityCode: (cityCode) => set({ cityCode }),
+
+  categoryKey: +new Date(),
+  setCategoryKey: (categoryKey) => set({ categoryKey }),
   category: undefined,
   setCategory: (category) => set({ category }),
-  keyword: undefined,
+  keyword: '',
   setKeyword: (keyword) => set({ keyword }),
 
   displayPrefectureList: getDisplayPrefectureList(),
@@ -86,8 +91,9 @@ export const useEventModal = create<EventModal>((set, get) => ({
       prefKey: +new Date(),
       prefectureCode: undefined,
       cityCode: undefined,
+      categoryKey: +new Date(),
       category: undefined,
-      keyword: undefined,
+      keyword: '',
     })
   },
 }))

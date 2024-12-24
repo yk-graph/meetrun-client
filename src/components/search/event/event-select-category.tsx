@@ -7,14 +7,14 @@ import { PROGRAM_CATEGORY } from '@/constants'
 import { useEventModal } from '@/stores'
 
 export const EventSelectCategory = () => {
-  const { category, setCategory } = useEventModal()
+  const { categoryKey, category, setCategory } = useEventModal()
 
   const handleOnChange = (value: string) => {
     setCategory(value as Category)
   }
 
   return (
-    <Select onValueChange={handleOnChange} defaultValue={category}>
+    <Select key={categoryKey} onValueChange={handleOnChange} defaultValue={category}>
       <SelectTrigger className="w-full">
         <SelectValue placeholder="カテゴリーを選択" />
       </SelectTrigger>
