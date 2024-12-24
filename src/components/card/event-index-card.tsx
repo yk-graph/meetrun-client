@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -34,9 +36,7 @@ export const EventIndexCard = ({
           <Badge variant={'white'}>{event.eventFee}</Badge>
         </div>
         <div className="absolute z-10 inset-y-0 left-4 bottom-8 h-fit w-fit m-auto flex flex-col gap-y-1">
-          {/* <p className="text-white text-sm font-bold">{format(event.startAt!, 'MM/dd HH:mm (E)', { locale: ja })}</p> */}
-          <p className="text-white text-sm font-bold">{format(event.startAt!, 'MM/dd (E)', { locale: ja })}</p>
-          <p className="text-white text-sm font-bold">{format(event.startAt!, 'HH:mm', { locale: ja })}</p>
+          <p className="text-white text-sm font-bold">{format(event.startAt!, 'MM/dd HH:mm (E)', { locale: ja })}</p>
           <div className="h-[1px] w-20 bg-white" />
           <h3 className="text-white font-bold whitespace-pre-wrap">{program.title}</h3>
           <p className="text-white text-sm">@MeetRun{gym.name}</p>
