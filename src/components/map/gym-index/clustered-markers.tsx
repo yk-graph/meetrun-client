@@ -83,7 +83,7 @@ export const ClusteredMarkers = ({ gymLocations, buttonLabel, prefixHref }: Prop
         >
           <div className="absolute inset-0 mx-auto top-12 h-20 w-5/6 rounded-md overflow-hidden group">
             <Image
-              src={`/image/gym/${selectedGym?.coverImage}`}
+              src={selectedGym?.coverImage || '/image/gym/image-0.jpg'}
               alt={`MeetRun${selectedGym?.name}`}
               fill
               sizes="100%"

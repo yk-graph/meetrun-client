@@ -69,7 +69,7 @@ export default async function GymPage({ params }: Props) {
       containerSize="md"
       topContent={
         <MainTopContent
-          coverImage={`/image/gym/${gym.coverImage}`}
+          coverImage={gym.coverImage}
           title={`MeetRun${gym.name}`}
           tagline={gym.tagline}
           addProgram
@@ -103,7 +103,7 @@ export default async function GymPage({ params }: Props) {
             content={`${convertPrefectureCodeToName(gym.prefectureCode)} ${convertCityCodeToName(gym.cityCode)}`}
           />
           {/* アクセス */}
-          <HeadingRowWithUnderline title="アクセス" content={gym.access} />
+          <HeadingRowWithUnderline title="アクセス" content={`${gym.location}\n${gym.access}`} />
           {/* MAP */}
           <InfoMap lat={Number(gym.lat)} lng={Number(gym.lng)} />
         </div>
@@ -152,7 +152,7 @@ export default async function GymPage({ params }: Props) {
               <GymIndexCard
                 key={nearGym.id}
                 href={`/gyms/${nearGym.id}`}
-                src={`/image/gym/${nearGym.coverImage}`}
+                src={nearGym.coverImage}
                 heading={nearGym.name}
               />
             ))}
