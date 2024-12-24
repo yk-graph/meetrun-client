@@ -6,6 +6,7 @@ export type EventSearchParams = {
     prefectureCode?: string
     cityCode?: string
     category?: Category
+    keyword?: string
     page?: number
   }
 }

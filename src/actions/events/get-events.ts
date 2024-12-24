@@ -51,7 +51,7 @@ export const getEvent = async (
 }
 
 export const getEvents = async ({ searchParams }: EventSearchParams): Promise<ActionResponse<EventSearchResult>> => {
-  const { date, prefectureCode, cityCode, category, page } = searchParams
+  const { date, prefectureCode, cityCode, category, keyword, page } = searchParams
 
   const skip = page ? (page - 1) * FETCH_EVENT_LIMIT : undefined // 指定した件数ごとにページネーションする
 
@@ -80,6 +80,14 @@ export const getEvents = async ({ searchParams }: EventSearchParams): Promise<Ac
           category,
         },
       },
+      OR: [
+        { gymProgram: { gym: { name: { contains: keyword } } } },
+        { gymProgram: { gym: { tagline: { contains: keyword } } } },
+        { gymProgram: { gym: { access: { contains: keyword } } } },
+        { gymProgram: { program: { title: { contains: keyword } } } },
+        { gymProgram: { program: { description: { contains: keyword } } } },
+        { gymProgram: { program: { message: { contains: keyword } } } },
+      ],
     },
   }
 

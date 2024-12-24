@@ -34,9 +34,9 @@ export async function generateMetadata({ searchParams }: EventSearchParams): Pro
 
 export default async function EventsPage({ searchParams }: EventSearchParams) {
   const { count, events } = await fetchEventsAndCount({ searchParams })
-  const { date, prefectureCode, cityCode, category, page } = searchParams
+  const { date, prefectureCode, cityCode, category, keyword, page } = searchParams
 
-  const hasQuery = !!date || !!prefectureCode || !!cityCode || !!category
+  const hasQuery = !!date || !!prefectureCode || !!cityCode || !!category || !!keyword || !!page
 
   return (
     <PageContainer

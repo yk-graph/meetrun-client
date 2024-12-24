@@ -87,6 +87,7 @@ export const useEventModal = create<EventModal>((set, get) => ({
       prefectureCode: undefined,
       cityCode: undefined,
       category: undefined,
+      keyword: undefined,
     })
   },
 }))
