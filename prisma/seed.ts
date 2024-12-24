@@ -5,7 +5,7 @@ import cityData from '../data/city.json'
 import userData from '../data/user.json'
 import gymData from '../data/gym.json'
 import programData from '../data/program.json'
-// import eventData from '../data/date/weekday-date.json' // 平日
+import eventData from '../data/date/weekday-date.json' // 平日
 // import eventData from '../data/date/weekend-date.json' // 週末
 // import eventData from '../data/date/monday-date.json' // 月曜日
 // import eventData from '../data/date/tuesday-date.json' // 火曜日
@@ -14,7 +14,7 @@ import programData from '../data/program.json'
 // import eventData from '../data/date/friday-date.json' // 金曜日
 // import eventData from '../data/date/saturday-date.json' // 土曜日
 // import eventData from '../data/date/sunday-date.json' // 日曜日
-import eventData from '../data/date/origin-date.json' // オリジナル
+// import eventData from '../data/date/origin-date.json' // オリジナル
 
 import { generateNanoId } from '../src/utils'
 
@@ -73,7 +73,11 @@ async function createActiveAreas() {
 async function createGyms() {
   for (const data of gymData) {
     await prisma.gym.create({
-      data,
+      data: {
+        ...data,
+        prefectureCode: data.prefectureCode.toString(),
+        cityCode: data.cityCode.toString(),
+      },
     })
   }
 }
@@ -144,9 +148,10 @@ async function createGymPrograms() {
     for (const data of [
       'weekday-morning-fitness',
       'weekday-noon-fitness',
-      'weekday-noon-catchball',
-      'nfl-talking-run',
-      'personal-outdoor-fitness',
+      'weekday-evening-fitness',
+      'personal-outdoor-woekout',
+      'childcare-father-running',
+      'career-meet-running',
     ]) {
       await prisma.gymProgram.create({
         data: {
@@ -154,10 +159,10 @@ async function createGymPrograms() {
           programId: data,
           // programId: 'denmark-running',
           // programId: 'baseball-catch',
-          // programId: 'new-year-marathon',
+          // programId: 'new-year-running',
           // programId: 'urban-tokyo-running',
           // programId: 'kitasenju-running-tour',
-          // programId: 'arakawa-to-tokyosea',
+          // programId: 'arakawa-to-tokyo-sea',
           // programId: 'takao-trail-running',
           // programId: 'midnight-tokyo-running',
           // programId: 'ueno-sauna-running',
@@ -188,18 +193,13 @@ async function createEvents() {
     where: {
       // programId: 'weekday-morning-fitness',
       // programId: 'weekday-noon-fitness',
-      // programId: 'weekday-noon-catchball',
-      // programId: 'denmark-running',
-      // programId: 'nfl-talking-run',
-      // programId: 'personal-outdoor-fitness',
-      // programId: 'baseball-catch',
-      // programId: 'new-year-marathon',
-      // programId: 'urban-tokyo-running',
+      // programId: 'weekday-evening-fitness',
+      // programId: 'personal-outdoor-woekout',
+      // programId: 'childcare-father-running',
+      // programId: 'career-meet-running',
       // programId: 'kitasenju-running-tour',
-      // programId: 'arakawa-to-tokyosea',
-      // programId: 'takao-trail-running',
-      // programId: 'midnight-tokyo-running',
-      programId: 'ueno-sauna-running',
+      // programId: 'arakawa-to-tokyo-sea',
+      programId: 'new-year-running',
     },
     select: {
       gymId: true,
@@ -213,8 +213,8 @@ async function createEvents() {
   for (const gymProgram of gymPrograms) {
     for (const dateStr of eventData) {
       // 日本時間の日付文字列を作成
-      const startJSTString = `${dateStr}T18:00:00+09:00`
-      const limitJSTString = `${dateStr}T15:00:00+09:00`
+      const startJSTString = `${dateStr}T06:00:00+09:00`
+      const limitJSTString = `${dateStr}T04:00:00+09:00`
 
       eventRecords.push({
         id: generateNanoId(),
