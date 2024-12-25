@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import dynamic from 'next/dynamic'
 import Link from 'next/link'
+import dynamic from 'next/dynamic' // Tips: 描画するコンポーネントを必要になるまで読み込まないようにするテクニック | ページの初期ロード時間を短縮する方法
 
 import {
   getCurrentUser,
@@ -11,7 +11,7 @@ import {
   getUsersByTake,
 } from '@/actions'
 import { EventIndexCard, GymCountCard, TopServiceCard, UserIndexCard } from '@/components/card'
-import { Heading } from '@/components/common'
+import { Heading, LoadingDot } from '@/components/common'
 import { GridContainer } from '@/components/container'
 import { TopPageSection } from '@/components/section'
 import { Button } from '@/components/ui/button'
@@ -22,7 +22,9 @@ export const metadata: Metadata = {
     'MeetRunは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できる日本初のアウトドアフィットネスジムです。ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。',
 }
 
-const GymMap = dynamic(() => import('@/components/map/gym-index/gym-map'), {
+// Tips: dynamicを使ってimportする処理はPromiseを返すためthenメソッドを使う必要がある *mod はimportしたモジュール（コンポーネント）全体を指す | 1.import()は非同期操作で、モジュールを読み込む 2.読み込みが完了するとPromiseが解決される 3.thenで解決されたモジュールから必要なコンポーネントを取り出す
+const GymMap = dynamic(() => import('@/components/map/gym-index/gym-map').then((mod) => mod), {
+  loading: () => <LoadingDot />,
   ssr: false,
 })
 
