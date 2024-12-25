@@ -29,8 +29,9 @@ export const createEvents = async (
 
     // 開始日時と終了日時の情報を整形する
     const insertEvents = eventDataHasCalendarCode.map((event) => {
-      const startAt = new Date(event.date.setHours(Number(event.hour), Number(event.minute))) // 開始日時を設定
-      const limitAt = new Date(event.date.setHours(event.date.getHours() - Number(event.limit))) // 開始日時からlimit時間を引いた日時を終了日時とする
+      // 開始日時を設定(UTCの時間に変換して登録する)
+      const startAt = new Date(event.date.setHours(Number(event.hour) - 9, Number(event.minute))) // UTCの時間に変換して登録する
+      const limitAt = new Date(event.date.setHours(startAt.getHours() - Number(event.limit))) // 開始日時からlimit時間を引いた日時を終了日時とする
 
       return {
         id: generateNanoId(),
@@ -48,12 +49,18 @@ export const createEvents = async (
     })
 
     // イベントの新規登録が完了したら、ユーザーの権限をCREATORに変更する
-    await prisma.user.update({
+    const user = await prisma.user.findUnique({
       where: { id: userId },
-      data: {
-        role: 'CREATOR',
-      },
     })
+
+    if (user && user.role === 'USER') {
+      await prisma.user.update({
+        where: { id: userId },
+        data: {
+          role: 'CREATOR',
+        },
+      })
+    }
 
     return createSuccessResponse(RESPONSE_MESSAGE.EVENT_CREATE_SUCCESS, 201)
   } catch (error) {
