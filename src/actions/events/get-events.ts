@@ -10,14 +10,14 @@ import { convertStringToDate, createErrorResponse, createSuccessResponse } from 
 export const getEvent = async (
   gymId: string,
   programId: string,
-  eventId: string
+  calenderCode: string
 ): Promise<ActionResponse<EventResult>> => {
   try {
     const event = await prisma.event.findFirst({
       where: {
-        id: eventId,
         gymId,
         programId,
+        calenderCode,
       },
       include: {
         entries: {
@@ -56,7 +56,8 @@ export const getEvents = async ({ searchParams }: EventSearchParams): Promise<Ac
   const skip = page ? (page - 1) * FETCH_EVENT_LIMIT : undefined // 指定した件数ごとにページネーションする
 
   // Tips: 日付指定で検索する場合、該当日の00:00:00から23:59:59までのイベントを取得する
-  const startDate = date && convertStringToDate(date)
+  const jstDate = date && convertStringToDate(date)
+  const startDate = jstDate && new Date(jstDate.getTime() - 9 * 60 * 60 * 1000) // UTCに変換
   const endDate = startDate && new Date(startDate.getTime() + 24 * 60 * 60 * 1000)
 
   const query = {
