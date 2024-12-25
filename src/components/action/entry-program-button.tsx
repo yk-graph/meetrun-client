@@ -11,6 +11,7 @@ import { HeadingRowWithUnderline } from '@/components/row'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useAuthModal, useEntryModal } from '@/stores'
+import { convertDateToJST } from '@/utils'
 
 interface Props {
   isLogin: boolean
@@ -27,7 +28,12 @@ export const EntryProgramButton = ({ isLogin, isEntry, calenderCode, startAt, fe
   const authModal = useAuthModal()
   const entryModal = useEntryModal()
 
-  const handleClick = () => {
+  const handleClickShowDetail = () => {
+    router.push(`/gyms/${gymId}/${programId}/${calenderCode}`)
+    entryModal.onClose()
+  }
+
+  const handleClickButton = () => {
     if (!isLogin) {
       alert('ログインしてください')
       authModal.setContent(<LoginForm />)
@@ -45,11 +51,7 @@ export const EntryProgramButton = ({ isLogin, isEntry, calenderCode, startAt, fe
         title="このプログラムに参加しますか？"
         footerContent={
           <div className="flex justify-between w-full">
-            <Button
-              size={'sm'}
-              variant={'outline'}
-              onClick={() => router.push(`/gyms/${gymId}/${programId}/${calenderCode}`)}
-            >
+            <Button size={'sm'} variant={'outline'} onClick={handleClickShowDetail}>
               プログラム詳細
             </Button>
             <Button size={'sm'} onClick={() => router.push(`/gyms/${gymId}/${programId}/${calenderCode}`)}>
@@ -59,7 +61,7 @@ export const EntryProgramButton = ({ isLogin, isEntry, calenderCode, startAt, fe
         }
       >
         <div className="space-y-4 mt-4">
-          <HeadingRowWithUnderline title="日時" content={format(startAt, 'yyyy/MM/dd (E) HH:mm', { locale: ja })} />
+          <HeadingRowWithUnderline title="日時" content={convertDateToJST(startAt)} />
           <HeadingRowWithUnderline title="参加費" content={fee} />
           <HeadingRowWithUnderline
             title="エントリー後"
@@ -82,7 +84,7 @@ export const EntryProgramButton = ({ isLogin, isEntry, calenderCode, startAt, fe
         isEntry && 'bg-secondary',
         !!entries && 'pt-4'
       )}
-      onClick={handleClick}
+      onClick={handleClickButton}
     >
       {!!entries && (
         <div className="absolute inset-x-0 -top-3 w-fit mx-auto p-1 bg-white rounded-sm text-xs font-bold">
