@@ -70,8 +70,10 @@ export default async function GymEventPage({ params }: Props) {
             <div className="flex flex-col items-center gap-y-1 text-white font-bold">
               <p className="text-sm">開催日・費用</p>
               <div className="h-[1px] bg-white w-full" />
-              <p>{convertUTCtoJST(event.startAt!)}</p>
-              <p>{event.eventFee}</p>
+              <div className="text-center">
+                <p>{convertUTCtoJST(event.startAt!)}</p>
+                <p>{event.eventFee}</p>
+              </div>
             </div>
           }
           bottomContents={

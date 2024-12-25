@@ -1,4 +1,4 @@
-export { EntryProgramButton } from './entry-program-button'
+export { EntryEventCardButton } from './entry-event-card-button'
 export { EventModalButtom } from './event-modal-buttom'
 export { EventSearchButton } from './event-search-button'
 export { EventSeatchResetButton } from './event-search-reset-button'

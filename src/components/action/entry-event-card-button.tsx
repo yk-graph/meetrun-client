@@ -25,7 +25,7 @@ interface Props {
   event: EventResult
 }
 
-export const EntryProgramButton = ({ userId, isLogin, isEntry, event }: Props) => {
+export const EntryEventCardButton = ({ userId, isLogin, isEntry, event }: Props) => {
   const router = useRouter()
   const confetti = useConfetti()
   const [isPending, startTransition] = useTransition()

@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 
 import { getCurrentUser, getEventsByGymProgramId, getGymProgram } from '@/actions'
-import { EntryProgramButton } from '@/components/action'
+import { EntryEventCardButton } from '@/components/action'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
@@ -86,7 +86,7 @@ export default async function GymProgramPage({ params }: Props) {
         {schedules && (
           <GridContainer minmax={120} gap={4}>
             {schedules.map((event) => (
-              <EntryProgramButton
+              <EntryEventCardButton
                 key={event.id}
                 userId={currentUser.data?.id}
                 isLogin={currentUser.success}
