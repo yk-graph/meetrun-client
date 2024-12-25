@@ -16,7 +16,7 @@ export const EventResultCard = ({
   },
 }: Props) => {
   return (
-    <div className="relative h-40 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
+    <div className="relative h-32 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
       <Link href={`/gyms/${gym.id}/${program.id}/${event.calenderCode}`}>
         <Image
           src={program.imageUrl}
@@ -30,10 +30,10 @@ export const EventResultCard = ({
         <div className="absolute z-10 right-2 top-2 flex justify-end flex-wrap gap-2">
           <Badge variant={'white'}>{event.eventFee}</Badge>
         </div>
-        <div className="absolute z-10 bottom-0 h-32 w-fit m-auto p-2 flex flex-col">
+        <div className="absolute z-10 bottom-2 h-fit w-fit m-auto p-2 flex flex-col">
           <p className="text-white text-xs font-bold">{convertUTCtoJST(event.startAt!)}</p>
           <div className="h-[1px] w-20 bg-white my-0.5" />
-          <h3 className="text-white text-sm font-bold whitespace-pre-wrap line-clamp-3">{program.title}</h3>
+          <h3 className="text-white text-sm font-bold line-clamp-2">{program.title}</h3>
           <p className="text-white text-xs">@MeetRun{gym.name}</p>
         </div>
       </Link>
