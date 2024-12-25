@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Image from 'next/image'
 
 import { JOB } from '@/constants'
@@ -15,7 +16,11 @@ export const UserIndexCard = ({ user }: Props) => {
     .join(' / ')
 
   return (
-    <div key={user.id} className="flex min-h-24 w-full bg-white shadow-lg rounded-lg overflow-hidden">
+    <Link
+      key={user.id}
+      href={`/users/${user.id}`}
+      className="flex min-h-24 w-full bg-white shadow-lg rounded-lg overflow-hidden hover:-translate-y-1 transform duration-300"
+    >
       <div className="relative w-24 sm:w-16">
         <Image
           src={user.avatarUrl || '/image/common/default-user.png'}
@@ -35,6 +40,6 @@ export const UserIndexCard = ({ user }: Props) => {
         </div>
         {user.profile && <p className="text-xs whitespace-pre-wrap line-clamp-2">{user.profile}</p>}
       </div>
-    </div>
+    </Link>
   )
 }
