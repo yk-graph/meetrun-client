@@ -6,8 +6,9 @@ import { format } from 'date-fns'
 import { ja } from 'date-fns/locale'
 
 import { LoginForm } from '@/components/form'
+import { EntryModal } from '@/components/modal'
 import { cn } from '@/lib/utils'
-import { useAuthModal } from '@/stores'
+import { useAuthModal, useEntryModal } from '@/stores'
 
 interface Props {
   isLogin: boolean
@@ -21,13 +22,14 @@ interface Props {
 export const EntryProgramButton = ({ isLogin, isEntry, calenderCode, startAt, fee, entries }: Props) => {
   const router = useRouter()
   const { gymId, programId } = useParams()
-  const { onOpen, setContent } = useAuthModal()
+  const authModal = useAuthModal()
+  const entryModal = useEntryModal()
 
   const handleClick = () => {
     if (!isLogin) {
       alert('ログインしてください')
-      setContent(<LoginForm />)
-      onOpen()
+      authModal.setContent(<LoginForm />)
+      authModal.onOpen()
       return
     }
 
@@ -36,12 +38,31 @@ export const EntryProgramButton = ({ isLogin, isEntry, calenderCode, startAt, fe
       return
     }
 
-    alert('エントリーしました')
+    entryModal.setContent(
+      <EntryModal
+        title="このプログラムに参加しますか？"
+        footerContent={
+          <button
+            className="bg-primary text-white rounded-md p-2 mt-4 w-full"
+            onClick={() => router.push(`/gyms/${gymId}/${programId}/${calenderCode}`)}
+          >
+            参加する
+          </button>
+        }
+      >
+        <p className="text-sm text-slate-500">参加費: {fee}</p>
+      </EntryModal>
+    )
+    entryModal.onOpen()
   }
 
   return (
     <button
-      className={cn('bg-primary rounded-md p-2 relative', isEntry && 'bg-secondary', !!entries && 'pt-4')}
+      className={cn(
+        'bg-primary rounded-md p-2 relative duration-300 hover:opacity-90',
+        isEntry && 'bg-secondary',
+        !!entries && 'pt-4'
+      )}
       onClick={handleClick}
     >
       {!!entries && (

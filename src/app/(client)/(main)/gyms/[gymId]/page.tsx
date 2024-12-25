@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   const previousImages = (await parent).openGraph?.images || []
 
   return {
-    title: `MeetRun${gym.name}`,
-    description: `${gym.tagline} | ${gym.access}`,
+    title: `MeetRun${gym.name} in ${gym.location}`,
+    description: `${gym.location}のアウトドアフィットネスジムです。${gym.tagline}`,
     openGraph: {
       images: [`/image/gym/${gym.coverImage}`, ...previousImages],
     },
