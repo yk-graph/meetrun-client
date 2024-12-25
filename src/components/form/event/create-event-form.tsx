@@ -3,14 +3,14 @@
 import { useEffect, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { addMonths, endOfMonth, format } from 'date-fns'
-import { ja } from 'date-fns/locale'
+import { addMonths, endOfMonth } from 'date-fns'
 import { X } from 'lucide-react'
 
 import { FormInputContainer } from '@/components/container'
 import { CalenderInput, SelectInput, TextInput } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { type EventSchemaType } from '@/validations'
+import { convertDateToJST } from '@/utils'
 
 const HOURS = Array.from({ length: 24 }, (_, i) => {
   const value = String(i).padStart(2, '0')
@@ -147,7 +147,7 @@ export const CreateEventForm = () => {
                 key={event.calenderCode}
                 className="w-full my-2 p-2 flex items-center gap-x-4 border-b border-slate-300"
               >
-                <p className="text-xs">{format(event.date, 'MM/dd HH:mm (E)', { locale: ja })}</p>
+                <p className="text-xs">{convertDateToJST(event.date)}</p>
                 <p className="text-xs flex-1">{event.eventFee}</p>
                 <p className="text-xs w-16">{`${event.limit}時間前`}</p>
                 <Button

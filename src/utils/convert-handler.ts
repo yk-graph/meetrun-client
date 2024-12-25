@@ -1,5 +1,9 @@
 import { ActiveArea } from '@prisma/client'
 
+import { format } from 'date-fns'
+import { toZonedTime } from 'date-fns-tz' // Tips: サーバーサイドで取得したUTCの日時を日本時間に変換するときはdate-fns-tzを使う
+import { ja } from 'date-fns/locale'
+
 import CityData from '../../data/city.json'
 import PrefectureData from '../../data/prefecture.json'
 
@@ -24,4 +28,16 @@ export const convertStringToDate = (dateString: string): Date => {
   const day = Number(dateString.slice(6, 8))
 
   return new Date(year, month, day)
+}
+
+// Server-Components用の変換関数（サーバー側ではUTCで取得するため、タイムゾーンを考慮して日本時間に変換する）
+export const convertUTCtoJST = (date: Date): string => {
+  const jstDate = toZonedTime(date, 'Asia/Tokyo')
+
+  return format(jstDate, 'MM/dd HH:mm (E)', { locale: ja })
+}
+
+// Client-Components用の変換関数（クライアント側で表示する場合の時刻は日本時間になるため表示形式を日本語に変換する）
+export const convertDateToJST = (date: Date): string => {
+  return format(date, 'MM/dd HH:mm (E)', { locale: ja })
 }
