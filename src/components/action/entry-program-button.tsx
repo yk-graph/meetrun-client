@@ -7,6 +7,8 @@ import { ja } from 'date-fns/locale'
 
 import { LoginForm } from '@/components/form'
 import { EntryModal } from '@/components/modal'
+import { HeadingRowWithUnderline } from '@/components/row'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useAuthModal, useEntryModal } from '@/stores'
 
@@ -42,15 +44,32 @@ export const EntryProgramButton = ({ isLogin, isEntry, calenderCode, startAt, fe
       <EntryModal
         title="このプログラムに参加しますか？"
         footerContent={
-          <button
-            className="bg-primary text-white rounded-md p-2 mt-4 w-full"
-            onClick={() => router.push(`/gyms/${gymId}/${programId}/${calenderCode}`)}
-          >
-            参加する
-          </button>
+          <div className="flex justify-between w-full">
+            <Button
+              size={'sm'}
+              variant={'outline'}
+              onClick={() => router.push(`/gyms/${gymId}/${programId}/${calenderCode}`)}
+            >
+              プログラム詳細
+            </Button>
+            <Button size={'sm'} onClick={() => router.push(`/gyms/${gymId}/${programId}/${calenderCode}`)}>
+              エントリー
+            </Button>
+          </div>
         }
       >
-        <p className="text-sm text-slate-500">参加費: {fee}</p>
+        <div className="space-y-4 mt-4">
+          <HeadingRowWithUnderline title="日時" content={format(startAt, 'yyyy/MM/dd (E) HH:mm', { locale: ja })} />
+          <HeadingRowWithUnderline title="参加費" content={fee} />
+          <HeadingRowWithUnderline
+            title="エントリー後"
+            content={`■エントリーしたプログラムはマイページの「エントリー管理」から確認できます。\n■プログラム詳細ページ内のチャットからプログラム提供者とメッセージが可能になります。`}
+          />
+          <HeadingRowWithUnderline
+            title="キャンセル"
+            content={`■前日までキャンセルは可能です。\n■マイページの「エントリー管理」からキャンセルすることができます。`}
+          />
+        </div>
       </EntryModal>
     )
     entryModal.onOpen()
