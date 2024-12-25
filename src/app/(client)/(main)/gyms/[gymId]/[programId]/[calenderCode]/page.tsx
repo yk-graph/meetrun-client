@@ -1,10 +1,11 @@
 import type { Metadata, ResolvingMetadata } from 'next'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { getEvent } from '@/actions'
+import { getCurrentUser, getEvent } from '@/actions'
 import { Heading } from '@/components/common'
-import { PageContainer } from '@/components/container'
+import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
 import { HeadingRowWithUnderline } from '@/components/row'
 import { MainTopContent } from '@/components/template'
@@ -48,10 +49,15 @@ const InfoMap = dynamic(() => import('@/components/map/single/info-map'), {
 export default async function GymEventPage({ params }: Props) {
   const { gymId, programId, eventId } = params
   const event = await fetchEvent(gymId, programId, eventId)
+  const currentUser = await getCurrentUser().then((res) => (res.success && res.data) || null)
 
   if (!event) {
     notFound()
   }
+
+  const isEntry = currentUser ? event.entries.some((entry) => (entry.userId = currentUser.id)) : false
+  const isCreator = currentUser ? event.gymProgram.program.creator.id === currentUser.id : false
+  const entryUsers = !!event.entries.length ? event.entries.map((entry) => entry.user) : null
 
   return (
     <PageContainer
@@ -62,9 +68,10 @@ export default async function GymEventPage({ params }: Props) {
           title={event.gymProgram.program.title}
           headContents={
             <div className="flex flex-col items-center gap-y-1 text-white font-bold">
-              <p className="text-sm">開催日</p>
+              <p className="text-sm">開催日・費用</p>
               <div className="h-[1px] bg-white w-full" />
               <p>{convertUTCtoJST(event.startAt!)}</p>
+              <p>{event.eventFee}</p>
             </div>
           }
           bottomContents={
@@ -92,9 +99,43 @@ export default async function GymEventPage({ params }: Props) {
         </div>
       </section>
 
+      {entryUsers && (
+        <section>
+          <Heading
+            tag="h2"
+            text="参加メンバー"
+            subText="Entry Members"
+            description={`現在${entryUsers.length}名のメンバーが参加しています`}
+          />
+          <GridContainer minmax={80} gap={4}>
+            {entryUsers.map((user) => (
+              <Link
+                key={user.id}
+                href={`/users/${user.id}`}
+                className="flex items-center justify-center flex-col gap-y-1"
+              >
+                <Avatar
+                  src={user.avatarUrl || '/image/common/default-user.png'}
+                  alt={user.name || '名前'}
+                  size={'xl'}
+                />
+                <p className="text-sm text-slate-500 font-bold">{user.name || '名前'}</p>
+              </Link>
+            ))}
+          </GridContainer>
+        </section>
+      )}
+
       <section>
         <Heading tag="h2" text="プログラム詳細" subText="Program Detail" />
         <div className="space-y-4">
+          {/* プログラム概要 */}
+          <HeadingRowWithUnderline title="プログラム概要" content={event.gymProgram.program.description} />
+          {/* プログラム費用 */}
+          <HeadingRowWithUnderline
+            title="プログラム費用"
+            content={`${event.eventFee}\nプログラム開催日当日に直接お渡しください。`}
+          />
           {/* プログラム詳細 */}
           {event.gymProgram.program.notes &&
             event.gymProgram.program.notes.map((note) => (
@@ -111,6 +152,19 @@ export default async function GymEventPage({ params }: Props) {
           {/* MAP */}
           <InfoMap lat={Number(event.gymProgram.gym.lat)} lng={Number(event.gymProgram.gym.lng)} />
         </div>
+      </section>
+
+      <section>
+        <Heading
+          tag="h2"
+          text="チャットボード"
+          subText="Chat Board"
+          description={
+            <p className="text-sm text-slate-500">
+              プログラムの内容や集合場所など、開催者への質問があればこちらにメッセージをしてください！
+            </p>
+          }
+        />
       </section>
     </PageContainer>
   )

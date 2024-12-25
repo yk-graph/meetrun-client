@@ -19,7 +19,7 @@ const InfoMap = ({ lat, lng }: Props) => {
 
   return (
     <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY!}>
-      <div className="relative h-[480px] w-full">
+      <div className="relative h-80 w-full">
         <Map
           className="absolute h-full w-full overflow-hidden rounded-lg"
           defaultCenter={{ lat, lng }}
