@@ -6,6 +6,7 @@ import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { MainTopContent } from '@/components/template'
 import { GetProgramsResult } from '@/types'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'MeetRun | プログラム一覧',
@@ -33,6 +34,16 @@ export default async function ProgramsPage() {
           tagline={
             programs ? `現在${programs.length}件のプログラムを提供中！` : '現在提供しているプログラムはありません'
           }
+          headContents={
+            <div className="text-lg text-white">
+              <span>
+                プログラムの検索は
+                <Link href={'/events'} className="underline">
+                  こちら
+                </Link>
+              </span>
+            </div>
+          }
         />
       }
     >
@@ -41,7 +52,7 @@ export default async function ProgramsPage() {
         {programs ? (
           <GridContainer minmax={360} gap={4}>
             {programs.map((program) => (
-              <ProgramIndexCard key={program.id} program={program} href={`/programs/${program.id}`} />
+              <ProgramIndexCard key={program.id} program={program} href={'/'} /> // TODO: プログラム詳細ページのURLを設定
             ))}
           </GridContainer>
         ) : (
