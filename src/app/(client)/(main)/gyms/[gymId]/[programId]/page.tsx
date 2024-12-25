@@ -57,11 +57,11 @@ export default async function GymProgramPage({ params }: Props) {
     notFound()
   }
 
-  // 受付医開始日時が現在時刻より後のもの、かつ2週間以内のものを表示
+  // 受付医開始日時が現在時刻より後のもの、かつ30日以内のものを表示
   const schedules =
     events &&
     events.filter(
-      (event) => event.limitAt! > now && event.limitAt! < new Date(now.getTime() + 1000 * 60 * 60 * 24 * 14)
+      (event) => event.limitAt! > now && event.limitAt! < new Date(now.getTime() + 1000 * 60 * 60 * 24 * 30)
     )
 
   return (
@@ -88,12 +88,10 @@ export default async function GymProgramPage({ params }: Props) {
             {schedules.map((event) => (
               <EntryProgramButton
                 key={event.id}
+                userId={currentUser.data?.id}
                 isLogin={currentUser.success}
                 isEntry={event.entries.some((entry) => entry.userId === currentUser.data?.id)}
-                calenderCode={event.calenderCode}
-                startAt={event.startAt!}
-                fee={event.eventFee}
-                entries={event.entries.length}
+                event={event}
               />
             ))}
           </GridContainer>
