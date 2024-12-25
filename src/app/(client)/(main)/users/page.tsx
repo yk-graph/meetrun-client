@@ -51,8 +51,8 @@ export default async function UsersPage({ searchParams }: UserSearchParams) {
                   {gender && <p>{GENDER[gender]}</p>}
                   {age && <p>{AGE[age]}</p>}
                   {job && <p>{JOB[job]}</p>}
-                  {keyword && <p>{keyword}</p>}
                 </div>
+                <div className="flex justify-center gap-x-2">{keyword && <p>キーワード &quot;{keyword}&quot;</p>}</div>
                 <p>{count}件のメンバーがヒットしました</p>
                 {!hasQuery && <p>検索条件を絞ってください</p>}
               </div>

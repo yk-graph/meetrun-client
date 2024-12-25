@@ -59,6 +59,7 @@ export default async function EventsPage({ searchParams }: EventSearchParams) {
                   ) : null}
                   {category && <p>{PROGRAM_CATEGORY[category]}</p>}
                 </div>
+                <div className="flex justify-center gap-x-2">{keyword && <p>キーワード &quot;{keyword}&quot;</p>}</div>
                 <p>{count}件のプログラムがヒットしました</p>
                 {!hasQuery && <p>検索条件を絞ってください</p>}
               </div>

@@ -41,7 +41,7 @@ export const UserModal = () => {
       gender,
       age,
       job,
-      keyword,
+      keyword: keyword === '' ? undefined : keyword,
     })
 
     router.push(`/users?${query}`)

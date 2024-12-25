@@ -34,7 +34,7 @@ export const EventModal = () => {
       prefectureCode,
       cityCode,
       category,
-      keyword,
+      keyword: keyword === '' ? undefined : keyword,
     })
 
     router.push(`/events?${query}`)
