@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 
 import { getCurrentUser, getEventsByGymProgramId, getGymProgram } from '@/actions'
 import { EntryEventCardButton } from '@/components/action'
-import { Heading } from '@/components/common'
+import { Heading, LoadingDot } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
 import { HeadingRowWithUnderline } from '@/components/row'
@@ -42,7 +42,8 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   }
 }
 
-const InfoMap = dynamic(() => import('@/components/map/single/info-map'), {
+const InfoMap = dynamic(() => import('@/components/map/single/info-map').then((mod) => mod), {
+  loading: () => <LoadingDot />,
   ssr: false,
 })
 

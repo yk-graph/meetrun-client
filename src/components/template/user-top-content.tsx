@@ -23,7 +23,7 @@ export const UserTopContent = ({ user }: Props) => {
     }, {} as Record<string, { prefectureCode: string; cityCodes: string[] }>)
   )
 
-  let areaStrings: string[] = []
+  const areaStrings: string[] = []
   replaceAreas.forEach(({ prefectureCode, cityCodes }) => {
     const prefectureName = convertPrefectureCodeToName(prefectureCode)
     const cityNames = cityCodes.map((cityCode) => convertCityCodeToName(cityCode)).join(', ')
