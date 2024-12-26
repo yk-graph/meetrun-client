@@ -7,7 +7,7 @@ import { useAuthModal } from '@/stores'
 
 interface Props {
   text: string
-  linkTo: string
+  linkTo?: string
   isLogin: boolean
   className?: string
 }
@@ -17,7 +17,7 @@ export const UserRegisterButton = ({ text, linkTo, isLogin, className }: Props) 
   const router = useRouter()
 
   const handleClick = () => {
-    if (isLogin) {
+    if (isLogin && linkTo) {
       router.push(linkTo)
     } else {
       alert(`${text}にはアカウント登録が必要です\n※ 既にアカウントをお持ちの方はログインしてください`)
