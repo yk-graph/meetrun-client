@@ -4,6 +4,7 @@ export { login } from './auth/login'
 export { logout } from './auth/logout'
 export { register } from './auth/register'
 
+export { getEntriesByUserId } from './entries/get-entries'
 export { createEntry } from './entries/post-entries'
 
 export {

@@ -1,3 +1,4 @@
+export { AccountTopContent } from './account-top-content'
 export { AdminHeader } from './admin-header'
 export { AdminSidebar } from './admin-sidebar'
 export { AuthTopContent } from './auth-top-content'
