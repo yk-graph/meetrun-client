@@ -108,10 +108,13 @@ export const getUserByEmail = async (email: string): Promise<ActionResponse<User
   }
 }
 
-export const getUserById = async (id: string): Promise<ActionResponse<User>> => {
+export const getUserById = async (id: string): Promise<ActionResponse<GetUserResult>> => {
   try {
     const user = await prisma.user.findUnique({
       where: { id },
+      include: {
+        activeAreas: true,
+      },
     })
 
     if (!user) {

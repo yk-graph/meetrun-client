@@ -1,5 +1,6 @@
 import type { Metadata, ResolvingMetadata } from 'next'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { getCurrentUser, getEventsByGymProgramId, getGymProgram } from '@/actions'
@@ -101,14 +102,16 @@ export default async function GymProgramPage({ params }: Props) {
       <section>
         <Heading tag="h2" text="メッセージ" subText="Message" />
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-center">
-          <div className="w-[120px] flex flex-col items-center gap-y-1">
-            <Avatar
-              src={gymProgram.program.creator.avatarUrl || '/image/common/default-user.png'}
-              alt={gymProgram.program.creator.name || '開催者の画像'}
-              size="2xl"
-            />
-            <p className="text-sm text-slate-500 font-bold">{gymProgram.program.creator.name}</p>
-          </div>
+          <Link href={`/users/${gymProgram.program.creator.id}`}>
+            <div className="w-[120px] flex flex-col items-center gap-y-1">
+              <Avatar
+                src={gymProgram.program.creator.avatarUrl || '/image/common/default-user.png'}
+                alt={gymProgram.program.creator.name || '開催者の画像'}
+                size="2xl"
+              />
+              <p className="text-sm text-slate-500 font-bold">{gymProgram.program.creator.name}</p>
+            </div>
+          </Link>
           <div className="flex-1">
             <p className="whitespace-pre-wrap">{gymProgram.program.message}</p>
           </div>

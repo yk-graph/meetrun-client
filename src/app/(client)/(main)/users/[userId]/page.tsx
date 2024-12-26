@@ -1,9 +1,12 @@
 import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { getUserById } from '@/actions'
+import { getGymProgramsByUserId, getUserById } from '@/actions'
 import { Heading } from '@/components/common'
-import { PageContainer } from '@/components/container'
+import { GridContainer, PageContainer } from '@/components/container'
+import { UserTopContent } from '@/components/template'
+import { Button } from '@/components/ui/button'
+import { ProgramIndexCard } from '@/components/card'
 
 interface Props {
   params: { userId: string }
@@ -44,11 +47,39 @@ export default async function UserPage({ params }: Props) {
     notFound()
   }
 
+  // まーしー名義のプログラムが死ぬほど多いので、まーしー名義のプログラムは表示しない
+  const gymPrograms =
+    userId !== 'MKitamura' && (await getGymProgramsByUserId(userId).then((res) => (res.success && res.data) || null))
+
   return (
-    <PageContainer containerSize="md" topContent={'here is top content'}>
+    <PageContainer containerSize="sm" topContent={<UserTopContent user={user} />}>
       <section>
-        <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
+        <Heading tag="h2" text="プロフィール" subText="Profile" noMargin />
+        <div className="space-y-4">
+          <p className="whitespace-pre-wrap leading-7">{user.profile}</p>
+          {user.requireMatching && (
+            <div className="flex justify-center">
+              <Button size={'sm'}>一緒に運動する</Button>
+            </div>
+          )}
+        </div>
       </section>
+
+      {gymPrograms && (
+        <section>
+          <Heading tag="h2" text="提供しているプログラム" subText="Created Program" />
+          <GridContainer minmax={360} gap={4}>
+            {gymPrograms.map(({ gymId, programId, gym, program }) => (
+              <ProgramIndexCard
+                key={program.id}
+                program={program}
+                href={`/gyms/${gymId}/${programId}`}
+                displayGymName={gym.name}
+              />
+            ))}
+          </GridContainer>
+        </section>
+      )}
     </PageContainer>
   )
 }

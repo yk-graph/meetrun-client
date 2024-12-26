@@ -57,3 +57,31 @@ export const getPrograms = async (): Promise<ActionResponse<GetProgramsResult[]>
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
+
+export const getProgramsByCreator = async (creatorId: string): Promise<ActionResponse<GetProgramsResult[]>> => {
+  try {
+    const programs = await prisma.program.findMany({
+      where: {
+        creatorId,
+      },
+      include: {
+        creator: true,
+        notes: true,
+        gymPrograms: {
+          include: {
+            gym: true,
+          },
+        },
+      },
+    })
+
+    if (!programs) {
+      return createErrorResponse('該当するプログラムはありません', 404)
+    }
+
+    return createSuccessResponse(programs)
+  } catch (error) {
+    console.error('[ERROR] getProgramsByCreator >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
+  }
+}

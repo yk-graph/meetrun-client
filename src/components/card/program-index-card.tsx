@@ -9,9 +9,10 @@ import { GetProgramsResult } from '@/types'
 interface Props {
   program: GetProgramsResult
   href: string
+  displayGymName?: string
 }
 
-export const ProgramIndexCard = ({ program, href }: Props) => {
+export const ProgramIndexCard = ({ program, href, displayGymName }: Props) => {
   return (
     <div className="relative min-h-40 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
       <Link href={href}>
@@ -29,6 +30,7 @@ export const ProgramIndexCard = ({ program, href }: Props) => {
         </div>
         <div className="absolute z-10 inset-y-0 bottom-8 h-fit w-full m-auto px-4 flex flex-col gap-y-1">
           <h3 className="text-white font-bold whitespace-pre-wrap">{program.title}</h3>
+          {displayGymName && <p className="text-white text-sm">@MeetRun{displayGymName}</p>}
         </div>
         <div className="absolute w-full bottom-2 flex items-center gap-x-4 px-4">
           <Avatar

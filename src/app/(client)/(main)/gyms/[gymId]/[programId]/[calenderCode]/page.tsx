@@ -87,14 +87,16 @@ export default async function GymEventPage({ params }: Props) {
       <section>
         <Heading tag="h2" text="メッセージ" subText="Message" />
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-center">
-          <div className="w-[120px] flex flex-col items-center gap-y-1">
-            <Avatar
-              src={event.gymProgram.program.creator.avatarUrl || '/image/common/default-user.png'}
-              alt={event.gymProgram.program.creator.name || '開催者の画像'}
-              size="2xl"
-            />
-            <p className="text-sm text-slate-500 font-bold">{event.gymProgram.program.creator.name}</p>
-          </div>
+          <Link href={`/users/${event.gymProgram.program.creator.id}`}>
+            <div className="w-[120px] flex flex-col items-center gap-y-1">
+              <Avatar
+                src={event.gymProgram.program.creator.avatarUrl || '/image/common/default-user.png'}
+                alt={event.gymProgram.program.creator.name || '開催者の画像'}
+                size="2xl"
+              />
+              <p className="text-sm text-slate-500 font-bold">{event.gymProgram.program.creator.name}</p>
+            </div>
+          </Link>
           <div className="flex-1">
             <p className="whitespace-pre-wrap">{event.gymProgram.program.message}</p>
           </div>

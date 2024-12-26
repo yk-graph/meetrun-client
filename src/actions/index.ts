@@ -23,7 +23,7 @@ export { getGymByCityCode, getGymById, getGymCounts, getGymLocations, getNearbyG
 
 export { uploadGoogleStorage } from './image/upload-google-storage'
 
-export { getProgram, getPrograms } from './programs/get-programs'
+export { getProgram, getPrograms, getProgramsByCreator } from './programs/get-programs'
 export { createProgram } from './programs/post-program'
 
 export {
