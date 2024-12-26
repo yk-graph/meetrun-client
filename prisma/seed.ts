@@ -5,7 +5,7 @@ import cityData from '../data/city.json'
 import userData from '../data/user.json'
 import gymData from '../data/gym.json'
 import programData from '../data/program.json'
-import eventData from '../data/date/weekday-date.json' // 平日
+// import eventData from '../data/date/weekday-date.json' // 平日
 // import eventData from '../data/date/weekend-date.json' // 週末
 // import eventData from '../data/date/monday-date.json' // 月曜日
 // import eventData from '../data/date/tuesday-date.json' // 火曜日
@@ -14,7 +14,7 @@ import eventData from '../data/date/weekday-date.json' // 平日
 // import eventData from '../data/date/friday-date.json' // 金曜日
 // import eventData from '../data/date/saturday-date.json' // 土曜日
 // import eventData from '../data/date/sunday-date.json' // 日曜日
-// import eventData from '../data/date/origin-date.json' // オリジナル
+import eventData from '../data/date/origin-date.json' // オリジナル
 
 import { generateNanoId } from '../src/utils'
 
@@ -212,9 +212,8 @@ async function createEvents() {
 
   for (const gymProgram of gymPrograms) {
     for (const dateStr of eventData) {
-      // 日本時間の日付文字列を作成
-      const startJSTString = `${dateStr}T06:00:00+09:00`
-      const limitJSTString = `${dateStr}T04:00:00+09:00`
+      const startJSTString = `${dateStr}T06:00:00`
+      const limitJSTString = `${dateStr}T04:00:00`
 
       eventRecords.push({
         id: generateNanoId(),
@@ -268,8 +267,8 @@ async function main() {
   // await createPrograms()
   // await createGymPrograms()
   // await createStaff()
-  // await createEvents()
-  await updateUserData()
+  await createEvents()
+  // await updateUserData()
 }
 
 main()

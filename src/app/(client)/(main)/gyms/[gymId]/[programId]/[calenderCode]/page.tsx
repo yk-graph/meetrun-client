@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { getCurrentUser, getEvent } from '@/actions'
+import { EntryEventButton, UserRegisterButton } from '@/components/action'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
@@ -13,7 +14,7 @@ import { Button } from '@/components/ui/button'
 import { convertCityCodeToName, convertPrefectureCodeToName, convertUTCtoJST } from '@/utils'
 
 interface Props {
-  params: { gymId: string; programId: string; eventId: string }
+  params: { gymId: string; programId: string; calenderCode: string }
 }
 
 async function fetchEvent(gymId: string, programId: string, calenderCode: string) {
@@ -23,8 +24,8 @@ async function fetchEvent(gymId: string, programId: string, calenderCode: string
 }
 
 export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
-  const { gymId, programId, eventId } = params
-  const event = await fetchEvent(gymId, programId, eventId)
+  const { gymId, programId, calenderCode } = params
+  const event = await fetchEvent(gymId, programId, calenderCode)
 
   if (!event) {
     notFound()
@@ -47,17 +48,33 @@ const InfoMap = dynamic(() => import('@/components/map/single/info-map'), {
 })
 
 export default async function GymEventPage({ params }: Props) {
-  const { gymId, programId, eventId } = params
-  const event = await fetchEvent(gymId, programId, eventId)
+  const { gymId, programId, calenderCode } = params
+  const event = await fetchEvent(gymId, programId, calenderCode)
   const currentUser = await getCurrentUser().then((res) => (res.success && res.data) || null)
 
   if (!event) {
     notFound()
   }
 
-  const isEntry = currentUser ? event.entries.some((entry) => (entry.userId = currentUser.id)) : false
+  const isEntry = currentUser ? event.entries.some((entry) => entry.userId === currentUser.id) : false
   const isCreator = currentUser ? event.gymProgram.program.creator.id === currentUser.id : false
   const entryUsers = !!event.entries.length ? event.entries.map((entry) => entry.user) : null
+
+  const entryButton = () => {
+    if (!currentUser) {
+      return <UserRegisterButton text="エントリー" isLogin={false} />
+    } else if (isCreator) {
+      return (
+        <Button size={'sm'} variant={'transparent'}>
+          編集
+        </Button>
+      )
+    } else if (isEntry) {
+      return <Button size={'sm'}>エントリー済み</Button>
+    } else {
+      return <EntryEventButton userId={currentUser.id} event={event} />
+    }
+  }
 
   return (
     <PageContainer
@@ -76,11 +93,7 @@ export default async function GymEventPage({ params }: Props) {
               </div>
             </div>
           }
-          bottomContents={
-            <Button size={'sm'} variant={'transparent'}>
-              エントリー
-            </Button>
-          }
+          bottomContents={entryButton()}
         />
       }
     >
