@@ -28,19 +28,22 @@ export const MemberNavMenu = ({ currentUser }: Props) => {
   return (
     <>
       <DropdownMenuLabel>{currentUser.name} さん</DropdownMenuLabel>
-      {currentUser.role === 'ADMIN' && (
+      {/* {currentUser.role === 'ADMIN' && (
         <DropdownMenuCheckboxItem onClick={() => router.push('/admin/dashboard')}>
           管理者ページ
         </DropdownMenuCheckboxItem>
-      )}
+      )} */}
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={() => router.push('/users')}>メンバー一覧</DropdownMenuCheckboxItem>
-      <DropdownMenuCheckboxItem onClick={() => router.push('/programs')}>プログラム一覧</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem onClick={() => router.push('/events')}>プログラム一覧</DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={() => router.push('/account/profile')}>プロフィール</DropdownMenuCheckboxItem>
-      <DropdownMenuCheckboxItem onClick={() => router.push('/my-programs?type=fixed')}>
+      <DropdownMenuCheckboxItem onClick={() => router.push('/account/program')}>
         プログラム管理
       </DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem onClick={() => router.push('/account/entry')}>エントリー管理</DropdownMenuCheckboxItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuCheckboxItem onClick={() => router.push('/programs/new')}>プログラム作成</DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={handleLogout}>ログアウト</DropdownMenuCheckboxItem>
     </>
