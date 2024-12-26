@@ -1,5 +1,5 @@
 import { getCurrentUser } from '@/actions'
-import { Footer, Header } from '@/components/template'
+import { Header } from '@/components/template'
 import { redirect } from 'next/navigation'
 
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {

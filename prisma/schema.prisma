@@ -114,6 +114,7 @@ model User {
   instagram           String?
   threads             String?
   requireMatching     Boolean           @default(true) @map("require_matching") // マッチングリクエストを受け取るかどうか
+  isDammy             Boolean           @default(false) @map("is_dammy") // ダミーユーザーかどうか
   // timestamps
   createdAt           DateTime          @default(now()) @map("created_at")
   updatedAt           DateTime?         @updatedAt @map("updated_at")

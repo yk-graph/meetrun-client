@@ -246,13 +246,13 @@ async function createEvents() {
 }
 
 async function updateUserData() {
-  const userIds = userData.filter((user) => user.id !== 'MKitamura' && user.id !== 'YkGraph').map((user) => user.id)
+  const userIds = userData.filter((user) => !['MKitamura', 'YkGraph'].includes(user.id)).map((user) => user.id)
 
   for (const id of userIds) {
     await prisma.user.update({
       where: { id },
       data: {
-        requireMatching: true,
+        isDammy: true,
       },
     })
   }
