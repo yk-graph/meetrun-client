@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Gantari, Zen_Maru_Gothic } from 'next/font/google'
+import { GoogleAnalytics } from '@next/third-parties/google'
 import './globals.css'
 
 import { AuthModalProvider, ConfettiProvider, ToastProvider } from '@/providers'
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Body */}
         {children}
       </body>
+      <GoogleAnalytics gaId={process.env.GOOGLE_ANALYTICS_ID!} />
     </html>
   )
 }
