@@ -56,7 +56,9 @@ export default async function GymEventPage({ params }: Props) {
     notFound()
   }
 
-  const isEntry = currentUser ? event.entries.some((entry) => entry.userId === currentUser.id) : false
+  const isEntry = currentUser
+    ? event.entries.some((entry) => entry.userId === currentUser.id && entry.entryStatus === 'ENTRY')
+    : false
   const isCreator = currentUser ? event.gymProgram.program.creator.id === currentUser.id : false
   const entryUsers = !!event.entries.length ? event.entries.map((entry) => entry.user) : null
 

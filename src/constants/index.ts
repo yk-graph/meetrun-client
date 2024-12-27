@@ -33,6 +33,8 @@ export const RESPONSE_MESSAGE = {
 
   ENTRY_EXISTS: '既にエントリーされています',
   ENTRY_CREATE_SUCCESS: 'エントリーしました',
+  ENTRY_CREATE_FAILED: 'エントリーに失敗しました',
+  ENTRY_UPDATE_SUCCESS: 'エントリーを更新しました',
   ENTRY_NOT_FOUND: 'エントリーが見つかりません',
   ENTRY_CANCEL_SUCCESS: 'エントリーをキャンセルしました',
 

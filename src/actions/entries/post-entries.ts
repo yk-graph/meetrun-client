@@ -40,18 +40,27 @@ export const createEntry = async (
           },
         })
 
-        return createSuccessResponse(RESPONSE_MESSAGE.ENTRY_CREATE_SUCCESS, 201)
+        return createSuccessResponse(RESPONSE_MESSAGE.ENTRY_UPDATE_SUCCESS, 201)
       }
     } else {
-      // entryIdがない === 新規登録
+      // entryIdがない === 新規登録、もしくは一度エントリーしてキャンセルしたケース
       const existingEntry = await prisma.entry.findFirst({
         where: { eventId, userId },
       })
       if (existingEntry) {
-        // エントリーが既に存在する場合
-        return createErrorResponse(RESPONSE_MESSAGE.ENTRY_EXISTS, 400)
+        // エントリーが既に存在する場合 === 一度エントリーしてキャンセルしたケース（レコードは存在するがstatusがCANCELになっている場合）
+        await prisma.entry.update({
+          where: { id: existingEntry.id },
+          data: {
+            entryStatus: 'ENTRY',
+            entryAt: new Date(),
+            canceledAt: null,
+          },
+        })
+
+        return createSuccessResponse(RESPONSE_MESSAGE.ENTRY_UPDATE_SUCCESS, 201)
       } else {
-        // エントリー登録
+        // エントリーが存在しない場合 === 新規登録
         await prisma.entry.create({
           data: {
             eventId,
