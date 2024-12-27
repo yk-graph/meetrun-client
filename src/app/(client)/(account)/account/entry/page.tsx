@@ -40,15 +40,7 @@ export default async function AccountEntryPage({ searchParams }: Props) {
   return (
     <PageContainer
       containerSize="sm"
-      topContent={
-        <AccountTopContent
-          coverImage={'/image/common/entry-image.jpg'}
-          title="エントリー中のプログラム"
-          subText={
-            allEntries ? 'エントリーしているプログラムの一覧です。' : '現在エントリーしているプログラムはありません。'
-          }
-        />
-      }
+      topContent={<AccountTopContent coverImage={'/image/common/entry-image.jpg'} title="エントリー中のプログラム" />}
     >
       {/* タブ */}
       <section className="border-b border-slate-300 sm:-my-10 p-2">

@@ -72,7 +72,11 @@ export default async function GymEventPage({ params }: Props) {
         </Button>
       )
     } else if (isEntry) {
-      return <Button size={'sm'}>エントリー済み</Button>
+      return (
+        <Button size={'sm'} variant={'outline'} disabled>
+          エントリー済み
+        </Button>
+      )
     } else {
       return <EntryEventButton userId={currentUser.id} event={event} />
     }
