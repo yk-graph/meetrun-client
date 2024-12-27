@@ -15,12 +15,25 @@ export {
   getEventsByUserId,
   getEventsInEventCategory,
   getEventsInTourCategory,
+  getAllEventIds,
 } from './events/get-events'
 export { createEvents } from './events/post-events'
 
-export { getGymProgram, getGymProgramsByGymId, getGymProgramsByUserId } from './gym-programs/get-gym-programs'
+export {
+  getGymProgram,
+  getGymProgramsByGymId,
+  getGymProgramsByUserId,
+  getAllGymProgramIds,
+} from './gym-programs/get-gym-programs'
 
-export { getGymByCityCode, getGymById, getGymCounts, getGymLocations, getNearbyGyms } from './gyms/get-gyms'
+export {
+  getAllGymIds,
+  getGymByCityCode,
+  getGymById,
+  getGymCounts,
+  getGymLocations,
+  getNearbyGyms,
+} from './gyms/get-gyms'
 
 export { uploadGoogleStorage } from './image/upload-google-storage'
 
@@ -34,4 +47,5 @@ export {
   getUserByToken,
   getUsers,
   getUsersByTake,
+  getAllUserIds,
 } from './users/get-users'

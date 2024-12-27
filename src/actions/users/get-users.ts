@@ -190,3 +190,17 @@ export const getUsersByTake = async (take: number = 12): Promise<ActionResponse<
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
+
+export const getAllUserIds = async (): Promise<{ id: string }[] | null> => {
+  try {
+    const users = await prisma.user.findMany({
+      select: {
+        id: true,
+      },
+    })
+
+    return users
+  } catch {
+    return null
+  }
+}

@@ -100,3 +100,18 @@ export const getGymProgramsByUserId = async (userId: string): Promise<ActionResp
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
+
+export const getAllGymProgramIds = async (): Promise<{ gymId: string; programId: string }[] | null> => {
+  try {
+    const gymPrograms = await prisma.gymProgram.findMany({
+      select: {
+        gymId: true,
+        programId: true,
+      },
+    })
+
+    return gymPrograms
+  } catch {
+    return null
+  }
+}

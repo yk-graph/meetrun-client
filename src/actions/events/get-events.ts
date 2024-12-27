@@ -390,3 +390,17 @@ export const getEventsInEventCategory = async (): Promise<ActionResponse<EventRe
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
+
+export const getAllEventIds = async (): Promise<{ id: string }[] | null> => {
+  try {
+    const eventIds = await prisma.event.findMany({
+      select: {
+        id: true,
+      },
+    })
+
+    return eventIds
+  } catch {
+    return null
+  }
+}

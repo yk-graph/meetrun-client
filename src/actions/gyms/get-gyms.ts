@@ -127,3 +127,17 @@ export const getGymCounts = async (): Promise<ActionResponse<{ name: string; fil
     return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
   }
 }
+
+export const getAllGymIds = async (): Promise<{ id: string }[] | null> => {
+  try {
+    const gymIds = await prisma.gym.findMany({
+      select: {
+        id: true,
+      },
+    })
+
+    return gymIds
+  } catch {
+    return null
+  }
+}
