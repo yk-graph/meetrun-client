@@ -1,10 +1,9 @@
-import { Entry, Event, Gym } from '@prisma/client'
-import { GetProgramsResult } from '@/types'
+import { Entry, Event, Gym, Program } from '@prisma/client'
 
 export type EntryResult = Entry & {
   event: Event & {
     gymProgram: {
-      program: GetProgramsResult
+      program: Program
       gym: Gym
     }
   }

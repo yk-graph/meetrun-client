@@ -19,12 +19,7 @@ export const getEntriesByUserId = async (userId: string): Promise<ActionResponse
             gymProgram: {
               include: {
                 gym: true,
-                program: {
-                  include: {
-                    creator: true,
-                    notes: true,
-                  },
-                },
+                program: true,
               },
             },
           },

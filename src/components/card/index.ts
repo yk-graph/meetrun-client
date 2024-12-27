@@ -1,3 +1,4 @@
+export { EntryIndexCard } from './entry-index-card'
 export { EventIndexCard } from './event-index-card'
 export { EventResultCard } from './event-result-card'
 export { GymCountCard } from './gym-count-card'
