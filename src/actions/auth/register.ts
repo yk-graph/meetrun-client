@@ -7,6 +7,7 @@ import { ActionResponse } from '@/types'
 import { generateNanoId, createErrorResponse, createSuccessResponse } from '@/utils'
 import { RegisterSchema, RegisterSchemaType } from '@/validations'
 import { RESPONSE_MESSAGE } from '@/constants'
+import { log } from 'console'
 
 export const register = async (values: RegisterSchemaType): Promise<ActionResponse<string>> => {
   try {
@@ -49,10 +50,7 @@ export const register = async (values: RegisterSchemaType): Promise<ActionRespon
       },
     })
 
-    // ユーザーとActivateTokenの作成が完了したらメールを送信
-    // ToDo: sendMail({ email, token })
-
-    return createSuccessResponse(RESPONSE_MESSAGE.REGISTRATION_SUCCESS, 201)
+    return createSuccessResponse(token, 201)
   } catch (error) {
     return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)
   }

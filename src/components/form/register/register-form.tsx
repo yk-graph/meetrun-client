@@ -35,6 +35,17 @@ export const RegisterForm = () => {
             return
           }
 
+          return result.data // 成功するとtokenが返ってくる
+        })
+        .then((token) => {
+          fetch('/api/send/activate', {
+            method: 'POST',
+            body: JSON.stringify({
+              token,
+              mailTo: values.email,
+            }),
+          })
+
           toast.success(RESPONSE_MESSAGE.REGISTRATION_SUCCESS)
         })
         .catch(() => toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR))

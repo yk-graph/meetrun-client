@@ -42,6 +42,9 @@ export const RESPONSE_MESSAGE = {
   INVALID_REQUEST: '入力された値が正しくありません',
 } as const
 
+// export const ADMIN_EMAILS = ['yokokura.tatsuya@gmail.com', 'crazypapa84@gmail.com'] as const
+export const ADMIN_EMAILS = ['yokokura.tatsuya@gmail.com'] as const
+
 export const GENDER = {
   MALE: '男性',
   FEMALE: '女性',
