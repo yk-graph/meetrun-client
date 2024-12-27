@@ -1,3 +1,4 @@
+export { CancelEventButton } from './cancel-event-button'
 export { EntryEventButton } from './entry-event-button'
 export { EntryEventCardButton } from './entry-event-card-button'
 export { EventModalButtom } from './event-modal-buttom'

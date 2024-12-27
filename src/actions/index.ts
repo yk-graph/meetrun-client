@@ -5,7 +5,7 @@ export { logout } from './auth/logout'
 export { register } from './auth/register'
 
 export { getEntriesByUserId } from './entries/get-entries'
-export { createEntry } from './entries/post-entries'
+export { cancelEntry, createEntry } from './entries/post-entries'
 
 export {
   getEvent,

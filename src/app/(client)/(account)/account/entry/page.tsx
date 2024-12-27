@@ -30,7 +30,7 @@ export default async function AccountEntryPage({ searchParams }: Props) {
   const entries =
     allEntries &&
     (isEmpty
-      ? allEntries.filter((entry) => new Date(entry.event.startAt!) >= nowDate)
+      ? allEntries.filter((entry) => new Date(entry.event.startAt!) >= nowDate && entry.entryStatus === 'ENTRY')
       : isHistory
       ? allEntries.filter((entry) => new Date(entry.event.startAt!) < nowDate)
       : isCancel

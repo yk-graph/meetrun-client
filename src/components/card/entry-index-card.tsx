@@ -6,7 +6,8 @@ import { toZonedTime } from 'date-fns-tz' // Tips: サーバーサイドで取�
 import { ja } from 'date-fns/locale'
 
 import { EntryResult } from '@/types'
-import { Button } from '../ui/button'
+import { CancelEventButton, EntryEventButton } from '@/components/action'
+import { log } from 'node:console'
 
 interface Props {
   entry: EntryResult
@@ -21,6 +22,8 @@ export const EntryIndexCard = ({ entry, isEmpty, isCancel }: Props) => {
       gymProgram: { program, gym },
     },
   } = entry
+
+  log('isCancel', isCancel)
 
   const jstDate = toZonedTime(event.startAt!, 'Asia/Tokyo')
 
@@ -49,16 +52,8 @@ export const EntryIndexCard = ({ entry, isEmpty, isCancel }: Props) => {
           <h3 className="text-sm font-bold sm:whitespace-pre-wrap">{program.title}</h3>
           <p className="text-sm text-slate-500">@MeetRun{gym.name}</p>
         </div>
-        {isEmpty && (
-          <Button size={'sm'} variant={'outline'}>
-            キャンセル
-          </Button>
-        )}
-        {isCancel && (
-          <Button size={'sm'} variant={'outline'}>
-            キャンセル済み
-          </Button>
-        )}
+        {isEmpty && <CancelEventButton entryId={entry.id} variant={'outline'} />}
+        {isCancel && <EntryEventButton userId={entry.userId} event={event} entryId={entry.id} variant={'default'} />}
       </div>
     </Link>
   )

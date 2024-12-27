@@ -1,5 +1,6 @@
 'use client'
 
+import { Event } from '@prisma/client'
 import { useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 import toast from 'react-hot-toast'
@@ -8,14 +9,16 @@ import { createEntry } from '@/actions'
 import { Button } from '@/components/ui/button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { useConfetti, useEntryModal } from '@/stores'
-import { EventResult } from '@/types'
 
 interface Props {
   userId: string
-  event: EventResult
+  event: Event
+  entryId?: number
+  text?: string
+  variant?: 'default' | 'transparent' | 'outline'
 }
 
-export const EntryEventButton = ({ userId, event }: Props) => {
+export const EntryEventButton = ({ userId, event, entryId, text = 'エントリー', variant = 'transparent' }: Props) => {
   const router = useRouter()
   const confetti = useConfetti()
   const [isPending, startTransition] = useTransition()
@@ -23,7 +26,7 @@ export const EntryEventButton = ({ userId, event }: Props) => {
 
   const handleClickEntry = () => {
     startTransition(() => {
-      createEntry(event.id, userId)
+      createEntry(event.id, userId, entryId)
         .then((res) => {
           if (!res.success) {
             toast.error(res.error)
@@ -31,7 +34,7 @@ export const EntryEventButton = ({ userId, event }: Props) => {
           }
 
           router.refresh()
-          toast.success('エントリーしました！')
+          toast.success(`${text}しました！`)
           confetti.onOpen()
         })
         .catch(() => {
@@ -45,8 +48,8 @@ export const EntryEventButton = ({ userId, event }: Props) => {
   }
 
   return (
-    <Button size={'sm'} variant={'transparent'} onClick={handleClickEntry} disabled={isPending}>
-      エントリー
+    <Button size={'sm'} variant={variant} onClick={handleClickEntry} disabled={isPending}>
+      {text}
     </Button>
   )
 }
