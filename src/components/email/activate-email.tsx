@@ -1,5 +1,4 @@
-import { Body, Button, Container, Head, Hr, Html, Img, Preview, Section, Text } from '@react-email/components'
-import * as React from 'react'
+import { Body, Button, Container, Head, Hr, Html, Img, Link, Section, Text } from '@react-email/components'
 
 interface Props {
   token: string
@@ -11,10 +10,11 @@ const baseUrl =
 export const ActivateEmail = ({ token }: Props) => (
   <Html>
     <Head />
-    <Preview>MeetRunへようこそ！</Preview>
     <Body style={main}>
       <Container style={container}>
-        <Img src={`${baseUrl}/logo/main-logo.svg`} width="145" height="24" alt="MeetRun" style={logo} />
+        <Link href={baseUrl}>
+          <Img src={`${baseUrl}/logo/main-logo.svg`} width="145" height="24" alt="MeetRun" style={logo} />
+        </Link>
         <Text style={paragraph}>
           MeetRunへのご登録ありがとうございます！
           <br />
@@ -47,7 +47,7 @@ const container = {
 }
 
 const logo = {
-  margin: '0 auto',
+  margin: '0 auto 24px',
 }
 
 const paragraph = {
@@ -61,7 +61,7 @@ const btnContainer = {
 
 const button = {
   backgroundColor: '#3E5763',
-  borderRadius: '3px',
+  borderRadius: '4px',
   color: '#fff',
   fontSize: '16px',
   textDecoration: 'none',

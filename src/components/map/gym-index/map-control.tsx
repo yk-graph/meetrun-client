@@ -1,0 +1,20 @@
+'use client'
+
+import { ControlPosition, MapControl } from '@vis.gl/react-google-maps'
+
+import { AutocompleteCustom } from './autocomplete-custom'
+
+type CustomAutocompleteControlProps = {
+  controlPosition: ControlPosition
+  onPlaceSelect: (place: google.maps.places.PlaceResult | null) => void
+}
+
+export const CustomMapControl = ({ controlPosition, onPlaceSelect }: CustomAutocompleteControlProps) => {
+  return (
+    <MapControl position={controlPosition}>
+      <div className="mt-6">
+        <AutocompleteCustom onPlaceSelect={onPlaceSelect} />
+      </div>
+    </MapControl>
+  )
+}

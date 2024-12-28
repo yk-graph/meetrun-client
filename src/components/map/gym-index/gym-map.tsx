@@ -1,9 +1,13 @@
 'use client'
 
-import { APIProvider, Map } from '@vis.gl/react-google-maps'
+import { useState } from 'react'
+import { APIProvider, ControlPosition, Map } from '@vis.gl/react-google-maps'
 
 import { GymLocationType } from '@/types'
+
 import { ClusteredMarkers } from './clustered-markers'
+import { CustomMapControl } from './map-control'
+import { MapHandler } from './map-handler'
 
 interface Props {
   gymLocations: GymLocationType[]
@@ -12,6 +16,8 @@ interface Props {
 }
 
 const GymMap = ({ gymLocations, buttonLabel, prefixHref }: Props) => {
+  const [selectedPlace, setSelectedPlace] = useState<google.maps.places.PlaceResult | null>(null)
+
   return (
     <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY!}>
       <Map
@@ -26,6 +32,10 @@ const GymMap = ({ gymLocations, buttonLabel, prefixHref }: Props) => {
       >
         {<ClusteredMarkers gymLocations={gymLocations} buttonLabel={buttonLabel} prefixHref={prefixHref} />}
       </Map>
+
+      <CustomMapControl controlPosition={ControlPosition.TOP_CENTER} onPlaceSelect={setSelectedPlace} />
+
+      <MapHandler place={selectedPlace} />
     </APIProvider>
   )
 }
