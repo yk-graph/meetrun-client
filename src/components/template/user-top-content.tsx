@@ -5,31 +5,14 @@ import { MapPin, UserRound } from 'lucide-react'
 import { Avatar } from '@/components/image'
 import { AGE, GENDER, JOB } from '@/constants'
 import { GetUserResult } from '@/types'
-import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
+import { convertActiveAreaToDisplayText, convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
 interface Props {
   user: GetUserResult
 }
 
 export const UserTopContent = ({ user }: Props) => {
-  const replaceAreas = Object.values(
-    user.activeAreas.reduce((acc, { prefectureCode, cityCode }) => {
-      if (!acc[prefectureCode]) {
-        acc[prefectureCode] = { prefectureCode, cityCodes: [] }
-      }
-      acc[prefectureCode].cityCodes.push(cityCode)
-
-      return acc
-    }, {} as Record<string, { prefectureCode: string; cityCodes: string[] }>)
-  )
-
-  const areaStrings: string[] = []
-  replaceAreas.forEach(({ prefectureCode, cityCodes }) => {
-    const prefectureName = convertPrefectureCodeToName(prefectureCode)
-    const cityNames = cityCodes.map((cityCode) => convertCityCodeToName(cityCode)).join(', ')
-
-    return areaStrings.push(`${prefectureName} | ${cityNames}`)
-  })
+  const areaText = convertActiveAreaToDisplayText(user.activeAreas)
 
   return (
     <div className="h-96 w-full relative">
@@ -62,7 +45,7 @@ export const UserTopContent = ({ user }: Props) => {
             </div>
             <div className="flex items-center gap-x-2">
               <MapPin className="h-4 w-4 stroke-white" />
-              <span className="text-sm text-white">{areaStrings}</span>
+              <span className="text-sm text-white whitespace-pre-wrap">{areaText}</span>
             </div>
             {(user.company || user.position) && (
               <div className="flex flex-col mt-1">

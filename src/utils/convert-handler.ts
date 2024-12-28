@@ -22,6 +22,33 @@ export const convertCityCodesToActiveAreaData = (cityCodes: string[]): Omit<Acti
   }))
 }
 
+export const convertActiveAreaToDisplayText = (activeAreas: ActiveArea[]): string => {
+  const replaceAreas = Object.values(
+    activeAreas.reduce(
+      (acc, { prefectureCode, cityCode }) => {
+        if (!acc[prefectureCode]) {
+          acc[prefectureCode] = { prefectureCode, cityCodes: [] }
+        }
+        acc[prefectureCode].cityCodes.push(cityCode)
+
+        return acc
+      },
+      {} as Record<string, { prefectureCode: string; cityCodes: string[] }>,
+    ),
+  )
+
+  const areaText = replaceAreas
+    .map(({ prefectureCode, cityCodes }) => {
+      const prefectureName = convertPrefectureCodeToName(prefectureCode)
+      const cityNames = cityCodes.map((cityCode) => convertCityCodeToName(cityCode)).join(', ')
+
+      return `${prefectureName} | ${cityNames}`
+    })
+    .join('\n')
+
+  return areaText
+}
+
 export const convertStringToDate = (dateString: string): Date => {
   const year = Number(dateString.slice(0, 4))
   const month = Number(dateString.slice(4, 6)) - 1

@@ -31,7 +31,7 @@ export default async function AccountEditMyPage() {
       topContent={<AuthTopContent title={'ユーザー情報の更新'} description={`${user.name}さんの情報を更新します`} />}
     >
       <section>
-        <Heading tag="h2" text="プロフィール" subText="Profile" noMargin />
+        <Heading tag="h2" text="ユーザー情報" subText="User Profile" noMargin />
         <div className="space-y-4">
           <p className="whitespace-pre-wrap leading-7">{user.profile}</p>
 

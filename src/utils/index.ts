@@ -3,6 +3,7 @@ export {
   convertCityCodeToName,
   convertDateToJST,
   convertPrefectureCodeToName,
+  convertActiveAreaToDisplayText,
   convertStringToDate,
   convertUTCtoJST,
 } from './convert-handler'
