@@ -11,7 +11,6 @@ interface Props<T extends FieldValues> {
   label: string
   placeholder?: string
   description?: string
-  disabled?: boolean
   defaultValues?: string
   items: SelectOptionType[]
 }
@@ -21,7 +20,6 @@ export const SelectInput = <T extends FieldValues>({
   label,
   placeholder,
   description,
-  disabled,
   defaultValues,
   items,
 }: Props<T>) => {

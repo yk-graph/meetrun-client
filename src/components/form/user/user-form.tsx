@@ -1,9 +1,12 @@
 'use client'
 
+import Image from 'next/image'
+import { useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { FormInputContainer, GridContainer } from '@/components/container'
 import {
+  CoverImageInput,
   ImageInput,
   MultipleAreaSelectInput,
   SelectInput,
@@ -11,11 +14,14 @@ import {
   TextareaInput,
   TextInput,
 } from '@/components/input'
+import { Button } from '@/components/ui/button'
+import { Label } from '@/components/ui/label'
 import { AGE, GENDER, JOB } from '@/constants'
 import { type UpdateUserSchemaType } from '@/validations'
 
 export const UserForm = () => {
   const { getValues } = useFormContext<UpdateUserSchemaType>()
+  const [isAddAvatar, setIsAddAvatar] = useState(false)
 
   return (
     <FormInputContainer>
@@ -64,12 +70,36 @@ export const UserForm = () => {
         description="都道府県を選択した後に市区町村を選択*複数可"
       />
 
+      {/* currentAvatarUrl */}
+      <div className="space-y-2">
+        <Label>現在のアバター画像</Label>
+        <GridContainer minmax={320} gap={4}>
+          <div className="relative w-full aspect-video bg-slate-300 rounded-md overflow-hidden">
+            <Image
+              src={getValues('currentAvatarUrl') || '/image/common/default-user.png'}
+              alt="カバー画像"
+              fill
+              sizes="100%"
+              priority={true}
+              className="absolute object-cover"
+            />
+          </div>
+          <Button size={'sm'} variant={'outline'} type={'reset'} onClick={() => setIsAddAvatar((prev) => !prev)}>
+            {isAddAvatar ? '既存のアバター画像を使う' : 'アバター画像を変更する'}
+          </Button>
+          {/* </div> */}
+        </GridContainer>
+      </div>
+
       {/* imageFile */}
-      <GridContainer minmax={320} gap={4}>
-        <ImageInput name="imageFile" label="アバター画像" description="5MB以下 JPEGまたはPNG画像" />
-      </GridContainer>
+      {isAddAvatar && (
+        <GridContainer minmax={320} gap={4}>
+          <ImageInput name="imageFile" label="アバター画像" description="5MB以下 JPEGまたはPNG画像" />
+        </GridContainer>
+      )}
 
       {/* coverImage */}
+      <CoverImageInput name="coverImage" label="カバー画像" description="カバー画像を選択してください" />
 
       {/* profile */}
       <TextareaInput
