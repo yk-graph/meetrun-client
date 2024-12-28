@@ -12,14 +12,14 @@ import { RESPONSE_MESSAGE } from '@/constants'
 import { useConfetti } from '@/stores'
 import { ActivateUserSchema, ActivateUserSchemaType } from '@/validations'
 
-import { ActiveFormInput } from './active-form-input'
+import { ActiveForm } from './active-form'
 interface Props {
   userId: string
   email: string
   token: string
 }
 
-export const ActivateForm = ({ userId, email, token }: Props) => {
+export const ActivateProvider = ({ userId, email, token }: Props) => {
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
   const confetti = useConfetti()
@@ -91,7 +91,7 @@ export const ActivateForm = ({ userId, email, token }: Props) => {
   return (
     <FormProvider {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <ActiveFormInput />
+        <ActiveForm />
         <Button type={'submit'} disabled={isPending}>
           登録
         </Button>

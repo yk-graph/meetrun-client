@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 
 import { getUserByToken } from '@/actions'
 import { PageContainer } from '@/components/container'
-import { ActivateForm } from '@/components/form'
+import { ActivateProvider } from '@/components/form'
 import { AuthTopContent } from '@/components/template'
 
 export default async function ActivatePage({ searchParams }: { searchParams: { token: string } }) {
@@ -34,7 +34,7 @@ export default async function ActivatePage({ searchParams }: { searchParams: { t
         <p className="text-sm">
           更に情報を入力したい場合は、メニューから「アカウント」を選択し「プロフィールの更新」画面から行ってください。
         </p>
-        <ActivateForm userId={result.data.id} email={result.data.email} token={token} />
+        <ActivateProvider userId={result.data.id} email={result.data.email} token={token} />
       </section>
     </PageContainer>
   )

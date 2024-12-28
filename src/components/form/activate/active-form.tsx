@@ -4,7 +4,7 @@ import { FormInputContainer, GridContainer } from '@/components/container'
 import { PasswordInput, SelectInput, MultipleAreaSelectInput, TextInput, SwitchToggleInput } from '@/components/input'
 import { AGE, GENDER, JOB } from '@/constants'
 
-export const ActiveFormInput = () => {
+export const ActiveForm = () => {
   return (
     <FormInputContainer>
       {/* email */}

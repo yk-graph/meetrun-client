@@ -1,4 +1,4 @@
-export { ActivateForm } from './activate/activate-form'
+export { ActivateProvider } from './activate/activate-provider'
 
 export { LoginForm } from './login/login-form'
 
