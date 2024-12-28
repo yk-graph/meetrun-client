@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Gantari, Zen_Maru_Gothic } from 'next/font/google'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import './globals.css'
@@ -12,6 +12,14 @@ const maru = Zen_Maru_Gothic({
   display: 'swap',
   weight: ['300', '400', '500', '700', '900'],
 })
+
+// Tips: HTMLのviewportを設定する方法
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+}
 
 const gantari = Gantari({
   subsets: ['latin'],
