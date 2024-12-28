@@ -1,11 +1,11 @@
-import { redirect } from 'next/navigation'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 
 import { getCurrentUser, getGymProgramsByUserId, getUserById } from '@/actions'
 import { ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
-import { UserTopContent } from '@/components/template'
+import { AuthTopContent } from '@/components/template'
 import { Button } from '@/components/ui/button'
 
 async function fetchUser(userId: string) {
@@ -13,7 +13,7 @@ async function fetchUser(userId: string) {
   return result.data!
 }
 
-export default async function AccountProfilePage() {
+export default async function AccountEditMyPage() {
   const currentUser = await getCurrentUser()
 
   if (!currentUser.data) {
@@ -26,7 +26,10 @@ export default async function AccountProfilePage() {
     user.id !== 'MKitamura' && (await getGymProgramsByUserId(user.id).then((res) => (res.success && res.data) || null))
 
   return (
-    <PageContainer containerSize="sm" topContent={<UserTopContent user={user} />}>
+    <PageContainer
+      containerSize="sm"
+      topContent={<AuthTopContent title={'ユーザー情報の更新'} description={`${user.name}さんの情報を更新します`} />}
+    >
       <section>
         <Heading tag="h2" text="プロフィール" subText="Profile" noMargin />
         <div className="space-y-4">
@@ -34,7 +37,7 @@ export default async function AccountProfilePage() {
 
           <div className="w-full flex justify-center">
             <Button className="w-24">
-              <Link href="/account/profile/edit">編集</Link>
+              <Link href="/account/mypage/edit">編集</Link>
             </Button>
           </div>
         </div>
