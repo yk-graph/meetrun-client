@@ -13,6 +13,13 @@ const maru = Zen_Maru_Gothic({
   weight: ['300', '400', '500', '700', '900'],
 })
 
+const gantari = Gantari({
+  subsets: ['latin'],
+  variable: '--font-gantari',
+  display: 'swap',
+  weight: ['300', '400', '500', '700', '900'],
+})
+
 // Tips: HTMLのviewportを設定する方法
 export const viewport: Viewport = {
   width: 'device-width',
@@ -20,13 +27,6 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
 }
-
-const gantari = Gantari({
-  subsets: ['latin'],
-  variable: '--font-gantari',
-  display: 'swap',
-  weight: ['300', '400', '500', '700', '900'],
-})
 
 export const metadata: Metadata = {
   title: 'MeetRun | 全国1400ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',

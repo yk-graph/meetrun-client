@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   const previousImages = (await parent).openGraph?.images || []
 
   return {
-    title: ` MeetRun${event.gymProgram.gym.name} | ${event.gymProgram.program.title}`,
-    description: `${event.gymProgram.program.description}`,
+    title: `MeetRun${event.gymProgram.gym.name} | ${event.gymProgram.program.title}`,
+    description: `${event.gymProgram.gym.location}のアウトドアフィットネスジムです。${event.gymProgram.program.title} | 運動したい方、ダイエットしたい方、身体を動かしたい方、お待ちしています！`,
     openGraph: {
       images: [`${event.gymProgram.program.imageUrl}`, ...previousImages],
     },

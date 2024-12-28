@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   const previousImages = (await parent).openGraph?.images || []
 
   return {
-    title: ` MeetRun${gymProgram.gym.name} | ${gymProgram.program.title}`,
-    description: `${gymProgram.program.description}`,
+    title: `MeetRun${gymProgram.gym.name} | ${gymProgram.program.title}`,
+    description: `${gymProgram.gym.location}のアウトドアフィットネスジムです。${gymProgram.program.title} | 運動したい方、ダイエットしたい方、身体を動かしたい方、お待ちしています！`,
     openGraph: {
       images: [`${gymProgram.program.imageUrl}`, ...previousImages],
     },
@@ -63,7 +63,7 @@ export default async function GymProgramPage({ params }: Props) {
   const schedules =
     events &&
     events.filter(
-      (event) => event.limitAt! > now && event.limitAt! < new Date(now.getTime() + 1000 * 60 * 60 * 24 * 30)
+      (event) => event.limitAt! > now && event.limitAt! < new Date(now.getTime() + 1000 * 60 * 60 * 24 * 30),
     )
 
   return (
@@ -131,7 +131,7 @@ export default async function GymProgramPage({ params }: Props) {
           <HeadingRowWithUnderline
             title="ジム情報"
             content={`MeetRun${gymProgram.gym.name} | ${convertPrefectureCodeToName(
-              gymProgram.gym.prefectureCode
+              gymProgram.gym.prefectureCode,
             )} ${convertCityCodeToName(gymProgram.gym.cityCode)}`}
             href={`/gyms/${gymProgram.gym.id}`}
           />

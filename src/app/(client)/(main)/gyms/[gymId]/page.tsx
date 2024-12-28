@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   const previousImages = (await parent).openGraph?.images || []
 
   return {
-    title: `MeetRun${gym.name} in ${gym.location}`,
-    description: `${gym.location}のアウトドアフィットネスジムです。${gym.tagline}`,
+    title: `MeetRun${gym.name} | ${gym.location}のアウトドアフィットネスジム`,
+    description: `${gym.location}のアウトドアフィットネスジムです。運動したい方、ダイエットしたい方、身体を動かしたい方、お待ちしています！`,
     openGraph: {
       images: [`/image/gym/${gym.coverImage}`, ...previousImages],
     },
@@ -58,7 +58,7 @@ export default async function GymPage({ params }: Props) {
   const gymPrograms = await getGymProgramsByGymId(gymId).then((res) => (res.success && res.data) || null)
   const events = await getEventsByGymId(gymId).then((res) => (res.success && res.data) || null)
   const nearGyms = await getNearbyGyms(Number(gym.lat), Number(gym.lng), gymId).then(
-    (res) => (res.success && res.data) || null
+    (res) => (res.success && res.data) || null,
   )
 
   const entryUsers =
