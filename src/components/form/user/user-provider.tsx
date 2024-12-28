@@ -37,7 +37,7 @@ export const UserProvider = ({ user }: Props) => {
       profile: user.profile || undefined,
       company: user.company || undefined,
       position: user.position || undefined,
-      requireMatching: true,
+      requireMatching: user.requireMatching,
     },
   })
 
