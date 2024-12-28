@@ -41,6 +41,7 @@ export const createUser = async (userId: string, values: ActivateUserSchemaType)
           gender,
           age,
           job,
+          coverImage: 'image-0.jpg',
           requireMatching,
         },
       })
