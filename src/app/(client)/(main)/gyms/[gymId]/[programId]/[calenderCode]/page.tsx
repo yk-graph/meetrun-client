@@ -60,7 +60,9 @@ export default async function GymEventPage({ params }: Props) {
     ? event.entries.some((entry) => entry.userId === currentUser.id && entry.entryStatus === 'ENTRY')
     : false
   const isCreator = currentUser ? event.gymProgram.program.creator.id === currentUser.id : false
-  const entryUsers = !!event.entries.length ? event.entries.map((entry) => entry.user) : null
+  const entryUsers = !!event.entries.length
+    ? event.entries.filter((entry) => entry.entryStatus === 'ENTRY').map((entry) => entry.user)
+    : []
 
   const entryButton = () => {
     if (!currentUser) {
@@ -122,7 +124,7 @@ export default async function GymEventPage({ params }: Props) {
         </div>
       </section>
 
-      {entryUsers && (
+      {entryUsers.length !== 0 && (
         <section>
           <Heading
             tag="h2"
@@ -168,7 +170,7 @@ export default async function GymEventPage({ params }: Props) {
           <HeadingRowWithUnderline
             title="ジム情報"
             content={`MeetRun${event.gymProgram.gym.name} | ${convertPrefectureCodeToName(
-              event.gymProgram.gym.prefectureCode
+              event.gymProgram.gym.prefectureCode,
             )} ${convertCityCodeToName(event.gymProgram.gym.cityCode)}`}
             href={`/gyms/${event.gymId}`}
           />
