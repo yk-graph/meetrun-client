@@ -28,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const gymProgramPages: MetadataRoute.Sitemap = gymProgramIds
     ? gymProgramIds.map(({ gymId, programId }) => ({
-        url: `${process.env.NEXT_PUBLIC_DOMAIN_URL!}/gyms/${programId}/${programId}`,
+        url: `${process.env.NEXT_PUBLIC_DOMAIN_URL!}/gyms/${gymId}/${programId}`,
         lastModified: new Date(),
       }))
     : []
