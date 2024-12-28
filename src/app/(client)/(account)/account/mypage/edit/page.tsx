@@ -1,9 +1,11 @@
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
 import { getCurrentUser, getUserById } from '@/actions'
 import { PageContainer } from '@/components/container'
 import { UserProvider } from '@/components/form'
 import { AuthTopContent } from '@/components/template'
+import { Button } from '@/components/ui/button'
 
 async function fetchUser() {
   const currentUser = await getCurrentUser()
@@ -25,7 +27,17 @@ export default async function AccountEditMyPage() {
   return (
     <PageContainer
       containerSize="sm"
-      topContent={<AuthTopContent title={'ユーザー情報の更新'} description={`${user.name}さんの情報を更新します`} />}
+      topContent={
+        <AuthTopContent
+          title={'ユーザー情報の更新'}
+          description={`${user.name}さんの情報を更新します`}
+          bottomContents={
+            <Button size={'sm'} type={'reset'}>
+              <Link href={'/account/mypage'}>マイページへ</Link>
+            </Button>
+          }
+        />
+      }
     >
       <section>
         <UserProvider user={user} />
