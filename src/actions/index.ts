@@ -49,3 +49,4 @@ export {
   getUsersByTake,
   getAllUserIds,
 } from './users/get-users'
+export { updateUser } from './users/put-user'

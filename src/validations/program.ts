@@ -1,6 +1,6 @@
 import * as z from 'zod'
 
-import { fileSchema } from './image-file'
+import { programImageFileSchema } from './program-image-file'
 import { programNoteSchema } from './progaram-note'
 import { programCategorySchema } from './program-category'
 
@@ -10,7 +10,7 @@ export const ProgramSchema = z.object({
   title: z.string().min(1, 'タイトルを入力してください').max(20, 'タイトルを20文字以内で入力してください'),
   description: z.string().min(1, '説明を入力してください').max(120, '説明を120文字以内で入力してください'),
   message: z.string().min(1, 'メッセージを入力してください').max(120, 'メッセージを120文字以内で入力してください'),
-  imageFile: fileSchema, // 入力フォームでは画像ファイルのバリデーションを実行 *実際に保存する値はGoogleCloudStorageのURLになる
+  imageFile: programImageFileSchema, // 入力フォームでは画像ファイルのバリデーションを実行 *実際に保存する値はGoogleCloudStorageのURLになる
   imageUrl: z.string().nullable().optional(), // 画像ファイルのGoogleCloudStorageのURL
   category: programCategorySchema,
   isOfficial: z.boolean(),

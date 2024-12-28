@@ -1,29 +1,26 @@
-import Link from 'next/link'
 import { redirect } from 'next/navigation'
 
-import { getCurrentUser, getGymProgramsByUserId, getUserById } from '@/actions'
-import { ProgramIndexCard } from '@/components/card'
-import { Heading } from '@/components/common'
-import { GridContainer, PageContainer } from '@/components/container'
+import { getCurrentUser, getUserById } from '@/actions'
+import { PageContainer } from '@/components/container'
+import { UserProvider } from '@/components/form'
 import { AuthTopContent } from '@/components/template'
-import { Button } from '@/components/ui/button'
 
-async function fetchUser(userId: string) {
-  const result = await getUserById(userId)
-  return result.data!
-}
-
-export default async function AccountEditMyPage() {
+async function fetchUser() {
   const currentUser = await getCurrentUser()
-
-  if (!currentUser.data) {
+  if (!currentUser.success || !currentUser.data) {
     redirect('/')
   }
 
-  const user = await fetchUser(currentUser.data.id)
-  // まーしー名義のプログラムが死ぬほど多いので、まーしー名義のプログラムは表示しない
-  const gymPrograms =
-    user.id !== 'MKitamura' && (await getGymProgramsByUserId(user.id).then((res) => (res.success && res.data) || null))
+  const user = await getUserById(currentUser.data.id).then((res) => res.data)
+  if (!user) {
+    redirect('/')
+  }
+
+  return user
+}
+
+export default async function AccountEditMyPage() {
+  const user = await fetchUser()
 
   return (
     <PageContainer
@@ -31,33 +28,8 @@ export default async function AccountEditMyPage() {
       topContent={<AuthTopContent title={'ユーザー情報の更新'} description={`${user.name}さんの情報を更新します`} />}
     >
       <section>
-        <Heading tag="h2" text="ユーザー情報" subText="User Profile" noMargin />
-        <div className="space-y-4">
-          <p className="whitespace-pre-wrap leading-7">{user.profile}</p>
-
-          <div className="w-full flex justify-center">
-            <Button className="w-24">
-              <Link href="/account/mypage/edit">編集</Link>
-            </Button>
-          </div>
-        </div>
+        <UserProvider user={user} />
       </section>
-
-      {gymPrograms && (
-        <section>
-          <Heading tag="h2" text="提供しているプログラム" subText="Created Program" />
-          <GridContainer minmax={360} gap={4}>
-            {gymPrograms.map(({ gymId, programId, gym, program }) => (
-              <ProgramIndexCard
-                key={program.id}
-                program={program}
-                href={`/gyms/${gymId}/${programId}`}
-                displayGymName={gym.name}
-              />
-            ))}
-          </GridContainer>
-        </section>
-      )}
     </PageContainer>
   )
 }
