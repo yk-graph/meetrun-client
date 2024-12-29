@@ -40,6 +40,10 @@ export const RESPONSE_MESSAGE = {
 
   IMAGE_UPLOAD_FAILED: '画像のアップロードに失敗しました',
   INVALID_REQUEST: '入力された値が正しくありません',
+
+  NOTICE_NOT_FOUND: 'お知らせが見つかりません',
+  NOTICE_UPDATE_SUCCESS: 'お知らせを更新しました',
+  NOTICE_UPDATE_FAILED: 'お知らせの更新に失敗しました',
 } as const
 
 // export const ADMIN_EMAILS = ['yokokura.tatsuya@gmail.com', 'crazypapa84@gmail.com'] as const

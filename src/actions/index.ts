@@ -8,6 +8,7 @@ export { getEntriesByUserId } from './entries/get-entries'
 export { cancelEntry, createEntry } from './entries/post-entries'
 
 export {
+  getAllEventIds,
   getEvent,
   getEvents,
   getEventsByGymId,
@@ -15,15 +16,14 @@ export {
   getEventsByUserId,
   getEventsInEventCategory,
   getEventsInTourCategory,
-  getAllEventIds,
 } from './events/get-events'
 export { createEvents } from './events/post-events'
 
 export {
+  getAllGymProgramIds,
   getGymProgram,
   getGymProgramsByGymId,
   getGymProgramsByUserId,
-  getAllGymProgramIds,
 } from './gym-programs/get-gym-programs'
 
 export {
@@ -37,16 +37,19 @@ export {
 
 export { uploadGoogleStorage } from './image/upload-google-storage'
 
+export { getNotices, getUnReadNoticeCount } from './notices/get-notices'
+export { updateNoticeRead } from './notices/update-notice'
+
 export { getProgram, getPrograms, getProgramsByCreator } from './programs/get-programs'
 export { createProgram } from './programs/post-program'
 
 export {
+  getAllUserIds,
   getCurrentUser,
   getUserByEmail,
   getUserById,
   getUserByToken,
   getUsers,
   getUsersByTake,
-  getAllUserIds,
 } from './users/get-users'
 export { updateUser } from './users/put-user'
