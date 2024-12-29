@@ -5,6 +5,47 @@ import { prisma } from '@/lib/prisma'
 import { ActionResponse, PostEntryReturnType } from '@/types'
 import { convertUTCtoJST, createErrorResponse, createSuccessResponse } from '@/utils'
 
+const fetchEvent = async (eventId: string) => {
+  return await prisma.event.findUnique({
+    where: { id: eventId },
+    include: {
+      gymProgram: {
+        include: {
+          gym: {
+            select: { id: true, name: true, cityCode: true },
+          },
+          program: {
+            select: {
+              id: true,
+              title: true,
+              creator: {
+                select: { id: true, email: true },
+              },
+            },
+          },
+        },
+      },
+    },
+  })
+}
+
+const fetchSameAreaUsers = async (cityCode: string) => {
+  return await prisma.user.findMany({
+    where: {
+      activeAreas: {
+        some: {
+          cityCode,
+        },
+      },
+    },
+    select: {
+      id: true,
+      email: true,
+      name: true,
+    },
+  })
+}
+
 // エントリー登録処理
 export const createEntry = async (
   eventId: string,
@@ -12,36 +53,14 @@ export const createEntry = async (
   entryId?: number,
 ): Promise<ActionResponse<PostEntryReturnType>> => {
   try {
-    // イベントの存在チェック
-    const event = await prisma.event.findUnique({
-      where: { id: eventId },
-      include: {
-        gymProgram: {
-          include: {
-            gym: {
-              select: {
-                id: true,
-                name: true,
-              },
-            },
-            program: {
-              select: {
-                id: true,
-                title: true,
-                creator: {
-                  select: {
-                    email: true,
-                  },
-                },
-              },
-            },
-          },
-        },
-      },
-    })
+    // イベント情報を取得してイベントの存在チェック
+    const event = await fetchEvent(eventId)
     if (!event) {
       return createErrorResponse(RESPONSE_MESSAGE.EVENT_NOT_FOUND, 404)
     }
+
+    // エントリーしたイベントの市区町村を取得して、同じ地区町村を活動エリアに登録しているユーザー情報を取得する
+    const sameAreaUsers = await fetchSameAreaUsers(event.gymProgram.gym.cityCode)
 
     // 更新処理の場合、エントリーの存在チェック | 新規登録の場合、エントリーの重複チェック
     if (entryId) {
@@ -60,7 +79,7 @@ export const createEntry = async (
         // 更新したいエントリーが見つからない場合
         return createErrorResponse(RESPONSE_MESSAGE.ENTRY_NOT_FOUND, 404)
       } else {
-        // エントリー更新 ※NoticesのDBも更新する
+        // エントリー更新 ※NoticesのDBも作成する
         await prisma.entry.update({
           where: { id: entryId },
           data: {
@@ -73,7 +92,7 @@ export const createEntry = async (
         // Noticesの作成
         await prisma.notice.create({
           data: {
-            userId,
+            userId: event.gymProgram.program.creator.id, // イベント作成者に通知
             tag: 'ENTRY',
             title: NOTICE_TITLE.ENTRY,
             content: `${convertUTCtoJST(event.startAt!)} | ${event.gymProgram.program.title} @MeetRun${event.gymProgram.gym.name}`,
@@ -91,6 +110,11 @@ export const createEntry = async (
           userName: entry.user.name!,
           calenderCode: event.calenderCode,
           startAtString: convertUTCtoJST(event.startAt!),
+          sameAreaUsers: sameAreaUsers.map((user) => ({
+            id: user.id,
+            email: user.email,
+            name: user.name!,
+          })),
         }
 
         return createSuccessResponse(returnData)
@@ -122,7 +146,7 @@ export const createEntry = async (
         // Noticesの作成
         await prisma.notice.create({
           data: {
-            userId,
+            userId: event.gymProgram.program.creator.id, // イベント作成者に通知
             tag: 'ENTRY',
             title: NOTICE_TITLE.ENTRY,
             content: `${convertUTCtoJST(event.startAt!)} | ${event.gymProgram.program.title} @MeetRun${event.gymProgram.gym.name}`,
@@ -140,6 +164,11 @@ export const createEntry = async (
           userName: existingEntry.user.name!,
           calenderCode: event.calenderCode,
           startAtString: convertUTCtoJST(event.startAt!),
+          sameAreaUsers: sameAreaUsers.map((user) => ({
+            id: user.id,
+            email: user.email,
+            name: user.name!,
+          })),
         }
 
         return createSuccessResponse(returnData)
@@ -163,7 +192,7 @@ export const createEntry = async (
         // Noticesの作成
         await prisma.notice.create({
           data: {
-            userId,
+            userId: event.gymProgram.program.creator.id, // イベント作成者に通知
             tag: 'ENTRY',
             title: NOTICE_TITLE.ENTRY,
             content: `${convertUTCtoJST(event.startAt!)} | ${event.gymProgram.program.title} @MeetRun${event.gymProgram.gym.name}`,
@@ -181,6 +210,11 @@ export const createEntry = async (
           userName: newEntry.user.name!,
           calenderCode: event.calenderCode,
           startAtString: convertUTCtoJST(event.startAt!),
+          sameAreaUsers: sameAreaUsers.map((user) => ({
+            id: user.id,
+            email: user.email,
+            name: user.name!,
+          })),
         }
 
         return createSuccessResponse(returnData)
@@ -193,8 +227,14 @@ export const createEntry = async (
 }
 
 // エントリー削除処理
-export const cancelEntry = async (entryId: number): Promise<ActionResponse<string>> => {
+export const cancelEntry = async (eventId: string, entryId: number): Promise<ActionResponse<string>> => {
   try {
+    // イベント情報を取得してイベントの存在チェック
+    const event = await fetchEvent(eventId)
+    if (!event) {
+      return createErrorResponse(RESPONSE_MESSAGE.EVENT_NOT_FOUND, 404)
+    }
+
     // エントリーの存在チェック
     const entry = await prisma.entry.findUnique({
       where: { id: entryId },
@@ -209,6 +249,17 @@ export const cancelEntry = async (entryId: number): Promise<ActionResponse<strin
       data: {
         entryStatus: 'CANCEL',
         canceledAt: new Date(),
+      },
+    })
+
+    // プログラムの作成者に対してエントリーキャンセルの通知を送信
+    await prisma.notice.create({
+      data: {
+        userId: event.gymProgram.program.creator.id, // イベント作成者に通知
+        tag: 'CANCEL',
+        title: NOTICE_TITLE.CANCEL,
+        content: `エントリーをキャンセルしました`,
+        linkPath: `gyms/${entry.eventId}`,
       },
     })
 

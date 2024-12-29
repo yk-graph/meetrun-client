@@ -19,4 +19,9 @@ export type PostEntryReturnType = {
   userName: string
   calenderCode: string
   startAtString: string
+  sameAreaUsers: {
+    id: string
+    email: string
+    name: string
+  }[]
 }

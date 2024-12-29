@@ -23,8 +23,6 @@ export const EntryIndexCard = ({ entry, isEmpty, isCancel }: Props) => {
     },
   } = entry
 
-  log('isCancel', isCancel)
-
   const jstDate = toZonedTime(event.startAt!, 'Asia/Tokyo')
 
   return (
@@ -52,7 +50,7 @@ export const EntryIndexCard = ({ entry, isEmpty, isCancel }: Props) => {
           <h3 className="text-sm font-bold sm:whitespace-pre-wrap">{program.title}</h3>
           <p className="text-sm text-slate-500">@MeetRun{gym.name}</p>
         </div>
-        {isEmpty && <CancelEventButton entryId={entry.id} variant={'outline'} />}
+        {isEmpty && <CancelEventButton eventId={event.id} entryId={entry.id} variant={'outline'} />}
         {isCancel && <EntryEventButton userId={entry.userId} event={event} entryId={entry.id} variant={'default'} />}
       </div>
     </Link>

@@ -10,19 +10,19 @@ import { RESPONSE_MESSAGE } from '@/constants'
 import { useEntryModal } from '@/stores'
 
 interface Props {
+  eventId: string
   entryId: number
-  text?: string
   variant?: 'default' | 'transparent' | 'outline'
 }
 
-export const CancelEventButton = ({ entryId, text = 'キャンセル', variant = 'transparent' }: Props) => {
+export const CancelEventButton = ({ eventId, entryId, variant = 'transparent' }: Props) => {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const entryModal = useEntryModal()
 
   const handleClickEntry = () => {
     startTransition(() => {
-      cancelEntry(entryId)
+      cancelEntry(eventId, entryId)
         .then((res) => {
           if (!res.success) {
             toast.error(res.error)
@@ -30,7 +30,7 @@ export const CancelEventButton = ({ entryId, text = 'キャンセル', variant =
           }
 
           router.refresh()
-          toast.success(`${text}しました`)
+          toast.success('キャンセルしました')
         })
         .catch(() => {
           toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
@@ -44,7 +44,7 @@ export const CancelEventButton = ({ entryId, text = 'キャンセル', variant =
 
   return (
     <Button size={'sm'} variant={variant} onClick={handleClickEntry} disabled={isPending}>
-      {text}
+      キャンセル
     </Button>
   )
 }
