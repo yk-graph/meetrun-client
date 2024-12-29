@@ -34,6 +34,13 @@ export const MemberNavMenu = ({ currentUser }: Props) => {
         </DropdownMenuCheckboxItem>
       )} */}
       <DropdownMenuSeparator />
+      <DropdownMenuCheckboxItem onClick={() => router.push('/account/notice')}>
+        <div className="flex justify-between items-center w-full">
+          <span>お知らせ</span>
+          <span className="bg-red-500 py-0.5 px-1 rounded-sm text-xs text-white mr-2">new</span>
+        </div>
+      </DropdownMenuCheckboxItem>
+      <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={() => router.push('/users')}>メンバー一覧</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem onClick={() => router.push('/events')}>プログラム一覧</DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
