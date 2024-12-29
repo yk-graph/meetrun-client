@@ -13,11 +13,14 @@ export const UserNav = ({ currentUser }: Props) => {
     <DropdownMenu>
       <DropdownMenuTrigger>
         {currentUser ? (
-          currentUser.avatarUrl ? (
-            <Avatar src={currentUser.avatarUrl} alt="ユーザー画像" pointer />
-          ) : (
-            <Avatar src="/image/common/default-user.png" alt="ユーザー画像" pointer />
-          )
+          <div className="relative">
+            {currentUser.avatarUrl ? (
+              <Avatar src={currentUser.avatarUrl} alt="ユーザー画像" pointer />
+            ) : (
+              <Avatar src="/image/common/default-user.png" alt="ユーザー画像" pointer />
+            )}
+            <div className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500" />
+          </div>
         ) : (
           <Avatar src="/image/common/default-user.png" alt="ユーザー画像" pointer />
         )}
