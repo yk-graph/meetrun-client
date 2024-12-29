@@ -71,6 +71,17 @@ enum Job {
   OTHER // その他
 }
 
+enum NoticeTag {
+  DEFAULT // デフォルト
+  ENTRY // イベントにエントリーした時にプログラム作成者に対して通知
+  CANCEL // イベントをキャンセルした時にプログラム作成者に対して通知
+  CHAT // イベントのチャットを送信した時にイベント作成者と参加者に対して通知
+  BUDDY // ユーザーが登録している活動エリア内のイベントにエントリーが発生した時にそのエリアのユーザーに対して通知
+  REQUESTED // マッチングリクエストが届いた時にリクエストを受け取ったユーザーに対して通知
+  MATCHED // マッチングリクエストが承認された時にリクエストを送ったユーザーに対して通知
+  SYSTEM // システムからのお知らせ
+}
+
 // プログラムのカテゴリー
 enum Category {
   RUNNING // ランニング
@@ -124,6 +135,7 @@ model User {
   passwordResetTokens PasswordResetToken[]
   activeAreas         ActiveArea[]      // ユーザーの活動エリア
   stories             Story[]           // ユーザーのストーリー
+  notices             Notice[]          // ユーザーへのお知らせ
   staffs              Staff[]           // ジムのスタッフ
   programs            Program[]         // 作成したプログラム
   entries             Entry[]           // イベントの参加者
@@ -180,6 +192,23 @@ model Story {
   user                User              @relation(fields: [userId], references: [id])
 
   @@map("stories")
+}
+
+model Notice {
+  id                  Int               @id @default(autoincrement())
+  userId              String            @db.VarChar(10) @map("user_id") // ユーザーID
+  tag                 NoticeTag         @default(DEFAULT) // 通知タグ
+  title               String            @db.VarChar(50) // タイトル
+  content             String            @db.Text // 内容
+  linkPath            String?           @map("link_path") // リンク先のパス
+  isRead              Boolean           @default(false) @map("is_read") // 既読かどうか
+  // timestamps
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime?         @updatedAt @map("updated_at")
+  // belongs_to
+  user                User              @relation(fields: [userId], references: [id])
+
+  @@map("notices")
 }
 
 model Gym {
