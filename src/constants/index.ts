@@ -46,8 +46,19 @@ export const RESPONSE_MESSAGE = {
   NOTICE_UPDATE_FAILED: 'お知らせの更新に失敗しました',
 } as const
 
-// export const ADMIN_EMAILS = ['yokokura.tatsuya@gmail.com', 'crazypapa84@gmail.com'] as const
-export const ADMIN_EMAILS = ['yokokura.tatsuya@gmail.com'] as const
+// Noticeのメッセージ
+export const NOTICE_TITLE = {
+  DEFAULT: '', // デフォルト
+  ENTRY: 'イベントにエントリーがありました', // イベントにエントリーした時にプログラム作成者に対して通知
+  CANCEL: 'イベントがキャンセルされました', // イベントをキャンセルした時にプログラム作成者に対して通知
+  CHAT: '参加中のプログラムにチャットが届いています', // イベントのチャットを送信した時にイベント作成者と参加者に対して通知
+  BUDDY: '新しいメンバーがプログラムに参加しました', // ユーザーが登録している活動エリア内のイベントにエントリーが発生した時にそのエリアのユーザーに対して通知
+  REQUESTED: 'リクエストが届いています', // マッチングリクエストが届いた時にリクエストを受け取ったユーザーに対して通知
+  MATCHED: 'リクエストが承認されました', // マッチングリクエストが承認された時にリクエストを送ったユーザーに対して通知
+  SYSTEM: 'システムからのお知らせ', // システムからのお知らせ
+} as const
+
+export const ADMIN_EMAILS = ['yokokura.tatsuya@gmail.com', 'crazypapa84@gmail.com'] as const
 
 export const GENDER = {
   MALE: '男性',

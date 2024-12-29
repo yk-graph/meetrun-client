@@ -1,20 +1,38 @@
 'use server'
 
-import { RESPONSE_MESSAGE } from '@/constants'
+import { NOTICE_TITLE, RESPONSE_MESSAGE } from '@/constants'
 import { prisma } from '@/lib/prisma'
-import { ActionResponse } from '@/types'
-import { createErrorResponse, createSuccessResponse } from '@/utils'
+import { ActionResponse, PostEntryReturnType } from '@/types'
+import { convertUTCtoJST, createErrorResponse, createSuccessResponse } from '@/utils'
 
 // エントリー登録処理
 export const createEntry = async (
   eventId: string,
   userId: string,
-  entryId?: number
-): Promise<ActionResponse<string>> => {
+  entryId?: number,
+): Promise<ActionResponse<PostEntryReturnType>> => {
   try {
     // イベントの存在チェック
     const event = await prisma.event.findUnique({
       where: { id: eventId },
+      include: {
+        gymProgram: {
+          include: {
+            gym: {
+              select: {
+                id: true,
+                name: true,
+              },
+            },
+            program: {
+              select: {
+                id: true,
+                title: true,
+              },
+            },
+          },
+        },
+      },
     })
     if (!event) {
       return createErrorResponse(RESPONSE_MESSAGE.EVENT_NOT_FOUND, 404)
@@ -25,12 +43,19 @@ export const createEntry = async (
       // entryIdがある === 更新処理
       const entry = await prisma.entry.findUnique({
         where: { id: entryId },
+        include: {
+          user: {
+            select: {
+              name: true,
+            },
+          },
+        },
       })
       if (!entry) {
         // 更新したいエントリーが見つからない場合
         return createErrorResponse(RESPONSE_MESSAGE.ENTRY_NOT_FOUND, 404)
       } else {
-        // エントリー更新
+        // エントリー更新 ※NoticesのDBも更新する
         await prisma.entry.update({
           where: { id: entryId },
           data: {
@@ -40,15 +65,45 @@ export const createEntry = async (
           },
         })
 
-        return createSuccessResponse(RESPONSE_MESSAGE.ENTRY_UPDATE_SUCCESS, 201)
+        // Noticesの作成
+        await prisma.notice.create({
+          data: {
+            userId,
+            tag: 'ENTRY',
+            title: NOTICE_TITLE.ENTRY,
+            content: `${convertUTCtoJST(event.startAt!)} | ${event.gymProgram.program.title} @MeetRun${event.gymProgram.gym.name}`,
+            linkPath: `gyms/${event.gymId}/${event.programId}/${event.calenderCode}`,
+          },
+        })
+
+        const returnData: PostEntryReturnType = {
+          gymId: event.gymId,
+          gymName: event.gymProgram.gym.name,
+          programId: event.programId,
+          programTitle: event.gymProgram.program.title,
+          userId,
+          userName: entry.user.name!,
+          calenderCode: event.calenderCode,
+          startAtString: convertUTCtoJST(event.startAt!),
+        }
+
+        return createSuccessResponse(returnData)
       }
     } else {
       // entryIdがない === 新規登録、もしくは一度エントリーしてキャンセルしたケース
       const existingEntry = await prisma.entry.findFirst({
         where: { eventId, userId },
+        include: {
+          user: {
+            select: {
+              name: true,
+            },
+          },
+        },
       })
       if (existingEntry) {
-        // エントリーが既に存在する場合 === 一度エントリーしてキャンセルしたケース（レコードは存在するがstatusがCANCELになっている場合）
+        // エントリーが既に存在する場合 === 一度エントリーしてキャンセルしたケース（レコードは存在するがstatusがCANCELになっている場合） ※NoticesのDBも更新する
+        // エントリーの更新
         await prisma.entry.update({
           where: { id: existingEntry.id },
           data: {
@@ -58,18 +113,69 @@ export const createEntry = async (
           },
         })
 
-        return createSuccessResponse(RESPONSE_MESSAGE.ENTRY_UPDATE_SUCCESS, 201)
+        // Noticesの作成
+        await prisma.notice.create({
+          data: {
+            userId,
+            tag: 'ENTRY',
+            title: NOTICE_TITLE.ENTRY,
+            content: `${convertUTCtoJST(event.startAt!)} | ${event.gymProgram.program.title} @MeetRun${event.gymProgram.gym.name}`,
+            linkPath: `gyms/${event.gymId}/${event.programId}/${event.calenderCode}`,
+          },
+        })
+
+        const returnData: PostEntryReturnType = {
+          gymId: event.gymId,
+          gymName: event.gymProgram.gym.name,
+          programId: event.programId,
+          programTitle: event.gymProgram.program.title,
+          userId,
+          userName: existingEntry.user.name!,
+          calenderCode: event.calenderCode,
+          startAtString: convertUTCtoJST(event.startAt!),
+        }
+
+        return createSuccessResponse(returnData)
       } else {
-        // エントリーが存在しない場合 === 新規登録
-        await prisma.entry.create({
+        // エントリーが存在しない場合 === 新規登録 ※NoticesのDBも更新する
+        const newEntry = await prisma.entry.create({
           data: {
             eventId,
             userId,
             entryAt: new Date(),
           },
+          include: {
+            user: {
+              select: {
+                name: true,
+              },
+            },
+          },
         })
 
-        return createSuccessResponse(RESPONSE_MESSAGE.ENTRY_CREATE_SUCCESS, 201)
+        // Noticesの作成
+        await prisma.notice.create({
+          data: {
+            userId,
+            tag: 'ENTRY',
+            title: NOTICE_TITLE.ENTRY,
+            content: `${convertUTCtoJST(event.startAt!)} | ${event.gymProgram.program.title} @MeetRun${event.gymProgram.gym.name}`,
+            linkPath: `gyms/${event.gymId}/${event.programId}/${event.calenderCode}`,
+          },
+        })
+
+        const returnData: PostEntryReturnType = {
+          gymId: event.gymId,
+          gymName: event.gymProgram.gym.name,
+          programId: event.programId,
+          programTitle: event.gymProgram.program.title,
+          userId,
+          userName: newEntry.user.name!,
+          calenderCode: event.calenderCode,
+          startAtString: convertUTCtoJST(event.startAt!),
+        }
+
+        return createSuccessResponse(returnData)
       }
     }
   } catch (error) {

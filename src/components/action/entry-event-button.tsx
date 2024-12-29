@@ -9,16 +9,16 @@ import { createEntry } from '@/actions'
 import { Button } from '@/components/ui/button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { useConfetti, useEntryModal } from '@/stores'
+import { PostEntryReturnType } from '@/types'
 
 interface Props {
   userId: string
   event: Event
   entryId?: number
-  text?: string
   variant?: 'default' | 'transparent' | 'outline'
 }
 
-export const EntryEventButton = ({ userId, event, entryId, text = 'エントリー', variant = 'transparent' }: Props) => {
+export const EntryEventButton = ({ userId, event, entryId, variant = 'transparent' }: Props) => {
   const router = useRouter()
   const confetti = useConfetti()
   const [isPending, startTransition] = useTransition()
@@ -26,18 +26,32 @@ export const EntryEventButton = ({ userId, event, entryId, text = 'エントリ�
 
   const handleClickEntry = () => {
     startTransition(() => {
+      // 1. エントリー処理
       createEntry(event.id, userId, entryId)
         .then((res) => {
           if (!res.success) {
-            toast.error(res.error)
-            throw new Error()
+            throw new Error(res.error)
           }
+          return res.data
+        })
+        .then((res: PostEntryReturnType) => {
+          // 2. エントリー成功したらメールを送信
+          fetch('/api/send/entry', {
+            method: 'POST',
+            body: JSON.stringify({
+              ...res,
+            }),
+          })
 
           router.refresh()
-          toast.success(`${text}しました！`)
+          toast.success('エントリーしました！')
           confetti.onOpen()
         })
-        .catch(() => {
+        .catch((error) => {
+          if (error.message) {
+            toast.error(error.message)
+          }
+
           toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
           router.refresh()
         })
@@ -49,7 +63,7 @@ export const EntryEventButton = ({ userId, event, entryId, text = 'エントリ�
 
   return (
     <Button size={'sm'} variant={variant} onClick={handleClickEntry} disabled={isPending}>
-      {text}
+      エントリー
     </Button>
   )
 }
