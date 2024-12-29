@@ -1,9 +1,8 @@
 import { redirect } from 'next/navigation'
 
 import { getCurrentUser, getGymProgramsByUserId, getNotices, getUserById } from '@/actions'
-import { ProgramIndexCard } from '@/components/card'
-import { Heading } from '@/components/common'
-import { GridContainer, PageContainer } from '@/components/container'
+import { PageContainer } from '@/components/container'
+import { NoticeRow } from '@/components/row'
 import { AccountTopContent } from '@/components/template'
 
 async function fetchUser() {
@@ -44,12 +43,11 @@ export default async function AccountNoticePage() {
       {/* プログラム一覧 */}
       {notices ? (
         <section>
-          <Heading tag="h2" text="提供しているプログラム" subText="Created Program" />
-          <GridContainer minmax={360} gap={4}>
+          <div className="space-y-2">
             {notices.map((notice) => (
-              <div key={notice.id}>{notice.title}</div>
+              <NoticeRow key={notice.id} notice={notice} />
             ))}
-          </GridContainer>
+          </div>
         </section>
       ) : (
         <p>お知らせはありません</p>

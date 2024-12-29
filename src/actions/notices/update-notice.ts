@@ -18,14 +18,14 @@ export const updateNoticeRead = async (id: number): Promise<ActionResponse<strin
       return createErrorResponse(RESPONSE_MESSAGE.NOTICE_NOT_FOUND, 404)
     }
 
-    const notice = await prisma.notice.update({
+    await prisma.notice.update({
       where: { id },
       data: {
-        isRead: !noticeReadStatus,
+        isRead: !noticeReadStatus.isRead,
       },
     })
 
-    return createSuccessResponse(RESPONSE_MESSAGE.NOTICE_UPDATE_SUCCESS, 200)
+    return createSuccessResponse(RESPONSE_MESSAGE.NOTICE_UPDATE_SUCCESS)
   } catch (error) {
     console.error('[ERROR] updateNoticeRead >>>', error)
     return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)

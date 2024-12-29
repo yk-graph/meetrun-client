@@ -65,6 +65,12 @@ export const convertUTCtoJST = (date: Date): string => {
 }
 
 // Client-Components用の変換関数（クライアント側で表示する場合の時刻は日本時間になるため表示形式を日本語に変換する）
-export const convertDateToJST = (date: Date): string => {
-  return format(date, 'MM/dd HH:mm (E)', { locale: ja })
+export const convertDateToJST = (date: Date, option?: 'short' | 'normal'): string => {
+  if (option === 'normal') {
+    return format(date, 'MM/dd HH:mm (E)', { locale: ja })
+  } else if (option === 'short') {
+    return format(date, 'MM/dd(E)', { locale: ja })
+  } else {
+    return format(date, 'MM/dd HH:mm (E)', { locale: ja })
+  }
 }
