@@ -9,7 +9,7 @@ interface Props {
   noticeCount: number | null
 }
 
-export const UserNav = async ({ currentUser, noticeCount }: Props) => {
+export const UserNav = ({ currentUser, noticeCount }: Props) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
