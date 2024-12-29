@@ -13,7 +13,7 @@ export const ActivateEmail = ({ token }: Props) => (
     <Body style={main}>
       <Container style={container}>
         <Link href={baseUrl}>
-          <Img src={`${baseUrl}/logo/main-logo.svg`} width="145" height="24" alt="MeetRun" style={logo} />
+          <Img src={`${baseUrl}/logo/meetrun-logo.png`} width="145" height="24" alt="MeetRun" style={logo} />
         </Link>
         <Text style={paragraph}>
           MeetRunへのご登録ありがとうございます！

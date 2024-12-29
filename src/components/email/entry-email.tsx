@@ -14,7 +14,9 @@ export const EntryEmail = ({ body }: Props) => (
     <Head />
     <Body style={main}>
       <Container style={container}>
-        <Img src={`${baseUrl}/logo/main-logo.svg`} width="145" height="24" alt="MeetRun" style={logo} />
+        <Link href={baseUrl}>
+          <Img src={`${baseUrl}/logo/meetrun-logo.png`} width="145" height="24" alt="MeetRun" style={logo} />
+        </Link>
         <Text style={paragraph}>プログラムにエントリーがありました！</Text>
         <Text style={paragraph}>
           エントリー : <Link href={`${baseUrl}/users/${body.userId}`}>{body.userName}さん</Link>
