@@ -14,6 +14,7 @@ export type PostEntryReturnType = {
   gymName: string
   programId: string
   programTitle: string
+  creatorEmail: string
   userId: string
   userName: string
   calenderCode: string

@@ -35,7 +35,7 @@ export const EntryEventButton = ({ userId, event, entryId, variant = 'transparen
           return res.data
         })
         .then((res: PostEntryReturnType) => {
-          // 2. エントリー成功したらメールを送信
+          // 2. エントリー成功したらプログラム作成者に対してメールを送信
           fetch('/api/send/entry', {
             method: 'POST',
             body: JSON.stringify({

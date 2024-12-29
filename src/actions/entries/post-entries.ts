@@ -28,6 +28,11 @@ export const createEntry = async (
               select: {
                 id: true,
                 title: true,
+                creator: {
+                  select: {
+                    email: true,
+                  },
+                },
               },
             },
           },
@@ -81,6 +86,7 @@ export const createEntry = async (
           gymName: event.gymProgram.gym.name,
           programId: event.programId,
           programTitle: event.gymProgram.program.title,
+          creatorEmail: event.gymProgram.program.creator.email,
           userId,
           userName: entry.user.name!,
           calenderCode: event.calenderCode,
@@ -129,6 +135,7 @@ export const createEntry = async (
           gymName: event.gymProgram.gym.name,
           programId: event.programId,
           programTitle: event.gymProgram.program.title,
+          creatorEmail: event.gymProgram.program.creator.email,
           userId,
           userName: existingEntry.user.name!,
           calenderCode: event.calenderCode,
@@ -169,6 +176,7 @@ export const createEntry = async (
           gymName: event.gymProgram.gym.name,
           programId: event.programId,
           programTitle: event.gymProgram.program.title,
+          creatorEmail: event.gymProgram.program.creator.email,
           userId,
           userName: newEntry.user.name!,
           calenderCode: event.calenderCode,

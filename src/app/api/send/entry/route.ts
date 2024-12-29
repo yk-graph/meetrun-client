@@ -9,12 +9,15 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 export async function POST(req: Request): Promise<Response> {
   try {
     const body = (await req.json()) as PostEntryReturnType
+    const { creatorEmail } = body
+    // Tips: new Set() で重複を削除する方法 | Tips: スプレッド構文で配列を展開する方法
+    const sendTarget = [...new Set([...ADMIN_EMAILS, creatorEmail])]
 
-    // エントリーしたユーザーへのメール送信
-    for (const semdTo of ADMIN_EMAILS) {
+    // ・プログラム作成者 & 管理者 にメールを送信
+    for (const to of sendTarget) {
       await resend.emails.send({
         from: 'MeetRun公式 <info@meetrun.jp>',
-        to: semdTo,
+        to,
         subject: 'MeetRun: プログラムにエントリーがありました',
         react: EntryEmail({ body }),
       })
