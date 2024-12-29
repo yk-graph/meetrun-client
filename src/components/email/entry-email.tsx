@@ -14,17 +14,14 @@ export const EntryEmail = ({ body }: Props) => (
     <Head />
     <Body style={main}>
       <Container style={container}>
-        <Link href={baseUrl}>
-          <Img src={`${baseUrl}/logo/main-logo.svg`} width="145" height="24" alt="MeetRun" style={logo} />
-        </Link>
+        <Img src={`${baseUrl}/logo/main-logo.svg`} width="145" height="24" alt="MeetRun" style={logo} />
+        <Text style={paragraph}>プログラムにエントリーがありました！</Text>
         <Text style={paragraph}>
-          プログラムにエントリーがありました！
+          エントリー : <Link href={`${baseUrl}/users/${body.userId}`}>{body.userName}さん</Link>
           <br />
-          エントリー者: <Link href={`${baseUrl}/users/${body.userId}`}>{body.userName}さん</Link>
+          プログラム : {body.programTitle} @MeetRun{body.gymName}
           <br />
-          プログラム: `{body.programTitle} @MeetRun{body.gymName}`
-          <br />
-          開始日時: {body.startAtString}
+          開始日時 : {body.startAtString}
         </Text>
         <Section style={btnContainer}>
           <Button style={button} href={`${baseUrl}/gyms/${body.gymId}/${body.programId}/${body.calenderCode}`}>
