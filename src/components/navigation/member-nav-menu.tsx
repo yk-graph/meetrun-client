@@ -1,7 +1,7 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { User } from '@prisma/client'
+import { useRouter } from 'next/navigation'
 import { toast } from 'react-hot-toast'
 
 import { logout } from '@/actions'
@@ -9,9 +9,10 @@ import { DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator } fr
 
 interface Props {
   currentUser: User
+  noticeCount: number | null
 }
 
-export const MemberNavMenu = ({ currentUser }: Props) => {
+export const MemberNavMenu = ({ currentUser, noticeCount }: Props) => {
   const router = useRouter()
 
   const handleLogout = async () => {
@@ -37,7 +38,9 @@ export const MemberNavMenu = ({ currentUser }: Props) => {
       <DropdownMenuCheckboxItem onClick={() => router.push('/account/notice')}>
         <div className="flex justify-between items-center w-full">
           <span>お知らせ</span>
-          <span className="bg-red-500 py-0.5 px-1 rounded-sm text-xs text-white mr-2">new</span>
+          {noticeCount && (
+            <span className="bg-red-500 py-0.5 px-1 rounded-sm text-xs text-white mr-2">{noticeCount}</span>
+          )}
         </div>
       </DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />

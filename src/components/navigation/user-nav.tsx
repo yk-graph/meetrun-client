@@ -6,9 +6,10 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/compon
 
 interface Props {
   currentUser?: User | null
+  noticeCount: number | null
 }
 
-export const UserNav = ({ currentUser }: Props) => {
+export const UserNav = async ({ currentUser, noticeCount }: Props) => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
@@ -19,14 +20,14 @@ export const UserNav = ({ currentUser }: Props) => {
             ) : (
               <Avatar src="/image/common/default-user.png" alt="ユーザー画像" pointer />
             )}
-            <div className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500" />
+            {noticeCount && <div className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-red-500" />}
           </div>
         ) : (
           <Avatar src="/image/common/default-user.png" alt="ユーザー画像" pointer />
         )}
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-48" align={'end'}>
-        {currentUser ? <MemberNavMenu currentUser={currentUser} /> : <GuestNavMenu />}
+        {currentUser ? <MemberNavMenu currentUser={currentUser} noticeCount={noticeCount} /> : <GuestNavMenu />}
       </DropdownMenuContent>
     </DropdownMenu>
   )
