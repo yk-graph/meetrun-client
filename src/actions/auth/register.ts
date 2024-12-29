@@ -7,9 +7,10 @@ import { ActionResponse } from '@/types'
 import { generateNanoId, createErrorResponse, createSuccessResponse } from '@/utils'
 import { RegisterSchema, RegisterSchemaType } from '@/validations'
 import { RESPONSE_MESSAGE } from '@/constants'
-import { log } from 'console'
 
-export const register = async (values: RegisterSchemaType): Promise<ActionResponse<string>> => {
+export const register = async (
+  values: RegisterSchemaType,
+): Promise<ActionResponse<{ userName: string; token: string }>> => {
   try {
     const validatedFields = RegisterSchema.safeParse(values) // Tips: valuesがRegisterSchemaに適合しているかをチェックする
 
@@ -50,7 +51,7 @@ export const register = async (values: RegisterSchemaType): Promise<ActionRespon
       },
     })
 
-    return createSuccessResponse(token, 201)
+    return createSuccessResponse({ userName: createdUser.name!, token }, 201)
   } catch (error) {
     return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)
   }
