@@ -8,3 +8,14 @@ export type EntryResult = Entry & {
     }
   }
 }
+
+export type PostEntryReturnType = {
+  gymId: string
+  gymName: string
+  programId: string
+  programTitle: string
+  userId: string
+  userName: string
+  calenderCode: string
+  startAtString: string
+}
