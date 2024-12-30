@@ -139,6 +139,7 @@ model User {
   staffs              Staff[]           // ジムのスタッフ
   programs            Program[]         // 作成したプログラム
   entries             Entry[]           // イベントの参加者
+  chats               Chat[]            // イベントのチャット
 
   @@map("users")
 }
@@ -313,6 +314,7 @@ model Event { // ジムプログラムの日時が決まっているもの・催
   updatedAt           DateTime          @updatedAt @map("updated_at")
   // has_many
   entries             Entry[]           // イベントの参加者
+  chats               Chat[]            // イベントのチャット
   // belongs_to
   gymProgram           GymProgram       @relation(fields: [gymId, programId], references: [gymId, programId], onDelete: Cascade)
 
@@ -321,6 +323,22 @@ model Event { // ジムプログラムの日時が決まっているもの・催
   @@index([status]) // ステータスでの検索用
   @@index([gymId, programId, status]) // ジムプログラムごとのイベント一覧取得用（ステータスでの絞り込みも考慮）
   @@map("events")
+}
+
+// イベントのチャット
+model Chat {
+  id                  Int               @id @default(autoincrement())
+  eventId             String            @db.VarChar(10) @map("event_id") // イベントID
+  userId              String            @db.VarChar(10) @map("user_id") // ユーザーID
+  content             String            @db.Text // チャット内容
+  // timestamps
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime?         @updatedAt @map("updated_at") // この値が入っている場合は更新されたことを示す
+  // belongs_to
+  event               Event             @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user                User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("chats")
 }
 
 // イベントの参加者
