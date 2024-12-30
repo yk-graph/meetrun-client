@@ -8,7 +8,7 @@ import { EntryEventButton, OpenEventChatButton, UserRegisterButton } from '@/com
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
-import { HeadingRowWithUnderline } from '@/components/row'
+import { ChatMessageRow, HeadingRowWithUnderline } from '@/components/row'
 import { MainTopContent } from '@/components/template'
 import { Button } from '@/components/ui/button'
 import { convertCityCodeToName, convertPrefectureCodeToName, convertUTCtoJST } from '@/utils'
@@ -61,7 +61,7 @@ export default async function GymEventPage({ params }: Props) {
   const isEntry = currentUser
     ? event.entries.some((entry) => entry.userId === currentUser.id && entry.entryStatus === 'ENTRY')
     : false
-  const isCreator = currentUser ? event.gymProgram.program.creator.id === currentUser.id : false
+  const isCreator = currentUser ? event.gymProgram.program.creatorId === currentUser.id : false
   const entryUsers = !!event.entries.length
     ? event.entries.filter((entry) => entry.entryStatus === 'ENTRY').map((entry) => entry.user)
     : []
@@ -198,20 +198,7 @@ export default async function GymEventPage({ params }: Props) {
         {chats && (
           <div className="space-y-4">
             {chats.map((chat) => (
-              <div key={chat.id} className="flex gap-4 items-start">
-                <Avatar
-                  src={chat.user.avatarUrl || '/image/common/default-user.png'}
-                  alt={chat.user.name || '未登録'}
-                  size="md"
-                />
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <p className="text-xs font-bold">{convertUTCtoJST(chat.createdAt)}</p>
-                    <p className="text-xs text-slate-500 font-bold">{chat.user.name}</p>
-                  </div>
-                  <p className="whitespace-pre-wrap">{chat.content}</p>
-                </div>
-              </div>
+              <ChatMessageRow key={chat.id} chat={chat} creatorId={event.gymProgram.program.creatorId} />
             ))}
           </div>
         )}
