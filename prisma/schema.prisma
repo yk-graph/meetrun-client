@@ -316,7 +316,7 @@ model Event { // ジムプログラムの日時が決まっているもの・催
   entries             Entry[]           // イベントの参加者
   chats               Chat[]            // イベントのチャット
   // belongs_to
-  gymProgram           GymProgram       @relation(fields: [gymId, programId], references: [gymId, programId], onDelete: Cascade)
+  gymProgram          GymProgram       @relation(fields: [gymId, programId], references: [gymId, programId], onDelete: Cascade)
 
   @@unique([gymId, programId, calenderCode]) // URLの一意性を保証
   @@index([startAt]) // 開催日時での検索用
