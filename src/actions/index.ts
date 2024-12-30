@@ -19,6 +19,8 @@ export {
 } from './events/get-events'
 export { createEvents } from './events/post-events'
 
+export { postChat } from './chat/post-chat'
+
 export {
   getAllGymProgramIds,
   getGymProgram,

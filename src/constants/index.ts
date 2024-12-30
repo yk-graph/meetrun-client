@@ -46,6 +46,9 @@ export const RESPONSE_MESSAGE = {
   NOTICE_UPDATE_FAILED: 'お知らせの更新に失敗しました',
 
   MATCH_SEND_SUCCESS: 'リクエストを送信しました',
+
+  CHAT_CREATE_SUCCESS: 'チャットのメッセージを投稿しました！',
+  CHAT_CREATE_FAILED: 'チャットのメッセージの投稿に失敗しました',
 } as const
 
 // Noticeのメッセージ

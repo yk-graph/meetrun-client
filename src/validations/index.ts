@@ -1,4 +1,5 @@
 export { ActivateUserSchema, type ActivateUserSchemaType } from './activate-user'
+export { ChatMessageSchema, type ChatMessageSchemaType } from './chat-message'
 export { EventSchema, type EventSchemaType } from './event'
 export { LoginSchema, type LoginSchemaType } from './login'
 export { ProgramSchema, type ProgramSchemaType } from './program'
