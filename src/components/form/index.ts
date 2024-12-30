@@ -2,6 +2,7 @@ export { ActivateProvider } from './activate/activate-provider'
 
 export { LoginForm } from './login/login-form'
 
+export { ChatMessageProvider } from './event/chat-message-provider'
 export { CreateEventForm } from './event/create-event-form'
 export { CreateEventProvider } from './event/create-event-provider'
 

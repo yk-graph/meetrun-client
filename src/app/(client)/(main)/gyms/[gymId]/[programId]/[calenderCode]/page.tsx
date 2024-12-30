@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { getCurrentUser, getEvent } from '@/actions'
-import { EntryEventButton, UserRegisterButton } from '@/components/action'
+import { EntryEventButton, OpenEventChatButton, UserRegisterButton } from '@/components/action'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { Avatar } from '@/components/image'
@@ -105,6 +105,9 @@ export default async function GymEventPage({ params }: Props) {
         />
       }
     >
+      {/* チャットボタン */}
+      {currentUser && <OpenEventChatButton userId={currentUser.id} evnetId={event.id} />}
+
       <section>
         <Heading tag="h2" text="メッセージ" subText="Message" />
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-center">
