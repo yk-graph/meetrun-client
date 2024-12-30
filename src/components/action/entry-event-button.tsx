@@ -50,9 +50,9 @@ export const EntryEventButton = ({ userId, event, entryId, variant = 'transparen
         .catch((error) => {
           if (error.message) {
             toast.error(error.message)
+          } else {
+            toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
           }
-
-          toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
           router.refresh()
         })
         .finally(() => {

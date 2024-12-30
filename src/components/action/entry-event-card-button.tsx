@@ -14,7 +14,7 @@ import { HeadingRowWithUnderline } from '@/components/row'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useAuthModal, useConfetti, useEntryModal } from '@/stores'
-import { EventResult } from '@/types'
+import { EventResult, PostEntryReturnType } from '@/types'
 import { convertDateToJST } from '@/utils'
 import { RESPONSE_MESSAGE } from '@/constants'
 
@@ -41,18 +41,32 @@ export const EntryEventCardButton = ({ userId, isLogin, isEntry, event }: Props)
 
     startTransition(() => {
       createEntry(event.id, userId)
+        // 1. エントリー処理
         .then((res) => {
           if (!res.success) {
-            toast.error(res.error)
-            throw new Error()
+            throw new Error(res.error)
           }
+          return res.data
+        })
+        .then((res: PostEntryReturnType) => {
+          // 2. エントリー成功したらプログラム作成者に対してメールを送信
+          fetch('/api/send/entry', {
+            method: 'POST',
+            body: JSON.stringify({
+              ...res,
+            }),
+          })
 
           router.refresh()
           toast.success('エントリーしました！')
           confetti.onOpen()
         })
-        .catch(() => {
-          toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+        .catch((error) => {
+          if (error.message) {
+            toast.error(error.message)
+          } else {
+            toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+          }
           router.refresh()
         })
         .finally(() => {
@@ -105,7 +119,7 @@ export const EntryEventCardButton = ({ userId, isLogin, isEntry, event }: Props)
             content={`■前日までキャンセルは可能です。\n■マイページの「エントリー管理」からキャンセルすることができます。`}
           />
         </div>
-      </EntryModal>
+      </EntryModal>,
     )
     entryModal.onOpen()
   }
@@ -115,7 +129,7 @@ export const EntryEventCardButton = ({ userId, isLogin, isEntry, event }: Props)
       className={cn(
         'bg-primary rounded-md p-2 relative duration-300 hover:opacity-90',
         isEntry && 'bg-secondary',
-        !!event.entries.length && 'pt-4'
+        !!event.entries.length && 'pt-4',
       )}
       onClick={handleClickButton}
     >
