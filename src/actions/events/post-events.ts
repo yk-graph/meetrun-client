@@ -4,14 +4,14 @@ import { RESPONSE_MESSAGE } from '@/constants'
 import { prisma } from '@/lib/prisma'
 import { ActionResponse } from '@/types'
 import { createErrorResponse, createSuccessResponse, generateNanoId } from '@/utils'
-import { EventSchema, type EventSchemaType } from '@/validations'
+import { type EventSchemaType } from '@/validations'
 
 // イベントの新規登録処理
 export const createEvents = async (
   values: EventSchemaType,
   userId: string,
   gymId: string,
-  programId: string
+  programId: string,
 ): Promise<ActionResponse<string>> => {
   try {
     const { eventData } = values

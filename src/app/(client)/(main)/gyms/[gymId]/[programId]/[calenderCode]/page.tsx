@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { getCurrentUser, getEvent } from '@/actions'
+import { getChatsByEventId, getCurrentUser, getEvent } from '@/actions'
 import { EntryEventButton, OpenEventChatButton, UserRegisterButton } from '@/components/action'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
@@ -55,6 +55,8 @@ export default async function GymEventPage({ params }: Props) {
   if (!event) {
     notFound()
   }
+
+  const chats = await getChatsByEventId(event.id).then((res) => (res.success && res.data) || null)
 
   const isEntry = currentUser
     ? event.entries.some((entry) => entry.userId === currentUser.id && entry.entryStatus === 'ENTRY')
@@ -193,6 +195,26 @@ export default async function GymEventPage({ params }: Props) {
             </p>
           }
         />
+        {chats && (
+          <div className="space-y-4">
+            {chats.map((chat) => (
+              <div key={chat.id} className="flex gap-4 items-start">
+                <Avatar
+                  src={chat.user.avatarUrl || '/image/common/default-user.png'}
+                  alt={chat.user.name || '未登録'}
+                  size="md"
+                />
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <p className="text-xs font-bold">{convertUTCtoJST(chat.createdAt)}</p>
+                    <p className="text-xs text-slate-500 font-bold">{chat.user.name}</p>
+                  </div>
+                  <p className="whitespace-pre-wrap">{chat.content}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     </PageContainer>
   )

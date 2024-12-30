@@ -19,6 +19,7 @@ export {
 } from './events/get-events'
 export { createEvents } from './events/post-events'
 
+export { getChatsByEventId } from './chat/get-chats'
 export { postChat } from './chat/post-chat'
 
 export {
