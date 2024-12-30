@@ -13,8 +13,6 @@ export async function POST(req: Request): Promise<Response> {
     // Tips: new Set() で重複を削除する方法 | Tips: スプレッド構文で配列を展開する方法
     const sendTarget = [...new Set([...ADMIN_EMAILS, creatorEmail])]
 
-    console.log('sendTarget>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>', sendTarget)
-
     // ・プログラム作成者 & 管理者 にメールを送信
     for (const to of sendTarget) {
       await resend.emails.send({

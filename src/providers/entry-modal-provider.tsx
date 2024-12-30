@@ -1,6 +1,5 @@
 'use client'
 
-import { EventModal } from '@/components/modal'
 import { Dialog } from '@/components/ui/dialog'
 import { useEntryModal } from '@/stores'
 
