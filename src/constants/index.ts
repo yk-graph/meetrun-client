@@ -44,6 +44,8 @@ export const RESPONSE_MESSAGE = {
   NOTICE_NOT_FOUND: 'お知らせが見つかりません',
   NOTICE_UPDATE_SUCCESS: 'お知らせを更新しました',
   NOTICE_UPDATE_FAILED: 'お知らせの更新に失敗しました',
+
+  MATCH_SEND_SUCCESS: 'リクエストを送信しました',
 } as const
 
 // Noticeのメッセージ

@@ -1,12 +1,12 @@
 import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { getGymProgramsByUserId, getUserById } from '@/actions'
+import { getCurrentUser, getGymProgramsByUserId, getUserById } from '@/actions'
+import { RunningRequestButton } from '@/components/action'
+import { ProgramIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
 import { UserTopContent } from '@/components/template'
-import { Button } from '@/components/ui/button'
-import { ProgramIndexCard } from '@/components/card'
 
 interface Props {
   params: { userId: string }
@@ -41,7 +41,8 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
 
 export default async function UserPage({ params }: Props) {
   const { userId } = params
-  const user = await fetchUser(userId)
+  const user = await fetchUser(userId) // ページで表示されているユーザーの情報
+  const currentUser = await getCurrentUser().then((res) => (res.success && res.data) || null) // ログインユーザーの情報
 
   if (!user) {
     notFound()
@@ -59,7 +60,12 @@ export default async function UserPage({ params }: Props) {
           <p className="whitespace-pre-wrap leading-7">{user.profile}</p>
           {user.requireMatching && (
             <div className="flex justify-center">
-              <Button size={'sm'}>一緒に運動する</Button>
+              <RunningRequestButton
+                senderId={currentUser?.id}
+                senderName={currentUser?.name}
+                receiverId={userId}
+                receiverName={user.name!}
+              />
             </div>
           )}
         </div>
