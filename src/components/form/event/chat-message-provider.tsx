@@ -1,13 +1,13 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
+import { useParams, useRouter } from 'next/navigation'
 import { useTransition } from 'react'
 import toast from 'react-hot-toast'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FormProvider, useForm } from 'react-hook-form'
 
-import { postChat } from '@/actions'
+import { postChat, postNoticeEventChat } from '@/actions'
 import { Button } from '@/components/ui/button'
 import { DialogFooter } from '@/components/ui/dialog'
 import { RESPONSE_MESSAGE } from '@/constants'
@@ -24,6 +24,7 @@ export const ChatMessageProvider = ({ userId, eventId, children }: Props) => {
   const [isPending, startTransition] = useTransition()
   const { onClose } = useChatModal()
   const router = useRouter()
+  const params = useParams()
 
   const form = useForm({
     resolver: zodResolver(ChatMessageSchema),
@@ -37,12 +38,33 @@ export const ChatMessageProvider = ({ userId, eventId, children }: Props) => {
 
   const onSubmit = (values: ChatMessageSchemaType) => {
     startTransition(() => {
+      // 1. ChatTableにインサートする
       postChat(values)
-        .then((result) => {
-          if (!result.success) {
-            toast.error(result.error)
-            throw new Error(result.error)
+        .then((postResult) => {
+          if (!postResult.success) {
+            throw new Error(postResult.error)
           }
+
+          // 2. ChatTableにインサートしたら、NoticeEventChatにもインサートする
+          return postNoticeEventChat({
+            senderId: userId,
+            linkPath: `/gyms/${params.gymId}/${params.programId}/${params.calenderCode}`,
+            content: values.content,
+          })
+        })
+        .then((noticeResult) => {
+          if (!noticeResult.success) {
+            throw new Error(noticeResult.error)
+          }
+
+          // 3. メールを送信する
+          fetch('/api/send/new-chat', {
+            method: 'POST',
+            body: JSON.stringify({
+              linkPath: `/gyms/${params.gymId}/${params.programId}/${params.calenderCode}`,
+              targetEmails: noticeResult.data.targetEmails,
+            }),
+          })
 
           router.refresh()
           toast.success(RESPONSE_MESSAGE.CHAT_CREATE_SUCCESS)

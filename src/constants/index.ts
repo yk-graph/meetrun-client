@@ -42,6 +42,7 @@ export const RESPONSE_MESSAGE = {
   INVALID_REQUEST: '入力された値が正しくありません',
 
   NOTICE_NOT_FOUND: 'お知らせが見つかりません',
+  NOTICE_CREATE_SUCCESS: 'お知らせを作成しました',
   NOTICE_UPDATE_SUCCESS: 'お知らせを更新しました',
   NOTICE_UPDATE_FAILED: 'お知らせの更新に失敗しました',
 
