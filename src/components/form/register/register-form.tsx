@@ -31,8 +31,7 @@ export const RegisterForm = () => {
       register(values)
         .then((result) => {
           if (!result.success) {
-            toast.error(result.error || RESPONSE_MESSAGE.REGISTRATION_FAILED)
-            return
+            throw new Error(result.error)
           }
 
           return result.data.token // 成功するとtokenが返ってくる
@@ -48,7 +47,7 @@ export const RegisterForm = () => {
 
           toast.success(RESPONSE_MESSAGE.REGISTRATION_SUCCESS)
         })
-        .catch(() => toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR))
+        .catch((error) => toast.error(error.message || RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR))
         .finally(() => {
           form.reset()
           router.refresh()
