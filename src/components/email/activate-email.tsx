@@ -1,13 +1,9 @@
 import { Body, Button, Container, Head, Hr, Html, Img, Link, Section, Text } from '@react-email/components'
 
-interface Props {
-  token: string
-}
-
 const baseUrl =
   process.env.NODE_ENV === 'development' ? process.env.NEXT_PUBLIC_APP_URL! : process.env.NEXT_PUBLIC_DOMAIN_URL!
 
-export const ActivateEmail = ({ token }: Props) => (
+export const ActivateEmail = (token: string) => (
   <Html>
     <Head />
     <Body style={main}>

@@ -35,7 +35,7 @@ export const RegisterForm = () => {
             return
           }
 
-          return result.data // 成功するとtokenが返ってくる
+          return result.data.token // 成功するとtokenが返ってくる
         })
         .then((token) => {
           fetch('/api/send/activate', {

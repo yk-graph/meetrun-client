@@ -13,7 +13,7 @@ export async function POST(req: Request): Promise<Response> {
       from: 'MeetRun公式 <info@meetrun.jp>',
       to: mailTo,
       subject: 'MeetRun: 会員登録のご案内',
-      react: ActivateEmail({ token }),
+      react: ActivateEmail(token),
     })
 
     return Response.json({ success: true })
