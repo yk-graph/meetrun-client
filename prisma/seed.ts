@@ -257,6 +257,34 @@ async function updateUserData() {
   }
 }
 
+async function deleteEvents() {
+  // const limitDate = new Date('2024-12-31T23:59:59')
+  const limitDate = new Date('2025-02-01T00:00:00')
+
+  const beforeEventCount = await prisma.event.count()
+  console.log('beforeEventCount:', beforeEventCount)
+
+  // 1. limitDate以前のイベントを削除
+  // await prisma.event.deleteMany({
+  //   where: {
+  //     startAt: {
+  //       lt: limitDate,
+  //     },
+  //   },
+  // })
+  // 2. limitDate以降のイベントを削除
+  await prisma.event.deleteMany({
+    where: {
+      startAt: {
+        gte: limitDate,
+      },
+    },
+  })
+
+  const afterEventCount = await prisma.event.count()
+  console.log('afterEventCount:', afterEventCount)
+}
+
 // Tips: ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
   // await createMasterPrefectures()
@@ -267,8 +295,9 @@ async function main() {
   // await createPrograms()
   // await createGymPrograms()
   // await createStaff()
-  await createEvents()
+  // await createEvents()
   // await updateUserData()
+  await deleteEvents()
 }
 
 main()
