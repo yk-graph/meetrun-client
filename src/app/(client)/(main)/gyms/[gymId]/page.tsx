@@ -60,16 +60,6 @@ export default async function GymPage({ params }: Props) {
 
   if (!gym) notFound()
 
-  const gymPrograms = await getGymProgramsByGymId(gymId).then((res) => (res.success && res.data) || null)
-  const events = await getEventsByGymId(gymId).then((res) => (res.success && res.data) || null)
-  const nearGyms = await getNearbyGyms(Number(gym.lat), Number(gym.lng), gymId).then(
-    (res) => (res.success && res.data) || null,
-  )
-
-  const entryUsers =
-    events &&
-    events.flatMap(({ entries }) => entries.filter((entry) => entry.entryStatus === 'ENTRY').map((entry) => entry.user))
-
   return (
     <PageContainer
       containerSize="md"
@@ -83,87 +73,7 @@ export default async function GymPage({ params }: Props) {
         />
       }
     >
-      <section>
-        <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
-        <div className="flex flex-col gap-y-8">
-          {gymPrograms && (
-            <GridContainer minmax={360} gap={4}>
-              {gymPrograms.map((gymProgram) => (
-                <ProgramIndexCard
-                  key={gymProgram.programId}
-                  program={gymProgram.program}
-                  href={`/gyms/${gymProgram.gymId}/${gymProgram.programId}`}
-                />
-              ))}
-            </GridContainer>
-          )}
-        </div>
-      </section>
-
-      <section>
-        <Heading tag="h2" text={`MeetRun${gym.name}について`} subText="About Gym" />
-        <div className="space-y-4">
-          {/* ジム所在地 */}
-          <HeadingRowWithUnderline
-            title="ジム所在地"
-            content={`${convertPrefectureCodeToName(gym.prefectureCode)} ${convertCityCodeToName(gym.cityCode)}`}
-          />
-          {/* アクセス */}
-          <HeadingRowWithUnderline title="アクセス" content={`${gym.location}\n${gym.access}`} />
-          {/* MAP */}
-          <InfoMap lat={Number(gym.lat)} lng={Number(gym.lng)} />
-        </div>
-      </section>
-
-      <section>
-        <Heading
-          tag="h2"
-          text={`MeetRun${gym.name}の運営スタッフ`}
-          subText="Gym Staffs"
-          description="ジムの運営を手伝ってくれるスタッフを募集中！詳しくは公式アカウントLINEからお問合せください！"
-        />
-        {!!gym.staffs ? (
-          <GridContainer minmax={120} gap={8}>
-            {gym.staffs.map(({ user }) => (
-              <Link key={user.id} href={`/users/${user.id}`} className="flex flex-col gap-y-2 items-center">
-                <Avatar src={user.avatarUrl || '/image/common/default-user.png'} alt={user.name!} size="2xl" />
-                <p className="text-sm text-slate-500 font-bold">{user.name}</p>
-              </Link>
-            ))}
-          </GridContainer>
-        ) : (
-          'スタッフがいません'
-        )}
-      </section>
-
-      {entryUsers && (
-        <section>
-          <Heading tag="h2" text="プログラムに参加したユーザー" subText="Membership" />
-          <GridContainer minmax={120} gap={8}>
-            {entryUsers.map((user) => (
-              <Link key={user.id} href={`/users/${user.id}`} className="flex flex-col gap-y-2 items-center">
-                <Avatar src={user.avatarUrl || '/image/common/default-user.png'} alt={user.name!} size="2xl" />
-                <p className="text-sm text-slate-500 font-bold">{user.name}</p>
-              </Link>
-            ))}
-          </GridContainer>
-        </section>
-      )}
-
-      <section>
-        <Heading tag="h2" text="近くのジム" subText="Another Gyms" />
-        <GridContainer minmax={160} gap={4}>
-          {nearGyms &&
-            nearGyms.map((nearGym) => (
-              <GymIndexCard
-                key={nearGym.id}
-                href={`/gyms/${nearGym.id}`}
-                src={nearGym.coverImage}
-                heading={nearGym.name}
-              />
-            ))}
-        </GridContainer>
-      </section>
+      test
     </PageContainer>
   )
 }
