@@ -109,7 +109,7 @@ export const getGymCounts = async (): Promise<ActionResponse<{ name: string; fil
     const gymPrefectureCode = await prisma.gym.findMany().then((res) =>
       res.map((gym) => ({
         prefectureCode: gym.prefectureCode,
-      }))
+      })),
     )
 
     // Tips: new Set() で重複を削除する方法 | Tips: スプレッド構文で配列を展開する方法 | Tips: tsconfig.json で target を esnext にするとスプレッド構文が使える

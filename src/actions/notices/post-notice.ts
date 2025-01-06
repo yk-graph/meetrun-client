@@ -6,7 +6,7 @@ import { ActionResponse, NewChatMessageType } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 
 export const postNoticeEventChat = async ({
-  senderId,
+  senderId, // chatを送信しようとしているユーザー
   linkPath,
   content,
 }: {

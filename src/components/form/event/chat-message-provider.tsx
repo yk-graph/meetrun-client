@@ -15,8 +15,8 @@ import { useChatModal } from '@/stores'
 import { ChatMessageSchema, ChatMessageSchemaType } from '@/validations'
 
 interface Props {
-  userId: string
-  eventId: string
+  userId: string // 現在ログインしているユーザー(チャットを送ろうとしているユーザー)
+  eventId: string // チャットで質問を送るイベントID
   children: React.ReactNode
 }
 

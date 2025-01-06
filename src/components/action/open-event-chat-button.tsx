@@ -3,8 +3,8 @@
 import { useChatModal } from '@/stores'
 
 interface Props {
-  userId: string
-  evnetId: string
+  userId: string // 現在ログインしているユーザー(チャットを送ろうとしているユーザー)
+  evnetId: string // チャットで質問を送るイベントID
 }
 
 export const OpenEventChatButton = ({ userId, evnetId }: Props) => {

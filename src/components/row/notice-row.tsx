@@ -44,7 +44,7 @@ export const NoticeRow = ({ notice }: Props) => {
           {!notice.isRead && <Badge variant={'destructive'}>未読</Badge>}
           <p className="text-xs text-slate-500 font-bold">{convertDateToJST(notice.createdAt, 'short')}</p>
         </div>
-        <Link href={`/${notice.linkPath!}`} className="flex-1">
+        <Link href={`${notice.linkPath!}`} className="flex-1">
           <p className="text-sm font-bold line-clamp-1">{notice.title}</p>
           <p className="text-sm text-slate-500 line-clamp-1">{notice.content}</p>
         </Link>

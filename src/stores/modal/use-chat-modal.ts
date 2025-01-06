@@ -6,9 +6,9 @@ type ChatModal = {
   onClose: () => void
   type: 'new' | 'edit'
   setType: (type: 'new' | 'edit') => void
-  userId: string
+  userId: string // 現在ログインしているユーザー(チャットを送ろうとしているユーザー)
   setUserId: (userId: string) => void
-  eventId: string
+  eventId: string // チャットで質問を送るイベントID
   setEventId: (eventId: string) => void
 }
 
