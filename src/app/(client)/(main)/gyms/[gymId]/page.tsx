@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { getEventsByGymId, getGymById, getGymProgramsByGymId, getNearbyGyms } from '@/actions'
+import { getAllGymIds, getEventsByGymId, getGymById, getGymProgramsByGymId, getNearbyGyms } from '@/actions'
 import { GymIndexCard, ProgramIndexCard } from '@/components/card'
 import { Heading, LoadingDot } from '@/components/common'
 import { GridContainer, PageContainer } from '@/components/container'
@@ -22,13 +22,25 @@ async function fetchGym(gymId: string) {
   return result.data
 }
 
+const InfoMap = dynamic(() => import('@/components/map/single/info-map').then((mod) => mod), {
+  loading: () => <LoadingDot />,
+  ssr: false,
+})
+
+// SSGとして生成するパラメータを返す関数
+export async function generateStaticParams(): Promise<{ gymId: string }[]> {
+  const gymIds = await getAllGymIds()
+
+  if (!gymIds) return []
+  return gymIds.map(({ id }) => ({ gymId: id }))
+}
+
+// metadataを生成する関数
 export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
   const { gymId } = params
   const gym = await fetchGym(gymId)
 
-  if (!gym) {
-    notFound()
-  }
+  if (!gym) notFound()
 
   // 親メタデータにアクセスして拡張する（置換しない）ことができます
   const previousImages = (await parent).openGraph?.images || []
@@ -42,18 +54,11 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   }
 }
 
-const InfoMap = dynamic(() => import('@/components/map/single/info-map').then((mod) => mod), {
-  loading: () => <LoadingDot />,
-  ssr: false,
-})
-
 export default async function GymPage({ params }: Props) {
   const { gymId } = params
   const gym = await fetchGym(gymId)
 
-  if (!gym) {
-    notFound()
-  }
+  if (!gym) notFound()
 
   const gymPrograms = await getGymProgramsByGymId(gymId).then((res) => (res.success && res.data) || null)
   const events = await getEventsByGymId(gymId).then((res) => (res.success && res.data) || null)
