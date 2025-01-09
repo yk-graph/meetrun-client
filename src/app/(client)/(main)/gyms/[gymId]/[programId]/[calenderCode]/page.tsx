@@ -68,7 +68,13 @@ export default async function GymEventPage({ params }: Props) {
 
   const entryButton = () => {
     if (!currentUser) {
-      return <UserRegisterButton text="エントリー" isLogin={false} />
+      return (
+        <UserRegisterButton
+          text="エントリー"
+          isLogin={false}
+          className="border border-white rounded-md px-3 py-2 text-sm text-white hover:bg-white hover:text-slate-700 duration-150"
+        />
+      )
     } else if (isCreator) {
       return (
         <Button size={'sm'} variant={'transparent'}>
