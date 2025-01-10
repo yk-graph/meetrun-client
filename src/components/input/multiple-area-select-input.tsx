@@ -33,7 +33,7 @@ export const MultipleAreaSelectInput = <T extends FieldValues>({ name, label, pl
           <SelectTrigger className="w-full">
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="h-40 sm:h-64">
             <SelectGroup>
               {displayPrefectureList.map((prefecture) => (
                 <SelectItem key={prefecture.value} value={prefecture.value}>
