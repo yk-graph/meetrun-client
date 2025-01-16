@@ -1,18 +1,37 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import qs from 'query-string'
+import { Suspense, useCallback, useMemo } from 'react'
 
-import { EventCalender, EventKeyword, EventSelectCategory } from '@/components/search'
-import { SelectAreaDropdown } from '@/components/select'
+import { LoadingDot } from '@/components/common'
+import {
+  SelectAreaDropdown,
+  SelectEventDateBadge,
+  SelectGymRadioGroup,
+  SelectProgramDropdown,
+} from '@/components/select'
 import { Button } from '@/components/ui/button'
 import { DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useEventSearchModal } from '@/stores'
 
 export const EventSearchModal = () => {
   const router = useRouter()
-  const { date, prefKey, prefectureCode, setPrefectureCode, cityCode, setCityCode, category, keyword, reset, onClose } =
-    useEventSearchModal()
+  const {
+    prefKey,
+    prefectureCode,
+    setPrefectureCode,
+    cityCode,
+    setCityCode,
+    gymId,
+    setGymId,
+    programKey,
+    programId,
+    setProgramId,
+    calenderCode,
+    setCalenderCode,
+    reset,
+    onClose,
+  } = useEventSearchModal()
 
   const handlePrefectureChange = (value: string) => {
     setPrefectureCode(value)
@@ -23,21 +42,29 @@ export const EventSearchModal = () => {
     setCityCode(value)
   }
 
-  const handleClickSearch = () => {
-    const query = qs.stringify({
-      date: date
-        ? `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(
-            2,
-            '0',
-          )}`
-        : undefined,
-      prefectureCode,
-      cityCode,
-      category,
-      keyword: keyword === '' ? undefined : keyword,
-    })
+  const handleGymSelect = useCallback(
+    (selectedGymId: string) => {
+      setGymId(selectedGymId)
+    },
+    [setGymId],
+  )
 
-    router.push(`/events?${query}`)
+  const handleProgramChange = useCallback(
+    (selectedProgramId: string) => {
+      setProgramId(selectedProgramId)
+    },
+    [setProgramId],
+  )
+
+  const handleClickDate = useCallback(
+    (selectedCalenderCode: string) => {
+      setCalenderCode(selectedCalenderCode)
+    },
+    [setCalenderCode],
+  )
+
+  const handleClickSearch = () => {
+    router.push(`gyms/${gymId}/${programId}/${calenderCode}`)
     onClose()
   }
 
@@ -45,20 +72,24 @@ export const EventSearchModal = () => {
     reset()
   }
 
+  const isDisabled = useMemo(
+    () => !prefectureCode || !cityCode || !gymId || !programId || !calenderCode,
+    [prefectureCode, cityCode, gymId, programId, calenderCode],
+  )
+
   return (
     <DialogContent className="rounded-lg">
       <DialogHeader className="px-4">
-        <DialogTitle>検索条件</DialogTitle>
-        <DialogDescription>検索条件を選択してください</DialogDescription>
+        <DialogTitle>条件を入力</DialogTitle>
+        <DialogDescription>
+          エリア・ジム・プログラム・日程
+          <br />
+          全て選択してください
+        </DialogDescription>
       </DialogHeader>
       <div className="max-h-80 overflow-y-scroll px-4 space-y-2">
-        <div className="flex flex-col sm:flex-row gap-y-2 sm:items-center border-b border-slate-300 p-2">
-          <label className="text-sm text-slate-500 font-bold w-32">日程</label>
-          <div className="flex-1">
-            <EventCalender />
-          </div>
-        </div>
-        <div className="flex flex-col sm:flex-row gap-y-2 sm:items-center border-b border-slate-300 p-2">
+        {/* エリア（都道府県・市区町村） */}
+        <div className="flex flex-col sm:flex-row gap-y-2 sm:items-center p-2">
           <label className="text-sm text-slate-500 font-bold w-32">エリア</label>
           <div className="flex-1">
             <SelectAreaDropdown
@@ -69,25 +100,68 @@ export const EventSearchModal = () => {
             />
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row gap-y-2 sm:items-center border-b border-slate-300 p-2">
-          <label className="text-sm text-slate-500 font-bold w-32">カテゴリー</label>
+
+        {/* ジム */}
+        <div className="flex flex-col sm:flex-row gap-y-2 sm:items-start p-2">
+          <label className="text-sm text-slate-500 font-bold w-32">ジム</label>
           <div className="flex-1">
-            <EventSelectCategory />
+            {/* Tips: Suspenseを使用して非同期データを取得する方法 | Suspenseでラップされている中でデータをfetchするPromiseの処理を実行する */}
+            <Suspense fallback={<LoadingDot />}>
+              {cityCode ? (
+                <SelectGymRadioGroup cityCode={cityCode} setGym={handleGymSelect} />
+              ) : (
+                <p className="text-xs text-slate-500">エリア未選択</p>
+              )}
+            </Suspense>
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row gap-y-2 sm:items-center border-b border-slate-300 p-2">
-          <label className="text-sm text-slate-500 font-bold w-32">キーワード</label>
+
+        {/* プログラム */}
+        <div className="flex flex-col sm:flex-row gap-y-2 sm:items-center p-2">
+          <label className="text-sm text-slate-500 font-bold w-32">プログラム</label>
           <div className="flex-1">
-            <EventKeyword />
+            {/* Tips: Suspenseを使用して非同期データを取得する方法 | Suspenseでラップされている中でデータをfetchするPromiseの処理を実行する */}
+            <Suspense fallback={<LoadingDot />}>
+              {gymId ? (
+                <SelectProgramDropdown
+                  gymId={gymId}
+                  handleProgramChange={handleProgramChange}
+                  programKey={programKey}
+                />
+              ) : (
+                <p className="text-xs text-slate-500">ジム未選択</p>
+              )}
+            </Suspense>
+          </div>
+        </div>
+
+        {/* 日程 */}
+        <div className="flex flex-col sm:flex-row gap-y-2 sm:items-start p-2">
+          <label className="text-sm text-slate-500 font-bold w-32 sm:mt-2">日程</label>
+          <div className="flex-1">
+            {/* Tips: Suspenseを使用して非同期データを取得する方法 | Suspenseでラップされている中でデータをfetchするPromiseの処理を実行する */}
+            <Suspense fallback={<LoadingDot />}>
+              {gymId && programId ? (
+                <SelectEventDateBadge
+                  gymId={gymId}
+                  programId={programId}
+                  handleClickDate={handleClickDate}
+                  selectedCalenderCode={calenderCode}
+                />
+              ) : (
+                <p className="text-xs text-slate-500">プログラム未選択</p>
+              )}
+            </Suspense>
           </div>
         </div>
       </div>
+
       <DialogFooter className="px-4">
         <Button size={'sm'} variant={'ghost'} onClick={handleClickReset}>
           クリア
         </Button>
-        <Button size={'sm'} className="sm:ml-auto" onClick={handleClickSearch}>
-          検索する
+        <Button size={'sm'} className="sm:ml-auto" disabled={isDisabled} onClick={handleClickSearch}>
+          プログラムページへ
         </Button>
       </DialogFooter>
     </DialogContent>

@@ -8,7 +8,7 @@ interface Props {
   isLogin: boolean
 }
 
-export const TopPageSection = ({ isLogin }: Props) => {
+export const TopPageSection = async ({ isLogin }: Props) => {
   return (
     <section className="relative h-screen w-full">
       <Image

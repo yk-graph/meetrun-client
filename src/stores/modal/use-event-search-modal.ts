@@ -11,23 +11,27 @@ type EventSearchModal = {
   onOpen: () => void
   onClose: () => void
 
-  date?: Date // 選択した日付のDateオブジェクト
-  setDate: (date: Date | undefined) => void
   prefKey: number // Tips: セレクトボックスを初期状態に戻す方法 | 都道府県のセレクトボックスをリセットするためのキー
   setPrefKey: (prefKey: number) => void
   prefectureCode?: string // 選択した都道府県のコード
   setPrefectureCode: (prefectureCode: string | undefined) => void
+
   cityCode?: string // 選択した市区町村のコード
   setCityCode: (cityCode: string | undefined) => void
-  categoryKey: number // カテゴリのセレクトボックスをリセットするためのキー
-  setCategoryKey: (categoryKey: number) => void
-  category?: Category // 選択したカテゴリ
-  setCategory: (category: Category | undefined) => void
-  keyword: string // キーワード
-  setKeyword: (keyword: string) => void
+
+  gymId?: string // 選択したジムのID
+  setGymId: (gymId: string) => void
+
+  programKey: number // プログラムのセレクトボックスをリセットするためのキー
+  setProgramKey: (programKey: number) => void
+  programId?: string // 選択したプログラムid
+  setProgramId: (programId: string | undefined) => void
 
   displayPrefectureList: SelectOptionType[] // 都道府県の選択肢
   displayCityList: SelectOptionType[] // 市区町村の選択肢
+
+  calenderCode?: string // 選択した日程のコード
+  setCalenderCode: (calenderCode: string) => void
 
   reset: () => void
 }
@@ -53,8 +57,6 @@ export const useEventSearchModal = create<EventSearchModal>((set, get) => ({
   onOpen: () => set({ isOpen: true }),
   onClose: () => set({ isOpen: false }),
 
-  date: undefined,
-  setDate: (date) => set({ date }),
   prefKey: +new Date(),
   setPrefKey: (prefKey) => set({ prefKey }),
   prefectureCode: undefined,
@@ -72,28 +74,33 @@ export const useEventSearchModal = create<EventSearchModal>((set, get) => ({
     set({ prefectureCode })
     set({ displayCityList: getDisplayCityList(prefectureCode) })
   },
+
   cityCode: undefined,
   setCityCode: (cityCode) => set({ cityCode }),
 
-  categoryKey: +new Date(),
-  setCategoryKey: (categoryKey) => set({ categoryKey }),
-  category: undefined,
-  setCategory: (category) => set({ category }),
-  keyword: '',
-  setKeyword: (keyword) => set({ keyword }),
+  gymId: undefined,
+  setGymId: (gymId) => set({ gymId }),
+
+  programKey: +new Date(),
+  setProgramKey: (programKey) => set({ programKey }),
+  programId: undefined,
+  setProgramId: (programId) => set({ programId }),
+
+  calenderCode: undefined,
+  setCalenderCode: (calenderCode) => set({ calenderCode }),
 
   displayPrefectureList: getDisplayPrefectureList(),
   displayCityList: [],
 
   reset: () => {
     set({
-      date: undefined,
       prefKey: +new Date(),
       prefectureCode: undefined,
       cityCode: undefined,
-      categoryKey: +new Date(),
-      category: undefined,
-      keyword: '',
+      gymId: undefined,
+      programKey: +new Date(),
+      programId: undefined,
+      calenderCode: undefined,
     })
   },
 }))
