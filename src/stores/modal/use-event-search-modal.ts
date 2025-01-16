@@ -31,7 +31,7 @@ type EventSearchModal = {
   displayCityList: SelectOptionType[] // 市区町村の選択肢
 
   calenderCode?: string // 選択した日程のコード
-  setCalenderCode: (calenderCode: string) => void
+  setCalenderCode: (calenderCode: string | undefined) => void
 
   reset: () => void
 }

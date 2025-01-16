@@ -24,7 +24,7 @@ export const TopPageSection = async ({ isLogin }: Props) => {
         <h2 className="text-xl text-white text-center font-bold mb-4">さあ、今日はどこで運動しよう</h2>
         <Image src="/logo/main-logo-white.svg" alt="MeetRun" height={80} width={320} priority />
 
-        {/* イベント検索 | 仕様変更のため機能close */}
+        {/* イベント検索 | 仕様変更のためclose */}
         {/* <div className="mt-10 flex flex-col items-center gap-y-2">
           <h3 className="text-white font-bold">運動プログラムを探す</h3>
           <div className="flex flex-col items-center gap-y-4">

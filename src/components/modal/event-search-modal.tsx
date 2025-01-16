@@ -1,8 +1,9 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { Suspense, useCallback, useMemo } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 
+import { getEventsByGymProgramId } from '@/actions'
 import { LoadingDot } from '@/components/common'
 import {
   SelectAreaDropdown,
@@ -13,9 +14,12 @@ import {
 import { Button } from '@/components/ui/button'
 import { DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useEventSearchModal } from '@/stores'
+import { SelectOptionType } from '@/types'
+import { convertDateToJST } from '@/utils'
 
 export const EventSearchModal = () => {
   const router = useRouter()
+  const [dateOptions, setDateOptions] = useState<SelectOptionType[]>()
   const {
     prefKey,
     prefectureCode,
@@ -32,6 +36,22 @@ export const EventSearchModal = () => {
     reset,
     onClose,
   } = useEventSearchModal()
+
+  useEffect(() => {
+    if (!gymId || !programId) return
+
+    // ジムIDとプログラムIDが変更されたタイミングで選択中の日程をリセット
+    setCalenderCode(undefined)
+
+    getEventsByGymProgramId(gymId, programId).then((events) => {
+      setDateOptions(
+        events.data?.map((event) => ({
+          label: convertDateToJST(event.startAt!, 'short'),
+          value: event.calenderCode,
+        })) || [],
+      )
+    })
+  }, [gymId, programId, setCalenderCode])
 
   const handlePrefectureChange = (value: string) => {
     setPrefectureCode(value)
@@ -69,6 +89,7 @@ export const EventSearchModal = () => {
   }
 
   const handleClickReset = () => {
+    setDateOptions(undefined)
     reset()
   }
 
@@ -140,18 +161,17 @@ export const EventSearchModal = () => {
           <label className="text-sm text-slate-500 font-bold w-32 sm:mt-2">日程</label>
           <div className="flex-1">
             {/* Tips: Suspenseを使用して非同期データを取得する方法 | Suspenseでラップされている中でデータをfetchするPromiseの処理を実行する */}
-            <Suspense fallback={<LoadingDot />}>
-              {gymId && programId ? (
-                <SelectEventDateBadge
-                  gymId={gymId}
-                  programId={programId}
-                  handleClickDate={handleClickDate}
-                  selectedCalenderCode={calenderCode}
-                />
-              ) : (
-                <p className="text-xs text-slate-500">プログラム未選択</p>
-              )}
-            </Suspense>
+            {/* <Suspense fallback={<LoadingDot />}> */}
+            {dateOptions ? (
+              <SelectEventDateBadge
+                dateOptions={dateOptions}
+                selectedCalenderCode={calenderCode}
+                handleClickDate={handleClickDate}
+              />
+            ) : (
+              <p className="text-xs text-slate-500 mt-[10px]">プログラム未選択</p>
+            )}
+            {/* </Suspense> */}
           </div>
         </div>
       </div>
