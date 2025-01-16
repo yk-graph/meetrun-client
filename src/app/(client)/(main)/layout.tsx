@@ -1,4 +1,10 @@
-import { ChatModalProvider, EntryModalProvider, EventModalProvider, UserModalProvider } from '@/providers'
+import {
+  ChatModalProvider,
+  EntryModalProvider,
+  EventModalProvider,
+  EventSearchModalProvider,
+  UserModalProvider,
+} from '@/providers'
 
 export default async function MainLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -6,6 +12,7 @@ export default async function MainLayout({ children }: { children: React.ReactNo
       <ChatModalProvider />
       <EntryModalProvider />
       <EventModalProvider />
+      <EventSearchModalProvider />
       <UserModalProvider />
       <div className="h-full">{children}</div>
     </>

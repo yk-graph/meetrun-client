@@ -2,7 +2,7 @@
 
 import { useEventSearch } from '@/stores'
 
-export const EventSeatchResetButton = () => {
+export const EventSearchResetButton = () => {
   const { reset } = useEventSearch()
 
   return (
