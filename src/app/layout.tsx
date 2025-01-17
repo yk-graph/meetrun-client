@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja" className={`${maru.variable} ${gantari.variable}`}>
+    <html lang="ja" className={`${maru.variable} ${gantari.variable} scroll-smooth`}>
       <body>
         {/* Providers */}
         <AuthModalProvider />

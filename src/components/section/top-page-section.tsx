@@ -1,8 +1,6 @@
 import Image from 'next/image'
 
-import { ChevronsDown } from 'lucide-react'
-
-import { OpenEventSearchButton } from '@/components/action'
+import { OpenEventSearchButton, SectionScrollButton } from '@/components/action'
 
 interface Props {
   isLogin: boolean
@@ -41,12 +39,7 @@ export const TopPageSection = async ({ isLogin }: Props) => {
       </div>
 
       {/* スクロール */}
-      <div className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-y-2 cursor-pointer">
-        <a href="#about" className="text-white">
-          what is MeetRun?
-        </a>
-        <ChevronsDown size={20} className="animate-bounce stroke-white" />
-      </div>
+      <SectionScrollButton label="what is MeetRun?" target="about" />
 
       {/* プログラム出品者募集 | 仕様変更のためclose */}
       {/* <div className="absolute bottom-[1000px] sm:bottom-8 right-8 h-fit w-fit bg-white/80 border-2 border-slate-700 rounded-xl p-1">

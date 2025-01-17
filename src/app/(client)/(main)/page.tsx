@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { getCurrentUser, getEventsInTourCategory, getUsersByTake } from '@/actions'
-import { EventIndexCard, UserIndexCard } from '@/components/card'
+import { getCurrentUser, getEventsInTourCategory } from '@/actions'
+import { SectionScrollButton } from '@/components/action'
+import { EventIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer } from '@/components/container'
-import { TopPageSection } from '@/components/section'
+import { TopPageMemberSection, TopPageSection } from '@/components/section'
 import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
@@ -19,7 +20,6 @@ export const metadata: Metadata = {
 
 export default async function TopPage() {
   const currentUser = await getCurrentUser()
-  const users = await getUsersByTake(6)
   const tourCategoryEvents = await getEventsInTourCategory()
 
   return (
@@ -27,8 +27,8 @@ export default async function TopPage() {
       {/* FirstView */}
       <TopPageSection isLogin={currentUser.success} />
 
-      {/* VideoSection */}
-      <div className="relative h-screen w-full overflow-hidden">
+      {/* ConceptSection */}
+      <div className="relative h-screen w-full overflow-hidden" id="about">
         <video
           playsInline
           muted
@@ -57,7 +57,12 @@ export default async function TopPage() {
             <br />
             日本初のサービスです
           </p>
+          <Button size={'sm'} variant={'transparent'} className="mt-8">
+            <Link href="/gyms">ジムを探す</Link>
+          </Button>
         </div>
+
+        <SectionScrollButton label="Go To Programs" target="program" />
       </div>
 
       {/* Map | 仕様変更のためclose */}
@@ -89,28 +94,24 @@ export default async function TopPage() {
         </div>
       </section>
 
-      {/* Member */}
-      <section className="py-8 sm:py-16">
-        <div className="m-container mx-auto">
-          <Heading tag="h2" text="参加中のメンバー" subText="MeetRun Member" />
-          {users.success ? (
-            <div className="flex flex-col gap-y-8">
-              <GridContainer minmax={240} gap={4}>
-                {users.data.map((user) => (
-                  <UserIndexCard key={user.id} user={user} />
-                ))}
-              </GridContainer>
-              <div className="flex justify-center">
-                <Button size={'sm'} variant={'outline'}>
-                  <Link href="/users">その他のメンバーを探す</Link>
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <p>Coming Soon...!</p>
-          )}
+      {/* BenefitSection */}
+      <section className="relative w-full py-40 overflow-hidden" id="benefit">
+        <div className="absolute top-0 w-full py-40 bg-black/40" />
+        <div className="absolute z-10 inset-0 m-auto h-fit w-fit flex flex-col items-center l-container">
+          <p className="text-white text-center tracking-[.25em] leading-loose font-bold">
+            MeetRunでは
+            <br />
+            登録しているメンバーの中から
+            <br />
+            一緒に運動をしたい人を探して
+            <br />
+            リクエストを送ることができます
+          </p>
         </div>
       </section>
+
+      {/* Member */}
+      <TopPageMemberSection />
     </>
   )
 }
