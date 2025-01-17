@@ -58,11 +58,11 @@ interface Props {
 
 export const TopPageProgramSection = ({ programs }: Props) => {
   return (
-    <div className="py-8 px-0 sm:px-8">
+    <div className="py-8 px-0">
       <Slider {...settings}>
         {programs.map((program) => (
           <div key={program.id} className="px-2 sm:px-4">
-            <div className="relative h-[600px] rounded-lg shadow-lg overflow-hidden">
+            <div className="relative h-[560px] rounded-lg overflow-hidden">
               <Image
                 src={program.imageUrl}
                 alt={program.title}
