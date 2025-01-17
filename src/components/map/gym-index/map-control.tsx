@@ -12,7 +12,7 @@ type CustomAutocompleteControlProps = {
 export const CustomMapControl = ({ controlPosition, onPlaceSelect }: CustomAutocompleteControlProps) => {
   return (
     <MapControl position={controlPosition}>
-      <div className="mt-6">
+      <div className="mb-8">
         <AutocompleteCustom onPlaceSelect={onPlaceSelect} />
       </div>
     </MapControl>

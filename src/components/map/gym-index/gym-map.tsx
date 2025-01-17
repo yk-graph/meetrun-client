@@ -29,12 +29,12 @@ const GymMap = ({ gymLocations, buttonLabel, prefixHref, fullHeight }: Props) =>
         mapTypeControl={false}
         fullscreenControl={false}
         streetViewControl={false}
-        className={`h-[480px] rounded-lg overflow-hidden ${fullHeight && 'h-screen rounded-none'}`}
+        className={`h-[480px] rounded-lg overflow-hidden ${fullHeight && 'h-svh rounded-none'}`}
       >
         {<ClusteredMarkers gymLocations={gymLocations} buttonLabel={buttonLabel} prefixHref={prefixHref} />}
       </Map>
 
-      <CustomMapControl controlPosition={ControlPosition.TOP_CENTER} onPlaceSelect={setSelectedPlace} />
+      <CustomMapControl controlPosition={ControlPosition.BOTTOM_CENTER} onPlaceSelect={setSelectedPlace} />
 
       <MapHandler place={selectedPlace} />
     </APIProvider>
