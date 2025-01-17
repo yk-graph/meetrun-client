@@ -47,7 +47,7 @@ export default async function TopPage() {
       <TopPageSection isLogin={currentUser.success} />
 
       {/* ConceptSection */}
-      <section className="relative h-screen w-full overflow-hidden" id="about">
+      <section className="relative h-svh w-full overflow-hidden" id="about">
         {/* Tips: videoの再生設定 */}
         <video
           playsInline
@@ -71,7 +71,7 @@ export default async function TopPage() {
         <SectionScrollButton label="MeetRun Program" target="program" />
       </section>
 
-      <section className="relative h-[720px] w-full bg-white" id="program">
+      <section className="relative h-[640px] w-full bg-white" id="program">
         <TopPageProgramSection programs={programs} />
       </section>
 
