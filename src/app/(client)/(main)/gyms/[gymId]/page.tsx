@@ -72,7 +72,7 @@ export default async function GymPage({ params }: Props) {
 
   return (
     <PageContainer
-      containerSize="md"
+      containerSize="sm"
       topContent={
         <MainTopContent coverImage={gym.coverImage} title={`MeetRun${gym.name}`} tagline={gym.tagline} gymId={gymId} />
       }
@@ -81,7 +81,7 @@ export default async function GymPage({ params }: Props) {
         <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
         <div className="flex flex-col gap-y-8">
           {gymPrograms && (
-            <GridContainer minmax={360} gap={4}>
+            <GridContainer minmax={320} gap={4}>
               {gymPrograms.map((gymProgram) => (
                 <ProgramIndexCard
                   key={gymProgram.programId}
