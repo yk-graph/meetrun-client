@@ -10,7 +10,7 @@ import { convertStringToDate, createErrorResponse, createSuccessResponse } from 
 export const getEvent = async (
   gymId: string,
   programId: string,
-  calenderCode: string
+  calenderCode: string,
 ): Promise<ActionResponse<EventResult>> => {
   try {
     const event = await prisma.event.findFirst({
@@ -140,13 +140,20 @@ export const getEvents = async ({ searchParams }: EventSearchParams): Promise<Ac
 
 export const getEventsByGymProgramId = async (
   gymId: string,
-  programId: string
+  programId: string,
 ): Promise<ActionResponse<EventResult[]>> => {
+  const now = new Date()
+
   try {
     const events = await prisma.event.findMany({
       where: {
         gymId,
         programId,
+        // 受付開始日時が現在時刻より後のもの、かつ30日以内のものを表示
+        limitAt: {
+          gte: now,
+          lte: new Date(now.getTime() + 1000 * 60 * 60 * 24 * 30),
+        },
       },
       include: {
         entries: {

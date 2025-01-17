@@ -53,18 +53,9 @@ export default async function GymProgramPage({ params }: Props) {
   const events = await getEventsByGymProgramId(gymId, programId).then((res) => (res.success && res.data) || null)
   const currentUser = await getCurrentUser()
 
-  const now = new Date()
-
   if (!gymProgram) {
     notFound()
   }
-
-  // 受付医開始日時が現在時刻より後のもの、かつ30日以内のものを表示
-  const schedules =
-    events &&
-    events.filter(
-      (event) => event.limitAt! > now && event.limitAt! < new Date(now.getTime() + 1000 * 60 * 60 * 24 * 30),
-    )
 
   return (
     <PageContainer
@@ -85,9 +76,9 @@ export default async function GymProgramPage({ params }: Props) {
           description={<p className="text-sm text-slate-500">参加したい日程を選択してください</p>}
         />
 
-        {schedules && (
+        {events && (
           <GridContainer minmax={120} gap={4}>
-            {schedules.map((event) => (
+            {events.map((event) => (
               <EntryEventCardButton
                 key={event.id}
                 userId={currentUser.data?.id}
