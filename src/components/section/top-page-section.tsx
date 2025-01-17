@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 import { ChevronsDown } from 'lucide-react'
 
-import { OpenEventSearchButton, UserRegisterButton } from '@/components/action'
+import { OpenEventSearchButton } from '@/components/action'
 
 interface Props {
   isLogin: boolean
@@ -46,16 +46,16 @@ export const TopPageSection = async ({ isLogin }: Props) => {
         <ChevronsDown size={24} className="animate-bounce stroke-white" />
       </div>
 
-      {/* プログラム出品者募集 */}
-      <div className="absolute bottom-[1000px] sm:bottom-8 right-8 h-fit w-fit bg-white/80 border-2 border-slate-700 rounded-xl p-1">
+      {/* プログラム出品者募集 | 仕様変更のためclose */}
+      {/* <div className="absolute bottom-[1000px] sm:bottom-8 right-8 h-fit w-fit bg-white/80 border-2 border-slate-700 rounded-xl p-1">
         <div className="flex flex-col items-center justify-center h-12 w-40 rounded-t-lg text-center">
           <p className="text-xs">プログラムを提供して</p>
           <p className="text-xs">収益を得ませんか？</p>
         </div>
         <div className="flex items-center justify-center h-8 w-40 bg-slate-700 rounded-b-lg text-xs text-center text-white cursor-pointer">
-          <UserRegisterButton isLogin={isLogin} text="プログラム作成" linkTo="/programs/new" />
+         isLogin={isLogin} text="プログラム作成" linkTo="/programs/new" />
         </div>
-      </div>
+      </div> */}
     </section>
   )
 }
