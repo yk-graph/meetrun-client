@@ -21,6 +21,7 @@ const settings = {
   focusOnSelect: true,
   slidesToScroll: 1,
   dots: true,
+  arrows: false,
   responsive: [
     {
       breakpoint: 1280,
@@ -57,7 +58,7 @@ interface Props {
 
 export const TopPageProgramSection = ({ programs }: Props) => {
   return (
-    <div className="py-8 px-4 sm:px-8">
+    <div className="py-8 px-0 sm:px-8">
       <Slider {...settings}>
         {programs.map((program) => (
           <div key={program.id} className="px-2 sm:px-4">
@@ -90,7 +91,7 @@ export const TopPageProgramSection = ({ programs }: Props) => {
                     <p className="font-bold">{program.creator.name!}</p>
                   </div>
                 </div>
-                <p className="text-sm text-white whitespace-pre-wrap line-clamp-3">{program.message}</p>
+                <p className="text-sm text-white whitespace-pre-wrap line-clamp-4">{program.message}</p>
               </div>
             </div>
           </div>
