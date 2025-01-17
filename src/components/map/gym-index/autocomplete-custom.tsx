@@ -87,7 +87,7 @@ export const AutocompleteCustom = ({ onPlaceSelect }: Props) => {
         value={inputValue}
         onInput={(event: FormEvent<HTMLInputElement>) => onInputChange(event)}
         placeholder="駅名や地名を入力"
-        className="w-full py-2 px-4 border border-gray-300 rounded-md text-base placeholder:text-base"
+        className="w-full py-2 px-4 border border-gray-300 rounded-md text-base sm:text-sm placeholder:text-base sm:placeholder:text-sm"
       />
 
       {predictionResults.length > 0 && (

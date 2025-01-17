@@ -5,6 +5,7 @@ import { getCurrentUser } from '@/actions'
 import { SectionScrollButton } from '@/components/action'
 import { TopPageMemberSection, TopPageSection } from '@/components/section'
 import { Button } from '@/components/ui/button'
+import { FadeUpParagraphs } from '@/components/common'
 
 export const metadata: Metadata = {
   title: 'MeetRun | 全国1400ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
@@ -14,6 +15,24 @@ export const metadata: Metadata = {
     images: '/image/common/top-main.jpg',
   },
 }
+
+const conceptParagraphs = [
+  'MeetRunは',
+  '世界一運動のハードルを下げる',
+  'をコンセプトに',
+  '全国1400ヶ所の公園や広場を',
+  '"アウトドアフィットネスジム"',
+  'として活用して',
+  '様々なプログラムを提供する',
+  '日本初のサービスです',
+]
+
+const benefitParagraphs = [
+  'MeetRunでは',
+  '登録しているメンバーの中から',
+  '一緒に運動をしたい人を探して',
+  'リクエストを送ることができます',
+]
 
 export default async function TopPage() {
   const currentUser = await getCurrentUser()
@@ -37,23 +56,9 @@ export default async function TopPage() {
         </video>
         <div className="absolute top-0 h-screen w-full bg-black/40" />
         <div className="absolute z-10 inset-0 m-auto h-fit w-fit flex flex-col items-center l-container">
-          <p className="text-white text-center tracking-[.25em] leading-loose font-bold">
-            MeetRunは
-            <br />
-            世界一運動のハードルを下げる
-            <br />
-            をコンセプトに
-            <br />
-            全国1400ヶ所の公園や広場を
-            <br />
-            &quot;アウトドアフィットネスジム&quot;
-            <br />
-            として活用して
-            <br />
-            様々なプログラムを提供する
-            <br />
-            日本初のサービスです
-          </p>
+          <div className="flex flex-col items-center gap-y-1 text-white tracking-[.25em] text-base sm:text-lg">
+            <FadeUpParagraphs paragraphs={conceptParagraphs} />
+          </div>
           <Button size={'sm'} variant={'transparent'} className="mt-8">
             <Link href="/gyms">ジムを探す</Link>
           </Button>
@@ -75,15 +80,9 @@ export default async function TopPage() {
       <section className="relative w-full py-40 overflow-hidden" id="benefit">
         <div className="absolute top-0 w-full py-40 bg-black/40" />
         <div className="absolute z-10 inset-0 m-auto h-fit w-fit flex flex-col items-center l-container">
-          <p className="text-white text-center tracking-[.25em] leading-loose font-bold">
-            MeetRunでは
-            <br />
-            登録しているメンバーの中から
-            <br />
-            一緒に運動をしたい人を探して
-            <br />
-            リクエストを送ることができます
-          </p>
+          <div className="flex flex-col items-center gap-y-1 text-white tracking-[.25em] text-base sm:text-lg">
+            <FadeUpParagraphs paragraphs={benefitParagraphs} />
+          </div>
         </div>
       </section>
 
