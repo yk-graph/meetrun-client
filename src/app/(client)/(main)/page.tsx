@@ -1,17 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import dynamic from 'next/dynamic' // Tips: 描画するコンポーネントを必要になるまで読み込まないようにするテクニック | ページの初期ロード時間を短縮する方法
 
 import {
   getCurrentUser,
   getEventsInEventCategory,
   getEventsInTourCategory,
   getGymCounts,
-  getGymLocations,
   getUsersByTake,
 } from '@/actions'
 import { EventIndexCard, GymCountCard, TopServiceCard, UserIndexCard } from '@/components/card'
-import { Heading, LoadingDot } from '@/components/common'
+import { Heading } from '@/components/common'
 import { GridContainer } from '@/components/container'
 import { TopPageSection } from '@/components/section'
 import { Button } from '@/components/ui/button'
@@ -25,16 +23,9 @@ export const metadata: Metadata = {
   },
 }
 
-// Tips: dynamicを使ってimportする処理はPromiseを返すためthenメソッドを使う必要がある *mod はimportしたモジュール（コンポーネント）全体を指す | 1.import()は非同期操作で、モジュールを読み込む 2.読み込みが完了するとPromiseが解決される 3.thenで解決されたモジュールから必要なコンポーネントを取り出す
-const GymMap = dynamic(() => import('@/components/map/gym-index/gym-map').then((mod) => mod), {
-  loading: () => <LoadingDot />,
-  ssr: false,
-})
-
 export default async function TopPage() {
   const currentUser = await getCurrentUser()
   const users = await getUsersByTake(6)
-  const gymLocationResult = await getGymLocations()
   const gymPrefecutureCount = await getGymCounts()
   const tourCategoryEvents = await getEventsInTourCategory()
   const eventCategoryEvents = await getEventsInEventCategory()
@@ -69,10 +60,6 @@ export default async function TopPage() {
               </div>
             )}
           </div>
-
-          {gymLocationResult.success && (
-            <GymMap gymLocations={gymLocationResult.data} buttonLabel="詳細を見る" prefixHref="/gyms/" />
-          )}
         </div>
       </section>
 
