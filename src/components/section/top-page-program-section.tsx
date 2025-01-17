@@ -91,7 +91,7 @@ export const TopPageProgramSection = ({ programs }: Props) => {
                     <p className="font-bold">{program.creator.name!}</p>
                   </div>
                 </div>
-                <p className="text-sm text-white whitespace-pre-wrap line-clamp-3">{program.message}</p>
+                <p className="text-sm text-white whitespace-pre-wrap line-clamp-4">{program.message}</p>
               </div>
             </div>
           </div>
