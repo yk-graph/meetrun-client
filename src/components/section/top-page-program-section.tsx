@@ -17,6 +17,7 @@ const settings = {
   infinite: true,
   slidesToShow: 3,
   speed: 500,
+  centerPadding: '80px',
   focusOnSelect: true,
   slidesToScroll: 1,
   dots: true,
@@ -26,6 +27,7 @@ const settings = {
       settings: {
         slidesToShow: 3,
         slidesToScroll: 3,
+        initialSlide: 3,
       },
     },
     {
@@ -34,6 +36,7 @@ const settings = {
         slidesToShow: 2,
         slidesToScroll: 2,
         initialSlide: 2,
+        centerPadding: '40px',
       },
     },
     {
@@ -41,6 +44,8 @@ const settings = {
       settings: {
         slidesToShow: 1,
         slidesToScroll: 1,
+        initialSlide: 1,
+        centerPadding: '24px',
       },
     },
   ],
@@ -52,11 +57,11 @@ interface Props {
 
 export const TopPageProgramSection = ({ programs }: Props) => {
   return (
-    <div className="p-8">
+    <div className="py-8 px-4 sm:px-8">
       <Slider {...settings}>
         {programs.map((program) => (
-          <div key={program.id} className="p-4">
-            <div className="relative h-[600px] rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
+          <div key={program.id} className="px-2 sm:px-4">
+            <div className="relative h-[600px] rounded-lg shadow-lg overflow-hidden">
               <Image
                 src={program.imageUrl}
                 alt={program.title}
