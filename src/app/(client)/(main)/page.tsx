@@ -3,9 +3,9 @@ import Link from 'next/link'
 
 import { getCurrentUser } from '@/actions'
 import { SectionScrollButton } from '@/components/action'
-import { TopPageMemberSection, TopPageSection } from '@/components/section'
-import { Button } from '@/components/ui/button'
 import { FadeUpParagraphs } from '@/components/common'
+import { TopPageMemberSection, TopPageProgramSection, TopPageSection } from '@/components/section'
+import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
   title: 'MeetRun | 全国1400ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
@@ -65,6 +65,10 @@ export default async function TopPage() {
         </div>
 
         <SectionScrollButton label="MeetRun Program" target="program" />
+      </section>
+
+      <section className="relative h-[80vh] w-full bg-white" id="program">
+        <TopPageProgramSection />
       </section>
 
       {/* Map | 仕様変更のためclose */}

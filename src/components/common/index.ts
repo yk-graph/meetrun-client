@@ -1,5 +1,5 @@
 export { AccordionMenu } from './accordion-menu'
-export { FadeUpParagraphs } from './fade-up-paragraphs'
+export { FadeUpParagraphs } from './fade-up-content'
 export { Heading } from './heading'
 export { LoadingDot } from './loading-dot'
 export { Pagination } from './pagination'
