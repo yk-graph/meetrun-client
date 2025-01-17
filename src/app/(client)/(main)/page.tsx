@@ -1,11 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { getCurrentUser, getEventsInTourCategory } from '@/actions'
+import { getCurrentUser } from '@/actions'
 import { SectionScrollButton } from '@/components/action'
-import { EventIndexCard } from '@/components/card'
-import { Heading } from '@/components/common'
-import { GridContainer } from '@/components/container'
 import { TopPageMemberSection, TopPageSection } from '@/components/section'
 import { Button } from '@/components/ui/button'
 
@@ -20,7 +17,6 @@ export const metadata: Metadata = {
 
 export default async function TopPage() {
   const currentUser = await getCurrentUser()
-  const tourCategoryEvents = await getEventsInTourCategory()
 
   return (
     <>
@@ -28,7 +24,8 @@ export default async function TopPage() {
       <TopPageSection isLogin={currentUser.success} />
 
       {/* ConceptSection */}
-      <div className="relative h-screen w-full overflow-hidden" id="about">
+      <section className="relative h-screen w-full overflow-hidden" id="about">
+        {/* Tips: videoの再生設定 */}
         <video
           playsInline
           muted
@@ -63,7 +60,7 @@ export default async function TopPage() {
         </div>
 
         <SectionScrollButton label="MeetRun Program" target="program" />
-      </div>
+      </section>
 
       {/* Map | 仕様変更のためclose */}
       {/* <TopPageGymSection /> */}
@@ -72,27 +69,7 @@ export default async function TopPage() {
       {/* <TopPageServiceSection /> */}
 
       {/* Tour */}
-      <section className="py-8 sm:py-16 bg-slate-50">
-        <div className="m-container mx-auto">
-          <Heading tag="h2" text="ランニングツアー" subText="Runing Tour" />
-          {tourCategoryEvents.success ? (
-            <div className="flex flex-col gap-y-8">
-              <GridContainer minmax={320} gap={8}>
-                {tourCategoryEvents.data.map((event, index) => (
-                  <EventIndexCard key={index} event={event} />
-                ))}
-              </GridContainer>
-              <div className="flex justify-center">
-                <Button size={'sm'} variant={'outline'}>
-                  <Link href="/events">その他のツアーを探す</Link>
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <p>Coming Soon...!</p>
-          )}
-        </div>
-      </section>
+      {/* <TopPageTourSection /> */}
 
       {/* BenefitSection */}
       <section className="relative w-full py-40 overflow-hidden" id="benefit">
