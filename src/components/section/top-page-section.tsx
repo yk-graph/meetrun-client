@@ -8,7 +8,7 @@ interface Props {
 
 export const TopPageSection = async ({ isLogin }: Props) => {
   return (
-    <section className="relative h-screen w-full">
+    <section className="relative h-svh w-full">
       <Image
         src="/image/common/top-main.jpg"
         alt="カバー画像"
