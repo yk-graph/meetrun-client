@@ -42,8 +42,10 @@ export const TopPageSection = async ({ isLogin }: Props) => {
 
       {/* スクロール */}
       <div className="absolute inset-x-0 bottom-4 flex flex-col items-center gap-y-2 cursor-pointer">
-        <p className="text-white font-bold">近くのジムを探す</p>
-        <ChevronsDown size={24} className="animate-bounce stroke-white" />
+        <a href="#about" className="text-white">
+          what is MeetRun?
+        </a>
+        <ChevronsDown size={20} className="animate-bounce stroke-white" />
       </div>
 
       {/* プログラム出品者募集 | 仕様変更のためclose */}

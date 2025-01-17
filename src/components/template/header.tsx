@@ -26,16 +26,13 @@ export const Header = ({ currentUser, noticeCount }: Props) => {
       className={cn(
         'l-container h-14 w-full fixed flex justify-between items-center z-20',
         SWITCH_OFFSET_HEIGHT < pageOffsetTop && 'bg-white shadow-md',
+        pathname === '/' && 'bg-transparent shadow-none',
       )}
       ref={headerRef}
     >
       {/* Logo */}
       <Link href="/" className="relative w-28 md:w-32 h-5 md:h-6">
-        {pathname === '/' ? (
-          SWITCH_OFFSET_HEIGHT < pageOffsetTop && (
-            <Image src="/logo/main-logo.svg" fill alt="MeetRun" priority className="cursor-pointer object-contain" />
-          )
-        ) : SWITCH_OFFSET_HEIGHT < pageOffsetTop ? (
+        {pathname === '/' ? null : SWITCH_OFFSET_HEIGHT < pageOffsetTop ? (
           <Image src="/logo/main-logo.svg" fill alt="MeetRun" priority className="cursor-pointer object-contain" />
         ) : (
           <Image
