@@ -13,9 +13,10 @@ interface Props {
   gymLocations: GymLocationType[]
   buttonLabel: string
   prefixHref: string
+  fullHeight?: boolean
 }
 
-const GymMap = ({ gymLocations, buttonLabel, prefixHref }: Props) => {
+const GymMap = ({ gymLocations, buttonLabel, prefixHref, fullHeight }: Props) => {
   const [selectedPlace, setSelectedPlace] = useState<google.maps.places.PlaceResult | null>(null)
 
   return (
@@ -28,7 +29,7 @@ const GymMap = ({ gymLocations, buttonLabel, prefixHref }: Props) => {
         mapTypeControl={false}
         fullscreenControl={false}
         streetViewControl={false}
-        className="h-[480px] rounded-lg overflow-hidden"
+        className={`h-[480px] rounded-lg overflow-hidden ${fullHeight && 'h-screen rounded-none'}`}
       >
         {<ClusteredMarkers gymLocations={gymLocations} buttonLabel={buttonLabel} prefixHref={prefixHref} />}
       </Map>
