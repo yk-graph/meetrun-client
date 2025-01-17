@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { getCurrentUser } from '@/actions'
+import { getCurrentUser, getPrograms } from '@/actions'
 import { SectionScrollButton } from '@/components/action'
 import { FadeUpParagraphs } from '@/components/common'
 import { TopPageMemberSection, TopPageProgramSection, TopPageSection } from '@/components/section'
@@ -36,6 +36,10 @@ const benefitParagraphs = [
 
 export default async function TopPage() {
   const currentUser = await getCurrentUser()
+  const fetchPrograms = await getPrograms().then((res) => res.data)
+
+  // プログラムが存在する場合はカテゴリーごとにソートして表示させる
+  const programs = fetchPrograms ? fetchPrograms.sort((a, b) => (a.category < b.category ? 1 : -1)) : []
 
   return (
     <>
@@ -67,8 +71,8 @@ export default async function TopPage() {
         <SectionScrollButton label="MeetRun Program" target="program" />
       </section>
 
-      <section className="relative h-[80vh] w-full bg-white" id="program">
-        <TopPageProgramSection />
+      <section className="relative h-[720px] w-full bg-white" id="program">
+        <TopPageProgramSection programs={programs} />
       </section>
 
       {/* Map | 仕様変更のためclose */}
