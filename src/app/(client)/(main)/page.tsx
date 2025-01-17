@@ -62,7 +62,7 @@ export default async function TopPage() {
           </Button>
         </div>
 
-        <SectionScrollButton label="Programs" target="program" />
+        <SectionScrollButton label="MeetRun Program" target="program" />
       </div>
 
       {/* Map | 仕様変更のためclose */}

@@ -74,13 +74,7 @@ export default async function GymPage({ params }: Props) {
     <PageContainer
       containerSize="md"
       topContent={
-        <MainTopContent
-          coverImage={gym.coverImage}
-          title={`MeetRun${gym.name}`}
-          tagline={gym.tagline}
-          addProgram
-          gymId={gymId}
-        />
+        <MainTopContent coverImage={gym.coverImage} title={`MeetRun${gym.name}`} tagline={gym.tagline} gymId={gymId} />
       }
     >
       <section>
