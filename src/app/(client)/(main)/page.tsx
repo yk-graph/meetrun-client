@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Suspense } from 'react'
 
 import { getCurrentUser, getPrograms } from '@/actions'
 import { SectionScrollButton } from '@/components/action'
@@ -72,7 +73,9 @@ export default async function TopPage() {
       </section>
 
       <section className="relative h-[640px] w-full bg-white" id="program">
-        <TopPageProgramSection programs={programs} />
+        <Suspense fallback={<div>Loading...</div>}>
+          <TopPageProgramSection programs={programs} />
+        </Suspense>
       </section>
 
       {/* Map | 仕様変更のためclose */}
@@ -95,7 +98,11 @@ export default async function TopPage() {
       </section>
 
       {/* Member */}
-      <TopPageMemberSection />
+      <section className="py-8 sm:py-16 bg-white">
+        <Suspense fallback={<div>Loading...</div>}>
+          <TopPageMemberSection />
+        </Suspense>
+      </section>
     </>
   )
 }
