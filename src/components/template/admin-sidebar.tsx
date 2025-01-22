@@ -1,4 +1,4 @@
-import { Calendar, Home, Inbox, Search, Settings } from 'lucide-react'
+import Link from 'next/link'
 
 import {
   Sidebar,
@@ -11,32 +11,30 @@ import {
   SidebarMenuItem,
 } from '@/components/ui/sidebar'
 
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+
 // Menu items.
 const items = [
   {
-    title: 'Home',
-    url: '#',
-    icon: Home,
+    title: 'Gym',
+    links: [
+      { title: 'Index', url: '/admin/gyms' },
+      { title: 'Create', url: '/admin/gyms/new' },
+    ],
   },
   {
-    title: 'Inbox',
-    url: '#',
-    icon: Inbox,
+    title: 'Program',
+    links: [
+      { title: 'Index', url: '/admin/programs' },
+      { title: 'Create', url: '/admin/programs/new' },
+    ],
   },
   {
-    title: 'Calendar',
-    url: '#',
-    icon: Calendar,
-  },
-  {
-    title: 'Search',
-    url: '#',
-    icon: Search,
-  },
-  {
-    title: 'Settings',
-    url: '#',
-    icon: Settings,
+    title: 'User',
+    links: [
+      { title: 'Index', url: '/admin/users' },
+      { title: 'Create', url: '/admin/users/new' },
+    ],
   },
 ]
 
@@ -45,18 +43,24 @@ export const AdminSidebar = () => {
     <Sidebar>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Application</SidebarGroupLabel>
+          <SidebarGroupLabel className="h-14 text-lg font-bold">Admin</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <a href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                <Accordion key={item.title} type="single" collapsible>
+                  <AccordionItem value={item.title}>
+                    <AccordionTrigger>{item.title}</AccordionTrigger>
+                    <AccordionContent>
+                      {item.links.map((link) => (
+                        <SidebarMenuItem key={link.title} className="my-2">
+                          <SidebarMenuButton asChild>
+                            <Link href={link.url}>{link.title}</Link>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      ))}
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
               ))}
             </SidebarMenu>
           </SidebarGroupContent>
