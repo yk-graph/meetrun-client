@@ -24,7 +24,7 @@ export const ClusteredMarkers = ({ gymLocations, buttonLabel, prefixHref }: Prop
 
   const selectedGym = useMemo(
     () => (gymLocations && selectedKey ? gymLocations.find((item) => item.id === selectedKey)! : null),
-    [gymLocations, selectedKey]
+    [gymLocations, selectedKey],
   )
 
   const map = useMap()
@@ -94,7 +94,7 @@ export const ClusteredMarkers = ({ gymLocations, buttonLabel, prefixHref }: Prop
             <div className="absolute z-10 inset-0 h-fit w-fit m-auto">
               <button
                 className="py-1 px-2 text-xs border border-white rounded-md text-white font-bold transition-all group-hover:bg-white group-hover:text-primary group-hover:duration-300"
-                onClick={() => router.push(`${prefixHref}${selectedGym?.id}`)}
+                onClick={() => router.prefetch(`${prefixHref}${selectedGym?.id}`)}
               >
                 {buttonLabel}
               </button>
