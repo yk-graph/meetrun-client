@@ -10,6 +10,7 @@ import { InfoWindow, useMap } from '@vis.gl/react-google-maps'
 import { GymLocationType } from '@/types'
 
 import { GymMarker } from './gym-marker'
+import Link from 'next/link'
 
 interface Props {
   gymLocations: GymLocationType[]
@@ -92,12 +93,13 @@ export const ClusteredMarkers = ({ gymLocations, buttonLabel, prefixHref }: Prop
             />
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition group-hover:duration-300" />
             <div className="absolute z-10 inset-0 h-fit w-fit m-auto">
-              <button
+              <Link
+                href={`${prefixHref}${selectedGym?.id}`}
+                prefetch
                 className="py-1 px-2 text-xs border border-white rounded-md text-white font-bold transition-all group-hover:bg-white group-hover:text-primary group-hover:duration-300"
-                onClick={() => router.prefetch(`${prefixHref}${selectedGym?.id}`)}
               >
                 {buttonLabel}
-              </button>
+              </Link>
             </div>
           </div>
         </InfoWindow>
