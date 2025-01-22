@@ -3,6 +3,7 @@ export { createUser } from './auth/create-user'
 export { login } from './auth/login'
 export { logout } from './auth/logout'
 export { register } from './auth/register'
+export { getIsAdmin } from './auth/role'
 
 export { getEntriesByUserId } from './entries/get-entries'
 export { cancelEntry, createEntry } from './entries/post-entries'
