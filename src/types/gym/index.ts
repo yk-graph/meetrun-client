@@ -20,3 +20,9 @@ export type GetGymResult = Gym & {
     user: User
   }[]
 }
+
+export type GymIndexWithStaffs = Gym & {
+  staffs: {
+    user: User
+  }[]
+}

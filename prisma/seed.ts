@@ -199,7 +199,7 @@ async function createEvents() {
       // programId: 'career-meet-running',
       // programId: 'kitasenju-running-tour',
       // programId: 'arakawa-to-tokyo-sea',
-      programId: 'new-year-running',
+      // programId: 'new-year-running',
     },
     select: {
       gymId: true,
@@ -294,10 +294,10 @@ async function main() {
   // await createGyms()
   // await createPrograms()
   // await createGymPrograms()
-  // await createStaff()
+  await createStaff()
   // await createEvents()
   // await updateUserData()
-  await deleteEvents()
+  // await deleteEvents()
 }
 
 main()
