@@ -199,7 +199,7 @@ async function createEvents() {
       // programId: 'career-meet-running',
       // programId: 'kitasenju-running-tour',
       // programId: 'arakawa-to-tokyo-sea',
-      programId: 'new-year-running',
+      // programId: 'new-year-running',
     },
     select: {
       gymId: true,
@@ -287,14 +287,14 @@ async function deleteEvents() {
 
 // Tips: ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
-  await createMasterPrefectures()
-  await createMasterCities()
-  await createUsers()
+  // await createMasterPrefectures()
+  // await createMasterCities()
+  // await createUsers()
   // await createActiveAreas()
   // await createGyms()
   // await createPrograms()
   // await createGymPrograms()
-  // await createStaff()
+  await createStaff()
   // await createEvents()
   // await updateUserData()
   // await deleteEvents()

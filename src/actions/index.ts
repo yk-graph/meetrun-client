@@ -36,6 +36,7 @@ export {
   getGymById,
   getGymCounts,
   getGymLocations,
+  getGyms,
   getNearbyGyms,
 } from './gyms/get-gyms'
 

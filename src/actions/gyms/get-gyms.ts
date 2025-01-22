@@ -5,6 +5,34 @@ import { Gym } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { ActionResponse, GetGymLocationsResult, GetGymResult } from '@/types'
 import { convertPrefectureCodeToName, createErrorResponse, createSuccessResponse } from '@/utils'
+import { GymIndexWithStaffs } from '@/types/gym'
+
+export const getGyms = async ({
+  take,
+  skip,
+}: {
+  take: number
+  skip: number
+}): Promise<ActionResponse<GymIndexWithStaffs[]>> => {
+  try {
+    const gyms = await prisma.gym.findMany({
+      take,
+      skip,
+      include: {
+        staffs: {
+          include: {
+            user: true,
+          },
+        },
+      },
+    })
+
+    return createSuccessResponse(gyms)
+  } catch (error) {
+    console.error('[ERROR] getGyms >>>', error)
+    return createErrorResponse('エラーが発生しました。時間をおいて再度お試しください', 500)
+  }
+}
 
 export const getGymLocations = async (): Promise<GetGymLocationsResult> => {
   try {
