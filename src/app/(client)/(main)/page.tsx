@@ -36,7 +36,7 @@ const benefitParagraphs = [
 ]
 
 export default async function TopPage() {
-  // const currentUser = await getCurrentUser()
+  const currentUser = await getCurrentUser()
   const fetchPrograms = await getPrograms().then((res) => res.data)
 
   // プログラムが存在する場合はカテゴリーごとにソートして表示させる
@@ -45,7 +45,7 @@ export default async function TopPage() {
   return (
     <>
       {/* FirstView */}
-      <TopPageSection isLogin={true} />
+      <TopPageSection isLogin={currentUser.success} />
 
       {/* ConceptSection */}
       <section className="relative h-svh w-full overflow-hidden" id="about">
@@ -98,11 +98,11 @@ export default async function TopPage() {
       </section>
 
       {/* Member */}
-      {/* <section className="py-8 sm:py-16 bg-white">
+      <section className="py-8 sm:py-16 bg-white">
         <Suspense fallback={<div>Loading...</div>}>
           <TopPageMemberSection />
         </Suspense>
-      </section> */}
+      </section>
     </>
   )
 }

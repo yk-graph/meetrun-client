@@ -31,7 +31,7 @@ export const Header = ({ currentUser, noticeCount }: Props) => {
       ref={headerRef}
     >
       {/* Logo */}
-      <Link href="/" className="relative w-28 md:w-32 h-5 md:h-6">
+      <Link href="/" className="relative w-28 md:w-32 h-5 md:h-6" prefetch>
         {pathname === '/' ? null : SWITCH_OFFSET_HEIGHT < pageOffsetTop ? (
           <Image src="/logo/main-logo.svg" fill alt="MeetRun" priority className="cursor-pointer object-contain" />
         ) : (
