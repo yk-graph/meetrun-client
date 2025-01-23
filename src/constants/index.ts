@@ -1,6 +1,7 @@
 export const SWITCH_OFFSET_HEIGHT = 320 // ヘッダーの色を切り替えるスクロール量
 export const FETCH_EVENT_LIMIT = 40 // イベント一覧の取得件数
 export const FETCH_USER_LIMIT = 40 // ユーザー一覧の取得件数
+export const FETCH_GYM_LIMIT = 40 // ジム一覧の取得件数
 
 // APIのレスポンスメッセージを定数として管理
 export const RESPONSE_MESSAGE = {

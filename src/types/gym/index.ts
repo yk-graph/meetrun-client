@@ -26,3 +26,14 @@ export type GymIndexWithStaffs = Gym & {
     user: User
   }[]
 }
+
+export type GymIndexSearchParams = {
+  searchParams: {
+    prefectureCode?: string
+    cityCodes?: string[]
+    programId?: string
+    staffId?: string
+    keyword?: string
+    page?: string
+  }
+}
