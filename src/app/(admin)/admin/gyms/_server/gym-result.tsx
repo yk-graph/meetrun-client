@@ -7,7 +7,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { GymIndexSearchParams } from '@/types/gym'
 import { convertArrayParams, convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
-export const GymResult = async ({ searchParams }: GymIndexSearchParams) => {
+async function GymResult({ searchParams }: GymIndexSearchParams) {
   const gyms = await getGyms({
     searchParams: {
       ...searchParams,
@@ -27,17 +27,22 @@ export const GymResult = async ({ searchParams }: GymIndexSearchParams) => {
           className="flex items-center justify-between gap-x-4 border-b border-gray-300 p-2 overflow-auto"
         >
           <div className="flex items-center gap-x-2">
+            {/* ジム名 */}
             <div className="w-40 space-y-1 text-slate-500">
               <p className="text-xs">ジム名</p>
               <h2 className="text-sm font-bold truncate">{gym.name}</h2>
             </div>
-            <div className="w-80 space-y-1 text-slate-500">
+
+            {/* 所在地 */}
+            <div className="w-48 space-y-1 text-slate-500">
               <p className="text-xs">所在地</p>
               <div className="flex gap-x-1 text-sm truncate">
                 <p>{convertPrefectureCodeToName(gym.prefectureCode)}</p>
                 <p>{convertCityCodeToName(gym.cityCode)}</p>
               </div>
             </div>
+
+            {/* 運営者 */}
             <div className="w-40 space-y-1 text-slate-500">
               <p className="text-xs">運営者</p>
               <div className="flex gap-x-1 text-sm truncate">
@@ -61,6 +66,12 @@ export const GymResult = async ({ searchParams }: GymIndexSearchParams) => {
                 ))}
               </div>
             </div>
+
+            {/* ジム概要 */}
+            <div className="max-w-96 space-y-1 text-slate-500">
+              <p className="text-xs">ジム概要</p>
+              <p className="text-sm truncate">{gym.tagline}</p>
+            </div>
           </div>
           <div className="flex items-center gap-x-2">
             <Button size={'sm'} variant={'outline'}>
@@ -73,3 +84,5 @@ export const GymResult = async ({ searchParams }: GymIndexSearchParams) => {
     </ul>
   )
 }
+
+export default GymResult

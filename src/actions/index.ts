@@ -49,6 +49,8 @@ export { updateNoticeRead } from './notices/update-notice'
 export { getProgram, getPrograms, getProgramsByCreator, getProgramsByGym } from './programs/get-programs'
 export { createProgram } from './programs/post-program'
 
+export { getStaffs } from './staffs/get-staffs'
+
 export {
   getAllUserIds,
   getCurrentUser,
