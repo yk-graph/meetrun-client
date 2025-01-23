@@ -77,6 +77,8 @@ async function createGyms() {
         ...data,
         prefectureCode: data.prefectureCode.toString(),
         cityCode: data.cityCode.toString(),
+        metaTitle: data.name,
+        metaDescription: data.tagline,
       },
     })
   }
