@@ -30,13 +30,13 @@ async function GymResult({ searchParams }: GymIndexSearchParams) {
             {/* ジム名 */}
             <div className="w-40 space-y-1 text-slate-500">
               <p className="text-xs">ジム名</p>
-              <h2 className="text-sm font-bold truncate">{gym.name}</h2>
+              <h2 className="text-sm font-bold leading-8 truncate">{gym.name}</h2>
             </div>
 
             {/* 所在地 */}
             <div className="w-48 space-y-1 text-slate-500">
               <p className="text-xs">所在地</p>
-              <div className="flex gap-x-1 text-sm truncate">
+              <div className="flex gap-x-1 text-sm leading-8 truncate">
                 <p>{convertPrefectureCodeToName(gym.prefectureCode)}</p>
                 <p>{convertCityCodeToName(gym.cityCode)}</p>
               </div>
@@ -70,14 +70,16 @@ async function GymResult({ searchParams }: GymIndexSearchParams) {
             {/* ジム概要 */}
             <div className="max-w-96 space-y-1 text-slate-500">
               <p className="text-xs">ジム概要</p>
-              <p className="text-sm truncate">{gym.tagline}</p>
+              <p className="text-sm leading-8 truncate">{gym.tagline}</p>
             </div>
           </div>
           <div className="flex items-center gap-x-2">
             <Button size={'sm'} variant={'outline'}>
               <Link href={`/gyms/${gym.id}`}>詳細</Link>
             </Button>
-            <Button size={'sm'}>編集</Button>
+            <Button size={'sm'}>
+              <Link href={`/admin/gyms/${gym.id}/edit`}>編集</Link>
+            </Button>
           </div>
         </li>
       ))}

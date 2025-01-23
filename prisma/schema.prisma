@@ -223,6 +223,8 @@ model Gym {
   location            String            // 公園名や施設名など
   lat                 Decimal           @db.Decimal(8,6) // 緯度
   lng                 Decimal           @db.Decimal(9,6) // 経度
+  metaTitle           String            @db.VarChar(40) @map("meta_title") // メタタイトル
+  metaDescription     String            @db.VarChar(80) @map("meta_description") // メタディスクリプション
   // timestamps
   createdAt           DateTime          @default(now()) @map("created_at")
   updatedAt           DateTime          @updatedAt @map("updated_at")
