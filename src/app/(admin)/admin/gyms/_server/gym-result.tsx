@@ -1,13 +1,20 @@
+import Link from 'next/link'
+
 import { getGyms } from '@/actions'
 import { Avatar } from '@/components/image'
 import { Button } from '@/components/ui/button'
-import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
-import Link from 'next/link'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { GymIndexSearchParams } from '@/types/gym'
+import { convertArrayParams, convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
-export const GymResult = async () => {
+export const GymResult = async ({ searchParams }: GymIndexSearchParams) => {
   const gyms = await getGyms({
-    take: 1000,
-    skip: 0,
+    searchParams: {
+      ...searchParams,
+      cityCodes: convertArrayParams(searchParams.cityCodes),
+      programIds: convertArrayParams(searchParams.programIds),
+      staffIds: convertArrayParams(searchParams.staffIds),
+    },
   }).then((res) => res.data)
 
   if (!gyms || !gyms.length) {
@@ -37,16 +44,29 @@ export const GymResult = async () => {
               <p className="text-xs">運営者</p>
               <div className="flex gap-x-1 text-sm truncate">
                 {gym.staffs.map(({ user }) => (
-                  <Link key={user.id} href={`/admin/users/${user.id}`}>
-                    {user.name} さん
-                  </Link>
+                  <TooltipProvider key={user.id} delayDuration={0} skipDelayDuration={0}>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Link href={`/admin/users/${user.id}`}>
+                          <Avatar
+                            src={user.avatarUrl || '/image/common/default-user.png'}
+                            size={'xs'}
+                            alt="アバター画像"
+                          />
+                        </Link>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>{user.name}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
                 ))}
               </div>
             </div>
           </div>
           <div className="flex items-center gap-x-2">
             <Button size={'sm'} variant={'outline'}>
-              詳細
+              <Link href={`/gyms/${gym.id}`}>詳細</Link>
             </Button>
             <Button size={'sm'}>編集</Button>
           </div>

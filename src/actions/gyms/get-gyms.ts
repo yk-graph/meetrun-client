@@ -2,22 +2,44 @@
 
 import { Gym } from '@prisma/client'
 
+import { FETCH_GYM_LIMIT } from '@/constants'
 import { prisma } from '@/lib/prisma'
 import { ActionResponse, GetGymLocationsResult, GetGymResult } from '@/types'
+import { GymIndexSearchParams, GymIndexWithStaffs } from '@/types/gym'
 import { convertPrefectureCodeToName, createErrorResponse, createSuccessResponse } from '@/utils'
-import { GymIndexWithStaffs } from '@/types/gym'
 
 export const getGyms = async ({
-  take,
-  skip,
-}: {
-  take: number
-  skip: number
-}): Promise<ActionResponse<GymIndexWithStaffs[]>> => {
+  searchParams,
+}: GymIndexSearchParams): Promise<ActionResponse<GymIndexWithStaffs[]>> => {
+  // eslint-disable-next-line prefer-const
+  let { prefectureCode, cityCodes, programIds, staffIds, keyword, page } = searchParams
+
+  if (typeof cityCodes === 'string') {
+    cityCodes = [cityCodes]
+  }
+
+  const skip = page ? (Number(page) - 1) * FETCH_GYM_LIMIT : undefined // 指定した件数ごとにページネーションする
+
+  const query = {
+    where: {
+      prefectureCode: prefectureCode ? prefectureCode : undefined,
+      cityCode: cityCodes ? { in: cityCodes } : undefined,
+      gymPrograms: programIds ? { some: { programId: { in: programIds } } } : undefined,
+      staffs: staffIds ? { some: { userId: { in: staffIds } } } : undefined,
+      OR: [
+        { name: { contains: keyword || '' } },
+        { tagline: { contains: keyword || '' } },
+        { access: { contains: keyword || '' } },
+        { location: { contains: keyword || '' } },
+      ],
+    },
+  }
+
   try {
     const gyms = await prisma.gym.findMany({
-      take,
+      ...query,
       skip,
+      take: FETCH_GYM_LIMIT,
       include: {
         staffs: {
           include: {
