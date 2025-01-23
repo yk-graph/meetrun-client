@@ -29,11 +29,9 @@ export const MemberNavMenu = ({ currentUser, noticeCount }: Props) => {
   return (
     <>
       <DropdownMenuLabel>{currentUser.name} さん</DropdownMenuLabel>
-      {/* {currentUser.role === 'ADMIN' && (
-        <DropdownMenuCheckboxItem onClick={() => router.push('/admin/dashboard')}>
-          管理者ページ
-        </DropdownMenuCheckboxItem>
-      )} */}
+      {currentUser.role === 'ADMIN' && (
+        <DropdownMenuCheckboxItem onClick={() => router.push('/admin')}>管理者ページ</DropdownMenuCheckboxItem>
+      )}
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={() => router.push('/account/notice')}>
         <div className="flex justify-between items-center w-full">
