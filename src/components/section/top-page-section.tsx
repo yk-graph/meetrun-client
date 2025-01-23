@@ -2,11 +2,7 @@ import Image from 'next/image'
 
 import { OpenEventSearchButton, SectionScrollButton } from '@/components/action'
 
-interface Props {
-  isLogin: boolean
-}
-
-export const TopPageSection = async ({ isLogin }: Props) => {
+export const TopPageSection = () => {
   return (
     <section className="relative h-svh w-full">
       <Image
@@ -22,17 +18,6 @@ export const TopPageSection = async ({ isLogin }: Props) => {
         <h2 className="text-xl text-white text-center font-bold mb-4">さあ、今日はどこで運動しよう</h2>
         <Image src="/logo/main-logo-white.svg" alt="MeetRun" height={80} width={320} priority />
 
-        {/* イベント検索 | 仕様変更のためclose */}
-        {/* <div className="mt-10 flex flex-col items-center gap-y-2">
-          <h3 className="text-white font-bold">運動プログラムを探す</h3>
-          <div className="flex flex-col items-center gap-y-4">
-            <EventSearch />
-            <EventSearchButton />
-            <EventSearchResetButton />
-          </div>
-        </div> */}
-
-        {/* イベント検索 | 仕様変更のため機能close */}
         <div className="mt-10 flex flex-col items-center">
           <OpenEventSearchButton />
         </div>
@@ -40,17 +25,6 @@ export const TopPageSection = async ({ isLogin }: Props) => {
 
       {/* スクロール */}
       <SectionScrollButton label="what is MeetRun?" target="about" />
-
-      {/* プログラム出品者募集 | 仕様変更のためclose */}
-      {/* <div className="absolute bottom-[1000px] sm:bottom-8 right-8 h-fit w-fit bg-white/80 border-2 border-slate-700 rounded-xl p-1">
-        <div className="flex flex-col items-center justify-center h-12 w-40 rounded-t-lg text-center">
-          <p className="text-xs">プログラムを提供して</p>
-          <p className="text-xs">収益を得ませんか？</p>
-        </div>
-        <div className="flex items-center justify-center h-8 w-40 bg-slate-700 rounded-b-lg text-xs text-center text-white cursor-pointer">
-         isLogin={isLogin} text="プログラム作成" linkTo="/programs/new" />
-        </div>
-      </div> */}
     </section>
   )
 }

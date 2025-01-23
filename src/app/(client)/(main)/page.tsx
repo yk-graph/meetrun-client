@@ -2,9 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
 
-import { getCurrentUser, getPrograms } from '@/actions'
 import { SectionScrollButton } from '@/components/action'
-import { FadeUpParagraphs } from '@/components/common'
+import { FadeUpParagraphs, LoadingDot } from '@/components/common'
 import { TopPageMemberSection, TopPageProgramSection, TopPageSection } from '@/components/section'
 import { Button } from '@/components/ui/button'
 
@@ -36,16 +35,10 @@ const benefitParagraphs = [
 ]
 
 export default async function TopPage() {
-  const currentUser = await getCurrentUser()
-  const fetchPrograms = await getPrograms().then((res) => res.data)
-
-  // プログラムが存在する場合はカテゴリーごとにソートして表示させる
-  const programs = fetchPrograms ? fetchPrograms.sort((a, b) => (a.category < b.category ? 1 : -1)) : []
-
   return (
     <>
       {/* FirstView */}
-      <TopPageSection isLogin={currentUser.success} />
+      <TopPageSection />
 
       {/* ConceptSection */}
       <section className="relative h-svh w-full overflow-hidden" id="about">
@@ -73,8 +66,8 @@ export default async function TopPage() {
       </section>
 
       <section className="relative h-[640px] w-full bg-white" id="program">
-        <Suspense fallback={<div>Loading...</div>}>
-          <TopPageProgramSection programs={programs} />
+        <Suspense fallback={<LoadingDot />}>
+          <TopPageProgramSection />
         </Suspense>
       </section>
 
@@ -99,7 +92,7 @@ export default async function TopPage() {
 
       {/* Member */}
       <section className="py-8 sm:py-16 bg-white">
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<LoadingDot />}>
           <TopPageMemberSection />
         </Suspense>
       </section>
