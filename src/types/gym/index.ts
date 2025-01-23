@@ -31,8 +31,8 @@ export type GymIndexSearchParams = {
   searchParams: {
     prefectureCode?: string
     cityCodes?: string[]
-    programIds?: string[]
-    staffIds?: string[]
+    programId?: string
+    staffId?: string
     keyword?: string
     page?: string
   }

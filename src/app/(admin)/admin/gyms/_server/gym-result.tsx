@@ -12,8 +12,6 @@ export const GymResult = async ({ searchParams }: GymIndexSearchParams) => {
     searchParams: {
       ...searchParams,
       cityCodes: convertArrayParams(searchParams.cityCodes),
-      programIds: convertArrayParams(searchParams.programIds),
-      staffIds: convertArrayParams(searchParams.staffIds),
     },
   }).then((res) => res.data)
 

@@ -12,7 +12,7 @@ export const getGyms = async ({
   searchParams,
 }: GymIndexSearchParams): Promise<ActionResponse<GymIndexWithStaffs[]>> => {
   // eslint-disable-next-line prefer-const
-  let { prefectureCode, cityCodes, programIds, staffIds, keyword, page } = searchParams
+  let { prefectureCode, cityCodes, programId, staffId, keyword, page } = searchParams
 
   if (typeof cityCodes === 'string') {
     cityCodes = [cityCodes]
@@ -24,8 +24,8 @@ export const getGyms = async ({
     where: {
       prefectureCode: prefectureCode ? prefectureCode : undefined,
       cityCode: cityCodes ? { in: cityCodes } : undefined,
-      gymPrograms: programIds ? { some: { programId: { in: programIds } } } : undefined,
-      staffs: staffIds ? { some: { userId: { in: staffIds } } } : undefined,
+      gymPrograms: programId ? { some: { programId } } : undefined,
+      staffs: staffId ? { some: { userId: staffId } } : undefined,
       OR: [
         { name: { contains: keyword || '' } },
         { tagline: { contains: keyword || '' } },
