@@ -6,6 +6,9 @@ export { ChatMessageProvider } from './event/chat-message-provider'
 export { CreateEventForm } from './event/create-event-form'
 export { CreateEventProvider } from './event/create-event-provider'
 
+export { UpdateGymForm } from './gym/update-gym-form'
+export { UpdateGymProvider } from './gym/update-gym-provider'
+
 export { CreateProgramForm } from './program/create-program-form'
 export { CreateProgramProvider } from './program/create-program-provider'
 
