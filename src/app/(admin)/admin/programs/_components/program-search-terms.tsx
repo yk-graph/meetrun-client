@@ -1,0 +1,79 @@
+'use client'
+
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useCallback, useMemo, useState } from 'react'
+import qs from 'query-string'
+
+import { SelectDropdown } from '@/components/select'
+import { SelectOptionType } from '@/types'
+
+import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+
+interface Props {
+  creatorItems: SelectOptionType[]
+}
+
+const ProgramSearchTerms = ({ creatorItems }: Props) => {
+  const searchParams = useSearchParams()
+  const router = useRouter()
+
+  const creatorId = searchParams.get('creatorId')
+  const keyword = searchParams.get('keyword')
+  const page = searchParams.get('page')
+
+  const [selectedCreatorId, setSelectedCreatorId] = useState(creatorId)
+  const [selectedKeyword, setSelectedKeyword] = useState(keyword)
+  const [selectedPage, setSelectedPage] = useState(page)
+
+  const handleChangeCreator = useCallback((value: string) => {
+    setSelectedCreatorId((prev) => {
+      if (prev === value) return ''
+      return value
+    })
+  }, [])
+
+  const handleSearch = () => {
+    const query = qs.stringify({
+      creatorId: selectedCreatorId,
+      keyword: selectedKeyword,
+      page: selectedPage,
+    })
+
+    router.push(`/admin/programs?${query}`)
+  }
+
+  const hancleClear = () => {
+    setSelectedCreatorId('')
+    setSelectedKeyword('')
+
+    router.push('/admin/gyms')
+  }
+
+  return (
+    <>
+      <div className="flex gap-x-4">
+        <SelectDropdown
+          items={creatorItems}
+          placeholder="提供者を選択"
+          width={40}
+          defaultValue={selectedCreatorId || ''}
+          handleChange={handleChangeCreator}
+        />
+        <div className="flex-1">
+          <Input
+            value={selectedKeyword || ''}
+            onChange={(e) => setSelectedKeyword(e.target.value)}
+            placeholder="キーワードを入力"
+          />
+        </div>
+        <Button onClick={handleSearch}>この条件で絞り込み</Button>
+        <Button onClick={hancleClear} variant={'ghost'}>
+          クリア
+        </Button>
+      </div>
+    </>
+  )
+}
+
+export default ProgramSearchTerms

@@ -23,6 +23,8 @@ export { createEvents } from './events/post-events'
 export { getChatsByEventId } from './chat/get-chats'
 export { postChat } from './chat/post-chat'
 
+export { getCreators } from './creators/get-creators'
+
 export {
   getAllGymProgramIds,
   getGymProgram,
