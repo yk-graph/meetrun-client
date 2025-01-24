@@ -9,10 +9,9 @@ import { DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator } fr
 
 interface Props {
   currentUser: User
-  noticeCount: number | null
 }
 
-export const MemberNavMenu = ({ currentUser, noticeCount }: Props) => {
+export const MemberNavMenu = ({ currentUser }: Props) => {
   const router = useRouter()
 
   const handleLogout = async () => {
@@ -32,15 +31,6 @@ export const MemberNavMenu = ({ currentUser, noticeCount }: Props) => {
       {currentUser.role === 'ADMIN' && (
         <DropdownMenuCheckboxItem onClick={() => router.push('/admin')}>管理者ページ</DropdownMenuCheckboxItem>
       )}
-      <DropdownMenuSeparator />
-      <DropdownMenuCheckboxItem onClick={() => router.push('/account/notice')}>
-        <div className="flex justify-between items-center w-full">
-          <span>お知らせ</span>
-          {noticeCount && (
-            <span className="bg-red-500 py-0.5 px-1 rounded-sm text-xs text-white mr-2">{noticeCount}</span>
-          )}
-        </div>
-      </DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
       <DropdownMenuCheckboxItem onClick={() => router.push('/gyms')}>ジム一覧</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem onClick={() => router.push('/users')}>メンバー一覧</DropdownMenuCheckboxItem>

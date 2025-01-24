@@ -13,10 +13,9 @@ import { cn } from '@/lib/utils'
 
 interface Props {
   currentUser?: User | null
-  noticeCount: number | null
 }
 
-export const Header = ({ currentUser, noticeCount }: Props) => {
+export const Header = ({ currentUser }: Props) => {
   const headerRef = useRef(null)
   const pathname = usePathname()
   const { pageOffsetTop } = useOffsetTop(headerRef)
@@ -46,7 +45,7 @@ export const Header = ({ currentUser, noticeCount }: Props) => {
       </Link>
 
       {/* Navigation */}
-      <UserNav currentUser={currentUser} noticeCount={noticeCount} />
+      <UserNav currentUser={currentUser} />
     </header>
   )
 }
