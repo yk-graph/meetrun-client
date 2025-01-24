@@ -16,6 +16,8 @@ export const {
 } = NextAuth({
   adapter: PrismaAdapter(prisma),
 
+  trustHost: true, // Error: build時に発生する UntrustedHost: Host must be trusted の解決策
+
   callbacks: {
     async session({ token, session }) {
       // tokenの中身 ->　jwtでreturnしたtokenの情報がそのままtokenに入る
