@@ -8,7 +8,7 @@ import { CreateEventProvider, CreateEventForm } from '@/components/form'
 import { MainTopContent } from '@/components/template'
 
 export const metadata: Metadata = {
-  title: 'MeetRun | イベントの日程登録',
+  title: 'MeetRun | ミートランのイベントの日程登録',
   description: 'MeetRunのイベントの日程登録ページです。2ヶ月後までのスケジュールを登録することができます。',
 }
 
