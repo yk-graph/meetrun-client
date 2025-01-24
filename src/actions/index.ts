@@ -46,7 +46,13 @@ export { getNotices, getUnReadNoticeCount } from './notices/get-notices'
 export { postNoticeEventChat } from './notices/post-notice'
 export { updateNoticeRead } from './notices/update-notice'
 
-export { getProgram, getPrograms, getProgramsByCreator, getProgramsByGym } from './programs/get-programs'
+export {
+  getIndexPrograms,
+  getProgram,
+  getPrograms,
+  getProgramsByCreator,
+  getProgramsByGym,
+} from './programs/get-programs'
 export { createProgram } from './programs/post-program'
 
 export { getStaffs } from './staffs/get-staffs'
