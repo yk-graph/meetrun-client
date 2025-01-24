@@ -1,14 +1,15 @@
 import { cn } from '@/lib/utils'
 
 interface Props {
-  height?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+  height?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 }
 
 export const LoadingDot = ({ height = 'md' }: Props) => {
   return (
     <div
       className={cn(
-        'flex justify-center my-20 space-x-3 h-',
+        'flex justify-center items-center space-x-3',
+        height === 'none' && 'h-auto',
         height === 'xs' && 'h-10',
         height === 'sm' && 'h-20',
         height === 'md' && 'h-40',
