@@ -9,7 +9,7 @@ interface Props {
 }
 
 export default async function AdminLayout({ children }: Props) {
-  const isAdmin = await getIsAdmin()
+  const isAdmin = await getIsAdmin().then((res) => res.success)
 
   if (!isAdmin) {
     redirect('/')

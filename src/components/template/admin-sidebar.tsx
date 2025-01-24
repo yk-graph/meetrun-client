@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { logout } from '@/actions'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import {
   Sidebar,
@@ -40,9 +41,11 @@ const items = [
 export const AdminSidebar = () => {
   return (
     <Sidebar>
-      <SidebarContent>
+      <SidebarContent className="h-full flex flex-col justify-between">
         <SidebarGroup>
-          <SidebarGroupLabel className="h-14 text-lg font-bold">Admin</SidebarGroupLabel>
+          <SidebarGroupLabel className="h-14 text-lg font-bold">
+            <Link href={'/admin'}>Admin</Link>
+          </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
@@ -61,6 +64,20 @@ export const AdminSidebar = () => {
                   </AccordionItem>
                 </Accordion>
               ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem className="my-2">
+                <SidebarMenuButton asChild>
+                  <form action={logout}>
+                    <button>Logout</button>
+                  </form>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
