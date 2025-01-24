@@ -3,8 +3,10 @@ import Link from 'next/link'
 
 import { getIndexPrograms } from '@/actions'
 import { Avatar } from '@/components/image'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { PROGRAM_CATEGORY } from '@/constants'
 import { ProgramIndexSearchParams } from '@/types'
 
 async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
@@ -26,19 +28,34 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
             <Image
               src={program.imageUrl}
               alt="プログラム画像"
-              height={80}
-              width={120}
+              height={75}
+              width={100}
               className="rounded-md object-contain"
             />
 
             {/* プログラム名 */}
-            <div className="w-80 space-y-1 text-slate-500">
+            <div className="w-[480px] space-y-1 text-slate-500">
               <p className="text-xs">プログラム名</p>
-              <h2 className="text-sm font-bold leading-8 truncate">{program.title}</h2>
+              <TooltipProvider key={program.creator.id} delayDuration={0} skipDelayDuration={0}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <h2 className="text-sm font-bold leading-8 truncate">{program.title}</h2>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>{program.title}</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </div>
+
+            {/* カテゴリ */}
+            <div className="w-40 space-y-1 text-slate-500">
+              <p className="text-xs">カテゴリ</p>
+              <Badge>{PROGRAM_CATEGORY[program.category]}</Badge>
             </div>
 
             {/* 提供者 */}
-            <div className="w-40 space-y-1 text-slate-500">
+            <div className="w-20 space-y-1 text-slate-500">
               <p className="text-xs">提供者</p>
               <div className="flex gap-x-1 text-sm truncate">
                 <TooltipProvider key={program.creator.id} delayDuration={0} skipDelayDuration={0}>
