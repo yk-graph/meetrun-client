@@ -91,6 +91,8 @@ async function createPrograms() {
       data: {
         ...data,
         category: data.category as Category,
+        metaTitle: data.title,
+        metaDescription: data.description,
         notes: {
           create: data.notes.map((note) => ({
             title: note.title,

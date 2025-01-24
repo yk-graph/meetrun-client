@@ -263,6 +263,8 @@ model Program { // プログラムはユーザーが作成することができ�
   category            Category          // カテゴリー
   isOfficial          Boolean           @default(false) @map("is_official") // MeetRun公式プログラムかどうか
   isSpecial           Boolean           @default(false) @map("is_special") // 特別プログラム（限定コンテンツ）にするかどうかの判定フラグ
+  metaTitle           String            @db.VarChar(40) @map("meta_title") // メタタイトル
+  metaDescription     String            @db.VarChar(80) @map("meta_description") // メタディスクリプション
   // timestamps
   createdAt           DateTime          @default(now()) @map("created_at")
   updatedAt           DateTime          @updatedAt @map("updated_at")
