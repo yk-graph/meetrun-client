@@ -20,7 +20,7 @@ export default async function AdminLayout({ children }: Props) {
       <AdminSidebar />
       <main className="flex flex-col min-h-screen h-full w-full">
         <AdminHeader />
-        <div className="p-8 flex-1">{children}</div>
+        <div className="p-8 flex-1 min-w-[720px] overflow-x-auto">{children}</div>
       </main>
     </SidebarProvider>
   )

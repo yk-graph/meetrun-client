@@ -11,12 +11,13 @@ interface Props {
   placeholder: string
   width?: 20 | 24 | 32 | 40 | 48 | 56 | 64 | 72 | 80
   defaultValue?: string
+  key?: number
   handleChange?: (value: string) => void
 }
 
-export const SelectDropdownComponent = ({ items, placeholder, width = 40, defaultValue, handleChange }: Props) => {
+export const SelectDropdownComponent = ({ items, placeholder, width = 40, defaultValue, key, handleChange }: Props) => {
   return (
-    <Select onValueChange={handleChange} defaultValue={defaultValue}>
+    <Select key={key} onValueChange={handleChange} defaultValue={defaultValue}>
       <SelectTrigger
         className={cn(
           width === 20 && 'w-20',

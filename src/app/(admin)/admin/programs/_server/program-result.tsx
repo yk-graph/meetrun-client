@@ -51,7 +51,9 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
             {/* カテゴリ */}
             <div className="w-40 space-y-1 text-slate-500">
               <p className="text-xs">カテゴリ</p>
-              <Badge>{PROGRAM_CATEGORY[program.category]}</Badge>
+              <div className="h-8 flex items-center">
+                <Badge>{PROGRAM_CATEGORY[program.category]}</Badge>
+              </div>
             </div>
 
             {/* 提供者 */}

@@ -30,7 +30,9 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
   const page = searchParams.get('page')
 
   const [selectedCreatorId, setSelectedCreatorId] = useState(creatorId)
+  const [creatorKey, setCreatorKey] = useState(+new Date()) // Tips: keyを変更することでSelectDropdownの初期値を変更する
   const [selectedCategory, setSelectedCategory] = useState(category)
+  const [categoryKey, setCategoryKey] = useState(+new Date() + 100) // Tips: keyを変更することでSelectDropdownの初期値を変更する
   const [selectedKeyword, setSelectedKeyword] = useState(keyword)
   const [selectedPage, setSelectedPage] = useState(page)
 
@@ -61,6 +63,9 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
 
   const hancleClear = () => {
     setSelectedCreatorId('')
+    setCreatorKey((prev) => prev + 1)
+    setSelectedCategory('')
+    setCategoryKey((prev) => prev + 100)
     setSelectedKeyword('')
 
     router.push('/admin/programs')
@@ -74,6 +79,7 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
           placeholder="提供者を選択"
           width={40}
           defaultValue={selectedCreatorId || ''}
+          key={creatorKey}
           handleChange={handleChangeCreator}
         />
         <SelectDropdown
@@ -81,6 +87,7 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
           placeholder="カテゴリを選択"
           width={40}
           defaultValue={selectedCategory || ''}
+          key={categoryKey}
           handleChange={handleChangeCategory}
         />
         <div className="flex-1">
