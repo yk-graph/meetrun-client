@@ -1,28 +1,36 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useState } from 'react'
 import qs from 'query-string'
 
 import { SelectDropdown } from '@/components/select'
 import { SelectOptionType } from '@/types'
 
-import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { PROGRAM_CATEGORY } from '@/constants'
 
 interface Props {
   creatorItems: SelectOptionType[]
 }
+
+const categoryItems = Object.entries(PROGRAM_CATEGORY).map(([key, value]) => ({
+  value: key,
+  label: value,
+}))
 
 const ProgramSearchTerms = ({ creatorItems }: Props) => {
   const searchParams = useSearchParams()
   const router = useRouter()
 
   const creatorId = searchParams.get('creatorId')
+  const category = searchParams.get('category')
   const keyword = searchParams.get('keyword')
   const page = searchParams.get('page')
 
   const [selectedCreatorId, setSelectedCreatorId] = useState(creatorId)
+  const [selectedCategory, setSelectedCategory] = useState(category)
   const [selectedKeyword, setSelectedKeyword] = useState(keyword)
   const [selectedPage, setSelectedPage] = useState(page)
 
@@ -33,9 +41,17 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
     })
   }, [])
 
+  const handleChangeCategory = useCallback((value: string) => {
+    setSelectedCategory((prev) => {
+      if (prev === value) return ''
+      return value
+    })
+  }, [])
+
   const handleSearch = () => {
     const query = qs.stringify({
       creatorId: selectedCreatorId,
+      category: selectedCategory,
       keyword: selectedKeyword,
       page: selectedPage,
     })
@@ -47,7 +63,7 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
     setSelectedCreatorId('')
     setSelectedKeyword('')
 
-    router.push('/admin/gyms')
+    router.push('/admin/programs')
   }
 
   return (
@@ -59,6 +75,13 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
           width={40}
           defaultValue={selectedCreatorId || ''}
           handleChange={handleChangeCreator}
+        />
+        <SelectDropdown
+          items={categoryItems}
+          placeholder="カテゴリを選択"
+          width={40}
+          defaultValue={selectedCategory || ''}
+          handleChange={handleChangeCategory}
         />
         <div className="flex-1">
           <Input

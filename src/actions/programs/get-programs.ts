@@ -123,13 +123,14 @@ export const getIndexPrograms = async ({
   ...props
 }: ProgramIndexSearchParams): Promise<ActionResponse<GetProgramIndexResult[]>> => {
   try {
-    const { creatorId, keyword, page } = props
+    const { creatorId, keyword, category, page } = props
 
     const skip = page ? (Number(page) - 1) * FETCH_PROGRAM_LIMIT : undefined // 指定した件数ごとにページネーションする
 
     const query = {
       where: {
         creatorId: creatorId ? creatorId : undefined,
+        category: category ? category : undefined,
         OR: [
           { title: { contains: keyword || '' } },
           { description: { contains: keyword || '' } },
