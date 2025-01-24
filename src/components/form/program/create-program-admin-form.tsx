@@ -1,7 +1,9 @@
 'use client'
 
+import { GridContainer } from '@/components/container'
 import { UserSearch } from '@/components/fetcher'
-import { TextareaInput, TextInput } from '@/components/input'
+import { ImageInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
+import { PROGRAM_CATEGORY } from '@/constants'
 
 export const CreateProgramAdminForm = () => {
   return (
@@ -13,35 +15,41 @@ export const CreateProgramAdminForm = () => {
 
       <section className="space-y-4">
         <h2 className="text-sm text-slate-500 font-bold border-b border-slate-300">プログラム情報</h2>
+
         {/* プログラム名 */}
         <TextInput
-          name="name"
-          label="プログラム名"
-          description="12文字以内で入力してください *表示は「MeetRun + ジム名」になります"
+          name="title"
+          label="プログラムのタイトル"
+          description="20文字以内で入力してください *ユーザー画面の表示は「プログラムのタイトル + in MeetRunジム名」になります"
         />
+
+        {/* category */}
+        <SelectInput
+          name="category"
+          label="カテゴリー"
+          description="プログラムのカテゴリーを選択してください"
+          items={Object.entries(PROGRAM_CATEGORY).map(([key, value]) => ({ value: key, label: value }))}
+        />
+
+        {/* imageFile */}
+        <GridContainer minmax={360} gap={8}>
+          <ImageInput name="imageFile" label="プログラム画像" description="5MB以下 JPEGまたはPNG画像" />
+        </GridContainer>
+
+        {/* 提供者からのメッセージ */}
+        <TextareaInput
+          name="message"
+          label="提供者からのメッセージ"
+          description="120文字以内で入力してください *改行はそのまま反映されます"
+        />
+
         {/* SEOタイトル */}
         <TextInput name="metaTitle" label="SEOタイトル" description="40文字以内で入力してください" />
+
         {/* SEOディスクリプション */}
         <TextInput name="metaDescription" label="SEOディスクリプション" description="80文字以内で入力してください" />
-        {/* ジムPR文章 */}
-        <TextareaInput
-          name="tagline"
-          label="ジムPR文章"
-          description="120文字以内で入力してください *改行はそのまま反映されます"
-        />
-        {/* アクセス情報 */}
-        <TextareaInput
-          name="access"
-          label="アクセス情報"
-          description="120文字以内で入力してください *改行はそのまま反映されます"
-        />
-        {/* 場所の詳細情報 */}
-        <TextareaInput
-          name="location"
-          label="場所の詳細情報"
-          description="80文字以内で入力してください *改行はそのまま反映されます"
-        />
       </section>
+
       <section className="space-y-4">
         <h2 className="text-slate-500 border-b border-slate-300">提供するジム</h2>
         <UserSearch />
