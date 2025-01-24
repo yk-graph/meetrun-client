@@ -17,7 +17,7 @@ export const updateEvents = async (values: Omit<ProgramSchemaType, 'imageFile'>)
 
     // ProgramNotesの値が存在するオブジェクトのみを登録する
     const filteredProgramNotes = programNotes.filter(
-      (note) => !(note.title === undefined || note.title === '' || note.content === undefined || note.content === '')
+      (note) => !(note.title === undefined || note.title === '' || note.content === undefined || note.content === ''),
     ) as { title: string; content: string }[]
     const insertProgramNotes = filteredProgramNotes.length ? filteredProgramNotes : undefined
 
@@ -34,6 +34,8 @@ export const updateEvents = async (values: Omit<ProgramSchemaType, 'imageFile'>)
         message,
         imageUrl,
         category,
+        metaTitle: '',
+        metaDescription: '',
         notes: {
           create: insertProgramNotes,
         },

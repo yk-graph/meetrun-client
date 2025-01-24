@@ -34,6 +34,8 @@ export const createGym = async (values: Omit<ProgramSchemaType, 'imageFile'>): P
         message,
         imageUrl,
         category,
+        metaTitle: '',
+        metaDescription: '',
         notes: {
           create: insertProgramNotes,
         },

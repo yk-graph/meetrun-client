@@ -33,7 +33,6 @@ export const CreateProgramProvider = ({ creatorId, children }: Props) => {
       category: undefined,
       isOfficial: false,
       isSpecial: false,
-      isFixed: false,
       programNotes: undefined,
     },
     mode: 'onChange',
