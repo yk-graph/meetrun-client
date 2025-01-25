@@ -1,33 +1,38 @@
 'use client'
 
-import { useFormContext } from 'react-hook-form'
+import { LoadingButton } from '@/components/ui/loading-button'
+import { useLoginModal, useRegisterModal } from '@/stores'
 
-import { RegisterForm } from '@/components/form'
-import { Button } from '@/components/ui/button'
-import { useAuthModal } from '@/stores'
-import { LoginSchemaType } from '@/validations'
+interface Props {
+  isDisabled: boolean
+  isPending: boolean
+}
 
-export const LoginFooter = () => {
-  const {
-    formState: { isValid, isDirty, isSubmitting },
-  } = useFormContext<LoginSchemaType>()
+export const LoginFooter = ({ isDisabled, isPending }: Props) => {
+  const loginModal = useLoginModal()
+  const registerModal = useRegisterModal()
 
-  const { setContent } = useAuthModal()
-
-  const isDisabled = !isValid || !isDirty || isSubmitting
-
-  const handleChangeRegister = () => {
-    setContent(<RegisterForm />)
+  const handleSwitchAuthModal = () => {
+    loginModal.onClose()
+    registerModal.onOpen()
   }
 
   return (
     <div className="w-full space-y-2">
-      <Button form="login-form" type={'submit'} disabled={isDisabled} size={'sm'} className="w-full">
+      {/* Tips: formとsubmitボタンとコンポーネントが同一でない場合、formのidをsubmitボタンのformタグに指定すると動作する */}
+      <LoadingButton
+        form="login-form"
+        type={'submit'}
+        disabled={isDisabled}
+        loading={isPending}
+        size={'sm'}
+        className="w-full"
+      >
         ログイン
-      </Button>
+      </LoadingButton>
       <div className="text-sm text-center">
         会員登録は
-        <button className="underline cursor-pointer" onClick={handleChangeRegister}>
+        <button className="underline cursor-pointer" onClick={handleSwitchAuthModal}>
           こちら
         </button>
       </div>

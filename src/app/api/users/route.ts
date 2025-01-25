@@ -1,21 +1,23 @@
+export const dynamic = 'force-dynamic'
+
 import { NextRequest, NextResponse } from 'next/server'
 
+import { RESPONSE_MESSAGE } from '@/constants'
 import { auth } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
-import { RESPONSE_MESSAGE } from '@/constants'
 
 export async function GET(req: NextRequest) {
   try {
     const session = await auth()
-    const userId = session?.user?.id
+    const userId = session?.user.id
 
     // 認証チェック
     if (!userId) {
-      return new NextResponse('認証エラー', { status: 401 })
+      return new NextResponse(RESPONSE_MESSAGE.UNAUTHORIZED, { status: 401 })
     }
 
     const searchParams = req.nextUrl.searchParams
-    const name = searchParams.get('name') as string
+    const name = searchParams.get('name')
 
     // クエリパラメーターに何も含まれない場合はnull
     if (name === null || name === '') {
@@ -32,7 +34,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json(users)
   } catch (error) {
-    console.log('[API ROUTE ERROR !! >>> /api/users ]', error)
+    console.error('[API ROUTE ERROR !! >>> /api/users ]', error)
     return new NextResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, { status: 500 })
   }
 }

@@ -35,7 +35,7 @@ never型：neverは「絶対に値を持たない」型 | エラーレスポン�
   }
 */
 
-import { ActionResponse } from '@/types'
+import { type ActionResponse } from '@/types'
 
 // 共通のエラーレスポンス生成関数
 export function createErrorResponse(message: string, statusCode: number): ActionResponse<never> {

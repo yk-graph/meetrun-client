@@ -1,6 +1,3 @@
-import { redirect } from 'next/navigation'
-
-import { getIsAdmin } from '@/actions'
 import { AdminHeader, AdminSidebar } from '@/components/template'
 import { SidebarProvider } from '@/components/ui/sidebar'
 
@@ -9,12 +6,6 @@ interface Props {
 }
 
 export default async function AdminLayout({ children }: Props) {
-  const isAdmin = await getIsAdmin().then((res) => res.success)
-
-  if (!isAdmin) {
-    redirect('/')
-  }
-
   return (
     <SidebarProvider>
       <AdminSidebar />

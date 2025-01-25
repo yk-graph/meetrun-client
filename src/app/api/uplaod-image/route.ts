@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json(response, { status: 200 })
   } catch (error) {
-    console.log('[UPDATE_GET]', error)
+    console.error('[UPDATE_GET]', error)
     return NextResponse.json('Internal Server Error', { status: 500 })
   }
 }

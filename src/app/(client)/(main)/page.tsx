@@ -1,13 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Suspense } from 'react'
-
-import { SectionScrollButton } from '@/components/action'
-import { FadeUpParagraphs, LoadingDot } from '@/components/common'
-import { TopPageMemberSection, TopPageProgramSection, TopPageSection } from '@/components/section'
-import { Button } from '@/components/ui/button'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.APP_URL || 'https://www.meetrun.jp'),
   title: 'MeetRun | 全国1400ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
   description:
     'MeetRun | ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できる日本初のアウトドアフィットネスジムです。ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。',
@@ -16,86 +11,11 @@ export const metadata: Metadata = {
   },
 }
 
-const conceptParagraphs = [
-  'MeetRunは',
-  '世界一運動のハードルを下げる',
-  'をコンセプトに',
-  '全国1400ヶ所の公園や広場を',
-  '"アウトドアフィットネスジム"',
-  'として活用して',
-  '様々なプログラムを提供する',
-  '日本初のサービスです',
-]
-
-const benefitParagraphs = [
-  'MeetRunでは',
-  '登録しているメンバーの中から',
-  '一緒に運動をしたい人を探して',
-  'リクエストを送ることができます',
-]
-
 export default async function TopPage() {
   return (
-    <>
-      {/* FirstView */}
-      <TopPageSection />
-
-      {/* ConceptSection */}
-      <section className="relative h-svh w-full overflow-hidden" id="about">
-        {/* Tips: videoの再生設定 */}
-        <video
-          playsInline
-          muted
-          autoPlay
-          loop
-          className="fixed -z-10 bg-fixed bg-center bg-cover top-0 object-cover h-screen w-full"
-        >
-          <source src="/video/running-city.mp4" />
-        </video>
-        <div className="absolute top-0 h-screen w-full bg-black/40" />
-        <div className="absolute z-10 inset-0 m-auto h-fit w-fit flex flex-col items-center l-container">
-          <div className="flex flex-col items-center gap-y-1 text-white tracking-[.25em] text-base sm:text-lg">
-            <FadeUpParagraphs paragraphs={conceptParagraphs} />
-          </div>
-          <Button size={'sm'} variant={'transparent'} className="mt-8">
-            <Link href="/gyms">ジムを探す</Link>
-          </Button>
-        </div>
-
-        <SectionScrollButton label="MeetRun Program" target="program" />
-      </section>
-
-      <section className="relative h-[640px] w-full bg-white" id="program">
-        <Suspense fallback={<LoadingDot />}>
-          <TopPageProgramSection />
-        </Suspense>
-      </section>
-
-      {/* Map | 仕様変更のためclose */}
-      {/* <TopPageGymSection /> */}
-
-      {/* Service | 仕様変更のためclose */}
-      {/* <TopPageServiceSection /> */}
-
-      {/* Tour */}
-      {/* <TopPageTourSection /> */}
-
-      {/* BenefitSection */}
-      <section className="relative w-full py-40 overflow-hidden" id="benefit">
-        <div className="absolute top-0 w-full py-40 bg-black/40" />
-        <div className="absolute z-10 inset-0 m-auto h-fit w-fit flex flex-col items-center l-container">
-          <div className="flex flex-col items-center gap-y-1 text-white tracking-[.25em] text-base sm:text-lg">
-            <FadeUpParagraphs paragraphs={benefitParagraphs} />
-          </div>
-        </div>
-      </section>
-
-      {/* Member */}
-      <section className="py-8 sm:py-16 bg-white">
-        <Suspense fallback={<LoadingDot />}>
-          <TopPageMemberSection />
-        </Suspense>
-      </section>
-    </>
+    <div className="p-40">
+      <p>現在再構築中</p>
+      <Link href="/admin">Go To Admin</Link>
+    </div>
   )
 }

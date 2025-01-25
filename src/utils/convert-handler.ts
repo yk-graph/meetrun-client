@@ -4,18 +4,18 @@ import { format } from 'date-fns'
 import { toZonedTime } from 'date-fns-tz' // Tips: サーバーサイドで取得したUTCの日時を日本時間に変換するときはdate-fns-tzを使う
 import { ja } from 'date-fns/locale'
 
-import CityData from '../../data/city.json'
-import PrefectureData from '../../data/prefecture.json'
+import CityData from '@/data/city.json'
+import PrefectureData from '@/data/prefecture.json'
 
-export const convertCityCodeToName = (cityCode: string): string | undefined => {
+export const convertCityCodeToName = (cityCode: number): string | undefined => {
   return CityData.find((city) => city.code === cityCode)?.name
 }
 
-export const convertPrefectureCodeToName = (prefectureCode: string): string | undefined => {
+export const convertPrefectureCodeToName = (prefectureCode: number): string | undefined => {
   return PrefectureData.find((prefecture) => prefecture.code === prefectureCode)?.name
 }
 
-export const convertCityCodesToActiveAreaData = (cityCodes: string[]): Omit<ActiveArea, 'userId'>[] => {
+export const convertCityCodesToActiveAreaData = (cityCodes: number[]): Omit<ActiveArea, 'userId'>[] => {
   return CityData.filter((city) => cityCodes.includes(city.code)).map((data) => ({
     cityCode: data.code,
     prefectureCode: data.prefectureCode,
@@ -33,7 +33,7 @@ export const convertActiveAreaToDisplayText = (activeAreas: ActiveArea[]): strin
 
         return acc
       },
-      {} as Record<string, { prefectureCode: string; cityCodes: string[] }>,
+      {} as Record<string, { prefectureCode: number; cityCodes: number[] }>,
     ),
   )
 
@@ -73,17 +73,4 @@ export const convertDateToJST = (date: Date, option?: 'short' | 'normal'): strin
   } else {
     return format(date, 'MM/dd HH:mm (E)', { locale: ja })
   }
-}
-
-// クエリパラメータを配列に変換する関数
-export const convertArrayParams = (params: string | string[] | undefined): string[] | undefined => {
-  if (!params) {
-    return undefined
-  }
-
-  if (typeof params === 'string') {
-    return [params]
-  }
-
-  return params
 }

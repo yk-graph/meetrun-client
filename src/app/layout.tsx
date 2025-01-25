@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { Gantari, Zen_Maru_Gothic } from 'next/font/google'
 import { GoogleAnalytics } from '@next/third-parties/google'
-import './globals.css'
+import '@/styles/globals.css'
 
-import { AuthModalProvider, ConfettiProvider, ToastProvider } from '@/providers'
+import { LoginModal, RegisterModal } from '@/components/modal'
+import { ToastProvider } from '@/providers'
 
 // Tips: Google Fonts から複数のフォントを取得して反映させる方法
 const maru = Zen_Maru_Gothic({
@@ -29,6 +30,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.APP_URL || 'https://www.meetrun.jp'),
   title: 'MeetRun | 全国1400ヵ所突破！誰でも簡単に参加できる日本初のアウトドアフィットネスジム',
   description:
     'MeetRun | ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できる日本初のアウトドアフィットネスジムです。ランニングやウォーキング、ヨガなど、様々なプログラムを提供しています。',
@@ -42,9 +44,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ja" className={`${maru.variable} ${gantari.variable} scroll-smooth`}>
       <body>
         {/* Providers */}
-        <AuthModalProvider />
-        <ConfettiProvider />
         <ToastProvider />
+
+        {/* modal */}
+        <LoginModal />
+        <RegisterModal />
 
         {/* Body */}
         {children}

@@ -61,9 +61,9 @@ enum Category {
 model User {
   id                  String               @id @db.VarChar(10) // nanoId で生成したユニークID
   email               String               @unique
-  password            String               @db.VarChar(20) // 英文字最大20文字
+  password            String?
   name                String               @db.VarChar(30) // 日本語で10文字以内に制限 | 日本語1文字を3バイトとし、UTF-8で3バイト×10文字を指定
-  isActive            Boolean              @default(false) @map("is_verified") // メールアドレスが確認済みかどうか
+  isActivate          Boolean              @default(false) @map("is_activate") // メールアドレスが確認済みかどうか
   role                UserRole             @default(USER) // ユーザーロール
   avatarUrl           String               @map("avatar_url") // アバター用の画像のURL
   coverImage          String               @map("cover_image") // カバー用の画像の文字列
@@ -83,7 +83,7 @@ model User {
   stories             Story[] // ユーザーのストーリー
   staffs              Staff[] // ジムのスタッフ
   creators            Program[] // 作成したプログラム
-  queries             Query[] // プログラムに対する問い合わせ
+  programQueries      ProgramQuery[] // プログラムに対する問い合わせ
 
   @@index([age, gender, job]) // よく組み合わせる検索条件にインデックスを設定
   @@map("users")
@@ -192,34 +192,34 @@ model GymStation {
 }
 
 model Program {
-  id              String   @id @db.VarChar(10) // nanoId で生成したユニークID
-  gymId           String   @db.VarChar(10) // ジムID
-  creatorId       String   @map("creator_id") @db.VarChar(10) // プログラム作成者
-  title           String   @db.VarChar(90) // 改行を含むプログラムのタイトル | 日本語で30文字以内に制限
-  description     String   @db.Text // プログラムの内容
-  fee             String   @db.VarChar(30) // 参加費用*記載形式は自由設定 | 日本語で10文字以内に制限
-  location        String   @db.Text // 集合場所の情報
-  message         String   @db.Text // プログラム提供者からのメッセージ
-  imageUrl        String   @map("image_url") // 画像のURL
+  id              String         @id @db.VarChar(10) // nanoId で生成したユニークID
+  gymId           String         @db.VarChar(10) // ジムID
+  creatorId       String         @map("creator_id") @db.VarChar(10) // プログラム作成者
+  title           String         @db.VarChar(90) // 改行を含むプログラムのタイトル | 日本語で30文字以内に制限
+  description     String         @db.Text // プログラムの内容
+  fee             String         @db.VarChar(30) // 参加費用*記載形式は自由設定 | 日本語で10文字以内に制限
+  location        String         @db.Text // 集合場所の情報
+  message         String         @db.Text // プログラム提供者からのメッセージ
+  imageUrl        String         @map("image_url") // 画像のURL
   category        Category // カテゴリー
-  metaTitle       String   @map("meta_title") @db.VarChar(120) // メタタイトル | 日本語で40文字以内に制限
-  metaDescription String   @map("meta_description") @db.VarChar(240) // メタディスクリプション | 日本語で80文字以内に制限
+  metaTitle       String         @map("meta_title") @db.VarChar(120) // メタタイトル | 日本語で40文字以内に制限
+  metaDescription String         @map("meta_description") @db.VarChar(240) // メタディスクリプション | 日本語で80文字以内に制限
   // timestamps
-  createdAt       DateTime @default(now()) @map("created_at")
-  updatedAt       DateTime @updatedAt @map("updated_at")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
   // has_many
-  notes           Note[] // プログラムの詳細情報
-  queries         Query[] // プログラムに対する問い合わせ
+  notes           ProgramNote[] // プログラムの詳細情報
+  queries         ProgramQuery[] // プログラムに対する問い合わせ
   // belongs_to
-  creator         User     @relation(fields: [creatorId], references: [id], onDelete: Cascade)
-  gym             Gym      @relation(fields: [gymId], references: [id], onDelete: Cascade)
+  creator         User           @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  gym             Gym            @relation(fields: [gymId], references: [id], onDelete: Cascade)
 
   @@index([gymId]) // ジムに紐づくプログラムの検索用
   @@index([creatorId]) // クリエイター(ユーザー)に紐づくプログラムの検索用
   @@map("programs")
 }
 
-model Note {
+model ProgramNote {
   id        Int     @id @default(autoincrement())
   programId String  @map("program_id") @db.VarChar(10) // プログラムID
   title     String  @db.VarChar(60) // タイトル | 日本語で20文字以内に制限
@@ -227,11 +227,11 @@ model Note {
   // belongs_to
   program   Program @relation(fields: [programId], references: [id], onDelete: Cascade)
 
-  @@map("notes")
+  @@map("program_notes")
 }
 
 // プログラムに参加希望者からの問い合わせ・希望日程のリクエスト
-model Query {
+model ProgramQuery {
   id          Int      @id @default(autoincrement())
   userId      String   @map("user_id") @db.VarChar(10) // ユーザーID
   programId   String   @map("program_id") @db.VarChar(10) // プログラムID
@@ -244,5 +244,5 @@ model Query {
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   program     Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
 
-  @@map("queries")
+  @@map("program_queries")
 }

@@ -1,5 +1,2 @@
-export { AuthModal } from './auth-modal'
-export { EntryModal } from './entry-modal'
-export { EventModal } from './event-modal'
-export { EventSearchModal } from './event-search-modal'
-export { UserModal } from './user-modal'
+export { LoginModal } from './login-modal'
+export { RegisterModal } from './register-modal'

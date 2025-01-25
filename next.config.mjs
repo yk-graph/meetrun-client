@@ -13,7 +13,11 @@ const nextConfig = {
     ],
   },
   reactStrictMode: false,
-  output: 'standalone', // default is 'server'
+  logging: {
+    fetches: {
+      fullUrl: true,
+    },
+  },
 }
 
 export default nextConfig

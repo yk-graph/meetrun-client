@@ -8,15 +8,15 @@ import { generateNanoId, createErrorResponse, createSuccessResponse } from '@/ut
 import { RegisterSchema, RegisterSchemaType } from '@/validations'
 import { RESPONSE_MESSAGE } from '@/constants'
 
-export const register = async (
-  values: RegisterSchemaType,
-): Promise<ActionResponse<{ userName: string; token: string }>> => {
+export const register = async (values: RegisterSchemaType): Promise<ActionResponse<string>> => {
+  console.log('values:', values)
+
   try {
     const validatedFields = RegisterSchema.safeParse(values) // Tips: valuesがRegisterSchemaに適合しているかをチェックする
 
     // Tips: 入力された値が正しいかを success メソッドで判定し、正しくない場合はエラーメッセージを返す
     if (!validatedFields.success) {
-      return createErrorResponse('入力内容が正しくありません', 400)
+      return createErrorResponse(RESPONSE_MESSAGE.BAD_REQUEST, 400)
     }
 
     const { email } = validatedFields.data
@@ -35,15 +35,22 @@ export const register = async (
       data: {
         id: generateNanoId(10),
         email,
+        name: '',
+        avatarUrl: '',
+        coverImage: '',
       },
     })
+
+    if (!createdUser) {
+      return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)
+    }
 
     // ActivateTokenテーブルのtokenを作成 -> payloadにemailの文字列を入れてJWTのtokenを作成
     const payload = { email }
     const token = jwt.sign(payload, process.env.JWT_SECRET as string)
 
     // アクティベートトークンの登録
-    await prisma.activateToken.create({
+    const createdToken = await prisma.activateToken.create({
       data: {
         userId: createdUser.id,
         token,
@@ -51,7 +58,11 @@ export const register = async (
       },
     })
 
-    return createSuccessResponse({ userName: createdUser.name!, token }, 201)
+    if (!createdToken) {
+      return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)
+    }
+
+    return createSuccessResponse(RESPONSE_MESSAGE.REGISTRATION_SUCCESS)
   } catch (error) {
     return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)
   }
