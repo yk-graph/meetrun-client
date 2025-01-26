@@ -19,9 +19,7 @@ async function GymSearchBox() {
 
   return (
     <div className="w-full py-6 p-4 border border-slate-300 rounded-lg">
-      <div className="flex flex-col gap-y-8">
-        <GymSearchTerms staffItems={staffItems} />
-      </div>
+      <GymSearchTerms staffItems={staffItems} />
     </div>
   )
 }

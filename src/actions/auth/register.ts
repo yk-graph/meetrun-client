@@ -9,8 +9,6 @@ import { RegisterSchema, RegisterSchemaType } from '@/validations'
 import { RESPONSE_MESSAGE } from '@/constants'
 
 export const register = async (values: RegisterSchemaType): Promise<ActionResponse<string>> => {
-  console.log('values:', values)
-
   try {
     const validatedFields = RegisterSchema.safeParse(values) // Tips: valuesがRegisterSchemaに適合しているかをチェックする
 
