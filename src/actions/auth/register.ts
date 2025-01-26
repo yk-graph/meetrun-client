@@ -36,7 +36,7 @@ export const register = async (values: RegisterSchemaType): Promise<ActionRespon
         id: generateNanoId(10),
         email,
         name: '',
-        avatarUrl: '',
+        avatarUrl: '/image/common/default-user.png',
         coverImage: '',
       },
     })

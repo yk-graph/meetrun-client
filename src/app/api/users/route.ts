@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
 
     // 認証チェック
     if (!userId) {
-      return new NextResponse(RESPONSE_MESSAGE.UNAUTHORIZED, { status: 401 })
+      return NextResponse.json({ error: RESPONSE_MESSAGE.UNAUTHORIZED }, { status: 401 })
     }
 
     const searchParams = req.nextUrl.searchParams
@@ -35,6 +35,6 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(users)
   } catch (error) {
     console.error('[API ROUTE ERROR !! >>> /api/users ]', error)
-    return new NextResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, { status: 500 })
+    return NextResponse.json({ error: RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR }, { status: 500 })
   }
 }

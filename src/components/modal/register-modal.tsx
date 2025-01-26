@@ -2,7 +2,7 @@
 
 import { ModalBaseContainer } from '@/components/container'
 import { RegisterProvider } from '@/components/form'
-import { PasswordInput, TextInput } from '@/components/input'
+import { PasswordInput, TextInput } from '@/components/field-value-input'
 import { useRegisterModal } from '@/stores'
 
 export const RegisterModal = () => {

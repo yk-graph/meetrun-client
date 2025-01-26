@@ -74,3 +74,16 @@ export const convertDateToJST = (date: Date, option?: 'short' | 'normal'): strin
     return format(date, 'MM/dd HH:mm (E)', { locale: ja })
   }
 }
+
+// クエリパラメータを配列に変換する関数
+export const convertArrayParams = (params: string | string[] | undefined): string[] | undefined => {
+  if (!params) {
+    return undefined
+  }
+
+  if (typeof params === 'string') {
+    return [params]
+  }
+
+  return params
+}

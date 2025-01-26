@@ -2,7 +2,7 @@
 
 import { ModalBaseContainer } from '@/components/container'
 import { LoginProvider } from '@/components/form'
-import { PasswordInput, TextInput } from '@/components/input'
+import { PasswordInput, TextInput } from '@/components/field-value-input'
 import { useLoginModal } from '@/stores'
 
 export const LoginModal = () => {
