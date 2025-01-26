@@ -5,7 +5,13 @@ import { Avatar } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { GymIndexResponse, GymIndexSearchParams } from '@/types'
-import { convertArrayParams, convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
+import {
+  convertArrayParams,
+  convertCityCodeToName,
+  convertLineIdToName,
+  convertPrefectureCodeToName,
+  convertStationIdToName,
+} from '@/utils'
 
 async function fetchGyms(searchParams: GymIndexSearchParams): Promise<GymIndexResponse[]> {
   const { prefectureCode, cityCodes, staffId, keyword, page, order } = searchParams
@@ -39,9 +45,9 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
           key={gym.id}
           className="flex items-center justify-between gap-x-4 border-b border-gray-300 p-2 overflow-auto"
         >
-          <div className="flex items-center gap-x-2">
+          <div className="flex items-center gap-x-2 w-full">
             {/* ジム名 */}
-            <div className="w-40 space-y-1 text-slate-500">
+            <div className="w-32 space-y-1 text-slate-500">
               <p className="text-xs">ジム名</p>
               <h2 className="text-sm font-bold leading-8 truncate">{gym.name}</h2>
             </div>
@@ -50,9 +56,28 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
             <div className="w-48 space-y-1 text-slate-500">
               <p className="text-xs">所在地</p>
               <div className="flex gap-x-1 text-sm leading-8 truncate">
-                <p>{convertPrefectureCodeToName(gym.prefectureCode)}</p>
-                <p>{convertCityCodeToName(gym.cityCode)}</p>
+                <span>{convertPrefectureCodeToName(gym.prefectureCode)}</span>
+                <span className="truncate">{convertCityCodeToName(gym.cityCode)}</span>
               </div>
+            </div>
+
+            {/* 駅情報 */}
+            <div className="flex-1 max-w-96 space-y-1 text-slate-500">
+              <p className="text-xs">駅情報</p>
+              {!gym.stations.length ? (
+                <p className="text-sm leading-8">未設定</p>
+              ) : gym.stations.length === 1 ? (
+                <p className="text-sm leading-8 truncate">
+                  {convertLineIdToName(gym.stations[0].lineId)} {convertStationIdToName(gym.stations[0].stationId)}
+                </p>
+              ) : (
+                <div className="flex gap-x-1 text-sm leading-8">
+                  <span className="truncate">
+                    {convertLineIdToName(gym.stations[0].lineId)} {convertStationIdToName(gym.stations[0].stationId)}
+                  </span>
+                  <span className="truncate">他{gym.stations.length - 1}駅</span>
+                </div>
+              )}
             </div>
 
             {/* 運営者 */}
@@ -74,12 +99,6 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
                   </TooltipProvider>
                 ))}
               </div>
-            </div>
-
-            {/* ジム概要 */}
-            <div className="max-w-96 space-y-1 text-slate-500">
-              <p className="text-xs">ジム概要</p>
-              <p className="text-sm leading-8 truncate">{gym.tagline}</p>
             </div>
           </div>
           <div className="flex items-center gap-x-2">

@@ -4,7 +4,9 @@ export {
   convertCityCodesToActiveAreaData,
   convertCityCodeToName,
   convertDateToJST,
+  convertLineIdToName,
   convertPrefectureCodeToName,
+  convertStationIdToName,
   convertStringToDate,
   convertUTCtoJST,
 } from './convert-handler'

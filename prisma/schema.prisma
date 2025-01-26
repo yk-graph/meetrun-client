@@ -158,7 +158,7 @@ model Gym {
   // has_many
   staffs          Staff[] // ジムのスタッフ
   programs        Program[] // ジムのプログラム
-  gymStation      GymStation[] // 最寄りの駅情報
+  stations        GymStation[] // 最寄りの駅情報
 
   @@index([prefectureCode, cityCode]) // エリア検索用のインデックス
   @@index([lat, lng]) // ジムの位置情報検索用のインデックス

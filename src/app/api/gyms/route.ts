@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 import { FETCH_GYM_LIMIT, RESPONSE_MESSAGE } from '@/constants'
 import { prisma } from '@/lib/prisma'
+import { GymIndexResponse } from '@/types'
 
 export async function GET(req: NextRequest) {
   try {
@@ -39,6 +40,7 @@ export async function GET(req: NextRequest) {
             user: true,
           },
         },
+        stations: true,
       },
     })
 

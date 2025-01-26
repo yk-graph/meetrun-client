@@ -1,4 +1,4 @@
-import { Gym, User } from '@prisma/client'
+import { Gym, GymStation, User } from '@prisma/client'
 
 export type GymIndexSearchParams = {
   prefectureCode?: string
@@ -13,4 +13,5 @@ export type GymIndexResponse = Gym & {
   staffs: {
     user: User
   }[]
+  stations: GymStation[]
 }

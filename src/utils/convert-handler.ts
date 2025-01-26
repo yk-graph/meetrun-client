@@ -6,6 +6,8 @@ import { ja } from 'date-fns/locale'
 
 import CityData from '@/data/city.json'
 import PrefectureData from '@/data/prefecture.json'
+import LineData from '@/data/line.json'
+import StationData from '@/data/station.json'
 
 export const convertCityCodeToName = (cityCode: number): string | undefined => {
   return CityData.find((city) => city.code === cityCode)?.name
@@ -47,6 +49,16 @@ export const convertActiveAreaToDisplayText = (activeAreas: ActiveArea[]): strin
     .join('\n')
 
   return areaText
+}
+
+// 路線のIDから路線名を取得する関数
+export const convertLineIdToName = (lineId: number): string | undefined => {
+  return LineData.find((line) => line.id === lineId)?.name
+}
+
+// 駅のIDから駅名を取得する関数
+export const convertStationIdToName = (stationId: number): string | undefined => {
+  return StationData.find((station) => station.id === stationId)?.name
 }
 
 export const convertStringToDate = (dateString: string): Date => {
