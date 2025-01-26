@@ -1,28 +1,19 @@
 import Link from 'next/link'
-import qs from 'query-string'
 
 import { Avatar } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { GymIndexResponse, GymIndexSearchParams } from '@/types'
 import {
-  convertArrayParams,
   convertCityCodeToName,
-  convertLineIdToName,
+  convertLineCodeToName,
   convertPrefectureCodeToName,
-  convertStationIdToName,
+  convertStationCodeToName,
+  generateGymIndexQuery,
 } from '@/utils'
 
 async function fetchGyms(searchParams: GymIndexSearchParams): Promise<GymIndexResponse[]> {
-  const { prefectureCode, cityCodes, staffId, keyword, page, order } = searchParams
-  const query = qs.stringify({
-    prefectureCode,
-    cityCodes: convertArrayParams(cityCodes),
-    staffId,
-    keyword,
-    page,
-    order,
-  })
+  const query = generateGymIndexQuery(searchParams)
 
   const data = await fetch(`${process.env.API_URL}/gyms?${query}`, {
     cache: 'no-cache',
@@ -68,12 +59,14 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
                 <p className="text-sm leading-8">未設定</p>
               ) : gym.stations.length === 1 ? (
                 <p className="text-sm leading-8 truncate">
-                  {convertLineIdToName(gym.stations[0].lineId)} {convertStationIdToName(gym.stations[0].stationId)}
+                  {convertLineCodeToName(gym.stations[0].lineCode)}{' '}
+                  {convertStationCodeToName(gym.stations[0].stationCode)}
                 </p>
               ) : (
                 <div className="flex gap-x-1 text-sm leading-8">
                   <span className="truncate">
-                    {convertLineIdToName(gym.stations[0].lineId)} {convertStationIdToName(gym.stations[0].stationId)}
+                    {convertLineCodeToName(gym.stations[0].lineCode)}{' '}
+                    {convertStationCodeToName(gym.stations[0].stationCode)}
                   </span>
                   <span className="truncate">他{gym.stations.length - 1}駅</span>
                 </div>

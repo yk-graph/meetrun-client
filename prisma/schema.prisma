@@ -179,15 +179,15 @@ model Staff {
 }
 
 model GymStation {
-  gymId     String @map("gym_id") @db.VarChar(10)
-  lineId    Int    @map("line_id") // JSONの路線IDを参照
-  stationId Int    @map("station_id") // JSONのステーションIDを参照
+  gymId       String @map("gym_id") @db.VarChar(10)
+  lineCode    Int    @map("line_code") // JSONの路線IDを参照
+  stationCode Int    @map("station_code") // JSONのステーションIDを参照
   // belongs_to
-  gym       Gym    @relation(fields: [gymId], references: [id], onDelete: Cascade)
+  gym         Gym    @relation(fields: [gymId], references: [id], onDelete: Cascade)
 
-  @@id([gymId, lineId, stationId]) // 複合主キー
-  @@index([lineId, gymId]) // 路線に紐づくジム検索用
-  @@index([stationId, gymId]) // 駅に紐づくジム検索用
+  @@id([gymId, lineCode, stationCode]) // 複合主キー
+  @@index([lineCode, gymId]) // 路線に紐づくジム検索用
+  @@index([stationCode, gymId]) // 駅に紐づくジム検索用
   @@map("gym_stations")
 }
 

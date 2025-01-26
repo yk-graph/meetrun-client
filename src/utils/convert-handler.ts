@@ -52,13 +52,13 @@ export const convertActiveAreaToDisplayText = (activeAreas: ActiveArea[]): strin
 }
 
 // 路線のIDから路線名を取得する関数
-export const convertLineIdToName = (lineId: number): string | undefined => {
-  return LineData.find((line) => line.id === lineId)?.name
+export const convertLineCodeToName = (lineCode: number): string | undefined => {
+  return LineData.find((line) => line.id === lineCode)?.name
 }
 
 // 駅のIDから駅名を取得する関数
-export const convertStationIdToName = (stationId: number): string | undefined => {
-  return StationData.find((station) => station.id === stationId)?.name
+export const convertStationCodeToName = (stationCode: number): string | undefined => {
+  return StationData.find((station) => station.id === stationCode)?.name
 }
 
 export const convertStringToDate = (dateString: string): Date => {

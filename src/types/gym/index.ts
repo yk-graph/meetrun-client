@@ -3,6 +3,8 @@ import { Gym, GymStation, User } from '@prisma/client'
 export type GymIndexSearchParams = {
   prefectureCode?: string
   cityCodes?: string[]
+  lineCode?: string
+  stationCodes?: string[]
   staffId?: string
   keyword?: string
   page?: string

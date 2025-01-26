@@ -2,3607 +2,3607 @@
   {
     "id": 1002,
     "name": "東海道新幹線",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": []
   },
   {
     "id": 1003,
     "name": "山陽新幹線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": []
   },
   {
     "id": 1004,
     "name": "東北新幹線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": []
   },
   {
     "id": 1005,
     "name": "上越新幹線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": []
   },
   {
     "id": 1006,
     "name": "上越新幹線(ガーラ湯沢支線)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": []
   },
   {
     "id": 1007,
     "name": "山形新幹線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": []
   },
   {
     "id": 1008,
     "name": "秋田新幹線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": []
   },
   {
     "id": 1009,
     "name": "北陸新幹線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": []
   },
   {
     "id": 1010,
     "name": "九州新幹線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": []
   },
   {
     "id": 1011,
     "name": "北海道新幹線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": []
   },
   {
     "id": 1012,
     "name": "西九州新幹線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": []
   },
   {
     "id": 11101,
     "name": "JR函館本線(函館～長万部)",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11102,
     "name": "JR函館本線(長万部～小樽)",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11103,
     "name": "JR函館本線(小樽～旭川)",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11104,
     "name": "JR室蘭本線(長万部・室蘭～苫小牧)",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11105,
     "name": "JR室蘭本線(苫小牧～岩見沢)",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11106,
     "name": "JR根室本線(滝川～富良野)",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11107,
     "name": "JR根室本線(新得～釧路)",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11108,
     "name": "花咲線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11109,
     "name": "JR千歳線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11110,
     "name": "JR石勝線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11111,
     "name": "JR日高本線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11112,
     "name": "JR札沼線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11113,
     "name": "JR留萌本線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11114,
     "name": "JR富良野線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11115,
     "name": "JR宗谷本線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11116,
     "name": "JR石北本線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11117,
     "name": "JR釧網本線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1]
   },
   {
     "id": 11118,
     "name": "JR海峡線",
-    "companyId": 1,
+    "companyCode": 1,
     "prefectureCodes": [1, 2]
   },
   {
     "id": 11202,
     "name": "JR奥羽本線(新庄～青森)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [2, 5, 6]
   },
   {
     "id": 11231,
     "name": "JR東北本線(黒磯～利府・盛岡)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [3, 4, 7, 9]
   },
   {
     "id": 11203,
     "name": "はまなすベイライン大湊線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [2]
   },
   {
     "id": 11204,
     "name": "JR五能線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [2, 5]
   },
   {
     "id": 11205,
     "name": "JR津軽線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [2]
   },
   {
     "id": 11206,
     "name": "JR八戸線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [2, 3]
   },
   {
     "id": 11208,
     "name": "ドラゴンレール大船渡線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [3, 4]
   },
   {
     "id": 11209,
     "name": "銀河ドリームライン釜石線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [3]
   },
   {
     "id": 11210,
     "name": "JR北上線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [3, 5]
   },
   {
     "id": 11211,
     "name": "JR田沢湖線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [3, 5]
   },
   {
     "id": 11212,
     "name": "十和田八幡平四季彩ライン",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [3, 5]
   },
   {
     "id": 11213,
     "name": "JR山田線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [3]
   },
   {
     "id": 11214,
     "name": "JR羽越本線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [5, 6, 15]
   },
   {
     "id": 11215,
     "name": "JR男鹿線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [5]
   },
   {
     "id": 11216,
     "name": "山形線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [6, 7]
   },
   {
     "id": 11217,
     "name": "JR仙山線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [4, 6]
   },
   {
     "id": 11218,
     "name": "フルーツライン左沢線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [6]
   },
   {
     "id": 11219,
     "name": "JR米坂線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [6, 15]
   },
   {
     "id": 11220,
     "name": "奥の細道最上川ライン",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [6]
   },
   {
     "id": 11221,
     "name": "奥の細道湯けむりライン",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [4, 6]
   },
   {
     "id": 11222,
     "name": "JR仙石線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [4]
   },
   {
     "id": 11223,
     "name": "JR石巻線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [4]
   },
   {
     "id": 11224,
     "name": "JR気仙沼線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [4]
   },
   {
     "id": 11225,
     "name": "JR磐越西線(郡山～会津若松)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [7]
   },
   {
     "id": 11226,
     "name": "森と水とロマンの鉄道",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [7, 15]
   },
   {
     "id": 11227,
     "name": "JR只見線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [7, 15]
   },
   {
     "id": 11228,
     "name": "ゆうゆうあぶくまライン",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [7]
   },
   {
     "id": 11229,
     "name": "JR常磐線(取手～いわき)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [7, 8]
   },
   {
     "id": 11230,
     "name": "JR常磐線(いわき～仙台)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [4, 7]
   },
   {
     "id": 11301,
     "name": "JR東海道本線(東京～熱海)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [13, 14, 22]
   },
   {
     "id": 11302,
     "name": "JR山手線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [13]
   },
   {
     "id": 11303,
     "name": "JR南武線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 11304,
     "name": "JR鶴見線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [14]
   },
   {
     "id": 11305,
     "name": "JR武蔵野線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [11, 12, 13]
   },
   {
     "id": 11306,
     "name": "JR横浜線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 11307,
     "name": "JR根岸線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [14]
   },
   {
     "id": 11308,
     "name": "JR横須賀線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 11309,
     "name": "JR相模線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [14]
   },
   {
     "id": 11311,
     "name": "JR中央本線(東京～塩尻)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [13, 14, 19, 20]
   },
   {
     "id": 11312,
     "name": "JR中央線(快速)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [13]
   },
   {
     "id": 11313,
     "name": "JR中央・総武線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [12, 13]
   },
   {
     "id": 11314,
     "name": "JR総武本線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [12, 13]
   },
   {
     "id": 11315,
     "name": "JR青梅線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [13]
   },
   {
     "id": 11316,
     "name": "JR五日市線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [13]
   },
   {
     "id": 11317,
     "name": "JR八高線(八王子～高麗川)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [11, 13]
   },
   {
     "id": 11318,
     "name": "JR八高線(高麗川～高崎)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [10, 11]
   },
   {
     "id": 11319,
     "name": "宇都宮線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [8, 9, 11, 13]
   },
   {
     "id": 11320,
     "name": "JR常磐線(上野～取手)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [8, 12, 13]
   },
   {
     "id": 11321,
     "name": "JR埼京線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [11, 13]
   },
   {
     "id": 11322,
     "name": "JR川越線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [11]
   },
   {
     "id": 11323,
     "name": "JR高崎線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [10, 11, 13]
   },
   {
     "id": 11324,
     "name": "JR外房線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [12]
   },
   {
     "id": 11325,
     "name": "JR内房線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [12]
   },
   {
     "id": 11326,
     "name": "JR京葉線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [12, 13]
   },
   {
     "id": 11327,
     "name": "JR成田線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [12]
   },
   {
     "id": 11328,
     "name": "JR成田エクスプレス",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [12, 13, 14]
   },
   {
     "id": 11329,
     "name": "JR鹿島線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [8, 12]
   },
   {
     "id": 11330,
     "name": "JR久留里線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [12]
   },
   {
     "id": 11331,
     "name": "JR東金線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [12]
   },
   {
     "id": 11332,
     "name": "JR京浜東北線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [11, 13, 14]
   },
   {
     "id": 11333,
     "name": "JR湘南新宿ライン",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [11, 13, 14]
   },
   {
     "id": 11343,
     "name": "上野東京ライン",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [13]
   },
   {
     "id": 11334,
     "name": "JR烏山線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [9]
   },
   {
     "id": 11335,
     "name": "JR吾妻線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [10]
   },
   {
     "id": 11337,
     "name": "JR信越本線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [10]
   },
   {
     "id": 11338,
     "name": "JR水郡線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [7, 8]
   },
   {
     "id": 11339,
     "name": "JR水戸線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [8, 9]
   },
   {
     "id": 11340,
     "name": "JR日光線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [9]
   },
   {
     "id": 11341,
     "name": "JR両毛線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [9, 10]
   },
   {
     "id": 11342,
     "name": "JR上越線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [10, 15]
   },
   {
     "id": 11401,
     "name": "小海線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [19, 20]
   },
   {
     "id": 11402,
     "name": "JR身延線",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [19, 22]
   },
   {
     "id": 11403,
     "name": "JR信越本線(篠ノ井～長野)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [20]
   },
   {
     "id": 11404,
     "name": "JR信越本線(直江津～新潟)",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [15]
   },
   {
     "id": 11406,
     "name": "JR白新線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [15]
   },
   {
     "id": 11407,
     "name": "JR飯山線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [15, 20]
   },
   {
     "id": 11408,
     "name": "JR越後線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [15]
   },
   {
     "id": 11409,
     "name": "北アルプス線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [15, 20]
   },
   {
     "id": 11410,
     "name": "JR弥彦線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [15]
   },
   {
     "id": 11411,
     "name": "JR中央本線(名古屋～塩尻)",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [20, 21, 23]
   },
   {
     "id": 11412,
     "name": "JR篠ノ井線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [20]
   },
   {
     "id": 11413,
     "name": "JR飯田線(豊橋～天竜峡)",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [20, 22, 23]
   },
   {
     "id": 11414,
     "name": "JR飯田線(天竜峡～辰野)",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [20]
   },
   {
     "id": 11415,
     "name": "JR北陸本線(米原～敦賀)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [18, 25]
   },
   {
     "id": 11416,
     "name": "JR高山本線",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [16, 21]
   },
   {
     "id": 11417,
     "name": "JR城端線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [16]
   },
   {
     "id": 11418,
     "name": "JR氷見線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [16]
   },
   {
     "id": 11419,
     "name": "JR七尾線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [17]
   },
   {
     "id": 11421,
     "name": "九頭竜線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [18]
   },
   {
     "id": 11422,
     "name": "JR小浜線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [18, 26]
   },
   {
     "id": 11501,
     "name": "JR東海道本線(熱海～浜松)",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [22]
   },
   {
     "id": 11502,
     "name": "JR東海道本線(浜松～岐阜)",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [21, 22, 23]
   },
   {
     "id": 11503,
     "name": "JR東海道本線(岐阜～美濃赤坂・米原)",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [21, 25]
   },
   {
     "id": 11504,
     "name": "JR伊東線",
-    "companyId": 2,
+    "companyCode": 2,
     "prefectureCodes": [22]
   },
   {
     "id": 11505,
     "name": "JR御殿場線",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [14, 22]
   },
   {
     "id": 11506,
     "name": "JR武豊線",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [23]
   },
   {
     "id": 11507,
     "name": "JR太多線",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [21]
   },
   {
     "id": 11508,
     "name": "JR関西本線(名古屋～亀山)",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [23, 24]
   },
   {
     "id": 11509,
     "name": "JR関西本線(亀山～加茂)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [24, 26]
   },
   {
     "id": 11510,
     "name": "JR紀勢本線",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [24, 30]
   },
   {
     "id": 11511,
     "name": "JR草津線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [24, 25]
   },
   {
     "id": 11512,
     "name": "JR参宮線",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [24]
   },
   {
     "id": 11513,
     "name": "JR名松線",
-    "companyId": 3,
+    "companyCode": 3,
     "prefectureCodes": [24]
   },
   {
     "id": 11601,
     "name": "琵琶湖線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [25, 26]
   },
   {
     "id": 11602,
     "name": "JR京都線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [26, 27]
   },
   {
     "id": 11603,
     "name": "JR神戸線(大阪～神戸)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [27, 28]
   },
   {
     "id": 11605,
     "name": "JR湖西線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [25, 26]
   },
   {
     "id": 11607,
     "name": "大和路線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [26, 27, 29]
   },
   {
     "id": 11608,
     "name": "JR神戸線(神戸～姫路)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [28]
   },
   {
     "id": 11609,
     "name": "JR山陽本線(姫路～岡山)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [28, 33]
   },
   {
     "id": 11610,
     "name": "JR山陽本線(岡山～三原)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [33, 34]
   },
   {
     "id": 11611,
     "name": "JR山陽本線(三原～岩国)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [34, 35]
   },
   {
     "id": 11612,
     "name": "JR山陽本線(岩国～門司)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [35, 40]
   },
   {
     "id": 11613,
     "name": "JR山陽本線(兵庫～和田岬)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [28]
   },
   {
     "id": 11614,
     "name": "嵯峨野線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [26]
   },
   {
     "id": 11615,
     "name": "JR山陰本線(園部～豊岡)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [26, 28]
   },
   {
     "id": 11616,
     "name": "JR山陰本線(豊岡～米子)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [28, 31]
   },
   {
     "id": 11617,
     "name": "学研都市線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [26, 27]
   },
   {
     "id": 11618,
     "name": "奈良線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [26, 29]
   },
   {
     "id": 11622,
     "name": "JR舞鶴線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [26]
   },
   {
     "id": 11623,
     "name": "大阪環状線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [27]
   },
   {
     "id": 11624,
     "name": "JRゆめ咲線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [27]
   },
   {
     "id": 11625,
     "name": "JR東西線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [27, 28]
   },
   {
     "id": 11626,
     "name": "阪和線(天王寺～和歌山)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [27, 30]
   },
   {
     "id": 11627,
     "name": "羽衣線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [27]
   },
   {
     "id": 11628,
     "name": "JR関西空港線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [27]
   },
   {
     "id": 11629,
     "name": "JR宝塚線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [27, 28]
   },
   {
     "id": 11630,
     "name": "福知山線(篠山口～福知山)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [26, 28]
   },
   {
     "id": 11631,
     "name": "JR赤穂線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [28, 33]
   },
   {
     "id": 11632,
     "name": "JR加古川線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [28]
   },
   {
     "id": 11633,
     "name": "JR姫新線(姫路～佐用)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [28]
   },
   {
     "id": 11634,
     "name": "JR姫新線(佐用～新見)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [28, 33]
   },
   {
     "id": 11635,
     "name": "JR播但線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [28]
   },
   {
     "id": 11636,
     "name": "JR和歌山線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [29, 30]
   },
   {
     "id": 11637,
     "name": "万葉まほろば線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [29]
   },
   {
     "id": 11639,
     "name": "きのくに線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [30]
   },
   {
     "id": 11640,
     "name": "紀勢本線(和歌山～和歌山市)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [30]
   },
   {
     "id": 11641,
     "name": "おおさか東線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [27]
   },
   {
     "id": 11701,
     "name": "JR山陰本線(米子～益田)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [31, 32]
   },
   {
     "id": 11702,
     "name": "JR山陰本線(益田～下関)",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [32, 35]
   },
   {
     "id": 11703,
     "name": "JR伯備線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [31, 33]
   },
   {
     "id": 11704,
     "name": "JR因美線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [31, 33]
   },
   {
     "id": 11705,
     "name": "JR境線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [31]
   },
   {
     "id": 11706,
     "name": "JR木次線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [32, 34]
   },
   {
     "id": 11708,
     "name": "JR山口線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [32, 35]
   },
   {
     "id": 11709,
     "name": "JR宇野線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [33]
   },
   {
     "id": 11710,
     "name": "瀬戸大橋線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [33, 37]
   },
   {
     "id": 11713,
     "name": "JR吉備線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [33]
   },
   {
     "id": 11714,
     "name": "JR芸備線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [33, 34]
   },
   {
     "id": 11715,
     "name": "JR津山線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [33]
   },
   {
     "id": 11716,
     "name": "JR呉線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [34]
   },
   {
     "id": 11717,
     "name": "JR可部線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [34]
   },
   {
     "id": 11720,
     "name": "JR福塩線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [34]
   },
   {
     "id": 11721,
     "name": "JR宇部線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [35]
   },
   {
     "id": 11722,
     "name": "JR美祢線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [35]
   },
   {
     "id": 11723,
     "name": "JR小野田線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [35]
   },
   {
     "id": 11724,
     "name": "JR岩徳線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [35]
   },
   {
     "id": 11801,
     "name": "JR土讃線",
-    "companyId": 5,
+    "companyCode": 5,
     "prefectureCodes": [36, 37, 39]
   },
   {
     "id": 11802,
     "name": "JR高徳線",
-    "companyId": 5,
+    "companyCode": 5,
     "prefectureCodes": [36, 37]
   },
   {
     "id": 11803,
     "name": "よしの川ブルーライン",
-    "companyId": 5,
+    "companyCode": 5,
     "prefectureCodes": [36]
   },
   {
     "id": 11804,
     "name": "JR牟岐線",
-    "companyId": 5,
+    "companyCode": 5,
     "prefectureCodes": [36]
   },
   {
     "id": 11805,
     "name": "JR鳴門線",
-    "companyId": 5,
+    "companyCode": 5,
     "prefectureCodes": [36]
   },
   {
     "id": 11806,
     "name": "JR予讃線",
-    "companyId": 5,
+    "companyCode": 5,
     "prefectureCodes": [37, 38]
   },
   {
     "id": 11807,
     "name": "JR予讃・内子線",
-    "companyId": 5,
+    "companyCode": 5,
     "prefectureCodes": [38]
   },
   {
     "id": 11808,
     "name": "しまんとグリーンライン",
-    "companyId": 5,
+    "companyCode": 5,
     "prefectureCodes": [38, 39]
   },
   {
     "id": 11901,
     "name": "JR博多南線",
-    "companyId": 4,
+    "companyCode": 4,
     "prefectureCodes": [40]
   },
   {
     "id": 11902,
     "name": "JR鹿児島本線(下関・門司港～博多)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [35, 40]
   },
   {
     "id": 11903,
     "name": "JR鹿児島本線(博多～八代)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40, 41, 43]
   },
   {
     "id": 11904,
     "name": "JR鹿児島本線(川内～鹿児島)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [46]
   },
   {
     "id": 11905,
     "name": "JR長崎本線(鳥栖～長崎)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [41, 42]
   },
   {
     "id": 11906,
     "name": "JR日豊本線(門司港～佐伯)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40, 44]
   },
   {
     "id": 11907,
     "name": "JR日豊本線(佐伯～鹿児島中央)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [44, 45, 46]
   },
   {
     "id": 11908,
     "name": "福北ゆたか線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40]
   },
   {
     "id": 11909,
     "name": "JR筑肥線(姪浜～西唐津)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40, 41]
   },
   {
     "id": 11910,
     "name": "若松線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40]
   },
   {
     "id": 11911,
     "name": "福北ゆたか線(折尾～桂川)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40]
   },
   {
     "id": 11912,
     "name": "原田線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40]
   },
   {
     "id": 11913,
     "name": "ゆふ高原線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40, 44]
   },
   {
     "id": 11914,
     "name": "JR日田彦山線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40]
   },
   {
     "id": 11915,
     "name": "JR後藤寺線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40]
   },
   {
     "id": 11916,
     "name": "海の中道線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40]
   },
   {
     "id": 11917,
     "name": "JR香椎線(香椎～宇美)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [40]
   },
   {
     "id": 11918,
     "name": "JR佐世保線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [41, 42]
   },
   {
     "id": 11920,
     "name": "JR筑肥線(西唐津～伊万里)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [41]
   },
   {
     "id": 11921,
     "name": "JR唐津線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [41]
   },
   {
     "id": 11922,
     "name": "JR大村線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [42]
   },
   {
     "id": 11923,
     "name": "阿蘇高原線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [43, 44]
   },
   {
     "id": 11924,
     "name": "三角線（あまくさみすみ線）",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [43]
   },
   {
     "id": 11925,
     "name": "えびの高原線(八代～吉松)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [43, 45, 46]
   },
   {
     "id": 11926,
     "name": "JR肥薩線(吉松～隼人)",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [46]
   },
   {
     "id": 11927,
     "name": "JR宮崎空港線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [45]
   },
   {
     "id": 11928,
     "name": "JR日南線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [45, 46]
   },
   {
     "id": 11929,
     "name": "えびの高原線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [45, 46]
   },
   {
     "id": 11930,
     "name": "JR指宿枕崎線",
-    "companyId": 6,
+    "companyCode": 6,
     "prefectureCodes": [46]
   },
   {
     "id": 21001,
     "name": "東武東上線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [11, 13]
   },
   {
     "id": 21002,
     "name": "東武伊勢崎線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [9, 10, 11, 13]
   },
   {
     "id": 21003,
     "name": "東武日光線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [9, 10, 11]
   },
   {
     "id": 21004,
     "name": "東武アーバンパークライン（東武野田線）",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [11, 12]
   },
   {
     "id": 21005,
     "name": "東武亀戸線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [13]
   },
   {
     "id": 21006,
     "name": "東武大師線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [13]
   },
   {
     "id": 21007,
     "name": "東武越生線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [11]
   },
   {
     "id": 21008,
     "name": "東武宇都宮線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [9]
   },
   {
     "id": 21009,
     "name": "東武鬼怒川線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [9]
   },
   {
     "id": 21010,
     "name": "東武佐野線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [9, 10]
   },
   {
     "id": 21011,
     "name": "東武桐生線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [10]
   },
   {
     "id": 21012,
     "name": "東武小泉線",
-    "companyId": 11,
+    "companyCode": 11,
     "prefectureCodes": [10]
   },
   {
     "id": 22001,
     "name": "西武池袋線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [11, 13]
   },
   {
     "id": 22002,
     "name": "西武秩父線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [11]
   },
   {
     "id": 22003,
     "name": "西武有楽町線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [13]
   },
   {
     "id": 22004,
     "name": "西武豊島線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [13]
   },
   {
     "id": 22005,
     "name": "西武狭山線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [11]
   },
   {
     "id": 22006,
     "name": "レオライナー",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [11, 13]
   },
   {
     "id": 22007,
     "name": "西武新宿線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [11, 13]
   },
   {
     "id": 22008,
     "name": "西武拝島線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [13]
   },
   {
     "id": 22009,
     "name": "西武西武園線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [13]
   },
   {
     "id": 22010,
     "name": "西武国分寺線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [13]
   },
   {
     "id": 22011,
     "name": "西武多摩湖線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [13]
   },
   {
     "id": 22012,
     "name": "西武多摩川線",
-    "companyId": 12,
+    "companyCode": 12,
     "prefectureCodes": [13]
   },
   {
     "id": 23001,
     "name": "京成本線",
-    "companyId": 13,
+    "companyCode": 13,
     "prefectureCodes": [12, 13]
   },
   {
     "id": 23002,
     "name": "京成押上線",
-    "companyId": 13,
+    "companyCode": 13,
     "prefectureCodes": [13]
   },
   {
     "id": 23003,
     "name": "京成金町線",
-    "companyId": 13,
+    "companyCode": 13,
     "prefectureCodes": [13]
   },
   {
     "id": 23004,
     "name": "京成千葉線",
-    "companyId": 13,
+    "companyCode": 13,
     "prefectureCodes": [12]
   },
   {
     "id": 23005,
     "name": "京成千原線",
-    "companyId": 13,
+    "companyCode": 13,
     "prefectureCodes": [12]
   },
   {
     "id": 23006,
     "name": "成田スカイアクセス",
-    "companyId": 13,
+    "companyCode": 13,
     "prefectureCodes": [12, 13]
   },
   {
     "id": 24001,
     "name": "京王線",
-    "companyId": 14,
+    "companyCode": 14,
     "prefectureCodes": [13]
   },
   {
     "id": 24002,
     "name": "京王相模原線",
-    "companyId": 14,
+    "companyCode": 14,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 24003,
     "name": "京王高尾線",
-    "companyId": 14,
+    "companyCode": 14,
     "prefectureCodes": [13]
   },
   {
     "id": 24004,
     "name": "京王競馬場線",
-    "companyId": 14,
+    "companyCode": 14,
     "prefectureCodes": [13]
   },
   {
     "id": 24005,
     "name": "京王動物園線",
-    "companyId": 14,
+    "companyCode": 14,
     "prefectureCodes": [13]
   },
   {
     "id": 24006,
     "name": "京王井の頭線",
-    "companyId": 14,
+    "companyCode": 14,
     "prefectureCodes": [13]
   },
   {
     "id": 24007,
     "name": "京王新線",
-    "companyId": 14,
+    "companyCode": 14,
     "prefectureCodes": [13]
   },
   {
     "id": 25001,
     "name": "小田急線",
-    "companyId": 15,
+    "companyCode": 15,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 25002,
     "name": "小田急江ノ島線",
-    "companyId": 15,
+    "companyCode": 15,
     "prefectureCodes": [14]
   },
   {
     "id": 25003,
     "name": "小田急多摩線",
-    "companyId": 15,
+    "companyCode": 15,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 26001,
     "name": "東急東横線",
-    "companyId": 16,
+    "companyCode": 16,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 26002,
     "name": "東急目黒線",
-    "companyId": 16,
+    "companyCode": 16,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 26003,
     "name": "東急田園都市線",
-    "companyId": 16,
+    "companyCode": 16,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 26004,
     "name": "東急大井町線",
-    "companyId": 16,
+    "companyCode": 16,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 26005,
     "name": "東急池上線",
-    "companyId": 16,
+    "companyCode": 16,
     "prefectureCodes": [13]
   },
   {
     "id": 26006,
     "name": "東急多摩川線",
-    "companyId": 16,
+    "companyCode": 16,
     "prefectureCodes": [13]
   },
   {
     "id": 26007,
     "name": "東急世田谷線",
-    "companyId": 16,
+    "companyCode": 16,
     "prefectureCodes": [13]
   },
   {
     "id": 26008,
     "name": "東急こどもの国線",
-    "companyId": 16,
+    "companyCode": 16,
     "prefectureCodes": [14]
   },
   {
     "id": 26009,
     "name": "東急新横浜線",
-    "companyId": 16,
+    "companyCode": 16,
     "prefectureCodes": [14]
   },
   {
     "id": 27001,
     "name": "京急本線",
-    "companyId": 17,
+    "companyCode": 17,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 27002,
     "name": "京急空港線",
-    "companyId": 17,
+    "companyCode": 17,
     "prefectureCodes": [13]
   },
   {
     "id": 27003,
     "name": "京急大師線",
-    "companyId": 17,
+    "companyCode": 17,
     "prefectureCodes": [14]
   },
   {
     "id": 27004,
     "name": "京急逗子線",
-    "companyId": 17,
+    "companyCode": 17,
     "prefectureCodes": [14]
   },
   {
     "id": 27005,
     "name": "京急久里浜線",
-    "companyId": 17,
+    "companyCode": 17,
     "prefectureCodes": [14]
   },
   {
     "id": 28001,
     "name": "東京メトロ銀座線",
-    "companyId": 18,
+    "companyCode": 18,
     "prefectureCodes": [13]
   },
   {
     "id": 28002,
     "name": "東京メトロ丸ノ内線",
-    "companyId": 18,
+    "companyCode": 18,
     "prefectureCodes": [13]
   },
   {
     "id": 28003,
     "name": "東京メトロ日比谷線",
-    "companyId": 18,
+    "companyCode": 18,
     "prefectureCodes": [13]
   },
   {
     "id": 28004,
     "name": "東京メトロ東西線",
-    "companyId": 18,
+    "companyCode": 18,
     "prefectureCodes": [12, 13]
   },
   {
     "id": 28005,
     "name": "東京メトロ千代田線",
-    "companyId": 18,
+    "companyCode": 18,
     "prefectureCodes": [13]
   },
   {
     "id": 28006,
     "name": "東京メトロ有楽町線",
-    "companyId": 18,
+    "companyCode": 18,
     "prefectureCodes": [11, 13]
   },
   {
     "id": 28008,
     "name": "東京メトロ半蔵門線",
-    "companyId": 18,
+    "companyCode": 18,
     "prefectureCodes": [13]
   },
   {
     "id": 28009,
     "name": "東京メトロ南北線",
-    "companyId": 18,
+    "companyCode": 18,
     "prefectureCodes": [13]
   },
   {
     "id": 28010,
     "name": "東京メトロ副都心線",
-    "companyId": 18,
+    "companyCode": 18,
     "prefectureCodes": [11, 13]
   },
   {
     "id": 29001,
     "name": "相鉄本線",
-    "companyId": 19,
+    "companyCode": 19,
     "prefectureCodes": [14]
   },
   {
     "id": 29002,
     "name": "相鉄いずみ野線",
-    "companyId": 19,
+    "companyCode": 19,
     "prefectureCodes": [14]
   },
   {
     "id": 29003,
     "name": "相鉄・JR直通線",
-    "companyId": 19,
+    "companyCode": 19,
     "prefectureCodes": [13, 14]
   },
   {
     "id": 29004,
     "name": "相鉄新横浜線",
-    "companyId": 19,
+    "companyCode": 19,
     "prefectureCodes": [14]
   },
   {
     "id": 30001,
     "name": "名鉄名古屋本線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [21, 23]
   },
   {
     "id": 30002,
     "name": "名鉄豊川線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30003,
     "name": "名鉄西尾線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30004,
     "name": "名鉄蒲郡線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30005,
     "name": "名鉄三河線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30006,
     "name": "名鉄豊田線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30007,
     "name": "名鉄常滑・空港線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30008,
     "name": "名鉄常滑線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30009,
     "name": "名鉄河和線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30010,
     "name": "名鉄知多新線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30011,
     "name": "名鉄築港線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30012,
     "name": "名鉄瀬戸線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30013,
     "name": "名鉄津島線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30014,
     "name": "名鉄尾西線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30015,
     "name": "名鉄犬山線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [21, 23]
   },
   {
     "id": 30016,
     "name": "名鉄各務原線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [21]
   },
   {
     "id": 30017,
     "name": "名鉄広見線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [21, 23]
   },
   {
     "id": 30018,
     "name": "名鉄小牧線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [23]
   },
   {
     "id": 30020,
     "name": "名鉄竹鼻線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [21]
   },
   {
     "id": 30021,
     "name": "名鉄羽島線",
-    "companyId": 20,
+    "companyCode": 20,
     "prefectureCodes": [21]
   },
   {
     "id": 31001,
     "name": "近鉄難波線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [27]
   },
   {
     "id": 31002,
     "name": "近鉄橿原線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [29]
   },
   {
     "id": 31003,
     "name": "近鉄南大阪線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [27, 29]
   },
   {
     "id": 31005,
     "name": "近鉄大阪線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [24, 27, 29]
   },
   {
     "id": 31007,
     "name": "近鉄吉野線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [29]
   },
   {
     "id": 31008,
     "name": "近鉄湯の山線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [24]
   },
   {
     "id": 31009,
     "name": "近鉄山田線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [24]
   },
   {
     "id": 31010,
     "name": "近鉄鳥羽線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [24]
   },
   {
     "id": 31011,
     "name": "近鉄天理線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [29]
   },
   {
     "id": 31012,
     "name": "近鉄道明寺線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [27]
   },
   {
     "id": 31013,
     "name": "内部線",
-    "companyId": 247,
+    "companyCode": 247,
     "prefectureCodes": [24]
   },
   {
     "id": 31014,
     "name": "八王子線",
-    "companyId": 247,
+    "companyCode": 247,
     "prefectureCodes": [24]
   },
   {
     "id": 31015,
     "name": "近鉄志摩線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [24]
   },
   {
     "id": 31016,
     "name": "近鉄生駒線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [29]
   },
   {
     "id": 31017,
     "name": "近鉄田原本線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [29]
   },
   {
     "id": 31018,
     "name": "近鉄御所線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [29]
   },
   {
     "id": 31019,
     "name": "近鉄鈴鹿線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [24]
   },
   {
     "id": 31020,
     "name": "近鉄奈良線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [27, 29]
   },
   {
     "id": 31021,
     "name": "近鉄信貴線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [27]
   },
   {
     "id": 31022,
     "name": "近鉄長野線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [27]
   },
   {
     "id": 31023,
     "name": "近鉄けいはんな線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [27, 29]
   },
   {
     "id": 31024,
     "name": "西信貴ケーブル",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [27]
   },
   {
     "id": 31025,
     "name": "近鉄京都線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [26, 29]
   },
   {
     "id": 31026,
     "name": "生駒ケーブル",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [29]
   },
   {
     "id": 31027,
     "name": "近鉄名古屋線",
-    "companyId": 21,
+    "companyCode": 21,
     "prefectureCodes": [23, 24]
   },
   {
     "id": 32001,
     "name": "南海本線",
-    "companyId": 22,
+    "companyCode": 22,
     "prefectureCodes": [27, 30]
   },
   {
     "id": 32002,
     "name": "南海空港線",
-    "companyId": 22,
+    "companyCode": 22,
     "prefectureCodes": [27]
   },
   {
     "id": 32003,
     "name": "南海和歌山港線",
-    "companyId": 22,
+    "companyCode": 22,
     "prefectureCodes": [30]
   },
   {
     "id": 32004,
     "name": "南海高師浜線",
-    "companyId": 22,
+    "companyCode": 22,
     "prefectureCodes": [27]
   },
   {
     "id": 32005,
     "name": "南海加太線",
-    "companyId": 22,
+    "companyCode": 22,
     "prefectureCodes": [30]
   },
   {
     "id": 32006,
     "name": "南海多奈川線",
-    "companyId": 22,
+    "companyCode": 22,
     "prefectureCodes": [27]
   },
   {
     "id": 32007,
     "name": "南海高野線",
-    "companyId": 22,
+    "companyCode": 22,
     "prefectureCodes": [27, 30]
   },
   {
     "id": 32008,
     "name": "南海高野山ケーブル",
-    "companyId": 22,
+    "companyCode": 22,
     "prefectureCodes": [30]
   },
   {
     "id": 32009,
     "name": "南海汐見橋線",
-    "companyId": 22,
+    "companyCode": 22,
     "prefectureCodes": [27]
   },
   {
     "id": 33001,
     "name": "京阪本線",
-    "companyId": 23,
+    "companyCode": 23,
     "prefectureCodes": [26, 27]
   },
   {
     "id": 33002,
     "name": "京阪宇治線",
-    "companyId": 23,
+    "companyCode": 23,
     "prefectureCodes": [26]
   },
   {
     "id": 33003,
     "name": "京阪交野線",
-    "companyId": 23,
+    "companyCode": 23,
     "prefectureCodes": [27]
   },
   {
     "id": 33004,
     "name": "京阪鴨東線",
-    "companyId": 23,
+    "companyCode": 23,
     "prefectureCodes": [26]
   },
   {
     "id": 33005,
     "name": "石清水八幡宮参道ケーブル",
-    "companyId": 23,
+    "companyCode": 23,
     "prefectureCodes": [26]
   },
   {
     "id": 33006,
     "name": "京阪石山坂本線",
-    "companyId": 23,
+    "companyCode": 23,
     "prefectureCodes": [25]
   },
   {
     "id": 33007,
     "name": "京阪京津線",
-    "companyId": 23,
+    "companyCode": 23,
     "prefectureCodes": [25, 26]
   },
   {
     "id": 33008,
     "name": "京阪中之島線",
-    "companyId": 23,
+    "companyCode": 23,
     "prefectureCodes": [27]
   },
   {
     "id": 34001,
     "name": "阪急神戸本線",
-    "companyId": 24,
+    "companyCode": 24,
     "prefectureCodes": [27, 28]
   },
   {
     "id": 34002,
     "name": "阪急宝塚本線",
-    "companyId": 24,
+    "companyCode": 24,
     "prefectureCodes": [27, 28]
   },
   {
     "id": 34003,
     "name": "阪急京都本線",
-    "companyId": 24,
+    "companyCode": 24,
     "prefectureCodes": [26, 27]
   },
   {
     "id": 34004,
     "name": "阪急今津線",
-    "companyId": 24,
+    "companyCode": 24,
     "prefectureCodes": [28]
   },
   {
     "id": 34005,
     "name": "阪急甲陽線",
-    "companyId": 24,
+    "companyCode": 24,
     "prefectureCodes": [28]
   },
   {
     "id": 34006,
     "name": "阪急伊丹線",
-    "companyId": 24,
+    "companyCode": 24,
     "prefectureCodes": [28]
   },
   {
     "id": 34007,
     "name": "阪急箕面線",
-    "companyId": 24,
+    "companyCode": 24,
     "prefectureCodes": [27]
   },
   {
     "id": 34008,
     "name": "阪急千里線",
-    "companyId": 24,
+    "companyCode": 24,
     "prefectureCodes": [27]
   },
   {
     "id": 34009,
     "name": "阪急嵐山線",
-    "companyId": 24,
+    "companyCode": 24,
     "prefectureCodes": [26]
   },
   {
     "id": 35001,
     "name": "阪神本線",
-    "companyId": 25,
+    "companyCode": 25,
     "prefectureCodes": [27, 28]
   },
   {
     "id": 35002,
     "name": "阪神なんば線",
-    "companyId": 25,
+    "companyCode": 25,
     "prefectureCodes": [27, 28]
   },
   {
     "id": 35003,
     "name": "阪神武庫川線",
-    "companyId": 25,
+    "companyCode": 25,
     "prefectureCodes": [28]
   },
   {
     "id": 36001,
     "name": "西鉄天神大牟田線",
-    "companyId": 26,
+    "companyCode": 26,
     "prefectureCodes": [40]
   },
   {
     "id": 36002,
     "name": "西鉄太宰府線",
-    "companyId": 26,
+    "companyCode": 26,
     "prefectureCodes": [40]
   },
   {
     "id": 36003,
     "name": "西鉄甘木線",
-    "companyId": 26,
+    "companyCode": 26,
     "prefectureCodes": [40]
   },
   {
     "id": 36004,
     "name": "西鉄貝塚線",
-    "companyId": 26,
+    "companyCode": 26,
     "prefectureCodes": [40]
   },
   {
     "id": 99101,
     "name": "札幌市営地下鉄東西線",
-    "companyId": 101,
+    "companyCode": 101,
     "prefectureCodes": [1]
   },
   {
     "id": 99102,
     "name": "札幌市営地下鉄南北線",
-    "companyId": 101,
+    "companyCode": 101,
     "prefectureCodes": [1]
   },
   {
     "id": 99103,
     "name": "札幌市営地下鉄東豊線",
-    "companyId": 101,
+    "companyCode": 101,
     "prefectureCodes": [1]
   },
   {
     "id": 99104,
     "name": "札幌市電",
-    "companyId": 252,
+    "companyCode": 252,
     "prefectureCodes": [1]
   },
   {
     "id": 99105,
     "name": "函館市電２系統",
-    "companyId": 102,
+    "companyCode": 102,
     "prefectureCodes": [1]
   },
   {
     "id": 99106,
     "name": "函館市電５系統",
-    "companyId": 102,
+    "companyCode": 102,
     "prefectureCodes": [1]
   },
   {
     "id": 99108,
     "name": "道南いさりび鉄道線",
-    "companyId": 248,
+    "companyCode": 248,
     "prefectureCodes": [1]
   },
   {
     "id": 99201,
     "name": "津軽鉄道線",
-    "companyId": 104,
+    "companyCode": 104,
     "prefectureCodes": [2]
   },
   {
     "id": 99202,
     "name": "弘南鉄道弘南線",
-    "companyId": 105,
+    "companyCode": 105,
     "prefectureCodes": [2]
   },
   {
     "id": 99203,
     "name": "弘南鉄道大鰐線",
-    "companyId": 105,
+    "companyCode": 105,
     "prefectureCodes": [2]
   },
   {
     "id": 99205,
     "name": "いわて銀河鉄道線",
-    "companyId": 107,
+    "companyCode": 107,
     "prefectureCodes": [2, 3]
   },
   {
     "id": 99206,
     "name": "青い森鉄道線",
-    "companyId": 108,
+    "companyCode": 108,
     "prefectureCodes": [2]
   },
   {
     "id": 99208,
     "name": "三陸鉄道リアス線",
-    "companyId": 109,
+    "companyCode": 109,
     "prefectureCodes": [3]
   },
   {
     "id": 99209,
     "name": "秋田内陸線",
-    "companyId": 110,
+    "companyCode": 110,
     "prefectureCodes": [5]
   },
   {
     "id": 99210,
     "name": "鳥海山ろく線",
-    "companyId": 111,
+    "companyCode": 111,
     "prefectureCodes": [5]
   },
   {
     "id": 99211,
     "name": "フラワー長井線",
-    "companyId": 112,
+    "companyCode": 112,
     "prefectureCodes": [6]
   },
   {
     "id": 99213,
     "name": "阿武隈急行線",
-    "companyId": 114,
+    "companyCode": 114,
     "prefectureCodes": [4, 7]
   },
   {
     "id": 99214,
     "name": "仙台市営地下鉄南北線",
-    "companyId": 115,
+    "companyCode": 115,
     "prefectureCodes": [4]
   },
   {
     "id": 99218,
     "name": "仙台市営地下鉄東西線",
-    "companyId": 115,
+    "companyCode": 115,
     "prefectureCodes": [4]
   },
   {
     "id": 99215,
     "name": "福島交通飯坂線",
-    "companyId": 116,
+    "companyCode": 116,
     "prefectureCodes": [7]
   },
   {
     "id": 99216,
     "name": "会津鉄道会津線",
-    "companyId": 117,
+    "companyCode": 117,
     "prefectureCodes": [7]
   },
   {
     "id": 99217,
     "name": "仙台空港線",
-    "companyId": 118,
+    "companyCode": 118,
     "prefectureCodes": [4]
   },
   {
     "id": 99301,
     "name": "都営大江戸線",
-    "companyId": 119,
+    "companyCode": 119,
     "prefectureCodes": [13]
   },
   {
     "id": 99302,
     "name": "都営浅草線",
-    "companyId": 119,
+    "companyCode": 119,
     "prefectureCodes": [13]
   },
   {
     "id": 99303,
     "name": "都営三田線",
-    "companyId": 119,
+    "companyCode": 119,
     "prefectureCodes": [13]
   },
   {
     "id": 99304,
     "name": "都営新宿線",
-    "companyId": 119,
+    "companyCode": 119,
     "prefectureCodes": [12, 13]
   },
   {
     "id": 99305,
     "name": "東京さくらトラム（都電荒川線）",
-    "companyId": 119,
+    "companyCode": 119,
     "prefectureCodes": [13]
   },
   {
     "id": 99342,
     "name": "日暮里・舎人ライナー",
-    "companyId": 119,
+    "companyCode": 119,
     "prefectureCodes": [13]
   },
   {
     "id": 99306,
     "name": "秩父鉄道秩父本線",
-    "companyId": 120,
+    "companyCode": 120,
     "prefectureCodes": [11]
   },
   {
     "id": 99307,
     "name": "埼玉高速鉄道線",
-    "companyId": 121,
+    "companyCode": 121,
     "prefectureCodes": [11, 13]
   },
   {
     "id": 99308,
     "name": "いすみ線",
-    "companyId": 122,
+    "companyCode": 122,
     "prefectureCodes": [12]
   },
   {
     "id": 99309,
     "name": "つくばエクスプレス",
-    "companyId": 123,
+    "companyCode": 123,
     "prefectureCodes": [8, 11, 12, 13]
   },
   {
     "id": 99310,
     "name": "みなとみらい線",
-    "companyId": 124,
+    "companyCode": 124,
     "prefectureCodes": [14]
   },
   {
     "id": 99311,
     "name": "ゆりかもめ",
-    "companyId": 125,
+    "companyCode": 125,
     "prefectureCodes": [13]
   },
   {
     "id": 99312,
     "name": "わたらせ渓谷線",
-    "companyId": 126,
+    "companyCode": 126,
     "prefectureCodes": [9, 10]
   },
   {
     "id": 99313,
     "name": "ユーカリが丘線",
-    "companyId": 127,
+    "companyCode": 127,
     "prefectureCodes": [12]
   },
   {
     "id": 99314,
     "name": "伊豆箱根鉄道大雄山線",
-    "companyId": 128,
+    "companyCode": 128,
     "prefectureCodes": [14]
   },
   {
     "id": 99315,
     "name": "ひたちなか海浜鉄道湊線",
-    "companyId": 129,
+    "companyCode": 129,
     "prefectureCodes": [8]
   },
   {
     "id": 99316,
     "name": "ブルーライン",
-    "companyId": 130,
+    "companyCode": 130,
     "prefectureCodes": [14]
   },
   {
     "id": 99343,
     "name": "グリーンライン",
-    "companyId": 130,
+    "companyCode": 130,
     "prefectureCodes": [14]
   },
   {
     "id": 99317,
     "name": "金沢シーサイドライン",
-    "companyId": 131,
+    "companyCode": 131,
     "prefectureCodes": [14]
   },
   {
     "id": 99318,
     "name": "関東鉄道常総線",
-    "companyId": 132,
+    "companyCode": 132,
     "prefectureCodes": [8]
   },
   {
     "id": 99319,
     "name": "関東鉄道竜ヶ崎線",
-    "companyId": 132,
+    "companyCode": 132,
     "prefectureCodes": [8]
   },
   {
     "id": 99320,
     "name": "江ノ島電鉄線",
-    "companyId": 133,
+    "companyCode": 133,
     "prefectureCodes": [14]
   },
   {
     "id": 99321,
     "name": "ニューシャトル",
-    "companyId": 134,
+    "companyCode": 134,
     "prefectureCodes": [11]
   },
   {
     "id": 99323,
     "name": "鹿島臨海鉄道大洗鹿島線",
-    "companyId": 136,
+    "companyCode": 136,
     "prefectureCodes": [8]
   },
   {
     "id": 99324,
     "name": "芝山鉄道線",
-    "companyId": 137,
+    "companyCode": 137,
     "prefectureCodes": [12]
   },
   {
     "id": 99325,
     "name": "小湊鉄道線",
-    "companyId": 138,
+    "companyCode": 138,
     "prefectureCodes": [12]
   },
   {
     "id": 99326,
     "name": "湘南モノレール",
-    "companyId": 139,
+    "companyCode": 139,
     "prefectureCodes": [14]
   },
   {
     "id": 99327,
     "name": "上信電鉄",
-    "companyId": 140,
+    "companyCode": 140,
     "prefectureCodes": [10]
   },
   {
     "id": 99328,
     "name": "上毛電気鉄道上毛線",
-    "companyId": 141,
+    "companyCode": 141,
     "prefectureCodes": [10]
   },
   {
     "id": 99329,
     "name": "新京成線",
-    "companyId": 142,
+    "companyCode": 142,
     "prefectureCodes": [12]
   },
   {
     "id": 99330,
     "name": "真岡鐵道真岡線",
-    "companyId": 143,
+    "companyCode": 143,
     "prefectureCodes": [8, 9]
   },
   {
     "id": 99331,
     "name": "千葉都市モノレール１号線",
-    "companyId": 144,
+    "companyCode": 144,
     "prefectureCodes": [12]
   },
   {
     "id": 99332,
     "name": "千葉都市モノレール２号線",
-    "companyId": 144,
+    "companyCode": 144,
     "prefectureCodes": [12]
   },
   {
     "id": 99333,
     "name": "流鉄流山線",
-    "companyId": 145,
+    "companyCode": 145,
     "prefectureCodes": [12]
   },
   {
     "id": 99334,
     "name": "多摩モノレール",
-    "companyId": 146,
+    "companyCode": 146,
     "prefectureCodes": [13]
   },
   {
     "id": 99335,
     "name": "銚子電鉄線",
-    "companyId": 147,
+    "companyCode": 147,
     "prefectureCodes": [12]
   },
   {
     "id": 99336,
     "name": "東京モノレール",
-    "companyId": 148,
+    "companyCode": 148,
     "prefectureCodes": [13]
   },
   {
     "id": 99337,
     "name": "りんかい線",
-    "companyId": 149,
+    "companyCode": 149,
     "prefectureCodes": [13]
   },
   {
     "id": 99338,
     "name": "東葉高速線",
-    "companyId": 150,
+    "companyCode": 150,
     "prefectureCodes": [12]
   },
   {
     "id": 99339,
     "name": "箱根登山鉄道鉄道線",
-    "companyId": 151,
+    "companyCode": 151,
     "prefectureCodes": [14]
   },
   {
     "id": 99340,
     "name": "北総鉄道北総線",
-    "companyId": 152,
+    "companyCode": 152,
     "prefectureCodes": [12, 13]
   },
   {
     "id": 99341,
     "name": "ほっとスパ・ライン",
-    "companyId": 153,
+    "companyCode": 153,
     "prefectureCodes": [7, 9]
   },
   {
     "id": 99344,
     "name": "箱根登山ケーブルカー",
-    "companyId": 151,
+    "companyCode": 151,
     "prefectureCodes": [14]
   },
   {
     "id": 99345,
     "name": "芳賀・宇都宮LRT",
-    "companyId": 250,
+    "companyCode": 250,
     "prefectureCodes": [9]
   },
   {
     "id": 99401,
     "name": "富士急行線",
-    "companyId": 154,
+    "companyCode": 154,
     "prefectureCodes": [19]
   },
   {
     "id": 99402,
     "name": "北越急行ほくほく線",
-    "companyId": 155,
+    "companyCode": 155,
     "prefectureCodes": [15]
   },
   {
     "id": 99403,
     "name": "しなの鉄道線",
-    "companyId": 156,
+    "companyCode": 156,
     "prefectureCodes": [20]
   },
   {
     "id": 99427,
     "name": "北しなの線",
-    "companyId": 156,
+    "companyCode": 156,
     "prefectureCodes": [15, 20]
   },
   {
     "id": 99404,
     "name": "上田電鉄別所線",
-    "companyId": 157,
+    "companyCode": 157,
     "prefectureCodes": [20]
   },
   {
     "id": 99405,
     "name": "長野電鉄長野線",
-    "companyId": 158,
+    "companyCode": 158,
     "prefectureCodes": [20]
   },
   {
     "id": 99407,
     "name": "上高地線",
-    "companyId": 159,
+    "companyCode": 159,
     "prefectureCodes": [20]
   },
   {
     "id": 99408,
     "name": "富山地鉄本線",
-    "companyId": 160,
+    "companyCode": 160,
     "prefectureCodes": [16]
   },
   {
     "id": 99409,
     "name": "富山地鉄立山線",
-    "companyId": 160,
+    "companyCode": 160,
     "prefectureCodes": [16]
   },
   {
     "id": 99410,
     "name": "富山地鉄不二越・上滝線",
-    "companyId": 160,
+    "companyCode": 160,
     "prefectureCodes": [16]
   },
   {
     "id": 99412,
     "name": "黒部峡谷鉄道本線",
-    "companyId": 162,
+    "companyCode": 162,
     "prefectureCodes": [16]
   },
   {
     "id": 99413,
     "name": "富山地鉄市内線【１・２系統】",
-    "companyId": 160,
+    "companyCode": 160,
     "prefectureCodes": [16]
   },
   {
     "id": 99422,
     "name": "富山地鉄富山都心線【３系統(環状線)】",
-    "companyId": 160,
+    "companyCode": 160,
     "prefectureCodes": [16]
   },
   {
     "id": 99414,
     "name": "万葉線",
-    "companyId": 163,
+    "companyCode": 163,
     "prefectureCodes": [16]
   },
   {
     "id": 99415,
     "name": "富山港線",
-    "companyId": 160,
+    "companyCode": 160,
     "prefectureCodes": [16]
   },
   {
     "id": 99416,
     "name": "北陸鉄道石川線",
-    "companyId": 165,
+    "companyCode": 165,
     "prefectureCodes": [17]
   },
   {
     "id": 99417,
     "name": "北陸鉄道浅野川線",
-    "companyId": 165,
+    "companyCode": 165,
     "prefectureCodes": [17]
   },
   {
     "id": 99423,
     "name": "日本海ひすいライン",
-    "companyId": 244,
+    "companyCode": 244,
     "prefectureCodes": [15]
   },
   {
     "id": 99424,
     "name": "妙高はねうまライン",
-    "companyId": 244,
+    "companyCode": 244,
     "prefectureCodes": [15]
   },
   {
     "id": 99425,
     "name": "あいの風とやま鉄道線",
-    "companyId": 245,
+    "companyCode": 245,
     "prefectureCodes": [15, 16, 17]
   },
   {
     "id": 99426,
     "name": "IRいしかわ鉄道線",
-    "companyId": 246,
+    "companyCode": 246,
     "prefectureCodes": [17]
   },
   {
     "id": 99418,
     "name": "のと鉄道七尾線",
-    "companyId": 166,
+    "companyCode": 166,
     "prefectureCodes": [17]
   },
   {
     "id": 99419,
     "name": "えちぜん鉄道勝山永平寺線",
-    "companyId": 167,
+    "companyCode": 167,
     "prefectureCodes": [18]
   },
   {
     "id": 99420,
     "name": "えちぜん鉄道三国芦原線",
-    "companyId": 167,
+    "companyCode": 167,
     "prefectureCodes": [18]
   },
   {
     "id": 99421,
     "name": "福井鉄道福武線",
-    "companyId": 168,
+    "companyCode": 168,
     "prefectureCodes": [18]
   },
   {
     "id": 99428,
     "name": "ハピラインふくい線",
-    "companyId": 251,
+    "companyCode": 251,
     "prefectureCodes": [17, 18]
   },
   {
     "id": 99501,
     "name": "伊豆急行線",
-    "companyId": 169,
+    "companyCode": 169,
     "prefectureCodes": [22]
   },
   {
     "id": 99502,
     "name": "伊豆箱根鉄道駿豆線",
-    "companyId": 128,
+    "companyCode": 128,
     "prefectureCodes": [22]
   },
   {
     "id": 99503,
     "name": "岳南鉄道線",
-    "companyId": 170,
+    "companyCode": 170,
     "prefectureCodes": [22]
   },
   {
     "id": 99504,
     "name": "静岡鉄道静岡清水線",
-    "companyId": 171,
+    "companyCode": 171,
     "prefectureCodes": [22]
   },
   {
     "id": 99505,
     "name": "天竜浜名湖線",
-    "companyId": 172,
+    "companyCode": 172,
     "prefectureCodes": [22]
   },
   {
     "id": 99506,
     "name": "遠州鉄道鉄道線",
-    "companyId": 173,
+    "companyCode": 173,
     "prefectureCodes": [22]
   },
   {
     "id": 99507,
     "name": "大井川鐵道大井川本線",
-    "companyId": 174,
+    "companyCode": 174,
     "prefectureCodes": [22]
   },
   {
     "id": 99508,
     "name": "南アルプスあぷとライン",
-    "companyId": 174,
+    "companyCode": 174,
     "prefectureCodes": [22]
   },
   {
     "id": 99509,
     "name": "あおなみ線",
-    "companyId": 175,
+    "companyCode": 175,
     "prefectureCodes": [23]
   },
   {
     "id": 99510,
     "name": "東海交通事業城北線",
-    "companyId": 176,
+    "companyCode": 176,
     "prefectureCodes": [23]
   },
   {
     "id": 99511,
     "name": "愛知環状鉄道線",
-    "companyId": 177,
+    "companyCode": 177,
     "prefectureCodes": [23]
   },
   {
     "id": 99512,
     "name": "リニモ",
-    "companyId": 178,
+    "companyCode": 178,
     "prefectureCodes": [23]
   },
   {
     "id": 99513,
     "name": "名古屋市営地下鉄東山線",
-    "companyId": 179,
+    "companyCode": 179,
     "prefectureCodes": [23]
   },
   {
     "id": 99514,
     "name": "名古屋市営地下鉄名城線",
-    "companyId": 179,
+    "companyCode": 179,
     "prefectureCodes": [23]
   },
   {
     "id": 99515,
     "name": "名古屋市営地下鉄名港線",
-    "companyId": 179,
+    "companyCode": 179,
     "prefectureCodes": [23]
   },
   {
     "id": 99516,
     "name": "名古屋市営地下鉄鶴舞線",
-    "companyId": 179,
+    "companyCode": 179,
     "prefectureCodes": [23]
   },
   {
     "id": 99517,
     "name": "名古屋市営地下鉄桜通線",
-    "companyId": 179,
+    "companyCode": 179,
     "prefectureCodes": [23]
   },
   {
     "id": 99518,
     "name": "名古屋市営地下鉄上飯田線",
-    "companyId": 179,
+    "companyCode": 179,
     "prefectureCodes": [23]
   },
   {
     "id": 99520,
     "name": "豊橋鉄道渥美線",
-    "companyId": 181,
+    "companyCode": 181,
     "prefectureCodes": [23]
   },
   {
     "id": 99521,
     "name": "豊橋鉄道東田本線",
-    "companyId": 181,
+    "companyCode": 181,
     "prefectureCodes": [23]
   },
   {
     "id": 99523,
     "name": "ゆとりーとライン",
-    "companyId": 182,
+    "companyCode": 182,
     "prefectureCodes": [23]
   },
   {
     "id": 99524,
     "name": "明知鉄道明知線",
-    "companyId": 183,
+    "companyCode": 183,
     "prefectureCodes": [21]
   },
   {
     "id": 99525,
     "name": "長良川鉄道越美南線",
-    "companyId": 184,
+    "companyCode": 184,
     "prefectureCodes": [21]
   },
   {
     "id": 99526,
     "name": "樽見鉄道樽見線",
-    "companyId": 185,
+    "companyCode": 185,
     "prefectureCodes": [21]
   },
   {
     "id": 99528,
     "name": "三岐鉄道三岐線",
-    "companyId": 186,
+    "companyCode": 186,
     "prefectureCodes": [24]
   },
   {
     "id": 99529,
     "name": "三岐鉄道北勢線",
-    "companyId": 186,
+    "companyCode": 186,
     "prefectureCodes": [24]
   },
   {
     "id": 99530,
     "name": "伊勢鉄道伊勢線",
-    "companyId": 187,
+    "companyCode": 187,
     "prefectureCodes": [24]
   },
   {
     "id": 99531,
     "name": "伊賀鉄道伊賀線",
-    "companyId": 188,
+    "companyCode": 188,
     "prefectureCodes": [24]
   },
   {
     "id": 99532,
     "name": "養老鉄道養老線",
-    "companyId": 189,
+    "companyCode": 189,
     "prefectureCodes": [21, 24]
   },
   {
     "id": 99601,
     "name": "近江鉄道本線",
-    "companyId": 190,
+    "companyCode": 190,
     "prefectureCodes": [25]
   },
   {
     "id": 99602,
     "name": "近江鉄道多賀線",
-    "companyId": 190,
+    "companyCode": 190,
     "prefectureCodes": [25]
   },
   {
     "id": 99603,
     "name": "近江鉄道八日市線",
-    "companyId": 190,
+    "companyCode": 190,
     "prefectureCodes": [25]
   },
   {
     "id": 99604,
     "name": "信楽高原鐵道信楽線",
-    "companyId": 191,
+    "companyCode": 191,
     "prefectureCodes": [25]
   },
   {
     "id": 99605,
     "name": "嵯峨野観光線",
-    "companyId": 192,
+    "companyCode": 192,
     "prefectureCodes": [26]
   },
   {
     "id": 99606,
     "name": "叡山電鉄叡山本線",
-    "companyId": 193,
+    "companyCode": 193,
     "prefectureCodes": [26]
   },
   {
     "id": 99607,
     "name": "叡山電鉄鞍馬線",
-    "companyId": 193,
+    "companyCode": 193,
     "prefectureCodes": [26]
   },
   {
     "id": 99608,
     "name": "宮福線",
-    "companyId": 194,
+    "companyCode": 194,
     "prefectureCodes": [26]
   },
   {
     "id": 99609,
     "name": "宮豊線",
-    "companyId": 194,
+    "companyCode": 194,
     "prefectureCodes": [26, 28]
   },
   {
     "id": 99653,
     "name": "宮舞線",
-    "companyId": 194,
+    "companyCode": 194,
     "prefectureCodes": [26]
   },
   {
     "id": 99610,
     "name": "京都市営地下鉄烏丸線",
-    "companyId": 195,
+    "companyCode": 195,
     "prefectureCodes": [26]
   },
   {
     "id": 99611,
     "name": "京都市営地下鉄東西線",
-    "companyId": 195,
+    "companyCode": 195,
     "prefectureCodes": [26]
   },
   {
     "id": 99612,
     "name": "京福電鉄嵐山本線",
-    "companyId": 196,
+    "companyCode": 196,
     "prefectureCodes": [26]
   },
   {
     "id": 99613,
     "name": "京福電鉄北野線",
-    "companyId": 196,
+    "companyCode": 196,
     "prefectureCodes": [26]
   },
   {
     "id": 99614,
     "name": "北大阪急行電鉄",
-    "companyId": 197,
+    "companyCode": 197,
     "prefectureCodes": [27]
   },
   {
     "id": 99616,
     "name": "泉北高速鉄道線",
-    "companyId": 198,
+    "companyCode": 198,
     "prefectureCodes": [27]
   },
   {
     "id": 99617,
     "name": "水間鉄道水間線",
-    "companyId": 199,
+    "companyCode": 199,
     "prefectureCodes": [27]
   },
   {
     "id": 99618,
     "name": "大阪メトロ御堂筋線",
-    "companyId": 249,
+    "companyCode": 249,
     "prefectureCodes": [27]
   },
   {
     "id": 99619,
     "name": "大阪メトロ谷町線",
-    "companyId": 249,
+    "companyCode": 249,
     "prefectureCodes": [27]
   },
   {
     "id": 99620,
     "name": "大阪メトロ四つ橋線",
-    "companyId": 249,
+    "companyCode": 249,
     "prefectureCodes": [27]
   },
   {
     "id": 99621,
     "name": "大阪メトロ中央線",
-    "companyId": 249,
+    "companyCode": 249,
     "prefectureCodes": [27]
   },
   {
     "id": 99622,
     "name": "大阪メトロ千日前線",
-    "companyId": 249,
+    "companyCode": 249,
     "prefectureCodes": [27]
   },
   {
     "id": 99623,
     "name": "大阪メトロ堺筋線",
-    "companyId": 249,
+    "companyCode": 249,
     "prefectureCodes": [27]
   },
   {
     "id": 99624,
     "name": "大阪メトロ長堀鶴見緑地線",
-    "companyId": 249,
+    "companyCode": 249,
     "prefectureCodes": [27]
   },
   {
     "id": 99652,
     "name": "大阪メトロ今里筋線",
-    "companyId": 249,
+    "companyCode": 249,
     "prefectureCodes": [27]
   },
   {
     "id": 99625,
     "name": "大阪メトロ南港ポートタウン線",
-    "companyId": 249,
+    "companyCode": 249,
     "prefectureCodes": [27]
   },
   {
     "id": 99626,
     "name": "大阪モノレール線",
-    "companyId": 201,
+    "companyCode": 201,
     "prefectureCodes": [27]
   },
   {
     "id": 99627,
     "name": "大阪モノレール彩都線",
-    "companyId": 201,
+    "companyCode": 201,
     "prefectureCodes": [27]
   },
   {
     "id": 99628,
     "name": "阪堺電軌上町線",
-    "companyId": 202,
+    "companyCode": 202,
     "prefectureCodes": [27]
   },
   {
     "id": 99629,
     "name": "阪堺電軌阪堺線",
-    "companyId": 202,
+    "companyCode": 202,
     "prefectureCodes": [27]
   },
   {
     "id": 99630,
     "name": "神戸高速東西線",
-    "companyId": 203,
+    "companyCode": 203,
     "prefectureCodes": [28]
   },
   {
     "id": 99631,
     "name": "神戸高速南北線",
-    "companyId": 203,
+    "companyCode": 203,
     "prefectureCodes": [28]
   },
   {
     "id": 99632,
     "name": "有馬線",
-    "companyId": 204,
+    "companyCode": 204,
     "prefectureCodes": [28]
   },
   {
     "id": 99633,
     "name": "三田線",
-    "companyId": 204,
+    "companyCode": 204,
     "prefectureCodes": [28]
   },
   {
     "id": 99634,
     "name": "公園都市線",
-    "companyId": 204,
+    "companyCode": 204,
     "prefectureCodes": [28]
   },
   {
     "id": 99635,
     "name": "粟生線",
-    "companyId": 204,
+    "companyCode": 204,
     "prefectureCodes": [28]
   },
   {
     "id": 99636,
     "name": "北神線",
-    "companyId": 211,
+    "companyCode": 211,
     "prefectureCodes": [28]
   },
   {
     "id": 99637,
     "name": "山陽電鉄本線",
-    "companyId": 206,
+    "companyCode": 206,
     "prefectureCodes": [28]
   },
   {
     "id": 99638,
     "name": "山陽電鉄網干線",
-    "companyId": 206,
+    "companyCode": 206,
     "prefectureCodes": [28]
   },
   {
     "id": 99615,
     "name": "能勢電鉄妙見線",
-    "companyId": 207,
+    "companyCode": 207,
     "prefectureCodes": [27, 28]
   },
   {
     "id": 99640,
     "name": "能勢電鉄日生線",
-    "companyId": 207,
+    "companyCode": 207,
     "prefectureCodes": [28]
   },
   {
     "id": 99643,
     "name": "北条鉄道北条線",
-    "companyId": 209,
+    "companyCode": 209,
     "prefectureCodes": [28]
   },
   {
     "id": 99644,
     "name": "智頭急行智頭線",
-    "companyId": 210,
+    "companyCode": 210,
     "prefectureCodes": [28, 31, 33]
   },
   {
     "id": 99645,
     "name": "神戸市営地下鉄西神線",
-    "companyId": 211,
+    "companyCode": 211,
     "prefectureCodes": [28]
   },
   {
     "id": 99646,
     "name": "神戸市営地下鉄山手線",
-    "companyId": 211,
+    "companyCode": 211,
     "prefectureCodes": [28]
   },
   {
     "id": 99647,
     "name": "夢かもめ",
-    "companyId": 211,
+    "companyCode": 211,
     "prefectureCodes": [28]
   },
   {
     "id": 99648,
     "name": "ポートライナー",
-    "companyId": 212,
+    "companyCode": 212,
     "prefectureCodes": [28]
   },
   {
     "id": 99649,
     "name": "六甲ライナー",
-    "companyId": 212,
+    "companyCode": 212,
     "prefectureCodes": [28]
   },
   {
     "id": 99650,
     "name": "紀州鉄道線",
-    "companyId": 213,
+    "companyCode": 213,
     "prefectureCodes": [30]
   },
   {
     "id": 99651,
     "name": "貴志川線",
-    "companyId": 214,
+    "companyCode": 214,
     "prefectureCodes": [30]
   },
   {
     "id": 99701,
     "name": "若桜線",
-    "companyId": 215,
+    "companyCode": 215,
     "prefectureCodes": [31]
   },
   {
     "id": 99702,
     "name": "北松江線",
-    "companyId": 216,
+    "companyCode": 216,
     "prefectureCodes": [32]
   },
   {
     "id": 99703,
     "name": "大社線",
-    "companyId": 216,
+    "companyCode": 216,
     "prefectureCodes": [32]
   },
   {
     "id": 99704,
     "name": "水島本線",
-    "companyId": 217,
+    "companyCode": 217,
     "prefectureCodes": [33]
   },
   {
     "id": 99705,
     "name": "井原線",
-    "companyId": 218,
+    "companyCode": 218,
     "prefectureCodes": [33, 34]
   },
   {
     "id": 99706,
     "name": "東山線",
-    "companyId": 219,
+    "companyCode": 219,
     "prefectureCodes": [33]
   },
   {
     "id": 99707,
     "name": "清輝橋線",
-    "companyId": 219,
+    "companyCode": 219,
     "prefectureCodes": [33]
   },
   {
     "id": 99709,
     "name": "アストラムライン",
-    "companyId": 221,
+    "companyCode": 221,
     "prefectureCodes": [34]
   },
   {
     "id": 99710,
     "name": "広電１号線(宇品線)",
-    "companyId": 222,
+    "companyCode": 222,
     "prefectureCodes": [34]
   },
   {
     "id": 99711,
     "name": "広電２号線(宮島線)",
-    "companyId": 222,
+    "companyCode": 222,
     "prefectureCodes": [34]
   },
   {
     "id": 99712,
     "name": "広電３号線",
-    "companyId": 222,
+    "companyCode": 222,
     "prefectureCodes": [34]
   },
   {
     "id": 99713,
     "name": "広電５号線(皆実線)",
-    "companyId": 222,
+    "companyCode": 222,
     "prefectureCodes": [34]
   },
   {
     "id": 99714,
     "name": "広電６号線(江波線)",
-    "companyId": 222,
+    "companyCode": 222,
     "prefectureCodes": [34]
   },
   {
     "id": 99715,
     "name": "広電７号線",
-    "companyId": 222,
+    "companyCode": 222,
     "prefectureCodes": [34]
   },
   {
     "id": 99716,
     "name": "広電８号線(横川線)",
-    "companyId": 222,
+    "companyCode": 222,
     "prefectureCodes": [34]
   },
   {
     "id": 99717,
     "name": "広電９号線(白島線)",
-    "companyId": 222,
+    "companyCode": 222,
     "prefectureCodes": [34]
   },
   {
     "id": 99718,
     "name": "錦川清流線",
-    "companyId": 223,
+    "companyCode": 223,
     "prefectureCodes": [35]
   },
   {
     "id": 99801,
     "name": "阿波室戸シーサイドライン",
-    "companyId": 224,
+    "companyCode": 224,
     "prefectureCodes": [36, 39]
   },
   {
     "id": 99802,
     "name": "琴電琴平線",
-    "companyId": 225,
+    "companyCode": 225,
     "prefectureCodes": [37]
   },
   {
     "id": 99803,
     "name": "琴電長尾線",
-    "companyId": 225,
+    "companyCode": 225,
     "prefectureCodes": [37]
   },
   {
     "id": 99804,
     "name": "琴電志度線",
-    "companyId": 225,
+    "companyCode": 225,
     "prefectureCodes": [37]
   },
   {
     "id": 99805,
     "name": "伊予鉄道郡中線",
-    "companyId": 226,
+    "companyCode": 226,
     "prefectureCodes": [38]
   },
   {
     "id": 99806,
     "name": "伊予鉄道高浜線",
-    "companyId": 226,
+    "companyCode": 226,
     "prefectureCodes": [38]
   },
   {
     "id": 99807,
     "name": "伊予鉄道横河原線",
-    "companyId": 226,
+    "companyCode": 226,
     "prefectureCodes": [38]
   },
   {
     "id": 99808,
     "name": "伊予鉄道環状線（１系統）",
-    "companyId": 226,
+    "companyCode": 226,
     "prefectureCodes": [38]
   },
   {
     "id": 99809,
     "name": "伊予鉄道環状線（２系統）",
-    "companyId": 226,
+    "companyCode": 226,
     "prefectureCodes": [38]
   },
   {
     "id": 99810,
     "name": "伊予鉄道市駅線（３系統）",
-    "companyId": 226,
+    "companyCode": 226,
     "prefectureCodes": [38]
   },
   {
     "id": 99811,
     "name": "伊予鉄道松山駅前線（５系統）",
-    "companyId": 226,
+    "companyCode": 226,
     "prefectureCodes": [38]
   },
   {
     "id": 99812,
     "name": "伊予鉄道本町線（６系統）",
-    "companyId": 226,
+    "companyCode": 226,
     "prefectureCodes": [38]
   },
   {
     "id": 99814,
     "name": "中村線",
-    "companyId": 227,
+    "companyCode": 227,
     "prefectureCodes": [39]
   },
   {
     "id": 99815,
     "name": "宿毛線",
-    "companyId": 227,
+    "companyCode": 227,
     "prefectureCodes": [39]
   },
   {
     "id": 99816,
     "name": "ごめん・なはり線",
-    "companyId": 227,
+    "companyCode": 227,
     "prefectureCodes": [39]
   },
   {
     "id": 99817,
     "name": "ごめん線",
-    "companyId": 228,
+    "companyCode": 228,
     "prefectureCodes": [39]
   },
   {
     "id": 99818,
     "name": "伊野線",
-    "companyId": 228,
+    "companyCode": 228,
     "prefectureCodes": [39]
   },
   {
     "id": 99819,
     "name": "桟橋線",
-    "companyId": 228,
+    "companyCode": 228,
     "prefectureCodes": [39]
   },
   {
     "id": 99901,
     "name": "甘木鉄道甘木線",
-    "companyId": 229,
+    "companyCode": 229,
     "prefectureCodes": [40, 41]
   },
   {
     "id": 99902,
     "name": "伊田線",
-    "companyId": 230,
+    "companyCode": 230,
     "prefectureCodes": [40]
   },
   {
     "id": 99903,
     "name": "糸田線",
-    "companyId": 230,
+    "companyCode": 230,
     "prefectureCodes": [40]
   },
   {
     "id": 99904,
     "name": "田川線",
-    "companyId": 230,
+    "companyCode": 230,
     "prefectureCodes": [40]
   },
   {
     "id": 99928,
     "name": "門司港レトロ観光線",
-    "companyId": 230,
+    "companyCode": 230,
     "prefectureCodes": [40]
   },
   {
     "id": 99905,
     "name": "福岡市営地下鉄空港線",
-    "companyId": 231,
+    "companyCode": 231,
     "prefectureCodes": [40]
   },
   {
     "id": 99906,
     "name": "福岡市営地下鉄箱崎線",
-    "companyId": 231,
+    "companyCode": 231,
     "prefectureCodes": [40]
   },
   {
     "id": 99907,
     "name": "福岡市営地下鉄七隈線",
-    "companyId": 231,
+    "companyCode": 231,
     "prefectureCodes": [40]
   },
   {
     "id": 99908,
     "name": "北九州モノレール",
-    "companyId": 232,
+    "companyCode": 232,
     "prefectureCodes": [40]
   },
   {
     "id": 99909,
     "name": "筑豊電気鉄道線",
-    "companyId": 233,
+    "companyCode": 233,
     "prefectureCodes": [40]
   },
   {
     "id": 99910,
     "name": "西九州線(有田～伊万里)",
-    "companyId": 234,
+    "companyCode": 234,
     "prefectureCodes": [41]
   },
   {
     "id": 99911,
     "name": "西九州線(伊万里～佐世保)",
-    "companyId": 234,
+    "companyCode": 234,
     "prefectureCodes": [41, 42]
   },
   {
     "id": 99912,
     "name": "島原鉄道線",
-    "companyId": 235,
+    "companyCode": 235,
     "prefectureCodes": [42]
   },
   {
     "id": 99913,
     "name": "長崎電軌１系統",
-    "companyId": 236,
+    "companyCode": 236,
     "prefectureCodes": [42]
   },
   {
     "id": 99914,
     "name": "長崎電軌３系統",
-    "companyId": 236,
+    "companyCode": 236,
     "prefectureCodes": [42]
   },
   {
     "id": 99915,
     "name": "長崎電軌４系統",
-    "companyId": 236,
+    "companyCode": 236,
     "prefectureCodes": [42]
   },
   {
     "id": 99916,
     "name": "長崎電軌５系統",
-    "companyId": 236,
+    "companyCode": 236,
     "prefectureCodes": [42]
   },
   {
     "id": 99917,
     "name": "熊本電鉄本線",
-    "companyId": 237,
+    "companyCode": 237,
     "prefectureCodes": [43]
   },
   {
     "id": 99918,
     "name": "熊本電鉄上熊本線",
-    "companyId": 237,
+    "companyCode": 237,
     "prefectureCodes": [43]
   },
   {
     "id": 99919,
     "name": "高森線",
-    "companyId": 238,
+    "companyCode": 238,
     "prefectureCodes": [43]
   },
   {
     "id": 99920,
     "name": "湯前線",
-    "companyId": 239,
+    "companyCode": 239,
     "prefectureCodes": [43]
   },
   {
     "id": 99921,
     "name": "肥薩おれんじ鉄道線",
-    "companyId": 240,
+    "companyCode": 240,
     "prefectureCodes": [43, 46]
   },
   {
     "id": 99922,
     "name": "熊本市電Ａ系統",
-    "companyId": 241,
+    "companyCode": 241,
     "prefectureCodes": [43]
   },
   {
     "id": 99923,
     "name": "熊本市電Ｂ系統",
-    "companyId": 241,
+    "companyCode": 241,
     "prefectureCodes": [43]
   },
   {
     "id": 99925,
     "name": "鹿児島市電１系統",
-    "companyId": 242,
+    "companyCode": 242,
     "prefectureCodes": [46]
   },
   {
     "id": 99926,
     "name": "鹿児島市電２系統",
-    "companyId": 242,
+    "companyCode": 242,
     "prefectureCodes": [46]
   },
   {
     "id": 99927,
     "name": "ゆいレール",
-    "companyId": 243,
+    "companyCode": 243,
     "prefectureCodes": [47]
   }
 ]

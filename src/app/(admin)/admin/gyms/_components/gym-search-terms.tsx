@@ -1,7 +1,6 @@
 'use client'
 
 import { useRouter, useSearchParams } from 'next/navigation'
-import qs from 'query-string'
 import { useCallback, useMemo, useState } from 'react'
 
 import { SelectCheckbox, SelectDropdown } from '@/components/input-ui'
@@ -9,12 +8,13 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { SelectOptionType } from '@/types'
 
+import { SquareCheckButton } from '@/components/common'
 import CityData from '@/data/city.json'
 import CompanyData from '@/data/company.json'
 import LineData from '@/data/line.json'
 import PrefectureData from '@/data/prefecture.json'
 import StationData from '@/data/station.json'
-import { SquareCheckButton } from '@/components/common'
+import { generateGymIndexQuery } from '@/utils'
 
 interface Props {
   staffItems: SelectOptionType[]
@@ -45,6 +45,7 @@ const GymSearchTerms = ({ staffItems }: Props) => {
   const [selectedStaffId, setSelectedStaffId] = useState(staffId)
   const [selectedKeyword, setSelectedKeyword] = useState(keyword)
   const [selectedPage, setSelectedPage] = useState(page)
+  const [order, setOrder] = useState<'desc' | 'asc'>()
 
   const prefectureList = PrefectureData.map((prefecture) => ({
     label: prefecture.name,
@@ -73,17 +74,17 @@ const GymSearchTerms = ({ staffItems }: Props) => {
     () =>
       LineData.filter(
         (line) =>
-          line.companyId === Number(selectedCompany) && line.prefectureCodes.includes(Number(selectedPrefecture)),
+          line.companyCode === Number(selectedCompany) && line.prefectureCodes.includes(Number(selectedPrefecture)),
       ).map((item) => ({
         label: item.name,
         value: item.id.toString(),
       })),
-    [selectedCompany],
+    [selectedCompany, selectedPrefecture],
   )
 
   const stationList = useMemo(
     () =>
-      StationData.filter((station) => station.lineId === Number(selectedLine)).map((item) => ({
+      StationData.filter((station) => station.lineCode === Number(selectedLine)).map((item) => ({
         label: item.name,
         value: item.id.toString(),
       })),
@@ -99,6 +100,7 @@ const GymSearchTerms = ({ staffItems }: Props) => {
       setCompanyKey(+new Date() + 10)
       setSelectedLine('') // 都道府県が変更された場合は、路線の選択状態をリセットする
       setLineKey(+new Date() + 20)
+      setSelectedStations([]) // 都道府県が変更された場合は、駅の選択状態をリセットする
 
       return prev === 'area' ? 'station' : 'area'
     })
@@ -114,6 +116,7 @@ const GymSearchTerms = ({ staffItems }: Props) => {
       setCompanyKey(+new Date() + 10)
       setSelectedLine('') // 都道府県が変更された場合は、路線の選択状態をリセットする
       setLineKey(+new Date() + 20)
+      setSelectedStations([]) // 都道府県が変更された場合は、駅の選択状態をリセットする
       return value
     })
   }
@@ -167,12 +170,15 @@ const GymSearchTerms = ({ staffItems }: Props) => {
   }, [])
 
   const handleSearch = () => {
-    const query = qs.stringify({
+    const query = generateGymIndexQuery({
       prefectureCode: selectedPrefecture || undefined,
-      cityCodes: selectedCitys.length > 0 ? selectedCitys : undefined,
+      cityCodes: selectedCitys,
+      lineCode: selectedLine || undefined,
+      stationCodes: selectedStations,
       staffId: selectedStaffId || undefined,
       keyword: selectedKeyword || undefined,
       page: selectedPage || undefined,
+      order: order || undefined,
     })
 
     router.push(`/admin/gyms?${query}`)
@@ -186,6 +192,7 @@ const GymSearchTerms = ({ staffItems }: Props) => {
     setCompanyKey(+new Date() + 10)
     setSelectedLine('')
     setLineKey(+new Date() + 20)
+    setSelectedStations([])
     setSelectedStaffId('')
     setSelectedKeyword('')
 

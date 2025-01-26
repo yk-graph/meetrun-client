@@ -1,14 +1,17 @@
+export const dynamic = 'force-dynamic'
+
 import { NextRequest, NextResponse } from 'next/server'
 
 import { FETCH_GYM_LIMIT, RESPONSE_MESSAGE } from '@/constants'
 import { prisma } from '@/lib/prisma'
-import { GymIndexResponse } from '@/types'
 
 export async function GET(req: NextRequest) {
   try {
     const searchParams = req.nextUrl.searchParams
     const prefectureCode = Number(searchParams.get('prefectureCode'))
     const cityCodes = searchParams.getAll('cityCodes').map(Number)
+    const lineCode = Number(searchParams.get('lineCode'))
+    const stationCodes = searchParams.getAll('stationCodes').map(Number)
     const staffId = searchParams.get('staffId')
     const keyword = searchParams.get('keyword')
     const page = Number(searchParams.get('page'))
@@ -23,6 +26,11 @@ export async function GET(req: NextRequest) {
         prefectureCode: prefectureCode || undefined,
         cityCode: cityCodes.length ? { in: cityCodes } : undefined,
         staffs: staffId ? { some: { userId: staffId } } : undefined,
+        stations: lineCode
+          ? { some: { lineCode } }
+          : stationCodes.length
+            ? { some: { stationCode: { in: stationCodes } } }
+            : undefined,
         OR: [
           { name: { contains: keyword || '' } },
           { tagline: { contains: keyword || '' } },
