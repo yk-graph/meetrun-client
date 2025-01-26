@@ -71,7 +71,10 @@ const GymSearchTerms = ({ staffItems }: Props) => {
 
   const lineList = useMemo(
     () =>
-      LineData.filter((line) => line.companyId === Number(selectedCompany)).map((item) => ({
+      LineData.filter(
+        (line) =>
+          line.companyId === Number(selectedCompany) && line.prefectureCodes.includes(Number(selectedPrefecture)),
+      ).map((item) => ({
         label: item.name,
         value: item.id.toString(),
       })),
@@ -165,17 +168,17 @@ const GymSearchTerms = ({ staffItems }: Props) => {
 
   const handleSearch = () => {
     const query = qs.stringify({
-      prefectureCode: selectedPrefecture,
-      cityCodes: selectedCitys,
-      staffId: selectedStaffId,
-      keyword: selectedKeyword,
-      page: selectedPage,
+      prefectureCode: selectedPrefecture || undefined,
+      cityCodes: selectedCitys.length > 0 ? selectedCitys : undefined,
+      staffId: selectedStaffId || undefined,
+      keyword: selectedKeyword || undefined,
+      page: selectedPage || undefined,
     })
 
     router.push(`/admin/gyms?${query}`)
   }
 
-  const hancleClear = () => {
+  const hancleReset = () => {
     setSelectedPrefecture('')
     setPrefKey(+new Date())
     setSelectedCitys([])
@@ -268,8 +271,8 @@ const GymSearchTerms = ({ staffItems }: Props) => {
 
       <div className="flex justify-center gap-x-4">
         <Button onClick={handleSearch}>この条件で絞り込み</Button>
-        <Button onClick={hancleClear} variant={'ghost'}>
-          クリア
+        <Button onClick={hancleReset} variant={'ghost'}>
+          リセット
         </Button>
       </div>
     </div>
