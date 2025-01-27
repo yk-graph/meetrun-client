@@ -146,7 +146,7 @@ model Gym {
   name            String       @db.VarChar(30) // 最寄りの駅名や地名などが入る想定 | 日本語で10文字以内に制限
   tagline         String       @db.Text // PR文
   imageUrl        String       @map("image_url") // ジムのTOP画像のURL
-  access          String       @db.Text // 最寄りの駅からのアクセス情報 公園名などの情報
+  info            String       @db.Text // ジムのインフォメーション*アクセス情報や公園名,公園の特徴など
   prefectureCode  Int          @map("prefecture_code") // 都道府県コード
   cityCode        Int          @map("city_code") // 市区町村コード
   lat             Decimal      @db.Decimal(8, 6) // 緯度
@@ -181,6 +181,7 @@ model Staff {
 
 model GymStation {
   gymId       String @map("gym_id") @db.VarChar(10)
+  companyCode Int    @map("company_code") // JSONの会社IDを参照
   lineCode    Int    @map("line_code") // JSONの路線IDを参照
   stationCode Int    @map("station_code") // JSONのステーションIDを参照
   // belongs_to
