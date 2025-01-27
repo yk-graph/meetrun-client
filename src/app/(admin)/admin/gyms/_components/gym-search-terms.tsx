@@ -208,13 +208,13 @@ const GymSearchTerms = ({ staffItems }: Props) => {
             label="エリア"
             checked={searchMode === 'area'}
             onChange={handleChangeMode}
-            className="h-10 w-1/2"
+            className="h-10 w-20"
           />
           <SquareCheckButton
             label="路線"
             checked={searchMode === 'station'}
             onChange={handleChangeMode}
-            className="h-10 w-1/2"
+            className="h-10 w-20"
           />
         </div>
 
@@ -249,7 +249,7 @@ const GymSearchTerms = ({ staffItems }: Props) => {
         )}
       </div>
 
-      <div className="h-fit max-h-40 overflow-y-auto">
+      <div className="h-fit max-h-32 overflow-y-auto">
         {searchMode === 'station' ? (
           // 駅のチェックボックスUI
           <SelectCheckbox items={stationList} selectedValue={selectedStations} handleChange={handleChangeStation} />

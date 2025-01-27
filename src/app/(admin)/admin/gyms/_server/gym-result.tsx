@@ -53,7 +53,7 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
             </div>
 
             {/* 駅情報 */}
-            <div className="flex-1 max-w-96 space-y-1 text-slate-500">
+            <div className="flex-1 min-w-40 space-y-1 text-slate-500">
               <p className="text-xs">駅情報</p>
               {!gym.stations.length ? (
                 <p className="text-sm leading-8">未設定</p>
@@ -74,7 +74,7 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
             </div>
 
             {/* 運営者 */}
-            <div className="w-40 space-y-1 text-slate-500">
+            <div className="min-w-20 max-w-40 space-y-1 text-slate-500">
               <p className="text-xs">運営者</p>
               <div className="flex gap-x-1 text-sm truncate">
                 {gym.staffs.map(({ user }) => (
