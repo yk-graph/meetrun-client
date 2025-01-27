@@ -144,7 +144,7 @@ model Gym {
   id              String       @id @db.VarChar(10) // nanoId で生成したユニークID
   name            String       @db.VarChar(30) // 最寄りの駅名や地名などが入る想定 | 日本語で10文字以内に制限
   tagline         String       @db.Text // PR文
-  coverImage      String       @map("cover_image") // カバー用の画像の文字列
+  imageUrl        String       @map("image_url") // ジムのTOP画像のURL
   access          String       @db.Text // 最寄りの駅からのアクセス情報 公園名などの情報
   prefectureCode  Int          @map("prefecture_code") // 都道府県コード
   cityCode        Int          @map("city_code") // 市区町村コード

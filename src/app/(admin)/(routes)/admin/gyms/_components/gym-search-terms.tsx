@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useMemo, useState } from 'react'
 
-import { SelectCheckbox, SelectDropdown } from '@/components/input-ui'
+import { SelectCheckbox, SelectDropdown } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { SelectOptionType } from '@/types'
