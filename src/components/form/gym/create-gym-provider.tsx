@@ -2,13 +2,16 @@
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
-import { useTransition } from 'react'
+import { FC, PropsWithChildren, useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
+import toast from 'react-hot-toast'
 
-import { GymSchema, type GymSchemaType } from '@/validations'
+import { createGym, uploadGoogleStorage } from '@/actions'
 import { LoadingButton } from '@/components/ui/loading-button'
+import { RESPONSE_MESSAGE } from '@/constants'
+import { GymSchema, type GymSchemaType } from '@/validations'
 
-export const CreateGymProvider = ({ children }: { children: React.ReactNode }) => {
+export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
 
@@ -32,7 +35,46 @@ export const CreateGymProvider = ({ children }: { children: React.ReactNode }) =
     mode: 'onChange',
   })
 
-  const onSubmit = (values: GymSchemaType) => {}
+  const onSubmit = (values: GymSchemaType) => {
+    const file = values.imageFile
+
+    if (!file) {
+      toast.error(RESPONSE_MESSAGE.IMAGE_NOT_FOUND)
+      return
+    }
+
+    startTransition(() => {
+      // 1. 画像ファイルが新規で登録されたらGoogleCloudStorageにアップロードする
+      uploadGoogleStorage({ file, dirName: 'gyms' })
+        .then((storageResult) => {
+          if (!storageResult.success) {
+            toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
+            throw new Error('Image upload failed')
+          }
+
+          // 2. imageUrlにGoogleCloudStorageのURLをセットする | Tips: serverAction にはFileオブジェクトが渡せないためimageFileは削除する
+          const { imageFile, ...updateValues } = values
+          updateValues.imageUrl = storageResult.data
+
+          // 3. ユーザー情報を更新する
+          return createGym(updateValues)
+        })
+        .then((gymResult) => {
+          if (!gymResult.success) {
+            toast.error(gymResult.error)
+            throw new Error('Gym create failed')
+          }
+
+          router.push('/admin/gyms')
+          toast.success(RESPONSE_MESSAGE.GYM_CREATE_SUCCESS)
+        })
+        .catch((error) => {
+          if (error.message !== 'Image upload failed' && error.message !== 'Gym create failed') {
+            toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+          }
+        })
+    })
+  }
 
   return (
     <FormProvider {...form}>

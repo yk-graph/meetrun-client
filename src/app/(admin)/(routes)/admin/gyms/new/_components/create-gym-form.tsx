@@ -19,8 +19,6 @@ export const CreateGymForm = () => {
   const { displayPrefectureList, displayCityList } = useSelectList()
   const [stationCount, setStationCount] = useState(1)
 
-  console.log(form.watch())
-  console.log(form.formState.errors)
   // 駅の入力値を検知する
   const watchedStations = form.watch('stations')
 

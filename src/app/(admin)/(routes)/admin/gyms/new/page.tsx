@@ -1,3 +1,6 @@
+import { redirect } from 'next/navigation'
+
+import { getCurrentUser } from '@/actions'
 import { CreateGymProvider } from '@/components/form'
 
 import { CreateGymForm } from './_components/create-gym-form'

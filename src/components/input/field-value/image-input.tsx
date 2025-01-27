@@ -16,7 +16,7 @@ interface Props<T extends FieldValues> {
 }
 
 // Tips: 画像プレビューを表示するコンポーネント内でPromiseを使うため、Suspenseを使って非同期処理を待つ方法
-const ImagePreview = memo(({ file }: { file: File | undefined }) => {
+const ImagePreviewComponent = ({ file }: { file: File | undefined }) => {
   const { generateImagePreviewUrl } = useImage()
 
   if (!file)
@@ -42,7 +42,10 @@ const ImagePreview = memo(({ file }: { file: File | undefined }) => {
       )}
     </div>
   )
-})
+}
+
+ImagePreviewComponent.displayName = 'ImagePreview'
+const ImagePreview = memo(ImagePreviewComponent)
 
 const ImageInputComponent = <T extends FieldValues>({ name, label, description }: Props<T>) => {
   const { control } = useFormContext<T>()
@@ -85,5 +88,4 @@ const ImageInputComponent = <T extends FieldValues>({ name, label, description }
 }
 
 ImageInputComponent.displayName = 'ImageInput'
-
 export const ImageInput = memo(ImageInputComponent)

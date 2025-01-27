@@ -5,3 +5,7 @@ export { getUserById } from './auth/get-user-by-id'
 export { login } from './auth/login'
 export { logout } from './auth/logout'
 export { register } from './auth/register'
+// gyms
+export { createGym } from './gyms/create-gym'
+// images
+export { uploadGoogleStorage } from './images/upload-google-storage'
