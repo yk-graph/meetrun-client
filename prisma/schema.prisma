@@ -73,6 +73,7 @@ model User {
   profile             String?              @db.Text // プロフィール
   company             String?              @db.VarChar(45) // 所属会社名 | 日本語で15文字以内に制限
   position            String?              @db.VarChar(45) // 役職 | 日本語で15文字以内に制限
+  requireMatching     Boolean              @default(true) @map("require_matching") // マッチングリクエストを受け取るかどうか
   // timestamps
   createdAt           DateTime             @default(now()) @map("created_at")
   updatedAt           DateTime             @updatedAt @map("updated_at")

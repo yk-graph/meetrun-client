@@ -63,7 +63,19 @@ export const CreateGymForm = () => {
   return (
     <div className="space-y-8">
       <section className="space-y-4">
-        <h2 className="text-sm text-slate-500 font-bold border-b border-slate-300">ジム基本情報</h2>
+        <h2 className="text-sm text-slate-500 font-bold border-b border-slate-300">スタッフ情報</h2>
+        {/* ジムスタッフ */}
+        <div className="space-y-2">
+          <div className="flex items-center gap-x-4">
+            <Label className="text-sm">ジムスタッフ</Label>
+            <p className="text-xs">*1名以上選択してください</p>
+          </div>
+          <StaffInputForm />
+        </div>
+      </section>
+
+      <section className="space-y-4">
+        <h2 className="text-sm text-slate-500 font-bold border-b border-slate-300">ジム情報</h2>
         {/* ジム名 */}
         <TextInput
           name="name"
@@ -149,18 +161,6 @@ export const CreateGymForm = () => {
 
         {/* SEOディスクリプション */}
         <TextInput name="metaDescription" label="SEOディスクリプション" description="80文字以内で入力してください" />
-      </section>
-
-      <section className="space-y-4">
-        <h2 className="text-sm text-slate-500 font-bold border-b border-slate-300">ジムスタッフ情報</h2>
-        {/* ジムスタッフ */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-x-4">
-            <Label className="text-sm">ジムスタッフ</Label>
-            <p className="text-xs">*1名以上選択してください</p>
-          </div>
-          <StaffInputForm />
-        </div>
       </section>
     </div>
   )
