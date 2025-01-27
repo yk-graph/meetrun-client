@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json(staffs)
   } catch (error) {
-    console.error('[API ROUTE ERROR !! >>> /api/gyms ]', error)
+    console.error('[API ROUTE ERROR !! >>> GET /api/gyms ]', error)
     return NextResponse.json({ error: RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR }, { status: 500 })
   }
 }

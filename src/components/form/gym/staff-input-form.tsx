@@ -17,8 +17,8 @@ export const StaffInputForm = () => {
   const [inputUserName, setUserName] = useState('') // 検索フォームの入力値
   const form = useFormContext<GymSchemaType>()
 
-  // staffsの値を監視
-  const watchedStaffs = form.watch('staffs')
+  // 入力された値を監視
+  const watchedUsers = form.watch('selectUsers')
   const isError = form.formState.errors.staffs
 
   // useSWRを使って入力値が変更されたらクライアントから情報を取得
@@ -29,6 +29,12 @@ export const StaffInputForm = () => {
       shouldValidate: true, // Tips: バリデーションを強制的に実行する方法
       shouldDirty: true, // Tips: そのフィールドの値が初期値から変更されたかどうかを確認する方法
     })
+    form.setValue('selectUsers', [
+      ...form.getValues('selectUsers'),
+      { userId: user.id, name: user.name, avatarUrl: user.avatarUrl },
+    ])
+    // 検索フォームの値をリセット
+    setUserName('')
   }
 
   const handleResetCreator = (userId: string) => {
@@ -39,6 +45,10 @@ export const StaffInputForm = () => {
         shouldValidate: true, // Tips: バリデーションを強制的に実行する方法
         shouldDirty: true, // Tips: そのフィールドの値が初期値から変更されたかどうかを確認する方法
       },
+    )
+    form.setValue(
+      'selectUsers',
+      form.getValues('selectUsers').filter((user) => user.userId !== userId),
     )
   }
 
@@ -57,28 +67,22 @@ export const StaffInputForm = () => {
         {/* 選択中のユーザーを表示 */}
         <div className="space-y-2">
           <Label className="text-sm">選択中のユーザー</Label>
-          {!watchedStaffs.length ? (
-            <p className="text-xs text-slate-500">未選択</p>
-          ) : (
-            watchedStaffs.map((staffId, index) => {
-              const selectedCreator = users?.find((user) => user.id === staffId)
-
+          {watchedUsers && !!watchedUsers.length ? (
+            watchedUsers.map((user) => {
               return (
-                <div key={index} className="flex items-center justify-between">
+                <div key={user.userId} className="flex items-center justify-between">
                   <div className="flex items-center gap-x-4">
-                    <Avatar
-                      src={selectedCreator ? selectedCreator.avatarUrl : '/image/common/default-user.png'}
-                      size="xs"
-                      alt="アバター画像"
-                    />
-                    <p className="text-sm">{selectedCreator ? selectedCreator.name : '未選択'}</p>
+                    <Avatar src={user.avatarUrl} size="xs" alt="アバター画像" />
+                    <p className="text-sm">{user.name}</p>
                   </div>
-                  <Button size={'xs'} variant={'ghost'} onClick={() => handleResetCreator(staffId)}>
+                  <Button size={'xs'} variant={'ghost'} onClick={() => handleResetCreator(user.userId)}>
                     削除
                   </Button>
                 </div>
               )
             })
+          ) : (
+            <p className="text-xs text-slate-500">未選択</p>
           )}
         </div>
       </div>

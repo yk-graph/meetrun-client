@@ -20,6 +20,8 @@ export const RESPONSE_MESSAGE = {
   LOGIN_FAILED: 'メールアドレスかパスワードが間違っています',
 
   GYM_CREATE_SUCCESS: 'ジムを作成しました',
+  GYM_UPDATE_SUCCESS: 'ジムを更新しました',
+  GYM_NOT_FOUND: 'ジムが見つかりませんでした',
 
   // PROGRAM_NOT_FOUND: 'プログラムが見つかりません',
   // PROGRAM_CREATE_SUCCESS: 'プログラムを作成しました',
@@ -39,7 +41,7 @@ export const RESPONSE_MESSAGE = {
   // ENTRY_NOT_FOUND: 'エントリーが見つかりません',
   // ENTRY_CANCEL_SUCCESS: 'エントリーをキャンセルしました',
 
-  IMAGE_NOT_FOUND: '画像がアップロードされていません',
+  IMAGE_BAD_REQUEST: '画像が正しく登録されていません',
   IMAGE_UPLOAD_FAILED: '画像のアップロードに失敗しました',
   // INVALID_REQUEST: '入力された値が正しくありません',
 

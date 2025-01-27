@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
         OR: [
           { name: { contains: keyword || '' } },
           { tagline: { contains: keyword || '' } },
-          { access: { contains: keyword || '' } },
+          { info: { contains: keyword || '' } },
         ],
       },
       take: FETCH_GYM_LIMIT, // 1ページに表示する件数の指定
@@ -54,7 +54,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json(gyms)
   } catch (error) {
-    console.error('[API ROUTE ERROR !! >>> /api/gyms ]', error)
+    console.error('[API ROUTE ERROR !! >>> GET /api/gyms ]', error)
     return NextResponse.json({ error: RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR }, { status: 500 })
   }
 }

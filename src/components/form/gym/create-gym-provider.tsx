@@ -18,19 +18,22 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
   const form = useForm<GymSchemaType>({
     resolver: zodResolver(GymSchema),
     defaultValues: {
+      id: '',
       name: '',
       metaTitle: '',
       metaDescription: '',
       tagline: '',
       imageFile: undefined,
-      imageUrl: '',
+      imageUrl: undefined,
+      currentImageUrl: undefined,
       prefectureCode: '',
       cityCode: '',
-      access: '',
+      info: '',
       lat: 35.681236, // Tokyo Station
       lng: 139.7673068, // Tokyo Station
       staffs: [],
       stations: [],
+      selectUsers: [],
     },
     mode: 'onChange',
   })
@@ -38,13 +41,14 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
   const onSubmit = (values: GymSchemaType) => {
     const file = values.imageFile
 
+    // 画像ファイルがない場合はエラーを表示する
     if (!file) {
-      toast.error(RESPONSE_MESSAGE.IMAGE_NOT_FOUND)
+      toast.error(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST)
       return
     }
 
     startTransition(() => {
-      // 1. 画像ファイルが新規で登録されたらGoogleCloudStorageにアップロードする
+      // 1. GoogleCloudStorageにアップロードする
       uploadGoogleStorage({ file, dirName: 'gyms' })
         .then((storageResult) => {
           if (!storageResult.success) {

@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json(users)
   } catch (error) {
-    console.error('[API ROUTE ERROR !! >>> /api/users ]', error)
+    console.error('[API ROUTE ERROR !! >>> GET /api/users ]', error)
     return NextResponse.json({ error: RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR }, { status: 500 })
   }
 }

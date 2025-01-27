@@ -7,11 +7,12 @@ import { GymSchemaType } from '@/validations'
 import { useFormContext } from 'react-hook-form'
 
 interface Props {
+  station: GymSchemaType['stations'][0]
   count: number
   handleRemove: (index: number) => void
 }
 
-export const StationInputForm = ({ count, handleRemove }: Props) => {
+export const StationInputForm = ({ station, count, handleRemove }: Props) => {
   const form = useFormContext<GymSchemaType>()
   const { displayCompanyList, displayLineList, displayStationList } = useSelectList()
 
@@ -21,18 +22,21 @@ export const StationInputForm = ({ count, handleRemove }: Props) => {
       <SelectInput
         name={`stations.${count}.companyCode`}
         items={displayCompanyList(form.getValues('prefectureCode'))}
+        defaultValues={station.companyCode}
         placeholder="鉄道会社"
       />
       {/* 路線 */}
       <SelectInput
         name={`stations.${count}.lineCode`}
         items={displayLineList(form.getValues('prefectureCode'), form.getValues(`stations.${count}.companyCode`))}
+        defaultValues={station.lineCode}
         placeholder="路線"
       />
       {/* 駅名 */}
       <SelectInput
         name={`stations.${count}.stationCode`}
         items={displayStationList(form.getValues(`stations.${count}.lineCode`))}
+        defaultValues={station.stationCode}
         placeholder="駅名"
       />
       {count > 0 ? (

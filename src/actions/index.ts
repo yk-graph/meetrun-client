@@ -7,5 +7,6 @@ export { logout } from './auth/logout'
 export { register } from './auth/register'
 // gyms
 export { createGym } from './gyms/create-gym'
+export { updateGym } from './gyms/update-gym'
 // images
 export { uploadGoogleStorage } from './images/upload-google-storage'

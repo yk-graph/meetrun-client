@@ -5,7 +5,7 @@ export { type ActionResponse } from './action'
 export { type CityCodeType, type PrefectureCodeType, type SelectOptionType } from './common'
 
 // gym
-export { type GymIndexSearchParams, type GymIndexResponse } from './gym'
+export { type GymIndexSearchParams, type GymIndexResponse, type GymResponse } from './gym'
 
 // staff
 export { type StaffIndexResponse } from './staff'

@@ -1,26 +1,42 @@
 'use client'
 
 import { APIProvider, Map, MapMouseEvent, Marker } from '@vis.gl/react-google-maps'
-import { useCallback, useState } from 'react'
+import Image from 'next/image'
+import { use, useCallback, useEffect, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
+import { AdminFormHeader } from '@/components/common'
+import { GridContainer } from '@/components/container'
 import { ImageInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { useSelectList } from '@/hooks'
 import { GymSchemaType } from '@/validations'
 
 import { StaffInputForm } from './staff-input-form'
 import { StationInputForm } from './station-input-form'
-import { GridContainer } from '@/components/container'
 
-export const CreateGymForm = () => {
+interface Props {
+  type: 'create' | 'update'
+}
+
+export const GymForm = ({ type }: Props) => {
   const form = useFormContext<GymSchemaType>()
   const { displayPrefectureList, displayCityList } = useSelectList()
-  const [stationCount, setStationCount] = useState(1)
+  const [addImage, setAddImage] = useState(type === 'update') // 画像追加ボタンの表示制御
 
   // 駅の入力値を検知する
   const watchedStations = form.watch('stations')
+
+  useEffect(() => {
+    if (watchedStations.length === 0) {
+      form.setValue('stations', [{ companyCode: '', lineCode: '', stationCode: '' }], {
+        shouldValidate: true,
+        shouldDirty: true,
+      })
+    }
+  }, [watchedStations])
 
   const handleClickMap = useCallback(
     (event: MapMouseEvent) => {
@@ -49,37 +65,41 @@ export const CreateGymForm = () => {
   )
 
   const handleAddStation = () => {
-    setStationCount((prev) => prev + 1)
+    form.setValue('stations', [...watchedStations, { companyCode: '', lineCode: '', stationCode: '' }], {
+      shouldValidate: true,
+      shouldDirty: true,
+    })
   }
 
   const handleRemoveStation = (index: number) => {
-    setStationCount((prev) => prev - 1)
     form.setValue(
       'stations',
       watchedStations.filter((_, i) => i !== index),
+      {
+        shouldValidate: true,
+        shouldDirty: true,
+      },
     )
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <section className="space-y-4">
-        <h2 className="text-sm text-slate-500 font-bold border-b border-slate-300">スタッフ情報</h2>
+        <AdminFormHeader title="スタッフ情報" subText="必ず1名以上を選択 *複数選択可" />
         {/* ジムスタッフ */}
         <div className="space-y-2">
-          <div className="flex items-center gap-x-4">
-            <Label className="text-sm">ジムスタッフ</Label>
-            <p className="text-xs">*1名以上選択してください</p>
-          </div>
+          <Label className="text-sm">ジムスタッフ</Label>
           <StaffInputForm />
         </div>
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-sm text-slate-500 font-bold border-b border-slate-300">ジム情報</h2>
+        <AdminFormHeader title="ジム情報" subText="すべての項目は入力必須です" />
         {/* ジム名 */}
         <TextInput
           name="name"
           label="ジム名"
+          placeholder="恵比寿"
           description="10文字以内で入力してください *ユーザー画面の表示は「MeetRun + ジム名」になります"
         />
 
@@ -87,27 +107,27 @@ export const CreateGymForm = () => {
         <TextareaInput
           name="tagline"
           label="ジムのPR文章"
+          placeholder="ランニングを楽しむためのジムです"
           description="120文字以内でジムのPR文章を入力してください *改行はそのまま反映されます"
         />
-
-        {/* ジムの画像 */}
-        <GridContainer minmax={480} gap={4}>
-          <ImageInput name="imageFile" label="ジムの画像" description="5MB以下 JPEGまたはPNG画像" />
-        </GridContainer>
 
         {/* エリア情報 */}
         <div className="flex items-center gap-x-4">
           <SelectInput
             name="prefectureCode"
             label="都道府県"
+            placeholder="都道府県"
             items={displayPrefectureList}
             description="ジムの所在地の都道府県を選択してください"
+            defaultValues={form.getValues('prefectureCode')}
           />
           <SelectInput
             name="cityCode"
             label="市区町村"
+            placeholder="市区町村"
             items={displayCityList(form.getValues('prefectureCode'))}
             description="ジムの所在地の市区町村を選択してください"
+            defaultValues={form.getValues('cityCode')}
           />
         </div>
 
@@ -119,17 +139,18 @@ export const CreateGymForm = () => {
             <Badge onClick={handleAddStation}>+駅を追加</Badge>
           </div>
           <div className="space-y-4">
-            {Array.from({ length: stationCount }).map((_, index) => (
-              <StationInputForm key={index} count={index} handleRemove={handleRemoveStation} />
+            {form.getValues('stations').map((station, index) => (
+              <StationInputForm key={index} station={station} count={index} handleRemove={handleRemoveStation} />
             ))}
           </div>
         </div>
 
-        {/* アクセス情報 */}
+        {/* ジム情報 */}
         <TextareaInput
-          name="access"
-          label="アクセス情報"
-          description="120文字以内でジムまでのアクセス情報や集合場所の公園名などを入力してください *改行はそのまま反映されます"
+          name="info"
+          label="ジム情報"
+          placeholder="ジムまでのアクセス, 近隣の施設情報, ジムの特徴など"
+          description="120文字以内でジム情報を入力してください *改行はそのまま反映されます"
         />
 
         {/* ジムの所在地情報 */}
@@ -155,7 +176,39 @@ export const CreateGymForm = () => {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-sm text-slate-500 font-bold border-b border-slate-300">SEO情報</h2>
+        <AdminFormHeader
+          title="ジム画像"
+          subText="テンプレの画像 もしくは オリジナルの画像のいずれかを選択してください"
+        />
+
+        {/* 既存の画像URL *更新のみ */}
+        {type === 'update' && (
+          <GridContainer minmax={480} gap={4}>
+            <Button variant={'outline'} type="reset" onClick={() => setAddImage((prev) => !prev)}>
+              {addImage ? '現在の画像から変更する' : '画像を変更せずに登録されている画像を使う'}
+            </Button>
+            <div className="relative aspect-video bg-slate-50 rounded-md overflow-hidden">
+              <Image
+                src={form.getValues('currentImageUrl')!}
+                alt="プログラム画像"
+                fill
+                sizes="100%"
+                priority={true}
+                className="absolute object-cover"
+              />
+            </div>
+          </GridContainer>
+        )}
+        {/* ジムの画像 */}
+        {(type === 'create' || !addImage) && (
+          <GridContainer minmax={480} gap={4}>
+            <ImageInput name="imageFile" label="ジムの画像" description="5MB以下 JPEGまたはPNG画像" />
+          </GridContainer>
+        )}
+      </section>
+
+      <section className="space-y-4">
+        <AdminFormHeader title="SEO情報" />
         {/* SEOタイトル */}
         <TextInput name="metaTitle" label="SEOタイトル" description="40文字以内で入力してください" />
 

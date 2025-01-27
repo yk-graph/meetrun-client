@@ -4,11 +4,13 @@ import { GymStationSchema } from './gym-station'
 import { ImageFileSchema } from './image-file'
 
 export const GymSchema = z.object({
+  id: z.string(),
   name: z.string().min(1, 'ジム名の入力は必須です').max(10, '10文字以内で入力してください'),
   tagline: z.string().min(1, 'キャッチコピーの入力は必須です').max(120, '120文字以内で入力してください'),
   imageFile: ImageFileSchema, // 入力フォームでは画像ファイルのバリデーションを実行 *実際に保存する値はGoogleCloudStorageのURLになる
   imageUrl: z.string().nullable().optional(), // 画像ファイルのGoogleCloudStorageのURL
-  access: z.string().min(1, 'アクセス情報の入力は必須です').max(120, '120文字以内で入力してください'),
+  currentImageUrl: z.string().nullable().optional(), // 現在登録されている画像のURL *submit時にはデータは送らない
+  info: z.string().min(1, 'ジム情報の入力は必須です').max(120, '120文字以内で入力してください'),
   prefectureCode: z.string(),
   cityCode: z.string(),
   lat: z
@@ -29,6 +31,13 @@ export const GymSchema = z.object({
   metaDescription: z.string().min(1, 'SEOのディスクリプションの入力は必須です').max(80, '80文字以内で入力してください'),
   staffs: z.array(z.string()).min(1, 'ジムスタッフの登録は必須です'),
   stations: z.array(GymStationSchema).min(1, '最寄り駅の登録は必須です'),
+  selectUsers: z.array(
+    z.object({
+      userId: z.string(),
+      name: z.string(),
+      avatarUrl: z.string(),
+    }),
+  ), // ジムスタッフの選択ユーザー情報を保持するためのスキーマ *データ送信時には削除される
 })
 
 export type GymSchemaType = z.infer<typeof GymSchema>
