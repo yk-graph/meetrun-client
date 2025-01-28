@@ -57,7 +57,7 @@ export default async function GymDetailPage({ params }: Props) {
           coverImage={gym.imageUrl}
           title={gym.name}
           bottomContents={
-            <Link href={`/admin/gyms/${gym.id}`} className="text-sm text-white">
+            <Link href={`/admin/gyms/${gym.id}/edit`} className="text-sm text-white">
               edit
             </Link>
           }
