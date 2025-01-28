@@ -31,7 +31,7 @@ async function NearAreaGymsSection({ lat, lng, gymId }: Props) {
         {!!gyms.length ? (
           gyms.map((gym) => <GymIndexCard key={gym.id} href={`/gyms/${gym.id}`} src={gym.imageUrl} title={gym.name} />)
         ) : (
-          <p className="text-sm bg-slate-500">近隣のジムが見つかりませんでした。</p>
+          <p className="text-sm text-slate-500">近隣のジムが見つかりませんでした。</p>
         )}
       </GridContainer>
     </section>
