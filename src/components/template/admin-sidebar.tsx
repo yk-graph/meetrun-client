@@ -18,22 +18,22 @@ const items = [
   {
     title: 'Gym',
     links: [
-      { title: 'Index', url: '/admin/gyms' },
-      { title: 'Create', url: '/admin/gyms/new' },
+      { title: 'ジム一覧', url: '/admin/gyms' },
+      { title: '新規作成', url: '/admin/gyms/new' },
     ],
   },
   {
     title: 'Program',
     links: [
-      { title: 'Index', url: '/admin/programs' },
-      { title: 'Create', url: '/admin/programs/new' },
+      { title: 'プログラム一覧', url: '/admin/programs' },
+      { title: '新規作成', url: '/admin/programs/new' },
     ],
   },
   {
     title: 'User',
     links: [
-      { title: 'Index', url: '/admin/users' },
-      { title: 'Create', url: '/admin/users/new' },
+      { title: 'ユーザー一覧', url: '/admin/users' },
+      { title: 'ユーザー登録', url: '/admin/users/new' },
     ],
   },
 ]
