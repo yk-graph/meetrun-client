@@ -2,7 +2,7 @@
 
 import { APIProvider, Map, MapMouseEvent, Marker } from '@vis.gl/react-google-maps'
 import Image from 'next/image'
-import { use, useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { AdminFormHeader } from '@/components/common'
@@ -36,7 +36,7 @@ export const GymForm = ({ type }: Props) => {
         shouldDirty: true,
       })
     }
-  }, [watchedStations])
+  }, [form, watchedStations])
 
   const handleClickMap = useCallback(
     (event: MapMouseEvent) => {

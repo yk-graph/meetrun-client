@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { MarkerClusterer, SuperClusterAlgorithm, type Marker } from '@googlemaps/markerclusterer'
@@ -19,7 +18,6 @@ interface Props {
 }
 
 export const ClusteredMarkers = ({ gymLocations, buttonLabel, prefixHref }: Props) => {
-  const router = useRouter()
   const [markers, setMarkers] = useState<{ [key: string]: Marker }>({})
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
 
