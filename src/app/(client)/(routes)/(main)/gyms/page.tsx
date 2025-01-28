@@ -24,7 +24,7 @@ const GymMap = dynamic(() => import('@/components/map/gym-index/gym-map').then((
 })
 
 async function fetchGymLocations(): Promise<GymLocation[]> {
-  const res = await fetch(`${process.env.API_URL}/locations`, {
+  const res = await fetch(`${process.env.API_URL}/gym-locations`, {
     cache: 'no-cache',
   })
 

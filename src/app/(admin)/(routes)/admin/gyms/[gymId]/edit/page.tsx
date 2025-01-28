@@ -3,12 +3,11 @@ import { notFound } from 'next/navigation'
 import { GymForm, UpdateGymProvider } from '@/components/form'
 import { type GymResponse } from '@/types'
 
-async function fetchGym(gymId: string): Promise<GymResponse | undefined> {
+async function fetchGym(gymId: string): Promise<GymResponse | null> {
   const res = await fetch(`${process.env.API_URL}/gyms/${gymId}`, {
     cache: 'no-cache',
   })
-  if (!res.ok) return undefined
-  return await res.json()
+  return res.ok ? res.json() : null
 }
 
 export default async function AdminGymUpdatePage({ params }: { params: { gymId: string } }) {
@@ -20,7 +19,7 @@ export default async function AdminGymUpdatePage({ params }: { params: { gymId: 
 
   return (
     <section className="space-y-4">
-      <h1 className="text-lg font-bold text-slate-500">ジム修正</h1>
+      <h1 className="text-lg font-bold text-slate-500">ジム情報の更新</h1>
       <UpdateGymProvider gym={gym}>
         <GymForm type="update" />
       </UpdateGymProvider>

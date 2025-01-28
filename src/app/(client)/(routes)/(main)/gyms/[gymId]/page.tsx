@@ -1,24 +1,14 @@
 import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { Gym } from '@prisma/client'
-import { GymResponse } from '@/types'
+import { type GymResponse } from '@/types'
 
 // gym情報を取得する関数
 async function fetchGym(gymId: string): Promise<GymResponse | null> {
   const res = await fetch(`${process.env.API_URL}/gyms/${gymId}`, {
-    cache: 'no-cache',
+    next: { revalidate: 60 },
   })
   return res.ok ? res.json() : null
-}
-
-// SSGとして生成するパラメータを返す関数
-export async function generateStaticParams(): Promise<{ gymId: string }[]> {
-  const res = await fetch(`${process.env.API_URL}/gyms`, {
-    cache: 'no-cache',
-  })
-  const gyms: Gym[] = await res.json()
-  return gyms.map(({ id }) => ({ gymId: id }))
 }
 
 // metadataを生成する関数

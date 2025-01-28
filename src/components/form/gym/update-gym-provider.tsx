@@ -52,8 +52,6 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
     mode: 'onChange',
   })
 
-  console.log(form.watch())
-
   const onSubmit = (values: GymSchemaType) => {
     const file = values.imageFile
 
