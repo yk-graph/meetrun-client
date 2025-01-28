@@ -44,7 +44,7 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
       </TableHeader>
       <TableBody>
         {gyms.map((gym) => (
-          <TableRow>
+          <TableRow key={gym.id}>
             <TableCell className="text-sm truncate">{gym.name}</TableCell>
             <TableCell className="text-sm truncate">
               <span>{convertPrefectureCodeToName(gym.prefectureCode)}</span>
