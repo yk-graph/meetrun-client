@@ -7,7 +7,7 @@ import { prisma } from '@/lib/prisma'
 
 export async function GET(_: NextRequest, { params }: { params: { gymId: string } }) {
   try {
-    const gyms = await prisma.gym.findUnique({
+    const gym = await prisma.gym.findUnique({
       where: {
         id: params.gymId,
       },
@@ -21,11 +21,11 @@ export async function GET(_: NextRequest, { params }: { params: { gymId: string 
       },
     })
 
-    if (!gyms) {
+    if (!gym) {
       return NextResponse.json({ error: RESPONSE_MESSAGE.GYM_NOT_FOUND }, { status: 404 })
     }
 
-    return NextResponse.json(gyms)
+    return NextResponse.json(gym)
   } catch (error) {
     console.error('[API ROUTE ERROR !! >>> GET /api/gyms/:gymId ]', error)
     return NextResponse.json({ error: RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR }, { status: 500 })

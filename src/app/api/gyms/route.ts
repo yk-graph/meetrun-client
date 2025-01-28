@@ -14,6 +14,8 @@ export async function GET(req: NextRequest) {
     const stationCodes = searchParams.getAll('stationCodes').map(Number)
     const staffId = searchParams.get('staffId')
     const keyword = searchParams.get('keyword')
+    const lat = Number(searchParams.get('lat'))
+    const lng = Number(searchParams.get('lng'))
     const page = Number(searchParams.get('page'))
     const order =
       searchParams.get('order') === 'asc' || searchParams.get('order') === 'desc'
@@ -26,6 +28,8 @@ export async function GET(req: NextRequest) {
         prefectureCode: prefectureCode || undefined,
         cityCode: cityCodes.length ? { in: cityCodes } : undefined,
         staffs: staffId ? { some: { userId: staffId } } : undefined,
+        lat: lat ? { gt: lat - 0.015, lt: lat + 0.015 } : undefined,
+        lng: lng ? { gt: lng - 0.015, lt: lng + 0.015 } : undefined,
         stations: lineCode
           ? { some: { lineCode } }
           : stationCodes.length

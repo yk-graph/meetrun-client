@@ -5,9 +5,12 @@ import { PageContainer } from '@/components/container'
 import { MainTopContent } from '@/components/template'
 import { type GymResponse } from '@/types'
 
+import DetailSection from './_server/detail-section'
+import NearAreaGymsSection from './_server/near-area-gyms-section'
+import NearAreaUsersSection from './_server/near-area-users-section'
 import ProgramSection from './_server/program-section'
-import TaglineSection from './_server/tagline-section'
 import StaffSection from './_server/staff-section'
+import TaglineSection from './_server/tagline-section'
 
 interface Props {
   params: { gymId: string }
@@ -50,6 +53,9 @@ export default async function GymDetailPage({ params }: Props) {
       <TaglineSection tagline={gym.tagline} />
       <StaffSection staffs={gym.staffs} />
       <ProgramSection />
+      <DetailSection gym={gym} />
+      <NearAreaUsersSection />
+      <NearAreaGymsSection lat={gym.lat.toString()} lng={gym.lng.toString()} />
     </PageContainer>
   )
 }

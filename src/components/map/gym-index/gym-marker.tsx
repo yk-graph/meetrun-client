@@ -20,8 +20,6 @@ export const GymMarker = ({ gymLocation, onClick, setMarkerRef }: Props) => {
     [setMarkerRef, gymLocation.id],
   )
 
-  console.log(gymLocation)
-
   return (
     <AdvancedMarker position={gymLocation.position} ref={ref} onClick={handleClick}>
       <div className="p-2 border-brand border-2 bg-white rounded-full">

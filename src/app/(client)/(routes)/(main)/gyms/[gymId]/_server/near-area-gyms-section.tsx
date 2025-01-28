@@ -1,0 +1,36 @@
+import { GymIndexCard } from '@/components/card'
+import { Heading } from '@/components/common'
+import { GridContainer } from '@/components/container'
+import { GymIndexResponse } from '@/types'
+import { generateGymIndexQuery } from '@/utils'
+
+async function fetchGyms(searchParams: { lat: string; lng: string }): Promise<GymIndexResponse[]> {
+  const query = generateGymIndexQuery(searchParams)
+
+  const res = await fetch(`${process.env.API_URL}/gyms?${query}`, {
+    cache: 'no-store',
+  })
+
+  return await res.json()
+}
+
+interface Props {
+  lat: string
+  lng: string
+}
+
+async function NearAreaGymsSection({ lat, lng }: Props) {
+  const gyms = await fetchGyms({ lat, lng })
+
+  return (
+    <section>
+      <Heading tag="h2" text="近隣のジム" subText="Near Area Gyms" />
+      <GridContainer minmax={160} gap={4}>
+        {gyms &&
+          gyms.map((gym) => <GymIndexCard key={gym.id} href={`/gyms/${gym.id}`} src={gym.imageUrl} title={gym.name} />)}
+      </GridContainer>
+    </section>
+  )
+}
+
+export default NearAreaGymsSection

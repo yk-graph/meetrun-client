@@ -7,6 +7,8 @@ export type GymIndexSearchParams = {
   stationCodes?: string[]
   staffId?: string
   keyword?: string
+  lat?: string
+  lng?: string
   page?: string
   order?: 'desc' | 'asc'
 }
