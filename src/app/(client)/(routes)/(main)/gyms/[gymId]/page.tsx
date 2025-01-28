@@ -1,7 +1,17 @@
 import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { PageContainer } from '@/components/container'
+import { MainTopContent } from '@/components/template'
 import { type GymResponse } from '@/types'
+
+import ProgramSection from './_server/program-section'
+import TaglineSection from './_server/tagline-section'
+import StaffSection from './_server/staff-section'
+
+interface Props {
+  params: { gymId: string }
+}
 
 // gym情報を取得する関数
 async function fetchGym(gymId: string): Promise<GymResponse | null> {
@@ -12,10 +22,7 @@ async function fetchGym(gymId: string): Promise<GymResponse | null> {
 }
 
 // metadataを生成する関数
-export async function generateMetadata(
-  { params }: { params: { gymId: string } },
-  parent: ResolvingMetadata,
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
   const gym = await fetchGym(params.gymId)
 
   // 親メタデータにアクセスして拡張する（置換しない）ことができます
@@ -28,20 +35,21 @@ export async function generateMetadata(
       'ランニングやウォーキングなど、ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
     keywords: ['ミートラン', 'アウトドア', '運動', 'フィットネス', 'ジム', 'ランニング'],
     openGraph: {
-      images: [`/image/gym/${gym?.imageUrl} || '/image/common/top-main.jpg'`, ...previousImages],
+      images: [`/image/gym/${gym?.imageUrl}` || '/image/common/top-main.jpg', ...previousImages],
     },
   }
 }
 
-export default async function GymDetailPage({ params }: { params: { gymId: string } }) {
+export default async function GymDetailPage({ params }: Props) {
   const gym = await fetchGym(params.gymId)
 
   if (!gym) notFound()
 
   return (
-    <div>
-      <h1>{gym.name}</h1>
-      <p>{gym.tagline}</p>
-    </div>
+    <PageContainer containerSize="sm" topContent={<MainTopContent coverImage={gym.imageUrl} title={gym.name} />}>
+      <TaglineSection tagline={gym.tagline} />
+      <StaffSection staffs={gym.staffs} />
+      <ProgramSection />
+    </PageContainer>
   )
 }
