@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 
 interface Props {
-  height?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+  height?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
 }
 
 export const LoadingDot = ({ height = 'md' }: Props) => {
@@ -15,6 +15,7 @@ export const LoadingDot = ({ height = 'md' }: Props) => {
         height === 'md' && 'h-40',
         height === 'lg' && 'h-60',
         height === 'xl' && 'h-80',
+        height === 'full' && 'h-full',
       )}
     >
       <div className="animate-ping h-2 w-2 bg-slate-700 rounded-full"></div>

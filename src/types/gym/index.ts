@@ -25,3 +25,18 @@ export type GymResponse = Gym & {
   programs: Program[]
   stations: GymStation[]
 }
+
+export type GymLocation = {
+  id: Gym['id']
+  name: Gym['name']
+  imageUrl: Gym['imageUrl']
+  position: {
+    lat: number
+    lng: number
+  }
+}
+
+export type GetGymLocationsResult = {
+  data: GymLocation[] | []
+  success: boolean
+}

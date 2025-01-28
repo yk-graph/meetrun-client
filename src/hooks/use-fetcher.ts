@@ -8,9 +8,9 @@ async function fetcher(key: string) {
 }
 
 export function useFetcher() {
+  // ユーザー名でユーザーを検索する
   const fetchUserByName = (name: string) => {
     const { data, error, isLoading } = useSWR<User[]>(`/api/users?name=${name}`, fetcher)
-
     return { users: data, error, isLoading }
   }
 
