@@ -73,6 +73,13 @@ export const AdminSidebar = () => {
             <SidebarMenu>
               <SidebarMenuItem className="my-2">
                 <SidebarMenuButton asChild>
+                  <Link href={'/gyms'}>
+                    <button>Map</button>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem className="my-2">
+                <SidebarMenuButton asChild>
                   <form action={logout}>
                     <button>Logout</button>
                   </form>
