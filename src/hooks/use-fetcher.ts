@@ -9,10 +9,7 @@ async function fetcher(key: string) {
 
 export function useFetcher() {
   const fetchUserByName = (name: string) => {
-    const { data, error, isLoading } = useSWR<User[]>(
-      `${process.env.NEXT_PUBLIC_APP_URL}/api/users?name=${name}`,
-      fetcher,
-    )
+    const { data, error, isLoading } = useSWR<User[]>(`/api/users?name=${name}`, fetcher)
 
     return { users: data, error, isLoading }
   }
