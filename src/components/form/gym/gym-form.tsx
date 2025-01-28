@@ -96,19 +96,14 @@ export const GymForm = ({ type }: Props) => {
       <section className="space-y-4">
         <AdminFormHeader title="ジム情報" subText="すべての項目は入力必須です" />
         {/* ジム名 */}
-        <TextInput
-          name="name"
-          label="ジム名"
-          placeholder="恵比寿"
-          description="10文字以内で入力してください *ユーザー画面の表示は「MeetRun + ジム名」になります"
-        />
+        <TextInput name="name" label="ジム名" placeholder="恵比寿" />
 
         {/* ジムのPR文章 */}
         <TextareaInput
           name="tagline"
           label="ジムのPR文章"
           placeholder="ランニングを楽しむためのジムです"
-          description="120文字以内でジムのPR文章を入力してください *改行はそのまま反映されます"
+          description="改行はそのまま反映されます"
         />
 
         {/* エリア情報 */}
@@ -118,7 +113,6 @@ export const GymForm = ({ type }: Props) => {
             label="都道府県"
             placeholder="都道府県"
             items={displayPrefectureList}
-            description="ジムの所在地の都道府県を選択してください"
             defaultValues={form.getValues('prefectureCode')}
           />
           <SelectInput
@@ -126,7 +120,6 @@ export const GymForm = ({ type }: Props) => {
             label="市区町村"
             placeholder="市区町村"
             items={displayCityList(form.getValues('prefectureCode'))}
-            description="ジムの所在地の市区町村を選択してください"
             defaultValues={form.getValues('cityCode')}
           />
         </div>
@@ -150,7 +143,7 @@ export const GymForm = ({ type }: Props) => {
           name="info"
           label="ジム情報"
           placeholder="ジムまでのアクセス, 近隣の施設情報, ジムの特徴など"
-          description="120文字以内でジム情報を入力してください *改行はそのまま反映されます"
+          description="改行はそのまま反映されます"
         />
 
         {/* ジムの所在地情報 */}
@@ -178,7 +171,7 @@ export const GymForm = ({ type }: Props) => {
       <section className="space-y-4">
         <AdminFormHeader
           title="ジム画像"
-          subText="テンプレの画像 もしくは オリジナルの画像のいずれかを選択してください"
+          subText="画像ファイルが大きすぎると登録できないので圧縮ツールなどでサイズを調整してください"
         />
 
         {/* 既存の画像URL *更新のみ */}

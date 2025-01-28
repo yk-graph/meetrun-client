@@ -114,7 +114,7 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
 
         <div className="flex items-center justify-center">
           <LoadingButton size={'sm'} type={'submit'} disabled={!form.formState.isValid} loading={isPending}>
-            ジムを作成する
+            ジム情報を更新する
           </LoadingButton>
         </div>
       </form>
