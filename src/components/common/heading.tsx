@@ -12,7 +12,7 @@ interface Props {
 
 export const Heading = ({ tag = 'h2', text, subText, description, linkButton, noMargin = false }: Props) => {
   return (
-    <div className={cn('space-y-1 mb-4 sm:mb-8', noMargin && 'mb-2 sm:mb-2', tag === 'h1' && 'sm:mb-8', tag === 'h2')}>
+    <div className={cn('space-y-1 mb-4 sm:mb-6', noMargin && 'mb-2 sm:mb-2', tag === 'h1' && 'sm:mb-8', tag === 'h2')}>
       {subText && <p className="text-sm text-secondary font-bold">{subText}</p>}
       {tag === 'h1' && (
         <h1 className="text-2xl font-bold flex justify-between items-center">

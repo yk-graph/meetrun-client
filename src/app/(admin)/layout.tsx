@@ -1,11 +1,20 @@
+import { redirect } from 'next/navigation'
+
 import { AdminHeader, AdminSidebar } from '@/components/template'
 import { SidebarProvider } from '@/components/ui/sidebar'
+import { auth } from '@/lib/auth'
 
 interface Props {
   children: React.ReactNode
 }
 
 export default async function AdminLayout({ children }: Props) {
+  const session = await auth()
+
+  if (!session?.user) {
+    redirect('/')
+  }
+
   return (
     <SidebarProvider>
       <AdminSidebar />
