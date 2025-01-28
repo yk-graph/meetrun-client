@@ -61,7 +61,7 @@ export const StaffInputForm = () => {
             value={inputUserName}
             onChange={(event) => setUserName(event.target.value)}
           />
-          {isError && <p className="text-sm text-red-500">スタッフを選択してください</p>}
+          {isError && <p className="text-sm text-red-500">ジムスタッフの登録は必須です</p>}
         </div>
 
         {/* 選択中のユーザーを表示 */}

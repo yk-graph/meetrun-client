@@ -27,13 +27,15 @@ async function NearAreaGymsSection({ lat, lng, gymId }: Props) {
   return (
     <section>
       <Heading tag="h2" text="近隣のジム" subText="Near Area Gyms" />
-      <GridContainer minmax={160} gap={4}>
-        {!!gyms.length ? (
-          gyms.map((gym) => <GymIndexCard key={gym.id} href={`/gyms/${gym.id}`} src={gym.imageUrl} title={gym.name} />)
-        ) : (
-          <p className="text-sm text-slate-500">近隣のジムが見つかりませんでした。</p>
-        )}
-      </GridContainer>
+      {!!gyms.length ? (
+        <GridContainer minmax={160} gap={4}>
+          {gyms.map((gym) => (
+            <GymIndexCard key={gym.id} href={`/gyms/${gym.id}`} src={gym.imageUrl} title={gym.name} />
+          ))}
+        </GridContainer>
+      ) : (
+        <p className="text-sm text-slate-500">近隣のジムが見つかりませんでした。</p>
+      )}
     </section>
   )
 }
