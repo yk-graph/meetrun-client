@@ -17,17 +17,22 @@ async function fetchGyms(searchParams: { lat: string; lng: string }): Promise<Gy
 interface Props {
   lat: string
   lng: string
+  gymId: string
 }
 
-async function NearAreaGymsSection({ lat, lng }: Props) {
-  const gyms = await fetchGyms({ lat, lng })
+async function NearAreaGymsSection({ lat, lng, gymId }: Props) {
+  const fetchData = await fetchGyms({ lat, lng })
+  const gyms = fetchData.filter((gym) => gym.id !== gymId)
 
   return (
     <section>
       <Heading tag="h2" text="近隣のジム" subText="Near Area Gyms" />
       <GridContainer minmax={160} gap={4}>
-        {gyms &&
-          gyms.map((gym) => <GymIndexCard key={gym.id} href={`/gyms/${gym.id}`} src={gym.imageUrl} title={gym.name} />)}
+        {!!gyms.length ? (
+          gyms.map((gym) => <GymIndexCard key={gym.id} href={`/gyms/${gym.id}`} src={gym.imageUrl} title={gym.name} />)
+        ) : (
+          <p className="text-sm bg-slate-500">近隣のジムが見つかりませんでした。</p>
+        )}
       </GridContainer>
     </section>
   )
