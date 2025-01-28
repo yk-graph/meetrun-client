@@ -15,11 +15,11 @@ import {
 async function fetchGyms(searchParams: GymIndexSearchParams): Promise<GymIndexResponse[]> {
   const query = generateGymIndexQuery(searchParams)
 
-  const data = await fetch(`${process.env.API_URL}/gyms?${query}`, {
+  const res = await fetch(`${process.env.API_URL}/gyms?${query}`, {
     cache: 'no-cache',
   })
 
-  return await data.json()
+  return await res.json()
 }
 
 async function GymResult({ ...props }: GymIndexSearchParams) {

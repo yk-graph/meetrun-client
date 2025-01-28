@@ -3,11 +3,11 @@ import { StaffIndexResponse } from '@/types'
 import GymSearchTerms from '../_components/gym-search-terms'
 
 async function fetchStaffs(): Promise<StaffIndexResponse[]> {
-  const data = await fetch(`${process.env.API_URL}/staffs`, {
+  const res = await fetch(`${process.env.API_URL}/staffs`, {
     cache: 'no-cache',
   })
 
-  return await data.json()
+  return await res.json()
 }
 
 async function GymSearchBox() {

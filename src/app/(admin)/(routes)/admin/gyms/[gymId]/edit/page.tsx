@@ -8,7 +8,7 @@ async function fetchGym(gymId: string): Promise<GymResponse | undefined> {
     cache: 'no-cache',
   })
   if (!res.ok) return undefined
-  return res.json()
+  return await res.json()
 }
 
 export default async function AdminGymUpdatePage({ params }: { params: { gymId: string } }) {
