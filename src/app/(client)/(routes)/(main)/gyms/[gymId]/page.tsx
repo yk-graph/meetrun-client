@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
       'ランニングやウォーキングなど、ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
     keywords: ['ミートラン', 'アウトドア', '運動', 'フィットネス', 'ジム', 'ランニング'],
     openGraph: {
-      images: [`/image/gym/${gym?.imageUrl}` || '/image/common/top-main.jpg', ...previousImages],
+      images: [gym?.imageUrl || '/image/common/top-main.jpg', ...previousImages],
     },
   }
 }
