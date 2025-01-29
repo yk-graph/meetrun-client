@@ -9,36 +9,34 @@ import toast from 'react-hot-toast'
 import { createGym, uploadGoogleStorage } from '@/actions'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { RESPONSE_MESSAGE } from '@/constants'
-import { GymSchema, type GymSchemaType } from '@/validations'
+import { ProgramSchema, type ProgramSchemaType } from '@/validations'
 
 export const CreateProgramProvider: FC<PropsWithChildren> = ({ children }) => {
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
 
-  const form = useForm<GymSchemaType>({
-    resolver: zodResolver(GymSchema),
+  const form = useForm<ProgramSchemaType>({
+    resolver: zodResolver(ProgramSchema),
     defaultValues: {
       id: '',
-      name: '',
+      creatorId: '',
+      title: '',
+      description: '',
       metaTitle: '',
       metaDescription: '',
-      tagline: '',
+      category: undefined,
       imageFile: undefined,
       imageUrl: undefined,
       currentImageUrl: undefined,
-      prefectureCode: '',
-      cityCode: '',
+      fee: '',
+      message: '',
       info: '',
-      lat: 35.681236, // Tokyo Station
-      lng: 139.7673068, // Tokyo Station
-      staffs: [],
-      stations: [],
-      selectUsers: [],
+      notes: [],
     },
     mode: 'onChange',
   })
 
-  const onSubmit = (values: GymSchemaType) => {
+  const onSubmit = (values: ProgramSchemaType) => {
     const file = values.imageFile
 
     // 画像ファイルがない場合はエラーを表示する
@@ -49,7 +47,7 @@ export const CreateProgramProvider: FC<PropsWithChildren> = ({ children }) => {
 
     startTransition(() => {
       // 1. GoogleCloudStorageにアップロードする
-      uploadGoogleStorage({ file, dirName: 'gyms' })
+      uploadGoogleStorage({ file, dirName: 'programs' })
         .then((storageResult) => {
           if (!storageResult.success) {
             toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
@@ -63,17 +61,17 @@ export const CreateProgramProvider: FC<PropsWithChildren> = ({ children }) => {
           // 3. ユーザー情報を更新する
           return createGym(updateValues)
         })
-        .then((gymResult) => {
-          if (!gymResult.success) {
-            toast.error(gymResult.error)
-            throw new Error('Gym create failed')
+        .then((programResult) => {
+          if (!programResult.success) {
+            toast.error(programResult.error)
+            throw new Error('Program create failed')
           }
 
-          router.push('/admin/gyms')
-          toast.success(RESPONSE_MESSAGE.GYM_CREATE_SUCCESS)
+          router.push('/admin/programs')
+          toast.success(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
         })
         .catch((error) => {
-          if (error.message !== 'Image upload failed' && error.message !== 'Gym create failed') {
+          if (error.message !== 'Image upload failed' && error.message !== 'Program create failed') {
             toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
           }
         })
@@ -87,7 +85,7 @@ export const CreateProgramProvider: FC<PropsWithChildren> = ({ children }) => {
 
         <div className="flex items-center justify-center">
           <LoadingButton size={'sm'} type={'submit'} disabled={!form.formState.isValid} loading={isPending}>
-            ジムを作成する
+            プログラムを作成する
           </LoadingButton>
         </div>
       </form>
