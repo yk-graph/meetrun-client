@@ -29,14 +29,18 @@ async function DetailSection({ gym }: Props) {
   return (
     <section>
       <Heading tag="h2" text="ジムの情報" subText="Gym Infomation" />
-      <div className="space-y-4">
-        <InfoRow
-          title="ジム所在地"
-          body={`${convertPrefectureCodeToName(gym.prefectureCode)} ${convertCityCodeToName(gym.cityCode)}`}
-        />
-        <InfoRow title="駅情報" body={displayStations} />
-        <InfoRow title="ジム情報" body={gym.info || '未登録'} />
-        <InfoMap lat={Number(gym.lat)} lng={Number(gym.lng)} />
+      <div className="flex flex-col sm:flex-row gap-y-4 sm:gap-x-8">
+        <div className="space-y-4 sm:w-1/2">
+          <InfoRow
+            title="ジム所在地"
+            body={`${convertPrefectureCodeToName(gym.prefectureCode)} ${convertCityCodeToName(gym.cityCode)}`}
+          />
+          <InfoRow title="駅情報" body={displayStations} />
+          <InfoRow title="ジム情報" body={gym.info || '未登録'} />
+        </div>
+        <div className="sm:w-1/2">
+          <InfoMap lat={Number(gym.lat)} lng={Number(gym.lng)} />
+        </div>
       </div>
     </section>
   )
