@@ -119,7 +119,7 @@ export const GymForm = ({ type }: Props) => {
             name="cityCode"
             label="市区町村"
             placeholder="市区町村"
-            items={displayCityList(form.getValues('prefectureCode'))}
+            items={displayCityList(form.watch('prefectureCode'))}
             defaultValues={form.getValues('cityCode')}
           />
         </div>
