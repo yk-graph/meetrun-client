@@ -195,6 +195,7 @@ const GymSearchTerms = ({ staffItems }: Props) => {
     setSelectedStations([])
     setSelectedStaffId('')
     setSelectedKeyword('')
+    setSelectedPage('')
 
     router.push('/admin/gyms')
   }
