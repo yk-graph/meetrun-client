@@ -1,6 +1,9 @@
 import type { Metadata, ResolvingMetadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
+import { LoadingDot } from '@/components/common'
 import { PageContainer } from '@/components/container'
 import { MainTopContent } from '@/components/template'
 import { type GymResponse } from '@/types'
@@ -11,7 +14,6 @@ import NearAreaUsersSection from './_server/near-area-users-section'
 import ProgramSection from './_server/program-section'
 import StaffSection from './_server/staff-section'
 import TaglineSection from './_server/tagline-section'
-import Link from 'next/link'
 
 interface Props {
   params: { gymId: string }
@@ -69,7 +71,9 @@ export default async function GymDetailPage({ params }: Props) {
       <ProgramSection />
       <DetailSection gym={gym} />
       <NearAreaUsersSection />
-      <NearAreaGymsSection lat={gym.lat.toString()} lng={gym.lng.toString()} gymId={gym.id} />
+      <Suspense fallback={<LoadingDot />}>
+        <NearAreaGymsSection lat={gym.lat.toString()} lng={gym.lng.toString()} gymId={gym.id} />
+      </Suspense>
     </PageContainer>
   )
 }
