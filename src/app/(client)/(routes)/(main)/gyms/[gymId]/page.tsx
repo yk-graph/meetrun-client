@@ -10,7 +10,6 @@ import { type GymResponse } from '@/types'
 
 import DetailSection from './_server/detail-section'
 import NearAreaGymsSection from './_server/near-area-gyms-section'
-import NearAreaUsersSection from './_server/near-area-users-section'
 import ProgramSection from './_server/program-section'
 import StaffSection from './_server/staff-section'
 import TaglineSection from './_server/tagline-section'
@@ -24,7 +23,7 @@ async function fetchGym(gymId: string): Promise<GymResponse | null> {
   const res = await fetch(`${process.env.API_URL}/gyms/${gymId}`, {
     next: { revalidate: 60 },
   })
-  return res.ok ? res.json() : null
+  return res.ok ? await res.json() : null
 }
 
 // metadataを生成する関数
@@ -70,7 +69,6 @@ export default async function GymDetailPage({ params }: Props) {
       <StaffSection staffs={gym.staffs} />
       <ProgramSection />
       <DetailSection gym={gym} />
-      <NearAreaUsersSection />
       <Suspense fallback={<LoadingDot />}>
         <NearAreaGymsSection lat={gym.lat.toString()} lng={gym.lng.toString()} gymId={gym.id} />
       </Suspense>

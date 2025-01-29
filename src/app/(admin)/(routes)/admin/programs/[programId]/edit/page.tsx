@@ -7,7 +7,7 @@ async function fetchProgram(programId: string): Promise<ProgramResponse | null> 
   const res = await fetch(`${process.env.API_URL}/programs/${programId}`, {
     cache: 'no-store',
   })
-  return res.ok ? res.json() : null
+  return res.ok ? await res.json() : null
 }
 
 export default async function AdminProgramUpdatePage({ params }: { params: { programId: string } }) {

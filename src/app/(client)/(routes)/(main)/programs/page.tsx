@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
 
-import { MapContent } from '@/components/template'
-
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL || 'https://www.meetrun.jp'),
   title: 'MeetRun | プログラム一覧',
@@ -12,9 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default async function ProgramsPage() {
-  return (
-    <div className="w-screen relative">
-      <MapContent />
-    </div>
-  )
+  return <div>Program Index</div>
 }
