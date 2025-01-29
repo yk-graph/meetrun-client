@@ -166,7 +166,6 @@ model Gym {
   updatedAt       DateTime     @updatedAt @map("updated_at")
   // has_many
   staffs          Staff[] // ジムのスタッフ
-  programs        Program[] // ジムのプログラム
   stations        GymStation[] // 最寄りの駅情報
   contents        Content[] // ジムとプログラムの中間テーブル
 
@@ -205,7 +204,6 @@ model GymStation {
 
 model Program {
   id              String        @id @db.VarChar(10) // nanoId で生成したユニークID
-  gymId           String        @db.VarChar(10) // ジムID
   creatorId       String        @map("creator_id") @db.VarChar(10) // プログラム作成者
   title           String        @db.VarChar(90) // 改行を含むプログラムのタイトル | 日本語で30文字以内に制限
   description     String        @db.Text // プログラムの内容・タイムスケジュールなど
@@ -224,10 +222,9 @@ model Program {
   contents        Content[] // ジムとプログラムの中間テーブル
   // belongs_to
   creator         User          @relation(fields: [creatorId], references: [id], onDelete: Cascade)
-  gym             Gym           @relation(fields: [gymId], references: [id], onDelete: Cascade)
 
-  @@index([gymId]) // ジムに紐づくプログラムの検索用
   @@index([creatorId]) // クリエイター(ユーザー)に紐づくプログラムの検索用
+  @@index([category, creatorId]) // カテゴリーとクリエイター(ユーザー)に紐づくプログラムの検索用
   @@map("programs")
 }
 
