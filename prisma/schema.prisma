@@ -91,7 +91,7 @@ model User {
   activeAreas         ActiveArea[] // ユーザーの活動エリア
   stories             Story[] // ユーザーのストーリー
   staffs              Staff[] // ジムのスタッフ
-  creators            Program[] // 作成したプログラム
+  createdPrograms     Program[] // 作成したプログラム
   entries             Entry[] // エントリー
 
   @@index([age, gender, job]) // よく組み合わせる検索条件にインデックスを設定
