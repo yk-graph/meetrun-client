@@ -24,7 +24,7 @@ export const RESPONSE_MESSAGE = {
   GYM_NOT_FOUND: 'ジムが見つかりませんでした',
 
   // PROGRAM_NOT_FOUND: 'プログラムが見つかりません',
-  // PROGRAM_CREATE_SUCCESS: 'プログラムを作成しました',
+  PROGRAM_CREATE_SUCCESS: 'プログラムを作成しました',
   // PROGRAM_CREATE_FAILED: 'プログラムの作成に失敗しました',
   // PROGRAM_UPDATE_SUCCESS: 'プログラムを更新しました',
   // PROGRAM_UPDATE_FAILED: 'プログラムの更新に失敗しました',

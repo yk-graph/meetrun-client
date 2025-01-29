@@ -6,7 +6,7 @@ import { FC, PropsWithChildren, useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { createGym, uploadGoogleStorage } from '@/actions'
+import { createProgram, uploadGoogleStorage } from '@/actions'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { ProgramSchema, type ProgramSchemaType } from '@/validations'
@@ -19,7 +19,7 @@ export const CreateProgramProvider: FC<PropsWithChildren> = ({ children }) => {
     resolver: zodResolver(ProgramSchema),
     defaultValues: {
       id: '',
-      creatorId: '',
+      creator: undefined,
       title: '',
       description: '',
       metaTitle: '',
@@ -59,7 +59,7 @@ export const CreateProgramProvider: FC<PropsWithChildren> = ({ children }) => {
           updateValues.imageUrl = storageResult.data
 
           // 3. ユーザー情報を更新する
-          return createGym(updateValues)
+          return createProgram(updateValues)
         })
         .then((programResult) => {
           if (!programResult.success) {
@@ -80,11 +80,17 @@ export const CreateProgramProvider: FC<PropsWithChildren> = ({ children }) => {
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-y-8">
+      <form id="create-program" onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-y-8">
         <div className="flex flex-col">{children}</div>
 
         <div className="flex items-center justify-center">
-          <LoadingButton size={'sm'} type={'submit'} disabled={!form.formState.isValid} loading={isPending}>
+          <LoadingButton
+            form="create-program"
+            size={'sm'}
+            type={'submit'}
+            disabled={!form.formState.isValid}
+            loading={isPending}
+          >
             プログラムを作成する
           </LoadingButton>
         </div>

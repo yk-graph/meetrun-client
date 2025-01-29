@@ -6,8 +6,14 @@ import { programCategorySchema } from './program-category'
 
 export const ProgramSchema = z.object({
   id: z.string(),
-  creatorId: z.string(),
-  title: z.string().min(1, 'プログラム名の入力は必須です'),
+  // Tips: undefinedを許容するためにoptional()を使用する | Tips: この項目は必須ではないが、userIdが存在する場合はname, avatarUrlも存在する必要があるため、refineでバリデーションを追加する
+  creator: z
+    .object({ userId: z.string(), name: z.string(), avatarUrl: z.string() })
+    .optional()
+    .refine((val) => val?.userId.length, {
+      message: 'この項目は必須です',
+    }),
+  title: z.string().min(1, 'プログラム名の入力は必須です').max(30, '30文字以内で入力してください'),
   description: z.string().min(1, 'プログラム説明の入力は必須です'),
   category: programCategorySchema,
   imageFile: ImageFileSchema, // 入力フォームでは画像ファイルのバリデーションを実行 *実際に保存する値はGoogleCloudStorageのURLになる

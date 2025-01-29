@@ -7,6 +7,7 @@ import PrefectureData from '@/data/prefecture.json'
 import CompanyData from '@/data/company.json'
 import LineData from '@/data/line.json'
 import StationData from '@/data/station.json'
+import { PROGRAM_CATEGORY } from '@/constants'
 
 export function useSelectList() {
   const displayPrefectureList: SelectOptionType[] = React.useMemo(() => {
@@ -46,11 +47,19 @@ export function useSelectList() {
     }))
   }, [])
 
+  const displayCategoryList = React.useMemo(() => {
+    return Object.entries(PROGRAM_CATEGORY).map(([key, value]) => ({
+      label: value,
+      value: key,
+    }))
+  }, [])
+
   return {
     displayPrefectureList,
     displayCityList,
     displayCompanyList,
     displayLineList,
     displayStationList,
+    displayCategoryList,
   }
 }

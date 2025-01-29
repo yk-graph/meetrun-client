@@ -10,3 +10,5 @@ export { createGym } from './gyms/create-gym'
 export { updateGym } from './gyms/update-gym'
 // images
 export { uploadGoogleStorage } from './images/upload-google-storage'
+// programs
+export { createProgram } from './programs/create-program'
