@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Gantari, Zen_Maru_Gothic } from 'next/font/google'
+import { Gantari, M_PLUS_1 } from 'next/font/google'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import '@/styles/globals.css'
 
@@ -7,9 +7,9 @@ import { LoginModal, RegisterModal } from '@/components/modal'
 import { ToastProvider } from '@/providers'
 
 // Tips: Google Fonts から複数のフォントを取得して反映させる方法
-const maru = Zen_Maru_Gothic({
-  subsets: ['latin'],
-  variable: '--font-maru',
+const mPlus = M_PLUS_1({
+  preload: false, // 日本語フォントの場合は必要
+  variable: '--font-m-plus',
   display: 'swap',
   weight: ['300', '400', '500', '700', '900'],
 })
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja" className={`${maru.variable} ${gantari.variable} scroll-smooth`}>
+    <html lang="ja" className={`${mPlus.variable} ${gantari.variable} scroll-smooth`}>
       <body>
         {/* Providers */}
         <ToastProvider />
