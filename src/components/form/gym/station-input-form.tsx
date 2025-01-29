@@ -17,7 +17,7 @@ export const StationInputForm = ({ station, count, handleRemove }: Props) => {
   const { displayCompanyList, displayLineList, displayStationList } = useSelectList()
 
   // 入力された値を監視
-  const isError = station.companyCode === '' || station.lineCode === '' || station.stationCode === ''
+  const isError = form.watch(`stations.${count}.stationCode`) === ''
 
   return (
     <div className="space-y-1">
