@@ -4,7 +4,7 @@ import ProgramSearchTerms from '../_components/program-search-terms'
 
 async function fetchCreators(): Promise<User[]> {
   const res = await fetch(`${process.env.API_URL}/creators`, {
-    cache: 'no-cache',
+    cache: 'no-store',
   })
 
   return await res.json()

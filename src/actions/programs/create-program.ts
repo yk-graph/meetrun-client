@@ -14,7 +14,8 @@ export const createProgram = async (values: ProgramSchemaType): Promise<ActionRe
       return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
     }
     // creator が存在しない場合はエラーを返す
-    if (!values.creator) {
+    const creatorId = values.creator?.userId
+    if (!creatorId) {
       return createErrorResponse(RESPONSE_MESSAGE.BAD_REQUEST, 400)
     }
 
@@ -32,7 +33,7 @@ export const createProgram = async (values: ProgramSchemaType): Promise<ActionRe
         metaDescription: values.metaDescription,
         creator: {
           connect: {
-            id: values.creator.userId,
+            id: creatorId,
           },
         },
       },

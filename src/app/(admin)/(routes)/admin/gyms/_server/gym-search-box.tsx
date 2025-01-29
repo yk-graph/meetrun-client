@@ -4,7 +4,7 @@ import GymSearchTerms from '../_components/gym-search-terms'
 
 async function fetchStaffs(): Promise<StaffIndexResponse[]> {
   const res = await fetch(`${process.env.API_URL}/staffs`, {
-    cache: 'no-cache',
+    cache: 'no-store',
   })
 
   return await res.json()

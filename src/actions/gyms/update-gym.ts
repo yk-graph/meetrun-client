@@ -7,9 +7,7 @@ import { createErrorResponse, createSuccessResponse } from '@/utils'
 import { type GymSchemaType } from '@/validations'
 
 // Tips: Omitを使ってimageFile, selectUsers を省いた型を作成する
-export const updateGym = async (
-  values: Omit<GymSchemaType, 'imageFile' | 'selectUsers'>,
-): Promise<ActionResponse<string>> => {
+export const updateGym = async (values: GymSchemaType): Promise<ActionResponse<string>> => {
   try {
     const {
       id,

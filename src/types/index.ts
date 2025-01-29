@@ -11,6 +11,6 @@ export {
   type GymResponse,
 } from './gym'
 // program
-export { type ProgramIndexResponse, type ProgramIndexSearchParams } from './program'
+export { type ProgramIndexResponse, type ProgramIndexSearchParams, type ProgramResponse } from './program'
 // staff
 export { type StaffIndexResponse } from './staff'

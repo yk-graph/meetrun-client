@@ -5,7 +5,7 @@ import { type GymResponse } from '@/types'
 
 async function fetchGym(gymId: string): Promise<GymResponse | null> {
   const res = await fetch(`${process.env.API_URL}/gyms/${gymId}`, {
-    cache: 'no-cache',
+    cache: 'no-store',
   })
   return res.ok ? res.json() : null
 }

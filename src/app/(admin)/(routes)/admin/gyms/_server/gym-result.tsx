@@ -17,7 +17,7 @@ async function fetchGyms(searchParams: GymIndexSearchParams): Promise<GymIndexRe
   const query = generateGymIndexQuery(searchParams)
 
   const res = await fetch(`${process.env.API_URL}/gyms?${query}`, {
-    cache: 'no-cache',
+    cache: 'no-store',
   })
 
   return await res.json()

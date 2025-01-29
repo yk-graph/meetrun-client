@@ -1,3 +1,5 @@
+import { updateProgram } from './programs/update-program'
+
 // auth
 export { getCurrentUser } from './auth/get-current-user'
 export { getUserByEmail } from './auth/get-user-by-email'
@@ -12,3 +14,4 @@ export { updateGym } from './gyms/update-gym'
 export { uploadGoogleStorage } from './images/upload-google-storage'
 // programs
 export { createProgram } from './programs/create-program'
+export { updateProgram } from './programs/update-program'

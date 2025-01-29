@@ -13,7 +13,7 @@ async function fetchPrograms(searchParams: ProgramIndexSearchParams): Promise<Pr
   const query = generateProgramIndexQuery(searchParams)
 
   const res = await fetch(`${process.env.API_URL}/programs?${query}`, {
-    cache: 'no-cache',
+    cache: 'no-store',
   })
 
   return await res.json()

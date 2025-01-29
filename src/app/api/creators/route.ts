@@ -20,8 +20,8 @@ export async function GET(req: NextRequest) {
       .filter(({ createdPrograms }) => createdPrograms.length > 0)
       .map((data) => {
         // Tips: 返却する値はUserの情報のみにするために、データの中からcreatedProgramsを削除する
-        const { createdPrograms, ...withoutCreatedProgram } = data
-        return withoutCreatedProgram
+        const { createdPrograms, ...withoutCreatedPrograms } = data
+        return withoutCreatedPrograms
       })
 
     return NextResponse.json(creators)
