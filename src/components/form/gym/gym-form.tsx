@@ -1,6 +1,6 @@
 'use client'
 
-import { APIProvider, Map, MapMouseEvent, Marker } from '@vis.gl/react-google-maps'
+import { MapMouseEvent } from '@vis.gl/react-google-maps'
 import Image from 'next/image'
 import { useCallback, useEffect, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label'
 import { useSelectList } from '@/hooks'
 import { GymSchemaType } from '@/validations'
 
+import { MapInputForm } from './map-input-form'
 import { StaffInputForm } from './staff-input-form'
 import { StationInputForm } from './station-input-form'
 
@@ -147,7 +148,7 @@ export const GymForm = ({ type }: Props) => {
         />
 
         {/* ジムの所在地情報 */}
-        <div className="space-y-2">
+        {/* <div className="space-y-2">
           <Label className="text-sm">ジムの所在地情報</Label>
           <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY!}>
             <div className="relative h-96 w-full">
@@ -165,7 +166,8 @@ export const GymForm = ({ type }: Props) => {
               </Map>
             </div>
           </APIProvider>
-        </div>
+        </div> */}
+        <MapInputForm defaultLat={form.getValues('lat')} defaultLng={form.getValues('lng')} />
       </section>
 
       <section className="space-y-4">
