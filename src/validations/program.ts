@@ -4,9 +4,8 @@ import { ImageFileSchema } from './image-file'
 import { programNoteSchema } from './progaram-note'
 import { programCategorySchema } from './program-category'
 
-export const GymSchema = z.object({
+export const ProgramSchema = z.object({
   id: z.string(),
-  gymId: z.string(),
   creatorId: z.string(),
   title: z.string().min(1, 'プログラム名の入力は必須です'),
   description: z.string().min(1, 'プログラム説明の入力は必須です'),
@@ -22,4 +21,4 @@ export const GymSchema = z.object({
   notes: z.array(programNoteSchema),
 })
 
-export type GymSchemaType = z.infer<typeof GymSchema>
+export type ProgramSchemaType = z.infer<typeof ProgramSchema>
