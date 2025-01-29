@@ -31,29 +31,37 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
       <TableCaption>ページネーション実装予定</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-56">タイトル</TableHead>
-          <TableHead className="w-28">カテゴリー</TableHead>
-          <TableHead className="w-28">費用</TableHead>
-          <TableHead className="w-20">提供者</TableHead>
-          <TableHead className="w-56">提供ジム</TableHead>
-          <TableHead className="w-32"></TableHead>
+          <TableHead>タイトル</TableHead>
+          <TableHead>カテゴリー</TableHead>
+          <TableHead>費用</TableHead>
+          <TableHead>提供者</TableHead>
+          <TableHead>提供ジム</TableHead>
+          <TableHead></TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {programs.map((program) => (
           <TableRow key={program.id}>
-            <TableCell className="text-sm truncate">{program.title}</TableCell>
             <TableCell>
-              <Badge variant={'outline'}>{PROGRAM_CATEGORY[program.category]}</Badge>
+              <div className="max-w-80 text-sm truncate">{program.title}</div>
             </TableCell>
-            <TableCell className="text-sm truncate">{program.fee}</TableCell>
+            <TableCell>
+              <div className="w-32 text-xs py-1 px-2 text-center border border-slate-300 rounded-full">
+                {PROGRAM_CATEGORY[program.category]}
+              </div>
+            </TableCell>
+            <TableCell>
+              <div className="w-24 text-sm">{program.fee}</div>
+            </TableCell>
             <TableCell>
               <TooltipProvider delayDuration={0} skipDelayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Link href={`/admin/users/${program.creatorId}`}>
-                      <Avatar src={program.creator.avatarUrl} size={'xs'} alt="アバター画像" />
-                    </Link>
+                    <div className="w-16">
+                      <Link href={`/admin/users/${program.creatorId}`}>
+                        <Avatar src={program.creator.avatarUrl} size={'xs'} alt="アバター画像" />
+                      </Link>
+                    </div>
                   </TooltipTrigger>
                   <TooltipContent>
                     <p>{program.creator.name}</p>
@@ -61,9 +69,11 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
                 </Tooltip>
               </TooltipProvider>
             </TableCell>
-            <TableCell className="text-sm truncate">{program.title}</TableCell>
-            <TableCell className="flex justify-end">
-              <div className="flex items-center gap-x-2">
+            <TableCell>
+              <div className="w-24 text-sm truncate">ジム総数</div>
+            </TableCell>
+            <TableCell>
+              <div className="w-28 flex gap-x-2">
                 <Button size={'sm'} variant={'outline'}>
                   <Link href={`/programs/${program.id}`}>詳細</Link>
                 </Button>
