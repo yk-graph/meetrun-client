@@ -34,7 +34,7 @@ async function NearAreaGymsSection({ lat, lng, gymId }: Props) {
           ))}
         </GridContainer>
       ) : (
-        <p className="text-sm text-slate-500">近隣のジムが見つかりませんでした。</p>
+        <p className="text-sm text-slate-500">Coming Soon ... !</p>
       )}
     </section>
   )

@@ -151,12 +151,6 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeader title="ジムPR情報" subText="任意項目 *登録した画像はジム詳細ページ内に表示されます" />
-
-        <Badge onClick={handleAddStation}>+PR情報を追加</Badge>
-      </section>
-
-      <section className="space-y-4">
         <AdminFormHeader title="SEO情報" />
         {/* SEOタイトル */}
         <TextInput name="metaTitle" label="SEOタイトル" description="40文字以内で入力してください" />
