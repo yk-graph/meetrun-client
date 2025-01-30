@@ -5,3 +5,5 @@ export const GymStationSchema = z.object({
   lineCode: z.string(),
   stationCode: z.string(),
 })
+
+export type GymStationSchemaType = z.infer<typeof GymStationSchema>

@@ -1,3 +1,5 @@
+export { GymRecommendSchema, type GymRecommendSchemaType } from './gym-recommend'
+export { GymStationSchema, type GymStationSchemaType } from './gym-station'
 export { GymSchema, type GymSchemaType } from './gym'
 export { LoginSchema, type LoginSchemaType } from './login'
 export { RegisterSchema, type RegisterSchemaType } from './register'

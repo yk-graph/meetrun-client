@@ -1,8 +1,7 @@
 'use client'
 
-import { MapMouseEvent } from '@vis.gl/react-google-maps'
 import Image from 'next/image'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { AdminFormHeader } from '@/components/common'
@@ -17,12 +16,9 @@ import { GymSchemaType } from '@/validations'
 import { MapInputForm } from './map-input-form'
 import { StaffInputForm } from './staff-input-form'
 import { StationInputForm } from './station-input-form'
+import { RecommendInputForm } from './recommend-input-form'
 
-interface Props {
-  type: 'create' | 'update'
-}
-
-export const GymForm = ({ type }: Props) => {
+export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
   const form = useFormContext<GymSchemaType>()
   const { displayPrefectureList, displayCityList } = useSelectList()
   const [addImage, setAddImage] = useState(type === 'update') // 画像追加ボタンの表示制御
@@ -39,32 +35,6 @@ export const GymForm = ({ type }: Props) => {
     }
   }, [form, watchedStations])
 
-  const handleClickMap = useCallback(
-    (event: MapMouseEvent) => {
-      if (!event.detail.latLng) {
-        return null
-      }
-
-      const { lat, lng } = event.detail.latLng
-      form.setValue('lat', lat)
-      form.setValue('lng', lng)
-    },
-    [form],
-  )
-
-  const handleMarkerDrag = useCallback(
-    (event: google.maps.MapMouseEvent) => {
-      if (!event.latLng) {
-        return null
-      }
-
-      const { lat, lng } = event.latLng.toJSON()
-      form.setValue('lat', lat)
-      form.setValue('lng', lng)
-    },
-    [form],
-  )
-
   const handleAddStation = () => {
     form.setValue('stations', [...watchedStations, { companyCode: '', lineCode: '', stationCode: '' }], {
       shouldValidate: true,
@@ -76,6 +46,35 @@ export const GymForm = ({ type }: Props) => {
     form.setValue(
       'stations',
       watchedStations.filter((_, i) => i !== index),
+      {
+        shouldValidate: true,
+        shouldDirty: true,
+      },
+    )
+  }
+
+  const handleAddRecommend = () => {
+    const recommendCount = form.getValues('recommends')?.length
+
+    if (!recommendCount) {
+      form.setValue('recommends', [{ title: '', body: '' }], {
+        shouldValidate: true,
+        shouldDirty: true,
+      })
+    } else {
+      form.setValue('recommends', [...form.getValues('recommends'), { title: '', body: '' }], {
+        shouldValidate: true,
+        shouldDirty: true,
+      })
+    }
+  }
+
+  console.log("form.watch('recommends') >>>>>>>>>>>>>>.", form.watch('recommends'))
+
+  const handleRemoveRecommend = (index: number) => {
+    form.setValue(
+      'recommends',
+      form.getValues('recommends').filter((_, i) => i !== index),
       {
         shouldValidate: true,
         shouldDirty: true,
@@ -146,27 +145,6 @@ export const GymForm = ({ type }: Props) => {
           placeholder="ジムまでのアクセス, 近隣の施設情報, ジムの特徴など"
           description="改行はそのまま反映されます"
         />
-
-        {/* ジムの所在地情報 */}
-        {/* <div className="space-y-2">
-          <Label className="text-sm">ジムの所在地情報</Label>
-          <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY!}>
-            <div className="relative h-96 w-full">
-              <Map
-                className="absolute h-full w-full overflow-hidden rounded-lg"
-                defaultCenter={{ lat: form.getValues('lat'), lng: form.getValues('lng') }}
-                defaultZoom={16}
-                onClick={handleClickMap}
-              >
-                <Marker
-                  position={{ lat: form.getValues('lat'), lng: form.getValues('lng') }}
-                  draggable={true}
-                  onDragEnd={handleMarkerDrag}
-                />
-              </Map>
-            </div>
-          </APIProvider>
-        </div> */}
         <MapInputForm defaultLat={form.getValues('lat')} defaultLng={form.getValues('lng')} />
       </section>
 
@@ -200,6 +178,23 @@ export const GymForm = ({ type }: Props) => {
             <ImageInput name="imageFile" label="ジムの画像" description="5MB以下 JPEGまたはPNG画像" />
           </GridContainer>
         )}
+      </section>
+
+      <section className="space-y-4">
+        <AdminFormHeader title="ジムPR情報" subText="登録する場合は【画像】【タイトル】は必須で入力してください" />
+        <Badge onClick={handleAddRecommend}>+PR情報を追加</Badge>
+        {/* PR情報 */}
+        {form.getValues('recommends') &&
+          form
+            .getValues('recommends')
+            .map((recommend, index) => (
+              <RecommendInputForm
+                key={index}
+                recommend={recommend}
+                count={index}
+                handleRemove={handleRemoveRecommend}
+              />
+            ))}
       </section>
 
       <section className="space-y-4">

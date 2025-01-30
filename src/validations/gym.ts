@@ -1,5 +1,6 @@
 import * as z from 'zod'
 
+import { GymRecommendSchema } from './gym-recommend'
 import { GymStationSchema } from './gym-station'
 import { ImageFileSchema } from './image-file'
 
@@ -31,6 +32,7 @@ export const GymSchema = z.object({
   metaDescription: z.string().min(1, 'SEOのディスクリプションの入力は必須です').max(80, '80文字以内で入力してください'),
   staffs: z.array(z.string()).min(1, 'ジムスタッフの登録は必須です'),
   stations: z.array(GymStationSchema).min(1, '最寄り駅の登録は必須です'),
+  recommends: z.array(GymRecommendSchema),
   selectUsers: z.array(
     z.object({
       userId: z.string(),

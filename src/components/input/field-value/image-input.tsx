@@ -9,14 +9,13 @@ import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessa
 import { Input } from '@/components/ui/input'
 import { useImage } from '@/hooks'
 
-interface Props<T extends FieldValues> {
-  name: Path<T>
-  label: string
-  description?: string
+interface ImagePreviewProps {
+  file: File | undefined
+  defaultImageUrl?: string | null
 }
 
 // Tips: 画像プレビューを表示するコンポーネント内でPromiseを使うため、Suspenseを使って非同期処理を待つ方法
-const ImagePreviewComponent = ({ file }: { file: File | undefined }) => {
+const ImagePreviewComponent = ({ file, defaultImageUrl }: ImagePreviewProps) => {
   const { generateImagePreviewUrl } = useImage()
 
   if (!file)
@@ -26,19 +25,20 @@ const ImagePreviewComponent = ({ file }: { file: File | undefined }) => {
       </div>
     )
 
+  if (defaultImageUrl) {
+    return (
+      <div className="relative aspect-video bg-slate-50 rounded-md overflow-hidden">
+        <Image src={defaultImageUrl} alt="画像" fill sizes="100%" priority={true} className="absolute object-cover" />
+      </div>
+    )
+  }
+
   const imageUrl = use(generateImagePreviewUrl({ file }))
 
   return (
     <div className="relative aspect-video bg-slate-50 rounded-md overflow-hidden">
       {imageUrl && (
-        <Image
-          src={imageUrl}
-          alt="プログラム画像"
-          fill
-          sizes="100%"
-          priority={true}
-          className="absolute object-cover"
-        />
+        <Image src={imageUrl} alt="画像" fill sizes="100%" priority={true} className="absolute object-cover" />
       )}
     </div>
   )
@@ -47,7 +47,21 @@ const ImagePreviewComponent = ({ file }: { file: File | undefined }) => {
 ImagePreviewComponent.displayName = 'ImagePreview'
 const ImagePreview = memo(ImagePreviewComponent)
 
-const ImageInputComponent = <T extends FieldValues>({ name, label, description }: Props<T>) => {
+interface ImageInputProps<T extends FieldValues> {
+  name: Path<T>
+  label: string
+  description?: string
+  defaultImageUrl?: string | null
+  layout?: 'vertical' | 'horizontal'
+}
+
+const ImageInputComponent = <T extends FieldValues>({
+  name,
+  label,
+  description,
+  defaultImageUrl,
+  layout = 'horizontal',
+}: ImageInputProps<T>) => {
   const { control } = useFormContext<T>()
 
   const watchedValue = useWatch({
@@ -56,7 +70,7 @@ const ImageInputComponent = <T extends FieldValues>({ name, label, description }
   })
 
   return (
-    <>
+    <div className={`flex ${layout === 'horizontal' ? 'flex-row' : 'flex-col gap-y-4'}`}>
       <FormField
         control={control}
         name={name}
@@ -81,9 +95,9 @@ const ImageInputComponent = <T extends FieldValues>({ name, label, description }
 
       {/* プレビュー画面 */}
       <Suspense fallback={<LoadingDot />}>
-        <ImagePreview file={watchedValue} />
+        <ImagePreview file={watchedValue} defaultImageUrl={defaultImageUrl} />
       </Suspense>
-    </>
+    </div>
   )
 }
 

@@ -3,11 +3,11 @@
 import { SelectInput } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { useSelectList } from '@/hooks'
-import { GymSchemaType } from '@/validations'
+import { GymSchemaType, GymStationSchemaType } from '@/validations'
 import { useFormContext } from 'react-hook-form'
 
 interface Props {
-  station: GymSchemaType['stations'][0]
+  station: GymStationSchemaType
   count: number
   handleRemove: (index: number) => void
 }
