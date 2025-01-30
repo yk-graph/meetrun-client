@@ -18,20 +18,20 @@ interface ImagePreviewProps {
 const ImagePreviewComponent = ({ file, defaultImageUrl }: ImagePreviewProps) => {
   const { generateImagePreviewUrl } = useImage()
 
-  if (!file)
-    return (
-      <div className="w-full aspect-video bg-slate-50 flex justify-center items-center rounded-md text-sm">
-        画像が選択されていません
-      </div>
-    )
-
-  if (defaultImageUrl) {
+  if (!file && defaultImageUrl) {
     return (
       <div className="relative aspect-video bg-slate-50 rounded-md overflow-hidden">
         <Image src={defaultImageUrl} alt="画像" fill sizes="100%" priority={true} className="absolute object-cover" />
       </div>
     )
   }
+
+  if (!file)
+    return (
+      <div className="w-full aspect-video bg-slate-50 flex justify-center items-center rounded-md text-sm">
+        画像が選択されていません
+      </div>
+    )
 
   const imageUrl = use(generateImagePreviewUrl({ file }))
 

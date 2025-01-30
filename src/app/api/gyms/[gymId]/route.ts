@@ -18,6 +18,7 @@ export async function GET(_: NextRequest, { params }: { params: { gymId: string 
           },
         },
         stations: true,
+        recommends: true,
       },
     })
 

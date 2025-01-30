@@ -7,7 +7,7 @@ export const GymRecommendSchema = z.object({
   body: z.string().nullable().optional(),
   imageFile: ImageFileSchema, // 入力フォームでは画像ファイルのバリデーションを実行 *実際に保存する値はGoogleCloudStorageのURLになる
   imageUrl: z.string().nullable().optional(), // 画像ファイルのGoogleCloudStorageのURL
-  currentCaptureUrl: z.string().nullable().optional(), // 現在登録されている画像のURL *submit時にはデータは送らない
+  currentImageUrl: z.string().nullable().optional(), // 現在登録されている画像のURL *submit時にはデータは送らない
 })
 
 export type GymRecommendSchemaType = z.infer<typeof GymRecommendSchema>

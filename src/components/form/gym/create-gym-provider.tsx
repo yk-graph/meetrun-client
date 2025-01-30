@@ -41,7 +41,7 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
   const onSubmit = async (values: GymSchemaType) => {
     const file = values.imageFile
     const recommendImageFiles = values.recommends.map((recommend) => recommend.imageFile)
-    const hadRecommendImageFiles = recommendImageFiles.some((file) => file)
+    const hasRecommendImageFiles = recommendImageFiles.some((file) => file)
 
     // 画像ファイルがない場合はエラーを表示する
     if (!file) {
@@ -50,7 +50,7 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
     }
 
     // PR登録情報にデータが入っているが画像がない場合はエラーを表示する
-    if (values.recommends.length > 0 && !hadRecommendImageFiles) {
+    if (values.recommends.length > 0 && !hasRecommendImageFiles) {
       toast.error(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST)
       return
     }
