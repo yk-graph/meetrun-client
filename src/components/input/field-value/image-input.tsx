@@ -52,7 +52,7 @@ interface ImageInputProps<T extends FieldValues> {
   label: string
   description?: string
   defaultImageUrl?: string | null
-  layout?: 'vertical' | 'horizontal'
+  children?: React.ReactNode
 }
 
 const ImageInputComponent = <T extends FieldValues>({
@@ -60,7 +60,7 @@ const ImageInputComponent = <T extends FieldValues>({
   label,
   description,
   defaultImageUrl,
-  layout = 'horizontal',
+  children,
 }: ImageInputProps<T>) => {
   const { control } = useFormContext<T>()
 
@@ -70,34 +70,37 @@ const ImageInputComponent = <T extends FieldValues>({
   })
 
   return (
-    <div className={`flex ${layout === 'horizontal' ? 'flex-row' : 'flex-col gap-y-4'}`}>
-      <FormField
-        control={control}
-        name={name}
-        render={({ field: { onChange, value, ...field } }) => (
-          <FormItem>
-            <FormLabel>{label}</FormLabel>
-            <FormControl>
-              <Input
-                type="file"
-                onChange={(e) => {
-                  const file = e.target.files?.[0]
-                  onChange(file) // Fileオブジェクトとしてセット
-                }}
-                {...field}
-              />
-            </FormControl>
-            {description && <FormDescription>{description}</FormDescription>}
-            <FormMessage />
-          </FormItem>
-        )}
-      />
+    <>
+      <div className="space-y-4">
+        <FormField
+          control={control}
+          name={name}
+          render={({ field: { onChange, value, ...field } }) => (
+            <FormItem>
+              <FormLabel>{label}</FormLabel>
+              <FormControl>
+                <Input
+                  type="file"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0]
+                    onChange(file) // Fileオブジェクトとしてセット
+                  }}
+                  {...field}
+                />
+              </FormControl>
+              {description && <FormDescription>{description}</FormDescription>}
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        {children}
+      </div>
 
       {/* プレビュー画面 */}
       <Suspense fallback={<LoadingDot />}>
         <ImagePreview file={watchedValue} defaultImageUrl={defaultImageUrl} />
       </Suspense>
-    </div>
+    </>
   )
 }
 
