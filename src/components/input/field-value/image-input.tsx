@@ -1,12 +1,15 @@
 'use client'
 
 import Image from 'next/image'
-import { memo, Suspense, use } from 'react'
-import { FieldValues, Path, useFormContext, useWatch } from 'react-hook-form'
+import { memo, Suspense, use, useTransition } from 'react'
+import { FieldValues, Path, PathValue, useFormContext, useWatch } from 'react-hook-form'
+import toast from 'react-hot-toast'
 
+import { uploadGoogleStorage } from '@/actions'
 import { LoadingDot } from '@/components/common'
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
+import { RESPONSE_MESSAGE } from '@/constants'
 import { useImage } from '@/hooks'
 
 interface ImagePreviewProps {
@@ -52,6 +55,7 @@ interface ImageInputProps<T extends FieldValues> {
   label: string
   description?: string
   defaultImageUrl?: string | null
+  dirName: 'gyms' | 'programs' | 'users' | 'gym-recommends'
   children?: React.ReactNode
 }
 
@@ -60,14 +64,37 @@ const ImageInputComponent = <T extends FieldValues>({
   label,
   description,
   defaultImageUrl,
+  dirName,
   children,
 }: ImageInputProps<T>) => {
-  const { control } = useFormContext<T>()
+  const { control, setValue } = useFormContext<T>()
+  const [isPending, startTransition] = useTransition()
 
   const watchedValue = useWatch({
     control,
     name,
   })
+
+  const handleImageUpload = (file: File | undefined) => {
+    if (!file) {
+      toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
+      return
+    }
+
+    startTransition(() => {
+      uploadGoogleStorage({ file, dirName })
+        .then((storageResult) => {
+          if (!storageResult.success) {
+            toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
+            return
+          }
+
+          const imageUrl = storageResult.data
+          setValue(name, imageUrl as PathValue<T, Path<T>>)
+        })
+        .catch(() => toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR))
+    })
+  }
 
   return (
     <>
@@ -83,6 +110,7 @@ const ImageInputComponent = <T extends FieldValues>({
                   type="file"
                   onChange={(e) => {
                     const file = e.target.files?.[0]
+                    handleImageUpload(file)
                     onChange(file) // Fileオブジェクトとしてセット
                   }}
                   {...field}

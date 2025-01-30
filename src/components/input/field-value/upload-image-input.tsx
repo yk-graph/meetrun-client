@@ -1,6 +1,6 @@
 'use client'
 
-import { useTransition } from 'react'
+import { memo, useTransition } from 'react'
 import { FieldValues, Path, PathValue, useFormContext } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
@@ -13,17 +13,10 @@ interface Props<T extends FieldValues> {
   name: Path<T>
   label: string
   dirName: 'gyms' | 'programs' | 'users' | 'gym-recommends'
-  placeholder?: string
   description?: string
 }
 
-export const UploadImageInput = <T extends FieldValues>({
-  name,
-  label,
-  dirName,
-  placeholder,
-  description,
-}: Props<T>) => {
+const UploadImageInputComponent = <T extends FieldValues>({ name, label, dirName, description }: Props<T>) => {
   const { control, setValue } = useFormContext<T>()
   const [isPending, startTransition] = useTransition()
 
@@ -58,7 +51,7 @@ export const UploadImageInput = <T extends FieldValues>({
         <FormItem>
           <FormLabel>{label}</FormLabel>
           <FormControl>
-            <Input placeholder={placeholder} type={'image'} onChange={handleImageUpload} disabled={isPending} />
+            <Input type={'file'} onChange={handleImageUpload} disabled={isPending} />
           </FormControl>
           {description && <FormDescription>{description}</FormDescription>}
           <FormMessage />
@@ -67,3 +60,6 @@ export const UploadImageInput = <T extends FieldValues>({
     />
   )
 }
+
+UploadImageInputComponent.displayName = 'UploadImageInput'
+export const UploadImageInput = memo(UploadImageInputComponent)

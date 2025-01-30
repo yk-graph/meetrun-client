@@ -1,27 +1,24 @@
 'use client'
 
-import Image from 'next/image'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { AdminFormHeader } from '@/components/common'
 import { GridContainer } from '@/components/container'
 import { ImageInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { useSelectList } from '@/hooks'
 import { GymSchemaType } from '@/validations'
 
 import { MapInputForm } from './map-input-form'
+import { RecommendInputForm } from './recommend-input-form'
 import { StaffInputForm } from './staff-input-form'
 import { StationInputForm } from './station-input-form'
-import { RecommendInputForm } from './recommend-input-form'
 
-export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
+export const GymForm = () => {
   const form = useFormContext<GymSchemaType>()
   const { displayPrefectureList, displayCityList } = useSelectList()
-  const [addImage, setAddImage] = useState(type === 'update') // 画像追加ボタンの表示制御
 
   // 駅の入力値を検知する
   const watchedStations = form.watch('stations')
@@ -152,30 +149,10 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
           subText="画像ファイルが大きすぎると登録できないので圧縮ツールなどでサイズを調整してください"
         />
 
-        {/* 既存の画像URL *更新のみ */}
-        {type === 'update' && (
-          <GridContainer minmax={480} gap={4}>
-            <Button variant={'outline'} type="reset" onClick={() => setAddImage((prev) => !prev)}>
-              {addImage ? '現在の画像から変更する' : '画像を変更せずに登録されている画像を使う'}
-            </Button>
-            <div className="relative aspect-video bg-slate-50 rounded-md overflow-hidden">
-              <Image
-                src={form.getValues('currentImageUrl')!}
-                alt="プログラム画像"
-                fill
-                sizes="100%"
-                priority={true}
-                className="absolute object-cover"
-              />
-            </div>
-          </GridContainer>
-        )}
-        {/* ジムの画像 */}
-        {(type === 'create' || !addImage) && (
-          <GridContainer minmax={480} gap={4}>
-            <ImageInput name="imageFile" label="ジムの画像" description="5MB以下 JPEGまたはPNG画像" />
-          </GridContainer>
-        )}
+        {/* ジム画像 */}
+        <GridContainer minmax={480} gap={4}>
+          <ImageInput name="imageFile" label="ジムの画像" dirName="gyms" />
+        </GridContainer>
       </section>
 
       <section className="space-y-4">
