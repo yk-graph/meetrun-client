@@ -14,6 +14,12 @@ export const createGym = async (values: GymSchemaType): Promise<ActionResponse<s
       return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
     }
 
+    // PR登録情報にデータが入っているが画像がない場合はエラーを表示する
+    const hadRecommendImageUrls = values.recommends.some((recommend) => recommend.imageUrl)
+    if (values.recommends.length > 0 && !hadRecommendImageUrls) {
+      return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
+    }
+
     const gym = await prisma.gym.create({
       data: {
         id: generateNanoId(),
@@ -43,8 +49,21 @@ export const createGym = async (values: GymSchemaType): Promise<ActionResponse<s
             })),
           },
         },
+        recommends: {
+          createMany: {
+            data: values.recommends.map((recommend) => ({
+              title: recommend.title,
+              body: recommend.body,
+              imageUrl: recommend.imageUrl!,
+            })),
+          },
+        },
       },
     })
+
+    if (!gym) {
+      return createErrorResponse(RESPONSE_MESSAGE.GYM_CREATE_FAILED, 400)
+    }
 
     return createSuccessResponse(RESPONSE_MESSAGE.GYM_CREATE_SUCCESS, 201)
   } catch (error) {

@@ -41,8 +41,6 @@ export const MapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.7673068 
       })
 
       if (response.results.length > 0) {
-        console.log('results!!!!!!!!!!!!!!!!1', response.results[0])
-
         const location = response.results[0].geometry.location
         const lat = location.lat()
         const lng = location.lng()

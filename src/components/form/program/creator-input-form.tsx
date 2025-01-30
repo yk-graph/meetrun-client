@@ -43,9 +43,6 @@ export const CreatorInputForm = () => {
     })
   }
 
-  console.log(form.watch())
-  console.log(form.formState.isValid)
-
   return (
     <div className="flex items-start gap-x-8">
       <div className="flex flex-col gap-y-4 w-80">

@@ -69,8 +69,6 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
     }
   }
 
-  console.log("form.watch('recommends') >>>>>>>>>>>>>>.", form.watch('recommends'))
-
   const handleRemoveRecommend = (index: number) => {
     form.setValue(
       'recommends',
