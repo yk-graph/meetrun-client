@@ -1,6 +1,6 @@
 'use client'
 
-import { APIProvider, Map, MapMouseEvent, Marker } from '@vis.gl/react-google-maps'
+import { APIProvider, Map, MapCameraChangedEvent, MapMouseEvent, Marker } from '@vis.gl/react-google-maps'
 import { useCallback, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
@@ -18,11 +18,13 @@ export const MapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.7673068 
   const form = useFormContext<GymSchemaType>()
   const [searchAddress, setSearchAddress] = useState('')
   const [position, setPosition] = useState({ lat: defaultLat, lng: defaultLng })
+  const [center, setCenter] = useState({ lat: defaultLat, lng: defaultLng })
 
   // 位置情報の更新とフォームへの反映
   const updatePosition = useCallback(
     (lat: number, lng: number) => {
       setPosition({ lat, lng })
+      setCenter({ lat, lng })
       form.setValue('lat', lat)
       form.setValue('lng', lng)
     },
@@ -64,12 +66,19 @@ export const MapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.7673068 
   // マーカードラッグ終了時の処理
   const handleMarkerDrag = useCallback(
     (event: google.maps.MapMouseEvent) => {
-      if (!event.latLng) return
-      const { lat, lng } = event.latLng.toJSON()
+      const latLng = (event as google.maps.MapMouseEvent).latLng
+      if (!latLng) return
+      const { lat, lng } = latLng.toJSON()
       updatePosition(lat, lng)
     },
     [updatePosition],
   )
+
+  const handleCenterChanged = useCallback((event: MapCameraChangedEvent) => {
+    const { center } = event.detail
+    if (!center) return
+    setCenter({ lat: center.lat, lng: center.lng })
+  }, [])
 
   return (
     <div className="space-y-4">
@@ -95,9 +104,11 @@ export const MapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.7673068 
         <div className="relative h-96 w-full">
           <Map
             className="absolute h-full w-full overflow-hidden rounded-lg"
-            center={position}
+            center={center}
             defaultZoom={16}
             onClick={handleClickMap}
+            gestureHandling={'greedy'}
+            onCenterChanged={handleCenterChanged}
           >
             <Marker position={position} draggable={true} onDragEnd={handleMarkerDrag} />
           </Map>
