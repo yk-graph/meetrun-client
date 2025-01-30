@@ -38,10 +38,8 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
     mode: 'onChange',
   })
 
-  const onSubmit = async (values: GymSchemaType) => {
+  const onSubmit = (values: GymSchemaType) => {
     const file = values.imageFile
-    const recommendImageFiles = values.recommends.map((recommend) => recommend.imageFile)
-    const hasRecommendImageFiles = recommendImageFiles.some((file) => file)
 
     // 画像ファイルがない場合はエラーを表示する
     if (!file) {
@@ -49,55 +47,37 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
       return
     }
 
-    // PR登録情報にデータが入っているが画像がない場合はエラーを表示する
-    if (values.recommends.length > 0 && !hasRecommendImageFiles) {
-      toast.error(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST)
-      return
-    }
+    startTransition(() => {
+      // 1. GoogleCloudStorageにアップロードする
+      uploadGoogleStorage({ file, dirName: 'gyms' })
+        .then((storageResult) => {
+          if (!storageResult.success) {
+            toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
+            throw new Error('Image upload failed')
+          }
 
-    try {
-      startTransition(async () => {
-        // 1. Gymの画像とPR登録情報の画像をGoogleCloudStorageにアップロードする
-        const storageResults = await Promise.all([
-          uploadGoogleStorage({ file, dirName: 'gyms' }),
-          ...recommendImageFiles.map((file) => uploadGoogleStorage({ file: file!, dirName: 'gym-recommends' })),
-        ])
+          // 2. imageUrlにGoogleCloudStorageのURLをセットする | Tips: serverAction にはFileオブジェクトが渡せないためimageFileは削除する
+          const { imageFile, ...updateValues } = values
+          updateValues.imageUrl = storageResult.data
 
-        const [gymStorageResult, ...recommendStorageResults] = storageResults
+          // 3. ユーザー情報を更新する
+          return createGym(updateValues)
+        })
+        .then((gymResult) => {
+          if (!gymResult.success) {
+            toast.error(gymResult.error)
+            throw new Error('Gym create failed')
+          }
 
-        if (!gymStorageResult.success) {
-          toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
-          return
-        }
-
-        if (recommendStorageResults.some((result) => !result.success)) {
-          toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
-          return
-        }
-
-        // 2. imageUrlにGoogleCloudStorageのURLをセットする | Tips: serverAction にはFileオブジェクトが渡せないためimageFileは削除する
-        const { imageFile, ...updateValues } = values
-        updateValues.imageUrl = gymStorageResult.data
-        updateValues.recommends = values.recommends.map((recommend, index) => ({
-          title: recommend.title,
-          body: recommend.body,
-          imageUrl: recommendStorageResults[index].data,
-        }))
-
-        // 3. ジム情報を更新する
-        const gymResult = await createGym(updateValues)
-
-        if (!gymResult.success) {
-          toast.error(gymResult.error)
-          return
-        }
-
-        router.push('/admin/gyms')
-        toast.success(RESPONSE_MESSAGE.GYM_CREATE_SUCCESS)
-      })
-    } catch (error) {
-      toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
-    }
+          router.push('/admin/gyms')
+          toast.success(RESPONSE_MESSAGE.GYM_CREATE_SUCCESS)
+        })
+        .catch((error) => {
+          if (error.message !== 'Image upload failed' && error.message !== 'Gym create failed') {
+            toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+          }
+        })
+    })
   }
 
   return (

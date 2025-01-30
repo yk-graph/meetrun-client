@@ -48,12 +48,6 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
         name: user.name,
         avatarUrl: user.avatarUrl,
       })),
-      recommends: gym.recommends.map((recommend) => ({
-        title: recommend.title,
-        body: recommend.body,
-        imageFile: undefined,
-        currentImageUrl: recommend.imageUrl,
-      })),
     },
     mode: 'onChange',
   })
