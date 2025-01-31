@@ -38,8 +38,6 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
     mode: 'onChange',
   })
 
-  console.log(form.watch())
-
   const onSubmit = (values: GymSchemaType) => {
     startTransition(() => {
       // serverAction にはFileオブジェクトが渡せないためimageFileは削除する

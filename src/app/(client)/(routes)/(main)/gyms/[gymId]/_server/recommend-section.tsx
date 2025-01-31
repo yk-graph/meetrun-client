@@ -36,7 +36,7 @@ export const RecommendSection = async ({ gymId }: { gymId: string }) => {
                 </p>
               )}
               {recommend.body && (
-                <p className="text-white text-center opacity-0 group-hover:opacity-100 group-hover:duration-300">
+                <p className="text-white text-center whitespace-pre-wrap opacity-0 group-hover:opacity-100 group-hover:duration-300">
                   {recommend.body}
                 </p>
               )}

@@ -7,8 +7,6 @@ import { createErrorResponse, createSuccessResponse, generateNanoId } from '@/ut
 import { type GymSchemaType } from '@/validations'
 
 export const createGym = async (values: GymSchemaType): Promise<ActionResponse<string>> => {
-  console.log('values >>>>>>>>>>>>>>>>', values)
-
   try {
     // imageUrl が存在しない場合はエラーを返す
     const imageUrl = values.imageUrl

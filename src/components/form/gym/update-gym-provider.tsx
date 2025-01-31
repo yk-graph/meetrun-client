@@ -58,8 +58,6 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
     mode: 'onChange',
   })
 
-  console.log(form.watch())
-
   const onSubmit = (values: GymSchemaType) => {
     startTransition(() => {
       // serverAction にはFileオブジェクトが渡せないためimageFileは削除する
@@ -81,7 +79,7 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
           }
 
           router.push('/admin/gyms')
-          toast.success(RESPONSE_MESSAGE.GYM_CREATE_SUCCESS)
+          toast.success(RESPONSE_MESSAGE.GYM_UPDATE_SUCCESS)
         })
         .catch(() => {
           toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
