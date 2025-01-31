@@ -8,7 +8,7 @@ export const GymSchema = z.object({
   name: z.string().min(1, 'ジム名の入力は必須です'),
   tagline: z.string().min(1, 'キャッチコピーの入力は必須です'),
   imageFile: ImageFileSchema, // 入力フォームでは画像ファイルのバリデーションを実行 *実際に保存する値はGoogleCloudStorageのURLになる
-  imageUrl: z.string(), // 画像ファイルのGoogleCloudStorageのURL
+  imageUrl: z.string().nullable().optional(), // 画像ファイルのGoogleCloudStorageのURL
   currentImageUrl: z.string().nullable().optional(), // 現在登録されている画像のURL *submit時にはデータは送らない
   info: z.string().min(1, 'ジム情報の入力は必須です'),
   prefectureCode: z.string(),

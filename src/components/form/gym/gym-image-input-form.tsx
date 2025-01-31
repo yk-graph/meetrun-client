@@ -1,6 +1,6 @@
 'use client'
 
-import { Suspense, useState } from 'react'
+import { Suspense, useMemo, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
@@ -13,11 +13,19 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { GymSchemaType } from '@/validations'
 
-export const GymImageInputForm = () => {
+export const GymImageInputForm = ({ type }: { type: 'create' | 'update' }) => {
   const form = useFormContext<GymSchemaType>()
   const [isUploading, setIsUploading] = useState(false)
 
+  const watchImageFile = form.watch('imageFile')
   const watchImageUrl = form.watch('imageUrl')
+  const errorMessage = useMemo(() => {
+    if (type === 'create' && !watchImageUrl) {
+      return '画像を登録する場合はボタンを押して画像を確定してください'
+    } else if (type === 'update' && watchImageFile) {
+      return '画像を更新する場合はボタンを押して画像を確定してください'
+    }
+  }, [type, watchImageFile, watchImageUrl])
 
   const handleResetImageFile = () => {
     form.setValue('imageFile', undefined)
@@ -59,7 +67,7 @@ export const GymImageInputForm = () => {
         </div>
         {/* 画像アップロードボタン */}
         <div className="space-y-2">
-          {!watchImageUrl && <p className="text-xs font-bold text-red-500">使用する画像を確定してください</p>}
+          {errorMessage && <p className="text-xs font-bold text-red-500">{errorMessage}</p>}
           <div className="flex gap-x-4">
             <LoadingButton
               size={'sm'}

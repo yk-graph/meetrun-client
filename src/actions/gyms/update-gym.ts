@@ -14,6 +14,7 @@ export const updateGym = async (values: GymSchemaType): Promise<ActionResponse<s
       name,
       tagline,
       imageUrl,
+      currentImageUrl,
       info,
       prefectureCode,
       cityCode,
@@ -25,8 +26,13 @@ export const updateGym = async (values: GymSchemaType): Promise<ActionResponse<s
       stations,
     } = values
 
-    if (!imageUrl || imageUrl === undefined || imageUrl === '') {
+    let updateImageUrl: string
+    if (!currentImageUrl) {
       return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
+    } else if (!imageUrl) {
+      updateImageUrl = currentImageUrl
+    } else {
+      updateImageUrl = imageUrl
     }
 
     // Tips: トランザクション処理を実行 | 複数のデータベース操作を一括で処理するための方法
@@ -37,7 +43,7 @@ export const updateGym = async (values: GymSchemaType): Promise<ActionResponse<s
         data: {
           name,
           tagline,
-          imageUrl,
+          imageUrl: updateImageUrl,
           info,
           prefectureCode: Number(prefectureCode),
           cityCode: Number(cityCode),
