@@ -16,21 +16,21 @@ import {
 // Menu items.
 const items = [
   {
-    title: 'Gym',
+    title: 'ジム',
     links: [
       { title: 'ジム一覧', url: '/admin/gyms' },
       { title: '新規作成', url: '/admin/gyms/new' },
     ],
   },
   {
-    title: 'Program',
+    title: 'プログラム',
     links: [
       { title: 'プログラム一覧', url: '/admin/programs' },
       { title: '新規作成', url: '/admin/programs/new' },
     ],
   },
   {
-    title: 'User',
+    title: 'ユーザー',
     links: [
       { title: 'ユーザー一覧', url: '/admin/users' },
       { title: 'ユーザー登録', url: '/admin/users/new' },

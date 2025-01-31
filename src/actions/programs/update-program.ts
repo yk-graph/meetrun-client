@@ -17,7 +17,7 @@ export const updateProgram = async (values: ProgramSchemaType): Promise<ActionRe
 
     // programNotes の captureUrl が存在しない場合はエラーを返す
     const isNullableCaptureUrl = values.notes.some(
-      ({ captureUrl }) => !captureUrl || captureUrl === undefined || captureUrl === '',
+      ({ imageUrl }) => !imageUrl || imageUrl === undefined || imageUrl === '',
     )
     if (isNullableCaptureUrl) {
       return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
@@ -52,15 +52,16 @@ export const updateProgram = async (values: ProgramSchemaType): Promise<ActionRe
         },
       })
 
-      // 2. staffs情報を削除して再登録する
+      // 2. note情報を削除して再登録する
       await prisma.programNote.deleteMany({
         where: { programId: values.id },
       })
       await prisma.programNote.createMany({
         data: values.notes.map((note) => ({
           programId: values.id,
+          title: note.title,
           body: note.body,
-          captureUrl: note.captureUrl!,
+          imageUrl: note.imageUrl!,
         })),
       })
     })

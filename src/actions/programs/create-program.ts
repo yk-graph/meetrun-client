@@ -19,7 +19,7 @@ export const createProgram = async (values: ProgramSchemaType): Promise<ActionRe
       return createErrorResponse(RESPONSE_MESSAGE.BAD_REQUEST, 400)
     }
 
-    const program = await prisma.program.create({
+    await prisma.program.create({
       data: {
         id: generateNanoId(),
         title: values.title,

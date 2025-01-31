@@ -245,12 +245,16 @@ model Program {
 }
 
 model ProgramNote {
-  id         Int     @id @default(autoincrement())
-  programId  String  @map("program_id") @db.VarChar(10) // プログラムID
-  body       String  @db.Text // 内容
-  captureUrl String  @map("capture_url") // キャプチャ画像のURL
+  id        Int      @id @default(autoincrement())
+  programId String   @map("program_id") @db.VarChar(10) // プログラムID
+  title     String
+  body      String   @db.Text
+  imageUrl  String   @map("image_url")
+  // timestamps
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
   // belongs_to
-  program    Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+  program   Program  @relation(fields: [programId], references: [id], onDelete: Cascade)
 
   @@map("program_notes")
 }
