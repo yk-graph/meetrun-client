@@ -17,7 +17,6 @@ export const GymImageInputForm = ({ type }: { type: 'create' | 'update' }) => {
   const form = useFormContext<GymSchemaType>()
   const [isUploading, setIsUploading] = useState(false)
 
-  console.log(form.watch())
   const watchImageFile = form.watch('imageFile')
   const watchImageUrl = form.watch('imageUrl')
   const errorMessage = useMemo(() => {

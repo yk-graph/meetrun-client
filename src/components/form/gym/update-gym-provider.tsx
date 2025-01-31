@@ -58,6 +58,8 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
     mode: 'onChange',
   })
 
+  console.log(form.watch())
+
   const onSubmit = (values: GymSchemaType) => {
     startTransition(() => {
       // serverAction にはFileオブジェクトが渡せないためimageFileは削除する
@@ -67,6 +69,7 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
         title: recommend.title,
         body: recommend.body,
         imageUrl: recommend.imageUrl,
+        currentImageUrl: recommend.currentImageUrl,
       }))
       updateValues.recommends = updateRecommendValues
 

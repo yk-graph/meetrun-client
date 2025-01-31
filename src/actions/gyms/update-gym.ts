@@ -70,7 +70,7 @@ export const updateGym = async (values: GymSchemaType): Promise<ActionResponse<s
           gymId: values.id,
           title: recommend.title,
           body: recommend.body,
-          imageUrl: recommend.imageUrl || (values.currentImageUrl as string),
+          imageUrl: recommend.imageUrl || recommend.currentImageUrl!,
         })),
       })
     })
