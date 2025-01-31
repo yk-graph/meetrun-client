@@ -62,6 +62,7 @@ export const updateGym = async (values: GymSchemaType): Promise<ActionResponse<s
       })
 
       // 4. recommends情報を削除して再登録する
+      if (!values.recommends.length) return // recommendsが存在しない場合は処理をスキップ | recommendsの登録なしを許容しているため
       await prisma.gymRecommend.deleteMany({
         where: { gymId: values.id },
       })
@@ -70,7 +71,7 @@ export const updateGym = async (values: GymSchemaType): Promise<ActionResponse<s
           gymId: values.id,
           title: recommend.title,
           body: recommend.body,
-          imageUrl: recommend.imageUrl || recommend.currentImageUrl!,
+          imageUrl: recommend.imageUrl || recommend.currentImageUrl || '',
         })),
       })
     })

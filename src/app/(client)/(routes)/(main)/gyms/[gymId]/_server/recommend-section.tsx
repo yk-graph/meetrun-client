@@ -20,14 +20,18 @@ export const RecommendSection = async ({ gymId }: { gymId: string }) => {
       <GridContainer minmax={320} gap={4}>
         {recommends.map((recommend) => (
           <div key={recommend.id} className="relative aspect-video rounded-lg overflow-hidden group">
-            <Image
-              src={recommend.imageUrl}
-              alt="おすすめ画像"
-              fill
-              sizes="100%"
-              priority={true}
-              className="absolute inset-0 object-cover"
-            />
+            {recommend.imageUrl ? (
+              <Image
+                src={recommend.imageUrl}
+                alt="おすすめ画像"
+                fill
+                sizes="100%"
+                priority={true}
+                className="absolute inset-0 object-cover"
+              />
+            ) : (
+              <div className="absolute inset-0 bg-gray-300" />
+            )}
             <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition group-hover:duration-300" />
             <div className="absolute z-10 inset-0 m-auto h-fit w-fit flex flex-col items-center gap-y-2 px-4">
               {recommend.title && (
