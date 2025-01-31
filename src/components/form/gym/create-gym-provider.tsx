@@ -31,9 +31,6 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
       info: '',
       lat: 35.681236, // Tokyo Station
       lng: 139.7673068, // Tokyo Station
-      staffs: [],
-      stations: [],
-      selectUsers: [],
     },
     mode: 'onChange',
   })
@@ -42,6 +39,13 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
     startTransition(() => {
       // serverAction にはFileオブジェクトが渡せないためimageFileは削除する
       const { imageFile, ...updateValues } = values
+      // recommendのFileオブジェクトも削除する
+      const updateRecommendValues = values.recommends.map((recommend) => ({
+        title: recommend.title,
+        body: recommend.body,
+        imageUrl: recommend.imageUrl,
+      }))
+      updateValues.recommends = updateRecommendValues
 
       createGym(updateValues)
         .then((result) => {

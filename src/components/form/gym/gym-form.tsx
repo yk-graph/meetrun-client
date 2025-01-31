@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { AdminFormHeading } from '@/components/common'
@@ -12,6 +12,7 @@ import { GymSchemaType } from '@/validations'
 
 import { GymImageInputForm } from './gym-image-input-form'
 import { GymMapInputForm } from './gym-map-input-form'
+import { GymRecommendInputForm } from './gym-recommend-input-form'
 import { GymStaffInputForm } from './gym-staff-input-form'
 import { GymStationInputForm } from './gym-station-input-form'
 
@@ -19,20 +20,20 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
   const form = useFormContext<GymSchemaType>()
   const { displayPrefectureList, displayCityList } = useSelectList()
 
-  // 駅の入力値を検知する
-  const watchedStations = form.watch('stations')
+  const watchStations = form.watch('stations') || []
+  const watchRecommend = form.watch('recommends') || []
 
   useEffect(() => {
-    if (watchedStations.length === 0) {
+    if (watchStations.length === 0) {
       form.setValue('stations', [{ companyCode: '', lineCode: '', stationCode: '' }], {
         shouldValidate: true,
         shouldDirty: true,
       })
     }
-  }, [form, watchedStations])
+  }, [form, watchStations])
 
   const handleAddStation = () => {
-    form.setValue('stations', [...watchedStations, { companyCode: '', lineCode: '', stationCode: '' }], {
+    form.setValue('stations', [...watchStations, { companyCode: '', lineCode: '', stationCode: '' }], {
       shouldValidate: true,
       shouldDirty: true,
     })
@@ -41,7 +42,34 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
   const handleRemoveStation = (index: number) => {
     form.setValue(
       'stations',
-      watchedStations.filter((_, i) => i !== index),
+      watchStations.filter((_, i) => i !== index),
+      {
+        shouldValidate: true,
+        shouldDirty: true,
+      },
+    )
+  }
+
+  const handleAddRecommend = () => {
+    const recommendCount = form.getValues('recommends')?.length
+
+    if (!recommendCount) {
+      form.setValue('recommends', [{ title: '', body: '' }], {
+        shouldValidate: true,
+        shouldDirty: true,
+      })
+    } else {
+      form.setValue('recommends', [...form.getValues('recommends'), { title: '', body: '' }], {
+        shouldValidate: true,
+        shouldDirty: true,
+      })
+    }
+  }
+
+  const handleRemoveRecommend = (index: number) => {
+    form.setValue(
+      'recommends',
+      form.getValues('recommends').filter((_, i) => i !== index),
       {
         shouldValidate: true,
         shouldDirty: true,
@@ -99,7 +127,7 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
             <Badge onClick={handleAddStation}>+駅を追加</Badge>
           </div>
           <div className="space-y-4">
-            {form.getValues('stations').map((station, index) => (
+            {watchStations.map((station, index) => (
               <GymStationInputForm key={index} station={station} count={index} handleRemove={handleRemoveStation} />
             ))}
           </div>
@@ -121,6 +149,22 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
           subText="画像ファイルが大きすぎると登録できないので圧縮ツールなどでサイズを調整してください"
         />
         <GymImageInputForm type={type} />
+      </section>
+
+      <section className="space-y-4">
+        <AdminFormHeading title="ジムPR情報" subText="登録する場合は【画像】は必須で入力してください" />
+        <Badge onClick={handleAddRecommend}>+PR情報を追加</Badge>
+        {/* PR情報 */}
+        {watchRecommend &&
+          watchRecommend.map((recommend, index) => (
+            <GymRecommendInputForm
+              key={index}
+              recommend={recommend}
+              count={index}
+              type={type}
+              handleRemove={handleRemoveRecommend}
+            />
+          ))}
       </section>
 
       <section className="space-y-4">

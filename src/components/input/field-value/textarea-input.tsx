@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea'
 
 interface Props<T extends FieldValues> {
   name: Path<T>
-  label: string
+  label?: string
   placeholder?: string
   rows?: number
   description?: string
@@ -30,7 +30,7 @@ export const TextareaInput = <T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel>{label}</FormLabel>
+          {label && <FormLabel>{label}</FormLabel>}
           <FormControl>
             <Textarea placeholder={placeholder} rows={rows} {...field} disabled={disabled} />
           </FormControl>

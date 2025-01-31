@@ -48,6 +48,12 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
         name: user.name,
         avatarUrl: user.avatarUrl,
       })),
+      recommends: gym.recommends.map((recommend) => ({
+        title: recommend.title,
+        body: recommend.body,
+        imageFile: undefined,
+        currentImageUrl: recommend.imageUrl,
+      })),
     },
     mode: 'onChange',
   })
@@ -56,6 +62,13 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
     startTransition(() => {
       // serverAction にはFileオブジェクトが渡せないためimageFileは削除する
       const { imageFile, ...updateValues } = values
+      // recommendのFileオブジェクトも削除する
+      const updateRecommendValues = values.recommends.map((recommend) => ({
+        title: recommend.title,
+        body: recommend.body,
+        imageUrl: recommend.imageUrl,
+      }))
+      updateValues.recommends = updateRecommendValues
 
       updateGym(updateValues)
         .then((result) => {

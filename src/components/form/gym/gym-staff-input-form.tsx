@@ -18,21 +18,19 @@ export const GymStaffInputForm = () => {
   const form = useFormContext<GymSchemaType>()
 
   // 入力された値を監視
-  const watchedUsers = form.watch('selectUsers')
+  const watchedUsers = form.watch('selectUsers') || []
+  const watchedStaffs = form.watch('staffs') || []
   const isError = form.formState.errors.staffs
 
   // useSWRを使って入力値が変更されたらクライアントから情報を取得
   const { users, isLoading } = fetchUserByName(inputUserName)
 
   const handleSelectCreator = (user: User) => {
-    form.setValue('staffs', [...form.getValues('staffs'), user.id], {
+    form.setValue('staffs', [...watchedStaffs, user.id], {
       shouldValidate: true, // Tips: バリデーションを強制的に実行する方法
       shouldDirty: true, // Tips: そのフィールドの値が初期値から変更されたかどうかを確認する方法
     })
-    form.setValue('selectUsers', [
-      ...form.getValues('selectUsers'),
-      { userId: user.id, name: user.name, avatarUrl: user.avatarUrl },
-    ])
+    form.setValue('selectUsers', [...watchedUsers, { userId: user.id, name: user.name, avatarUrl: user.avatarUrl }])
     // 検索フォームの値をリセット
     setUserName('')
   }

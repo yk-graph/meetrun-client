@@ -6,75 +6,71 @@ import { ActionResponse } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 import { type GymSchemaType } from '@/validations'
 
-// Tips: Omitを使ってimageFile, selectUsers を省いた型を作成する
 export const updateGym = async (values: GymSchemaType): Promise<ActionResponse<string>> => {
   try {
-    const {
-      id,
-      name,
-      tagline,
-      imageUrl,
-      currentImageUrl,
-      info,
-      prefectureCode,
-      cityCode,
-      lat,
-      lng,
-      metaTitle,
-      metaDescription,
-      staffs,
-      stations,
-    } = values
-
+    // imageUrl が存在しない場合はエラーを返す
     let updateImageUrl: string
-    if (!currentImageUrl) {
+    if (!values.currentImageUrl) {
       return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
-    } else if (!imageUrl) {
-      updateImageUrl = currentImageUrl
+    } else if (!values.imageUrl) {
+      updateImageUrl = values.currentImageUrl
     } else {
-      updateImageUrl = imageUrl
+      updateImageUrl = values.imageUrl
     }
 
     // Tips: トランザクション処理を実行 | 複数のデータベース操作を一括で処理するための方法
     await prisma.$transaction(async (prisma) => {
       // 1. gymを更新する
       await prisma.gym.update({
-        where: { id },
+        where: { id: values.id },
         data: {
-          name,
-          tagline,
+          name: values.name,
+          tagline: values.tagline,
           imageUrl: updateImageUrl,
-          info,
-          prefectureCode: Number(prefectureCode),
-          cityCode: Number(cityCode),
-          lat,
-          lng,
-          metaTitle,
-          metaDescription,
+          info: values.info,
+          prefectureCode: Number(values.prefectureCode),
+          cityCode: Number(values.cityCode),
+          lat: values.lat,
+          lng: values.lng,
+          metaTitle: values.metaTitle,
+          metaDescription: values.metaDescription,
         },
       })
 
       // 2. staffs情報を削除して再登録する
       await prisma.staff.deleteMany({
-        where: { gymId: id },
+        where: { gymId: values.id },
       })
       await prisma.staff.createMany({
-        data: staffs.map((staff) => ({
-          gymId: id,
+        data: values.staffs.map((staff) => ({
+          gymId: values.id,
           userId: staff,
         })),
       })
 
       // 3. stations情報を削除して再登録する
       await prisma.gymStation.deleteMany({
-        where: { gymId: id },
+        where: { gymId: values.id },
       })
       await prisma.gymStation.createMany({
-        data: stations.map((station) => ({
-          gymId: id,
+        data: values.stations.map((station) => ({
+          gymId: values.id,
           companyCode: Number(station.companyCode),
           lineCode: Number(station.lineCode),
           stationCode: Number(station.stationCode),
+        })),
+      })
+
+      // 4. recommends情報を削除して再登録する
+      await prisma.gymRecommend.deleteMany({
+        where: { gymId: values.id },
+      })
+      await prisma.gymRecommend.createMany({
+        data: values.recommends.map((recommend) => ({
+          gymId: values.id,
+          title: recommend.title,
+          body: recommend.body,
+          imageUrl: recommend.imageUrl || (values.currentImageUrl as string),
         })),
       })
     })

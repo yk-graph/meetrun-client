@@ -13,6 +13,11 @@ export const createGym = async (values: GymSchemaType): Promise<ActionResponse<s
     if (!imageUrl || imageUrl === undefined || imageUrl === '') {
       return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
     }
+    // recommendのimageUrlが存在しない場合はエラーを返す
+    const hasRecommendImage = values.recommends.map((recommend) => recommend.imageUrl).some((imageUrl) => !!imageUrl)
+    if (!hasRecommendImage) {
+      return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
+    }
 
     const gym = await prisma.gym.create({
       data: {
@@ -40,6 +45,15 @@ export const createGym = async (values: GymSchemaType): Promise<ActionResponse<s
               companyCode: Number(station.companyCode),
               lineCode: Number(station.lineCode),
               stationCode: Number(station.stationCode),
+            })),
+          },
+        },
+        recommends: {
+          createMany: {
+            data: values.recommends.map((recommend) => ({
+              title: recommend.title,
+              body: recommend.body,
+              imageUrl: recommend.imageUrl as string,
             })),
           },
         },
