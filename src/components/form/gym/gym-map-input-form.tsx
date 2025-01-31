@@ -14,7 +14,7 @@ interface Props {
   defaultLng?: number
 }
 
-export const MapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.7673068 }: Props) => {
+export const GymMapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.7673068 }: Props) => {
   const form = useFormContext<GymSchemaType>()
   const [searchAddress, setSearchAddress] = useState('')
   const [position, setPosition] = useState({ lat: defaultLat, lng: defaultLng })
@@ -107,7 +107,6 @@ export const MapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.7673068 
             center={center}
             defaultZoom={16}
             onClick={handleClickMap}
-            gestureHandling={'greedy'}
             onCenterChanged={handleCenterChanged}
           >
             <Marker position={position} draggable={true} onDragEnd={handleMarkerDrag} />

@@ -11,11 +11,11 @@ interface Props {
   handleRemove: (count: number) => void
 }
 
-export const RecommendInputForm = ({ recommend, count, handleRemove }: Props) => {
+export const GymRecommendInputForm = ({ recommend, count, handleRemove }: Props) => {
   return (
     <GridContainer minmax={480} gap={4} align={'start'}>
-      <ImageInput name={`recommends.${count}.imageFile`} label="画像を選択" defaultImageUrl={recommend.currentImageUrl}>
-        <div className="flex flex-col justify-between gap-y-4 h-full">
+      <ImageInput name={`recommends.${count}.imageFile`} label="画像を選択">
+        {/* <div className="flex flex-col justify-between gap-y-4 h-full">
           <div className="flex flex-col gap-y-4">
             <TextInput name={`recommends.${count}.title`} label="PRタイトル" placeholder="例 都内随一の広さ" />
             <TextareaInput rows={2} name={`recommends.${count}.body`} label="PR本文" placeholder="例 都内随一の広さ" />
@@ -23,7 +23,7 @@ export const RecommendInputForm = ({ recommend, count, handleRemove }: Props) =>
           <Button size={'sm'} variant={'ghost'} type={'reset'} onClick={() => handleRemove(count)}>
             項目を削除
           </Button>
-        </div>
+        </div> */}
       </ImageInput>
     </GridContainer>
   )

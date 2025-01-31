@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label'
 import { useFetcher } from '@/hooks'
 import { GymSchemaType } from '@/validations'
 
-export const StaffInputForm = () => {
+export const GymStaffInputForm = () => {
   const { fetchUserByName } = useFetcher()
   const [inputUserName, setUserName] = useState('') // 検索フォームの入力値
   const form = useFormContext<GymSchemaType>()

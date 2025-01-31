@@ -3,7 +3,7 @@ interface Props {
   subText?: string
 }
 
-export const AdminFormHeader = ({ title, subText }: Props) => {
+export const AdminFormHeading = ({ title, subText }: Props) => {
   return (
     <div className="space-y-1">
       <h2 className="text-sm text-slate-500 font-bold">{title}</h2>

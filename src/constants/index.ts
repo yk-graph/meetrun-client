@@ -44,6 +44,7 @@ export const RESPONSE_MESSAGE = {
   // ENTRY_CANCEL_SUCCESS: 'エントリーをキャンセルしました',
 
   IMAGE_BAD_REQUEST: '画像が正しく登録されていません',
+  IMAGE_UPLOAD_SUCCESS: '画像をアップロードしました',
   IMAGE_UPLOAD_FAILED: '画像のアップロードに失敗しました',
   // INVALID_REQUEST: '入力された値が正しくありません',
 

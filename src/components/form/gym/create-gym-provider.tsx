@@ -39,43 +39,22 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
   })
 
   const onSubmit = (values: GymSchemaType) => {
-    const file = values.imageFile
-
-    // 画像ファイルがない場合はエラーを表示する
-    if (!file) {
-      toast.error(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST)
-      return
-    }
-
     startTransition(() => {
-      // 1. GoogleCloudStorageにアップロードする
-      uploadGoogleStorage({ file, dirName: 'gyms' })
-        .then((storageResult) => {
-          if (!storageResult.success) {
-            toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
-            throw new Error('Image upload failed')
-          }
+      // serverAction にはFileオブジェクトが渡せないためimageFileは削除する
+      const { imageFile, ...updateValues } = values
 
-          // 2. imageUrlにGoogleCloudStorageのURLをセットする | Tips: serverAction にはFileオブジェクトが渡せないためimageFileは削除する
-          const { imageFile, ...updateValues } = values
-          updateValues.imageUrl = storageResult.data
-
-          // 3. ユーザー情報を更新する
-          return createGym(updateValues)
-        })
-        .then((gymResult) => {
-          if (!gymResult.success) {
-            toast.error(gymResult.error)
-            throw new Error('Gym create failed')
+      createGym(updateValues)
+        .then((result) => {
+          if (!result.success) {
+            toast.error(result.error)
+            return
           }
 
           router.push('/admin/gyms')
           toast.success(RESPONSE_MESSAGE.GYM_CREATE_SUCCESS)
         })
-        .catch((error) => {
-          if (error.message !== 'Image upload failed' && error.message !== 'Gym create failed') {
-            toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
-          }
+        .catch(() => {
+          toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
         })
     })
   }

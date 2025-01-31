@@ -12,7 +12,7 @@ interface Props {
   handleRemove: (index: number) => void
 }
 
-export const StationInputForm = ({ station, count, handleRemove }: Props) => {
+export const GymStationInputForm = ({ station, count, handleRemove }: Props) => {
   const form = useFormContext<GymSchemaType>()
   const { displayCompanyList, displayLineList, displayStationList } = useSelectList()
 

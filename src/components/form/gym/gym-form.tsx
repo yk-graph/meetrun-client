@@ -1,21 +1,19 @@
 'use client'
 
-import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { AdminFormHeader } from '@/components/common'
-import { GridContainer } from '@/components/container'
-import { ImageInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
+import { AdminFormHeading } from '@/components/common'
+import { SelectInput, TextareaInput, TextInput } from '@/components/input'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { useSelectList } from '@/hooks'
 import { GymSchemaType } from '@/validations'
 
-import { MapInputForm } from './map-input-form'
-import { StaffInputForm } from './staff-input-form'
-import { StationInputForm } from './station-input-form'
+import { GymImageInputForm } from './gym-image-input-form'
+import { GymMapInputForm } from './gym-map-input-form'
+import { GymStaffInputForm } from './gym-staff-input-form'
+import { GymStationInputForm } from './gym-station-input-form'
 
 export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
   const form = useFormContext<GymSchemaType>()
@@ -55,16 +53,16 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
   return (
     <div className="space-y-10">
       <section className="space-y-4">
-        <AdminFormHeader title="スタッフ情報" subText="必ず1名以上を選択 *複数選択可" />
+        <AdminFormHeading title="スタッフ情報" subText="必ず1名以上を選択 *複数選択可" />
         {/* ジムスタッフ */}
         <div className="space-y-2">
           <Label className="text-sm">ジムスタッフ</Label>
-          <StaffInputForm />
+          <GymStaffInputForm />
         </div>
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeader title="ジム情報" subText="すべての項目は入力必須です" />
+        <AdminFormHeading title="ジム情報" subText="すべての項目は入力必須です" />
         {/* ジム名 */}
         <TextInput name="name" label="ジム名" placeholder="恵比寿" />
 
@@ -103,7 +101,7 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
           </div>
           <div className="space-y-4">
             {form.getValues('stations').map((station, index) => (
-              <StationInputForm key={index} station={station} count={index} handleRemove={handleRemoveStation} />
+              <GymStationInputForm key={index} station={station} count={index} handleRemove={handleRemoveStation} />
             ))}
           </div>
         </div>
@@ -115,17 +113,19 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
           placeholder="ジムまでのアクセス, 近隣の施設情報, ジムの特徴など"
           description="改行はそのまま反映されます"
         />
-        <MapInputForm defaultLat={form.getValues('lat')} defaultLng={form.getValues('lng')} />
+        <GymMapInputForm defaultLat={form.getValues('lat')} defaultLng={form.getValues('lng')} />
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeader
+        <AdminFormHeading
           title="ジム画像"
           subText="画像ファイルが大きすぎると登録できないので圧縮ツールなどでサイズを調整してください"
         />
 
+        <GymImageInputForm />
+
         {/* 既存の画像URL *更新のみ */}
-        {type === 'update' && (
+        {/* {type === 'update' && (
           <GridContainer minmax={480} gap={4}>
             <Button variant={'outline'} type="reset" onClick={() => setAddImage((prev) => !prev)}>
               {addImage ? '現在の画像から変更する' : '画像を変更せずに登録されている画像を使う'}
@@ -141,17 +141,17 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
               />
             </div>
           </GridContainer>
-        )}
+        )} */}
         {/* ジムの画像 */}
-        {(type === 'create' || !addImage) && (
+        {/* {(type === 'create' || !addImage) && (
           <GridContainer minmax={480} gap={4}>
             <ImageInput name="imageFile" label="ジムの画像" description="5MB以下 JPEGまたはPNG画像" />
           </GridContainer>
-        )}
+        )} */}
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeader title="SEO情報" />
+        <AdminFormHeading title="SEO情報" />
         {/* SEOタイトル */}
         <TextInput name="metaTitle" label="SEOタイトル" description="40文字以内で入力してください" />
 

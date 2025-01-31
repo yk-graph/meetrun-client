@@ -1,5 +1,6 @@
-export { AdminFormHeader } from './admin-form-header'
+export { AdminFormHeading } from './admin-form-heading'
 export { Avatar } from './avatar'
 export { Heading } from './heading'
+export { ImagePreview } from './image-preview'
 export { LoadingDot } from './loading-dot'
 export { SquareCheckButton } from './square-check-button'

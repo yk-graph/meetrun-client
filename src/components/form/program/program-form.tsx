@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { AdminFormHeader } from '@/components/common'
+import { AdminFormHeading } from '@/components/common'
 import { GridContainer } from '@/components/container'
 import { ImageInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
 import { Button } from '@/components/ui/button'
@@ -26,7 +26,7 @@ export const ProgramForm = ({ type }: Props) => {
   return (
     <div className="space-y-10">
       <section className="space-y-4">
-        <AdminFormHeader title="プログラム提供者情報" subText="必ず1名以上を選択 *複数選択可" />
+        <AdminFormHeading title="プログラム提供者情報" subText="必ず1名以上を選択 *複数選択可" />
         {/* プログラム提供者 */}
         <div className="space-y-2">
           <Label className="text-sm">プログラム提供者</Label>
@@ -38,7 +38,7 @@ export const ProgramForm = ({ type }: Props) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeader title="プログラム情報" subText="すべての項目は入力必須です" />
+        <AdminFormHeading title="プログラム情報" subText="すべての項目は入力必須です" />
         {/* タイトル */}
         <TextareaInput
           rows={2}
@@ -78,7 +78,7 @@ export const ProgramForm = ({ type }: Props) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeader
+        <AdminFormHeading
           title="プログラム画像"
           subText="画像ファイルが大きすぎると登録できないので圧縮ツールなどでサイズを調整してください"
         />
@@ -110,7 +110,7 @@ export const ProgramForm = ({ type }: Props) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeader title="SEO情報" />
+        <AdminFormHeading title="SEO情報" />
         {/* SEOタイトル */}
         <TextInput name="metaTitle" label="SEOタイトル" description="40文字以内で入力してください" />
 
