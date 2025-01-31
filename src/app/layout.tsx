@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Roboto } from 'next/font/google'
+import { Zen_Kaku_Gothic_New } from 'next/font/google'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import '@/styles/globals.css'
 
@@ -7,9 +7,9 @@ import { LoginModal, RegisterModal } from '@/components/modal'
 import { ToastProvider } from '@/providers'
 
 // Tips: Google Fonts から複数のフォントを取得して反映させる方法
-const roboto = Roboto({
+const zen_kaku_gothic = Zen_Kaku_Gothic_New({
   subsets: ['latin'],
-  variable: '--font-roboto',
+  variable: '--font-zen_kaku_gothic',
   display: 'swap',
   weight: ['300', '400', '500', '700', '900'],
 })
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja" className={`${roboto.variable} scroll-smooth`}>
+    <html lang="ja" className={`${zen_kaku_gothic.variable} scroll-smooth`}>
       <body>
         {/* Providers */}
         <ToastProvider />
