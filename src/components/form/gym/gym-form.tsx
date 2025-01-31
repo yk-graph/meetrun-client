@@ -30,7 +30,7 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
         shouldDirty: true,
       })
     }
-  }, [form, watchStations])
+  }, [form, watchStations.length])
 
   const handleAddStation = () => {
     form.setValue('stations', [...watchStations, { companyCode: '', lineCode: '', stationCode: '' }], {

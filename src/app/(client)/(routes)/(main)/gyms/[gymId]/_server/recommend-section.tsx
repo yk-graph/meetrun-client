@@ -19,7 +19,7 @@ export const RecommendSection = async ({ gymId }: { gymId: string }) => {
     <section className="sm:-mt-8">
       <GridContainer minmax={320} gap={4}>
         {recommends.map((recommend) => (
-          <div className="relative aspect-video rounded-lg overflow-hidden group">
+          <div key={recommend.id} className="relative aspect-video rounded-lg overflow-hidden group">
             <Image
               src={recommend.imageUrl}
               alt="おすすめ画像"
