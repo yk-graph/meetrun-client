@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { GymRecommendSchemaType, GymSchemaType } from '@/validations'
+import { Badge } from '@/components/ui/badge'
 
 interface Props {
   recommend: GymRecommendSchemaType
@@ -92,6 +93,11 @@ export const GymRecommendInputForm = ({ recommend, count, type, handleRemove }: 
         {/* 入力フォーム */}
         <TextInput name={`recommends.${count}.title`} placeholder="タイトル" />
         <TextareaInput name={`recommends.${count}.body`} placeholder="説明" rows={2} />
+        <div className="flex justify-center">
+          <Badge onClick={() => handleRemove(count)} className="cursor-pointer">
+            削除
+          </Badge>
+        </div>
       </div>
       {/* プレビュー画面 Tips: Suspenceでラップすることで非同期処理を待つ */}
       <Suspense fallback={<LoadingDot />}>
