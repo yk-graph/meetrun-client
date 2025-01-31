@@ -6,7 +6,7 @@ import { FC, PropsWithChildren, useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { createGym, uploadGoogleStorage } from '@/actions'
+import { createGym } from '@/actions'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { GymSchema, type GymSchemaType } from '@/validations'
@@ -31,9 +31,14 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
       info: '',
       lat: 35.681236, // Tokyo Station
       lng: 139.7673068, // Tokyo Station
+      staffs: [],
+      stations: [],
+      recommends: [],
     },
     mode: 'onChange',
   })
+
+  console.log(form.watch())
 
   const onSubmit = (values: GymSchemaType) => {
     startTransition(() => {

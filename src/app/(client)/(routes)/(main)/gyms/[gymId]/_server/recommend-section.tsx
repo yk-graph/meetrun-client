@@ -28,7 +28,7 @@ export const RecommendSection = async ({ gymId }: { gymId: string }) => {
               priority={true}
               className="absolute inset-0 object-cover"
             />
-            <div className="absolute inset-0 bg-black/25 group-hover:bg-black/0 transition group-hover:duration-300" />
+            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition group-hover:duration-300" />
             <div className="absolute z-10 inset-0 m-auto h-fit w-fit flex flex-col items-center gap-y-2 px-4">
               {recommend.title && (
                 <p className="text-white text-center text-lg font-bold opacity-0 group-hover:opacity-100 group-hover:duration-300">
