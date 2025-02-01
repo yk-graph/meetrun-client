@@ -1,17 +1,21 @@
 import type { Metadata, Viewport } from 'next'
-import { Zen_Kaku_Gothic_New } from 'next/font/google'
+import localFont from 'next/font/local'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import '@/styles/globals.css'
 
 import { LoginModal, RegisterModal } from '@/components/modal'
 import { ToastProvider } from '@/providers'
 
-// Tips: Google Fonts から複数のフォントを取得して反映させる方法
-const zen_kaku_gothic = Zen_Kaku_Gothic_New({
-  subsets: ['latin'],
-  variable: '--font-zen_kaku_gothic',
-  display: 'swap',
-  weight: ['300', '400', '500', '700', '900'],
+// Tips: local でフォントを読み込む方法
+const hiraginoProW3 = localFont({
+  src: '../fonts/HiraginoKakuGothicProW3.otf',
+  variable: '--font-hiragino-pro-w3',
+  weight: '100 900',
+})
+const hiraginoProW6 = localFont({
+  src: '../fonts/HiraginoKakuGothicProW6.otf',
+  variable: '--font-hiragino-pro-w6',
+  weight: '100 900',
 })
 
 // Tips: HTMLのviewportを設定する方法
@@ -34,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ja" className={`${zen_kaku_gothic.variable} scroll-smooth`}>
+    <html lang="ja" className={`${hiraginoProW3.variable} ${hiraginoProW6.variable} scroll-smooth`}>
       <body>
         {/* Providers */}
         <ToastProvider />
