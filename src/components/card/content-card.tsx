@@ -12,7 +12,7 @@ interface Props {
 
 export const ContentCard = ({ content }: Props) => {
   return (
-    <div className="relative min-h-40 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
+    <div className="relative min-h-56 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
       <Link href={`/contents/${content.gym.id}`}>
         <Image
           src={content.program.imageUrl}
@@ -24,9 +24,10 @@ export const ContentCard = ({ content }: Props) => {
         />
         <div className="absolute inset-0 bg-black/25" />
         <div className="absolute z-10 right-2 top-2 flex justify-end flex-wrap gap-2">
+          <Badge variant={'white'}>{content.program.fee}</Badge>
           <Badge variant={'white'}>{PROGRAM_CATEGORY[content.program.category]}</Badge>
         </div>
-        <div className="absolute z-10 inset-y-0 bottom-8 h-fit w-full m-auto px-4 flex flex-col gap-y-1">
+        <div className="absolute z-10 inset-y-0 bottom-4 h-fit w-full m-auto px-4 flex flex-col gap-y-1">
           <h3 className="text-white font-bold whitespace-pre-wrap">{content.program.title}</h3>
         </div>
         <div className="absolute w-full bottom-2 flex items-center gap-x-4 px-4">
