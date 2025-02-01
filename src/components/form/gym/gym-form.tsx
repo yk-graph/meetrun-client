@@ -3,7 +3,7 @@
 import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-import { AdminFormHeading } from '@/components/common'
+import { AdminH2Heading } from '@/components/common'
 import { SelectInput, TextareaInput, TextInput } from '@/components/input'
 import { Badge } from '@/components/ui/badge'
 import { Label } from '@/components/ui/label'
@@ -80,7 +80,7 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
   return (
     <div className="space-y-10">
       <section className="space-y-4">
-        <AdminFormHeading title="スタッフ情報" subText="必ず1名以上を選択 *複数選択可" />
+        <AdminH2Heading title="スタッフ情報" subText="必ず1名以上を選択 *複数選択可" />
         {/* ジムスタッフ */}
         <div className="space-y-2">
           <Label className="text-sm">ジムスタッフ</Label>
@@ -89,7 +89,7 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeading title="ジム情報" subText="すべての項目は入力必須です" />
+        <AdminH2Heading title="ジム情報" subText="すべての項目は入力必須です" />
         {/* ジム名 */}
         <TextareaInput
           name="name"
@@ -150,7 +150,7 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeading
+        <AdminH2Heading
           title="ジム画像"
           subText="画像ファイルが大きすぎると登録できないので圧縮ツールなどでサイズを調整してください"
         />
@@ -158,7 +158,7 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeading title="ジムPR情報" subText="登録する場合は【画像】は必須で入力してください" />
+        <AdminH2Heading title="ジムPR情報" subText="登録する場合は【画像】は必須で入力してください" />
         <Badge onClick={handleAddRecommend}>+PR情報を追加</Badge>
         {/* PR情報 */}
         {watchRecommend &&
@@ -174,7 +174,7 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeading title="SEO情報" />
+        <AdminH2Heading title="SEO情報" />
         {/* SEOタイトル */}
         <TextInput name="metaTitle" label="SEOタイトル" description="40文字以内で入力してください" />
 

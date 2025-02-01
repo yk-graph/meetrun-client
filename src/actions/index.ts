@@ -1,5 +1,3 @@
-import { updateProgram } from './programs/update-program'
-
 // auth
 export { getCurrentUser } from './auth/get-current-user'
 export { getUserByEmail } from './auth/get-user-by-email'
@@ -7,6 +5,9 @@ export { getUserById } from './auth/get-user-by-id'
 export { login } from './auth/login'
 export { logout } from './auth/logout'
 export { register } from './auth/register'
+// contents
+export { createContent } from './contents/create-content'
+export { deleteContent } from './contents/delete-content'
 // gyms
 export { createGym } from './gyms/create-gym'
 export { updateGym } from './gyms/update-gym'

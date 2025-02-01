@@ -3,6 +3,7 @@ export const FETCH_EVENT_LIMIT = 40 // イベント一覧の取得件数
 export const FETCH_USER_LIMIT = 40 // ユーザー一覧の取得件数
 export const FETCH_GYM_LIMIT = 40 // ジム一覧の取得件数
 export const FETCH_PROGRAM_LIMIT = 40 // プログラム一覧の取得件数
+export const FETCH_CONTENT_LIMIT = 40 // コンテンツ一覧の取得件数
 
 // APIのレスポンスメッセージを定数として管理
 export const RESPONSE_MESSAGE = {
@@ -32,6 +33,11 @@ export const RESPONSE_MESSAGE = {
   // PROGRAM_UPDATE_FAILED: 'プログラムの更新に失敗しました',
 
   NOTE_BAD_REQUEST: 'プログラムの補足情報が正しく登録されていません',
+
+  CONTENT_CREATE_SUCCESS: 'コンテンツを作成しました',
+  CONTENT_DELETE_SUCCESS: 'コンテンツを削除しました',
+  CONTENT_ALREADY_EXISTS: '既にコンテンツが存在します',
+  CONTENT_NOT_FOUND: 'コンテンツが見つかりません',
 
   IMAGE_BAD_REQUEST: '画像が正しく登録されていません',
   IMAGE_UPLOAD_SUCCESS: '画像をアップロードしました',

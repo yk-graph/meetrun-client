@@ -12,7 +12,7 @@
     --popover-foreground: 215.29, 25%, 26.67%; /* ポップオーバーの文字色 | 変更前：0 0% 3.9% | 変更後：slate.700（#334155） */
     --primary: 215.29 25% 26.67%; /* 変更前：0 0% 9% | 変更後：slate.700（#334155） */
     --primary-foreground: 0 0% 98%;
-    --secondary: 26, 90%, 37%; /* 変更前：0 0% 9% | yellow.700（#b45309） */
+    --secondary: 26 90% 37%; /* 変更前：0 0% 9% | yellow.700（#b45309） */
     --secondary-foreground: 0 0% 98%; /* 変更前：0 0% 9% */
     --muted: 0 0% 96.1%;
     --muted-foreground: 0 0% 45.1%;

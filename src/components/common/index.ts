@@ -1,4 +1,4 @@
-export { AdminFormHeading } from './admin-form-heading'
+export { AdminH2Heading } from './admin-h2-heading'
 export { Avatar } from './avatar'
 export { Heading } from './heading'
 export { ImagePreview } from './image-preview'

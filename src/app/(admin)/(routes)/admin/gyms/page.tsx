@@ -9,7 +9,7 @@ import GymSearchBox from './_server/gym-search-box'
 export default async function AdminGymsPage({ searchParams }: { searchParams: GymIndexSearchParams }) {
   return (
     <section className="space-y-4">
-      <h1 className="text-lg font-bold">ジム一覧</h1>
+      <h1 className="text-lg">ジム一覧</h1>
       <Suspense fallback={<LoadingDot />}>
         <GymSearchBox />
       </Suspense>

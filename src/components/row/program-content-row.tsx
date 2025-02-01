@@ -1,0 +1,42 @@
+import Image from 'next/image'
+
+import { ConnectProgramButton, DisconnectProgramButton } from '@/components/action'
+import { Avatar } from '@/components/common'
+import { Badge } from '@/components/ui/badge'
+import { PROGRAM_CATEGORY } from '@/constants'
+import { ProgramIndexResponse } from '@/types'
+
+interface Props {
+  program: ProgramIndexResponse
+  gymId: string
+  actionType: 'connect' | 'disconnect'
+}
+
+export const ProgramContentRow = ({ program, gymId, actionType }: Props) => {
+  return (
+    <div className="flex items-center justify-between">
+      <div className="flex items-center gap-x-8">
+        <div className="flex items-center gap-x-4">
+          <div className="relative h-16 w-24 rounded-md overflow-hidden">
+            <Image
+              src={program.imageUrl}
+              alt={program.title}
+              fill
+              sizes="100%"
+              priority={true}
+              className="absolute inset-0 object-cover"
+            />
+          </div>
+          <p className="text-sm whitespace-pre-wrap">{program.title}</p>
+        </div>
+        <Badge variant={'outline'}>{PROGRAM_CATEGORY[program.category]}</Badge>
+        <div className="flex items-center space-x-2">
+          <Avatar src={program.creator.avatarUrl} alt="アバター画像" />
+          <p className="text-sm">{program.creator.name}</p>
+        </div>
+      </div>
+      {actionType === 'connect' && <ConnectProgramButton gymId={gymId} programId={program.id} />}
+      {actionType === 'disconnect' && <DisconnectProgramButton gymId={gymId} programId={program.id} />}
+    </div>
+  )
+}

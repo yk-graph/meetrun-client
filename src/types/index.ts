@@ -2,6 +2,8 @@
 export { type ActionResponse } from './action'
 // common
 export { type CityCodeType, type PrefectureCodeType, type SelectOptionType } from './common'
+// content
+export { type ContentIndexResponse } from './content'
 // gym
 export {
   type GetGymLocationsResult,

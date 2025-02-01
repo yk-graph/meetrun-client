@@ -2,7 +2,7 @@
 
 import { useFormContext } from 'react-hook-form'
 
-import { AdminFormHeading } from '@/components/common'
+import { AdminH2Heading } from '@/components/common'
 import { SelectInput, TextareaInput, TextInput } from '@/components/input'
 import { Badge } from '@/components/ui/badge'
 import { Label } from '@/components/ui/label'
@@ -49,7 +49,7 @@ export const ProgramForm = ({ type }: { type: 'create' | 'update' }) => {
   return (
     <div className="space-y-10">
       <section className="space-y-4">
-        <AdminFormHeading title="プログラム提供者情報" subText="必ず1名以上を選択 *複数選択可" />
+        <AdminH2Heading title="プログラム提供者情報" subText="必ず1名以上を選択 *複数選択可" />
         {/* プログラム提供者 */}
         <div className="space-y-2">
           <Label className="text-sm">プログラム提供者</Label>
@@ -61,7 +61,7 @@ export const ProgramForm = ({ type }: { type: 'create' | 'update' }) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeading title="プログラム情報" subText="すべての項目は入力必須です" />
+        <AdminH2Heading title="プログラム情報" subText="すべての項目は入力必須です" />
         {/* タイトル */}
         <TextareaInput
           rows={2}
@@ -101,7 +101,7 @@ export const ProgramForm = ({ type }: { type: 'create' | 'update' }) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeading
+        <AdminH2Heading
           title="プログラム画像"
           subText="画像ファイルが大きすぎると登録できないので圧縮ツールなどでサイズを調整してください"
         />
@@ -109,7 +109,7 @@ export const ProgramForm = ({ type }: { type: 'create' | 'update' }) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeading title="プログラム補足情報" />
+        <AdminH2Heading title="プログラム補足情報" />
         <Badge onClick={handleAddNotes}>+情報を追加</Badge>
         {/* 補足情報 */}
         {watchNotes &&
@@ -119,7 +119,7 @@ export const ProgramForm = ({ type }: { type: 'create' | 'update' }) => {
       </section>
 
       <section className="space-y-4">
-        <AdminFormHeading title="SEO情報" />
+        <AdminH2Heading title="SEO情報" />
         {/* SEOタイトル */}
         <TextInput name="metaTitle" label="SEOタイトル" description="40文字以内で入力してください" />
 

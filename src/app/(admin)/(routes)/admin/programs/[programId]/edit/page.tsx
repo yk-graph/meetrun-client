@@ -19,7 +19,7 @@ export default async function AdminProgramUpdatePage({ params }: { params: { pro
 
   return (
     <section className="space-y-4">
-      <h1 className="text-lg font-bold">プログラム情報の更新</h1>
+      <h1 className="text-lg">プログラム情報の更新</h1>
       <UpdateProgramProvider program={program}>
         <ProgramForm type="update" />
       </UpdateProgramProvider>
