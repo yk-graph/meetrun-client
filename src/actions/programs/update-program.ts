@@ -10,19 +10,23 @@ import { type ProgramSchemaType } from '@/validations'
 export const updateProgram = async (values: ProgramSchemaType): Promise<ActionResponse<string>> => {
   try {
     // program の imageUrl が存在しない場合はエラーを返す
-    const imageUrl = values.imageUrl
-    if (!imageUrl || imageUrl === undefined || imageUrl === '') {
+    let updateImageUrl: string
+    if (!values.currentImageUrl) {
       return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
+    } else if (!values.imageUrl) {
+      updateImageUrl = values.currentImageUrl
+    } else {
+      updateImageUrl = values.imageUrl
     }
-
-    // programNotes の captureUrl が存在しない場合はエラーを返す
-    const isNullableCaptureUrl = values.notes.some(
-      ({ imageUrl }) => !imageUrl || imageUrl === undefined || imageUrl === '',
-    )
-    if (isNullableCaptureUrl) {
-      return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
+    // noteが存在する場合は、noteの中身は全て必須になっていなければならない
+    if (values.notes.length > 0) {
+      const isNoteError = values.notes.some(
+        (note) => !note.title && !note.body && (!note.imageUrl || !note.currentImageUrl),
+      )
+      if (isNoteError) {
+        return createErrorResponse(RESPONSE_MESSAGE.NOTE_BAD_REQUEST, 400)
+      }
     }
-
     // creator が存在しない場合はエラーを返す
     const creatorId = values.creator?.userId
     if (!creatorId) {
@@ -38,7 +42,7 @@ export const updateProgram = async (values: ProgramSchemaType): Promise<ActionRe
           title: values.title,
           description: values.description,
           category: values.category,
-          imageUrl,
+          imageUrl: updateImageUrl,
           fee: values.fee,
           message: values.message,
           info: values.info,
@@ -61,7 +65,7 @@ export const updateProgram = async (values: ProgramSchemaType): Promise<ActionRe
           programId: values.id,
           title: note.title,
           body: note.body,
-          imageUrl: note.imageUrl!,
+          imageUrl: note.imageUrl || (note.currentImageUrl as string),
         })),
       })
     })

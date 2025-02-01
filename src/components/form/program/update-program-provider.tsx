@@ -6,7 +6,7 @@ import { useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { updateProgram, uploadGoogleStorage } from '@/actions'
+import { updateProgram } from '@/actions'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { type ProgramResponse } from '@/types'
@@ -36,7 +36,7 @@ export const UpdateProgramProvider = ({ program, children }: Props) => {
       metaDescription: program.metaDescription,
       category: program.category,
       imageFile: undefined,
-      imageUrl: program.imageUrl,
+      imageUrl: undefined,
       currentImageUrl: program.imageUrl,
       fee: program.fee,
       message: program.message,
@@ -45,65 +45,38 @@ export const UpdateProgramProvider = ({ program, children }: Props) => {
         title: note.title,
         body: note.body,
         imageFile: undefined,
-        imageUrl: undefined,
-        imageCaptureUrl: note.imageUrl,
+        currentImageUrl: note.imageUrl,
       })),
     },
     mode: 'onChange',
   })
 
   const onSubmit = (values: ProgramSchemaType) => {
-    const file = values.imageFile
-
     startTransition(() => {
-      if (file) {
-        // 1. 画像ファイルが新規で登録されたらGoogleCloudStorageにアップロードする
-        uploadGoogleStorage({ file, dirName: 'programs' })
-          .then((storageResult) => {
-            if (!storageResult.success) {
-              toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
-              throw new Error('Image upload failed')
-            }
+      // serverAction にはFileオブジェクトが渡せないためimageFileは削除する
+      const { imageFile, ...updateValues } = values
+      // noteのFileオブジェクトも削除する
+      const updateNoteValues = values.notes.map((note) => ({
+        title: note.title,
+        body: note.body,
+        imageUrl: note.imageUrl,
+        currentImageUrl: note.currentImageUrl,
+      }))
+      updateValues.notes = updateNoteValues
 
-            // 2. imageUrlにGoogleCloudStorageのURLをセットする | Tips: serverAction にはFileオブジェクトが渡せないためimageFileは削除する
-            const { imageFile, ...updateValues } = values
-            updateValues.imageUrl = storageResult.data
+      updateProgram(updateValues)
+        .then((result) => {
+          if (!result.success) {
+            toast.error(result.error)
+            return
+          }
 
-            // 3. ユーザー情報を更新する
-            return updateProgram(updateValues)
-          })
-          .then((programResult) => {
-            if (!programResult.success) {
-              toast.error(programResult.error)
-              throw new Error('Program update failed')
-            }
-
-            router.push('/admin/programs')
-            toast.success(RESPONSE_MESSAGE.PROGRAM_UPDATE_SUCCESS)
-          })
-          .catch((error) => {
-            if (error.message !== 'Image upload failed' && error.message !== 'Program update failed') {
-              toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
-            }
-          })
-      } else {
-        // 画像ファイルがない場合はGoogleCloudStorageにアップロードせずに更新する
-        updateProgram(values)
-          .then((programResult) => {
-            if (!programResult.success) {
-              toast.error(programResult.error)
-              throw new Error('Program update failed')
-            }
-
-            router.push('/admin/programs')
-            toast.success(RESPONSE_MESSAGE.PROGRAM_UPDATE_SUCCESS)
-          })
-          .catch((error) => {
-            if (error.message !== 'Image upload failed' && error.message !== 'Program update failed') {
-              toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
-            }
-          })
-      }
+          router.push('/admin/programs')
+          toast.success(RESPONSE_MESSAGE.PROGRAM_UPDATE_SUCCESS)
+        })
+        .catch(() => {
+          toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
+        })
     })
   }
 

@@ -41,12 +41,12 @@ export const CreateProgramProvider: FC<PropsWithChildren> = ({ children }) => {
       // serverAction にはFileオブジェクトが渡せないためimageFileは削除する
       const { imageFile, ...updateValues } = values
       // notesのFileオブジェクトも削除する
-      const updateNotesValues = values.notes.map((note) => ({
+      const updateNoteValues = values.notes.map((note) => ({
         title: note.title,
         body: note.body,
         imageUrl: note.imageUrl,
       }))
-      updateValues.notes = updateNotesValues
+      updateValues.notes = updateNoteValues
 
       createProgram(updateValues)
         .then((result) => {

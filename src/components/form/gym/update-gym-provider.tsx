@@ -89,11 +89,17 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-y-8">
+      <form id="update-gym" onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-y-8">
         <div className="flex flex-col">{children}</div>
 
         <div className="flex items-center justify-center">
-          <LoadingButton size={'sm'} type={'submit'} disabled={!form.formState.isValid} loading={isPending}>
+          <LoadingButton
+            form="update-gym"
+            size={'sm'}
+            type={'submit'}
+            disabled={!form.formState.isValid}
+            loading={isPending}
+          >
             ジム情報を更新する
           </LoadingButton>
         </div>
