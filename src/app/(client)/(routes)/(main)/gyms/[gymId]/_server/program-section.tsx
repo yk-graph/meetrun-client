@@ -24,7 +24,7 @@ async function ProgramSection({ gymId }: { gymId: string }) {
           ))}
         </GridContainer>
       ) : (
-        <p className="text-sm text-stone-500">連携済みのプログラムはありません</p>
+        <p className="text-sm text-stone-500">Coming soon ... !</p>
       )}
     </section>
   )
