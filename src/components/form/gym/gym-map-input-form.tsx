@@ -20,6 +20,22 @@ export const GymMapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.76730
   const [position, setPosition] = useState({ lat: defaultLat, lng: defaultLng })
   const [center, setCenter] = useState({ lat: defaultLat, lng: defaultLng })
 
+  // 入力された値を監視
+  const errorMessage = form.formState.errors.location?.message
+
+  // 入力フォームに文字が入力されたらsearchAddressプロパティとlocationプロパティに値をセット
+  const handleChangeValue = useCallback(
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      setSearchAddress(event.target.value)
+      form.setValue('location', event.target.value, {
+        shouldValidate: true,
+        shouldDirty: true,
+      })
+      form.trigger('location')
+    },
+    [form],
+  )
+
   // 位置情報の更新とフォームへの反映
   const updatePosition = useCallback(
     (lat: number, lng: number) => {
@@ -74,6 +90,7 @@ export const GymMapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.76730
     [updatePosition],
   )
 
+  // マップ中心変更時の処理
   const handleCenterChanged = useCallback((event: MapCameraChangedEvent) => {
     const { center } = event.detail
     if (!center) return
@@ -82,21 +99,14 @@ export const GymMapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.76730
 
   return (
     <div className="space-y-4">
-      {/* 住所検索フォーム */}
+      {/* 住所検索フォーム + ロケーション情報入力 */}
       <div className="space-y-2">
-        <Label className="text-sm">住所検索</Label>
+        <Label className="text-sm">ロケーション情報</Label>
         <div className="flex items-center gap-x-2">
-          <Input
-            value={searchAddress}
-            onChange={(e) => setSearchAddress(e.target.value)}
-            placeholder="住所を入力"
-            className="w-80"
-          />
-          {/* Tips: ボタン押下するとzodのバリデーションが発火してエラー箇所まで移動してしまうのを防ぐために type={'reset'} を指定して挙動を抑える */}
-          <Button onClick={handleSearch} type={'reset'}>
-            検索
-          </Button>
+          <Input value={searchAddress} onChange={handleChangeValue} placeholder="公園名を入力" className="w-80" />
+          <Button onClick={handleSearch}>検索</Button>
         </div>
+        {errorMessage && <p className="text-sm text-red-500 mt-1">{errorMessage}</p>}
       </div>
 
       {/* Google Map */}
