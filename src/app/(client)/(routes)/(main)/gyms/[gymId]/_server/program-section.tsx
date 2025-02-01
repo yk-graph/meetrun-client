@@ -1,10 +1,31 @@
+import { ContentCard } from '@/components/card'
 import { Heading } from '@/components/common'
+import { GridContainer } from '@/components/container'
+import { ContentIndexResponse } from '@/types'
 
-async function ProgramSection() {
+async function fetchContents(gymId: string): Promise<ContentIndexResponse[]> {
+  const res = await fetch(`${process.env.API_URL}/contents?${gymId}`, {
+    next: { revalidate: 60 },
+  })
+
+  return await res.json()
+}
+
+async function ProgramSection({ gymId }: { gymId: string }) {
+  const contents = await fetchContents(gymId)
+
   return (
     <section>
       <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
-      <p className="text-sm">Coming Soon ... !</p>
+      {!!contents.length ? (
+        <GridContainer minmax={320} gap={4}>
+          {contents.map((content) => (
+            <ContentCard key={content.id} content={content} />
+          ))}
+        </GridContainer>
+      ) : (
+        <p className="text-sm text-stone-500">連携済みのプログラムはありません</p>
+      )}
     </section>
   )
 }

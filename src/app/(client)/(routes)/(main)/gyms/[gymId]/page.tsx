@@ -71,7 +71,7 @@ export default async function GymDetailPage({ params }: Props) {
         <RecommendSection gymId={gym.id} />
       </Suspense>
       <StaffSection staffs={gym.staffs} />
-      <ProgramSection />
+      <ProgramSection gymId={gym.id} />
       <DetailSection gym={gym} />
       <Suspense fallback={<LoadingDot />}>
         <NearAreaGymsSection lat={gym.lat.toString()} lng={gym.lng.toString()} gymId={gym.id} />
