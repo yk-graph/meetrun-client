@@ -100,7 +100,19 @@
     color: theme('colors.slate.700');
     letter-spacing: 0.15rem;
     word-break: break-all;
+<<<<<<< HEAD
     font-family: var(--font-hiragino-pro-w6), var(--font-hiragino-pro-w3), sans-serif;
+=======
+    font-family: var(--font-hiragino-pro-w3), var(--font-hiragino-pro-w6), sans-serif;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-hiragino-pro-w6), sans-serif;
+>>>>>>> develop
   }
 }
 
