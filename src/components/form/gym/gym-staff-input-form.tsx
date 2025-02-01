@@ -80,7 +80,7 @@ export const GymStaffInputForm = () => {
               )
             })
           ) : (
-            <p className="text-xs text-slate-500">未選択</p>
+            <p className="text-xs text-black">未選択</p>
           )}
         </div>
       </div>

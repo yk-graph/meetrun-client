@@ -27,7 +27,7 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
   const gyms = await fetchGyms(props)
 
   if (!gyms || !gyms.length) {
-    return <p className="text-lg text-slate-500">Sorry... No gyms!!</p>
+    return <p className="text-lg text-black">Sorry... No gyms!!</p>
   }
 
   return (

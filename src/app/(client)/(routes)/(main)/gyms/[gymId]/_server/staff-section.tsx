@@ -18,7 +18,7 @@ async function StaffSection({ staffs }: Props) {
           <div key={user.id} className="flex flex-col items-center gap-y-2">
             <Avatar src={user.avatarUrl} alt={user.name} size="3xl" />
             <p className="text-sm font-bold">{user.name}</p>
-            <p className="text-sm text-slate-500 whitespace-pre-wrap">{user.profile}</p>
+            <p className="text-sm text-black whitespace-pre-wrap">{user.profile}</p>
           </div>
         ))}
       </GridContainer>

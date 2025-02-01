@@ -9,7 +9,7 @@ import ProgramSearchBox from './_server/program-search-box'
 export default async function AdminProgramsPage({ searchParams }: { searchParams: ProgramIndexSearchParams }) {
   return (
     <section className="space-y-4">
-      <h1 className="text-lg font-bold text-slate-500">プログラム一覧</h1>
+      <h1 className="text-lg font-bold text-black">プログラム一覧</h1>
       <Suspense fallback={<LoadingDot />}>
         <ProgramSearchBox />
       </Suspense>
