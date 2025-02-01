@@ -89,7 +89,7 @@ export const ProgramForm = ({ type }: Props) => {
             <Button variant={'outline'} type="reset" onClick={() => setAddImage((prev) => !prev)}>
               {addImage ? '現在の画像から変更する' : '画像を変更せずに登録されている画像を使う'}
             </Button>
-            <div className="relative aspect-video bg-slate-50 rounded-md overflow-hidden">
+            <div className="relative aspect-video bg-stone-50 rounded-md overflow-hidden">
               <Image
                 src={form.getValues('currentImageUrl')!}
                 alt="プログラム画像"

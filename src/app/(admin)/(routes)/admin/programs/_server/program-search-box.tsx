@@ -18,7 +18,7 @@ async function ProgramSearchBox() {
   }))
 
   return (
-    <section className="w-full py-6 p-4 border border-slate-300 rounded-lg">
+    <section className="w-full py-6 p-4 border border-stone-200 rounded-lg">
       <ProgramSearchTerms creatorItems={creatorItems} />
     </section>
   )

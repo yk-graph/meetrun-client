@@ -18,9 +18,9 @@ export const LoadingDot = ({ height = 'md' }: Props) => {
         height === 'full' && 'h-full',
       )}
     >
-      <div className="animate-ping h-2 w-2 bg-slate-700 rounded-full"></div>
-      <div className="animate-ping h-2 w-2 bg-slate-700 rounded-full animation-delay-200"></div>
-      <div className="animate-ping h-2 w-2 bg-slate-700 rounded-full animation-delay-400"></div>
+      <div className="animate-ping h-2 w-2 bg-stone-700 rounded-full"></div>
+      <div className="animate-ping h-2 w-2 bg-stone-700 rounded-full animation-delay-200"></div>
+      <div className="animate-ping h-2 w-2 bg-stone-700 rounded-full animation-delay-400"></div>
     </div>
   )
 }

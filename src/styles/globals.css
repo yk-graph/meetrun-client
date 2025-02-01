@@ -99,7 +99,7 @@
     height: 100%;
     /* color: theme('colors.slate.700'); */
     color: #000000;
-    background-color: theme('colors.stone.50');
+    /* background-color: theme('colors.stone.50'); */
     letter-spacing: 0.15rem;
     word-break: break-all;
     font-family: var(--font-hiragino-pro-w3), var(--font-hiragino-pro-w6), sans-serif;

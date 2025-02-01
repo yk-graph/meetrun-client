@@ -46,7 +46,7 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
               <div className="max-w-80 text-sm truncate">{program.title}</div>
             </TableCell>
             <TableCell>
-              <div className="w-32 text-xs py-1 px-2 text-center border border-slate-300 rounded-full">
+              <div className="w-32 text-xs py-1 px-2 text-center border border-stone-200 rounded-full">
                 {PROGRAM_CATEGORY[program.category]}
               </div>
             </TableCell>

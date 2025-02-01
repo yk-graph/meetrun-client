@@ -15,7 +15,7 @@ const ImagePreviewComponent = ({ file, defaultImageUrl }: ImagePreviewProps) => 
 
   if (!file && defaultImageUrl) {
     return (
-      <div className="relative aspect-video bg-slate-50 rounded-md overflow-hidden">
+      <div className="relative aspect-video bg-stone-50 rounded-md overflow-hidden">
         <Image src={defaultImageUrl} alt="画像" fill sizes="100%" priority={true} className="absolute object-cover" />
       </div>
     )
@@ -23,7 +23,7 @@ const ImagePreviewComponent = ({ file, defaultImageUrl }: ImagePreviewProps) => 
 
   if (!file)
     return (
-      <div className="w-full aspect-video bg-slate-50 flex justify-center items-center rounded-md text-sm">
+      <div className="w-full aspect-video bg-stone-50 flex justify-center items-center rounded-md text-sm">
         プレビュー画面
       </div>
     )
@@ -31,7 +31,7 @@ const ImagePreviewComponent = ({ file, defaultImageUrl }: ImagePreviewProps) => 
   const imageUrl = use(generateImagePreviewUrl({ file }))
 
   return (
-    <div className="relative aspect-video bg-slate-50 rounded-md overflow-hidden">
+    <div className="relative aspect-video bg-stone-50 rounded-md overflow-hidden">
       {imageUrl && (
         <Image src={imageUrl} alt="画像" fill sizes="100%" priority={true} className="absolute object-cover" />
       )}

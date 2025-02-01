@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function TopPage() {
   return (
-    <div className="h-screen w-full flex flex-col items-center justify-center gap-y-4 bg-slate-300">
+    <div className="h-screen w-full flex flex-col items-center justify-center gap-y-4 bg-stone-200">
       <p>現在再構築中</p>
       <Link href="/admin">Go To Admin</Link>
       <Link href="/gyms">Go To Gym Map</Link>

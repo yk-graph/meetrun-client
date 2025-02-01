@@ -11,8 +11,8 @@ export const SquareCheckButton = ({ label, checked, className, onChange }: Props
   return (
     <button
       className={cn(
-        'text-sm border border-slate-300 rounded-sm',
-        checked && 'text-primary font-bold border-slate-500 bg-slate-100',
+        'text-sm border border-stone-200 rounded-sm',
+        checked && 'text-primary font-bold border-stone-500 bg-stone-100',
         className,
       )}
       onClick={onChange}
