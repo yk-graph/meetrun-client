@@ -11,7 +11,7 @@ interface Props {
 export const InfoRow = ({ title, body, href }: Props) => {
   return (
     <div className="flex flex-col sm:flex-row gap-y-2 sm:gap-x-4 sm:items-start pb-2 px-2 border-b border-slate-300">
-      <h3 className="text-sm text-black font-bold w-full sm:w-32 leading-6">{title}</h3>
+      <h3 className="text-sm font-bold w-full sm:w-32 leading-6">{title}</h3>
       <div className="flex-1 flex justify-between items-center">
         <p className="text-sm whitespace-pre-wrap leading-6">{body}</p>
         {href && (

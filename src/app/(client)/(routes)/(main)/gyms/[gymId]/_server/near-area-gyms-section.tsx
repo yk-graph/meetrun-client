@@ -34,7 +34,7 @@ async function NearAreaGymsSection({ lat, lng, gymId }: Props) {
           ))}
         </GridContainer>
       ) : (
-        <p className="text-sm text-black">Coming Soon ... !</p>
+        <p className="text-sm">Coming Soon ... !</p>
       )}
     </section>
   )

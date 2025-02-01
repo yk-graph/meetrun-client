@@ -69,7 +69,7 @@ export const CreatorInputForm = () => {
               </Button>
             </div>
           ) : (
-            <p className="text-xs text-black">未選択</p>
+            <p className="text-xs">未選択</p>
           )}
         </div>
       </div>

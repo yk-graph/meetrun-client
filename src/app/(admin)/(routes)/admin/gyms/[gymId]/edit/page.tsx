@@ -19,7 +19,7 @@ export default async function AdminGymUpdatePage({ params }: { params: { gymId: 
 
   return (
     <section className="space-y-4">
-      <h1 className="text-lg font-bold text-black">ジム情報の更新</h1>
+      <h1 className="text-lg font-bold">ジム情報の更新</h1>
       <UpdateGymProvider gym={gym}>
         <GymForm type="update" />
       </UpdateGymProvider>

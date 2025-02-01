@@ -27,7 +27,7 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
   const gyms = await fetchGyms(props)
 
   if (!gyms || !gyms.length) {
-    return <p className="text-lg text-black">Sorry... No gyms!!</p>
+    return <p className="text-lg">Sorry... No gyms!!</p>
   }
 
   return (
@@ -35,17 +35,17 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
       <TableCaption>ページネーション実装予定</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-40">ジム名</TableHead>
-          <TableHead className="w-40">所在地</TableHead>
-          <TableHead className="w-64">駅情報</TableHead>
-          <TableHead className="w-40">運営者</TableHead>
-          <TableHead className="w-32"></TableHead>
+          <TableHead>ジム名</TableHead>
+          <TableHead>所在地</TableHead>
+          <TableHead>駅情報</TableHead>
+          <TableHead>運営者</TableHead>
+          <TableHead></TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {gyms.map((gym) => (
           <TableRow key={gym.id}>
-            <TableCell className="text-sm truncate">{gym.name}</TableCell>
+            <TableCell className="text-sm truncate max-w-[480px]">{gym.name}</TableCell>
             <TableCell className="text-sm truncate">
               <span>{convertPrefectureCodeToName(gym.prefectureCode)}</span>
               <span className="truncate">{convertCityCodeToName(gym.cityCode)}</span>

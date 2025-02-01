@@ -4,7 +4,7 @@ async function ProgramSection() {
   return (
     <section>
       <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
-      <p className="text-sm text-black">Coming Soon ... !</p>
+      <p className="text-sm">Coming Soon ... !</p>
     </section>
   )
 }

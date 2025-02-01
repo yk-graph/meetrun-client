@@ -14,10 +14,8 @@ export const MapContent = () => {
   if (error)
     return (
       <div className="flex flex-col justify-center items-center gap-y-4 h-svh w-full">
-        <p className="font-bold text-black">ジムの位置情報を取得できませんでした。</p>
-        <Link href="/" className="text-black">
-          TOPに戻る
-        </Link>
+        <p className="font-bold">ジムの位置情報を取得できませんでした。</p>
+        <Link href="/">TOPに戻る</Link>
       </div>
     )
 
