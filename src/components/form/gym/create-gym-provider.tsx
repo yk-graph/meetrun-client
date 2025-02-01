@@ -29,6 +29,7 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
       prefectureCode: '',
       cityCode: '',
       info: '',
+      location: '',
       lat: 35.681236, // Tokyo Station
       lng: 139.7673068, // Tokyo Station
       staffs: [],

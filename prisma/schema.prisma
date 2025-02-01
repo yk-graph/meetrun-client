@@ -155,7 +155,7 @@ model Gym {
   tagline         String         @db.Text // PR文
   imageUrl        String         @map("image_url") // ジムのTOP画像のURL
   info            String         @db.Text // ジムのインフォメーション*アクセス情報や公園名,公園の特徴など
-  location        String // ジムの公園名
+  location        String         @db.VarChar(30) // ジムの公園名 | *日本語で10文字以内に制限するために VARCHAR(30) に設定
   prefectureCode  Int            @map("prefecture_code") // 都道府県コード
   cityCode        Int            @map("city_code") // 市区町村コード
   lat             Decimal        @db.Decimal(8, 6) // 緯度

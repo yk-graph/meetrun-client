@@ -35,6 +35,7 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
       prefectureCode: gym.prefectureCode.toString(),
       cityCode: gym.cityCode.toString(),
       info: gym.info,
+      location: gym.location,
       lat: Number(gym.lat),
       lng: Number(gym.lng),
       staffs: gym.staffs.map(({ user }) => user.id),

@@ -12,6 +12,7 @@ export const GymSchema = z.object({
   imageUrl: z.string().nullable().optional(), // 画像ファイルのGoogleCloudStorageのURL
   currentImageUrl: z.string().nullable().optional(), // 現在登録されている画像のURL *submit時にはデータは送らない
   info: z.string().min(1, 'ジム情報の入力は必須です'),
+  location: z.string().min(1, '公園名の入力は必須です').max(10, '10文字以内で入力してください'),
   prefectureCode: z.string(),
   cityCode: z.string(),
   lat: z

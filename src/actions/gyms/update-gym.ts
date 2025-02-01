@@ -28,6 +28,7 @@ export const updateGym = async (values: GymSchemaType): Promise<ActionResponse<s
           tagline: values.tagline,
           imageUrl: updateImageUrl,
           info: values.info,
+          location: values.location,
           prefectureCode: Number(values.prefectureCode),
           cityCode: Number(values.cityCode),
           lat: values.lat,

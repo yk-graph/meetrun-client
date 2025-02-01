@@ -21,6 +21,7 @@ export const createGym = async (values: GymSchemaType): Promise<ActionResponse<s
         tagline: values.tagline,
         imageUrl,
         info: values.info,
+        location: values.location,
         prefectureCode: Number(values.prefectureCode),
         cityCode: Number(values.cityCode),
         lat: values.lat,
