@@ -17,7 +17,7 @@ async function StaffSection({ staffs }: Props) {
         {staffs.map(({ user }) => (
           <div key={user.id} className="flex flex-col items-center gap-y-2">
             <Avatar src={user.avatarUrl} alt={user.name} size="3xl" />
-            <p className="text-sm font-bold">{user.name}</p>
+            <h3>{user.name}</h3>
             <p className="text-sm whitespace-pre-wrap">{user.profile}</p>
           </div>
         ))}
