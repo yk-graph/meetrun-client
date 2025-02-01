@@ -30,8 +30,8 @@ export type GymResponse = Gym & {
 
 export type GymLocation = {
   id: Gym['id']
-  name: Gym['name']
   imageUrl: Gym['imageUrl']
+  location: Gym['location']
   position: {
     lat: number
     lng: number

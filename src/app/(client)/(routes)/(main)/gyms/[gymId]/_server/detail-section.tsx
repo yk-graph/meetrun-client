@@ -35,6 +35,7 @@ async function DetailSection({ gym }: Props) {
             title="ジム所在地"
             body={`${convertPrefectureCodeToName(gym.prefectureCode)} ${convertCityCodeToName(gym.cityCode)}`}
           />
+          <InfoRow title="ロケーション" body={gym.location} />
           <InfoRow title="駅情報" body={displayStations} />
           <InfoRow title="ジム情報" body={gym.info || '未登録'} />
         </div>

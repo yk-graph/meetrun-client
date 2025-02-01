@@ -26,6 +26,7 @@ async function createGyms() {
     await prisma.gym.create({
       data: {
         ...data,
+        location: '',
         metaTitle: data.name,
         metaDescription: data.tagline,
       },

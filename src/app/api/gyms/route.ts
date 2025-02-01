@@ -39,6 +39,7 @@ export async function GET(req: NextRequest) {
           { name: { contains: keyword || '' } },
           { tagline: { contains: keyword || '' } },
           { info: { contains: keyword || '' } },
+          { location: { contains: keyword || '' } },
         ],
       },
       take: FETCH_GYM_LIMIT, // 1ページに表示する件数の指定

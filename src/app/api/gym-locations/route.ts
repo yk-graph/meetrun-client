@@ -10,8 +10,8 @@ export async function GET(req: NextRequest) {
     const fetchData = await prisma.gym.findMany({
       select: {
         id: true,
-        name: true,
         imageUrl: true,
+        location: true,
         lat: true,
         lng: true,
       },
@@ -19,8 +19,8 @@ export async function GET(req: NextRequest) {
 
     const gymLocations = fetchData.map((gym) => ({
       id: gym.id,
-      name: gym.name,
       imageUrl: gym.imageUrl,
+      location: gym.location,
       position: {
         lat: Number(gym.lat),
         lng: Number(gym.lng),

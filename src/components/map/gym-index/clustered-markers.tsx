@@ -77,13 +77,13 @@ export const ClusteredMarkers = ({ gymLocations, buttonLabel, prefixHref }: Prop
         <InfoWindow
           anchor={markers[selectedKey]}
           onCloseClick={handleInfoWindowClose}
-          headerContent={<h2 className="text-sm font-bold -mt-0.5">{selectedGym?.name}</h2>}
+          headerContent={<h2 className="text-sm font-bold -mt-0.5">{selectedGym?.location}</h2>}
           className="h-20"
         >
           <div className="absolute inset-0 mx-auto top-12 h-20 w-5/6 rounded-md overflow-hidden group">
             <Image
               src={selectedGym?.imageUrl || '/image/gym/image-0.jpg'}
-              alt={selectedGym?.name || 'ジム画像'}
+              alt={selectedGym?.location || 'ジム画像'}
               fill
               sizes="100%"
               priority

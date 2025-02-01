@@ -29,6 +29,8 @@ export const ContentCard = ({ content }: Props) => {
         </div>
         <div className="absolute z-10 inset-y-0 bottom-4 h-fit w-full m-auto px-4 flex flex-col gap-y-1">
           <h3 className="text-white font-bold whitespace-pre-wrap">{content.program.title}</h3>
+          <div className="h-[1px] w-20 bg-white" />
+          <p className="text-sm text-white">in {content.gym.location}</p>
         </div>
         <div className="absolute w-full bottom-2 flex items-center gap-x-4 px-4">
           <Avatar
