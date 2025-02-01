@@ -95,6 +95,7 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
           name="name"
           label="ジム名"
           placeholder="MeetRun恵比寿"
+          rows={2}
           description="改行はそのまま反映されます"
         />
 
