@@ -6,7 +6,7 @@ import { FC, PropsWithChildren, useTransition } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 
-import { createProgram, uploadGoogleStorage } from '@/actions'
+import { createProgram } from '@/actions'
 import { LoadingButton } from '@/components/ui/loading-button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { ProgramSchema, type ProgramSchemaType } from '@/validations'
@@ -37,43 +37,29 @@ export const CreateProgramProvider: FC<PropsWithChildren> = ({ children }) => {
   })
 
   const onSubmit = (values: ProgramSchemaType) => {
-    const file = values.imageFile
-
-    // 画像ファイルがない場合はエラーを表示する
-    if (!file) {
-      toast.error(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST)
-      return
-    }
-
     startTransition(() => {
-      // 1. GoogleCloudStorageにアップロードする
-      uploadGoogleStorage({ file, dirName: 'programs' })
-        .then((storageResult) => {
-          if (!storageResult.success) {
-            toast.error(RESPONSE_MESSAGE.IMAGE_UPLOAD_FAILED)
-            throw new Error('Image upload failed')
-          }
+      // serverAction にはFileオブジェクトが渡せないためimageFileは削除する
+      const { imageFile, ...updateValues } = values
+      // notesのFileオブジェクトも削除する
+      const updateNotesValues = values.notes.map((note) => ({
+        title: note.title,
+        body: note.body,
+        imageUrl: note.imageUrl,
+      }))
+      updateValues.notes = updateNotesValues
 
-          // 2. imageUrlにGoogleCloudStorageのURLをセットする | Tips: serverAction にはFileオブジェクトが渡せないためimageFileは削除する
-          const { imageFile, ...updateValues } = values
-          updateValues.imageUrl = storageResult.data
-
-          // 3. ユーザー情報を更新する
-          return createProgram(updateValues)
-        })
-        .then((programResult) => {
-          if (!programResult.success) {
-            toast.error(programResult.error)
-            throw new Error('Program create failed')
+      createProgram(updateValues)
+        .then((result) => {
+          if (!result.success) {
+            toast.error(result.error)
+            return
           }
 
           router.push('/admin/programs')
           toast.success(RESPONSE_MESSAGE.PROGRAM_CREATE_SUCCESS)
         })
-        .catch((error) => {
-          if (error.message !== 'Image upload failed' && error.message !== 'Program create failed') {
-            toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
-          }
+        .catch(() => {
+          toast.error(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR)
         })
     })
   }

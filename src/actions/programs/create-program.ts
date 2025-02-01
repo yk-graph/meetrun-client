@@ -18,6 +18,13 @@ export const createProgram = async (values: ProgramSchemaType): Promise<ActionRe
     if (!creatorId) {
       return createErrorResponse(RESPONSE_MESSAGE.BAD_REQUEST, 400)
     }
+    // noteが存在する場合は、noteの中身は全て必須になっていなければならない
+    if (values.notes.length > 0) {
+      const isNoteError = values.notes.some((note) => !note.title || !note.body || !note.imageUrl)
+      if (isNoteError) {
+        return createErrorResponse(RESPONSE_MESSAGE.NOTE_BAD_REQUEST, 400)
+      }
+    }
 
     await prisma.program.create({
       data: {
@@ -34,6 +41,15 @@ export const createProgram = async (values: ProgramSchemaType): Promise<ActionRe
         creator: {
           connect: {
             id: creatorId,
+          },
+        },
+        notes: {
+          createMany: {
+            data: values.notes.map((note) => ({
+              title: note.title,
+              body: note.body,
+              imageUrl: note.imageUrl as string,
+            })),
           },
         },
       },

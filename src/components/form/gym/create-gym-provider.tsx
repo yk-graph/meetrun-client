@@ -68,11 +68,17 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-y-8">
+      <form id="create-gym" onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-y-8">
         <div className="flex flex-col">{children}</div>
 
         <div className="flex items-center justify-center">
-          <LoadingButton size={'sm'} type={'submit'} disabled={!form.formState.isValid} loading={isPending}>
+          <LoadingButton
+            form="create-gym"
+            size={'sm'}
+            type={'submit'}
+            disabled={!form.formState.isValid}
+            loading={isPending}
+          >
             ジムを作成する
           </LoadingButton>
         </div>

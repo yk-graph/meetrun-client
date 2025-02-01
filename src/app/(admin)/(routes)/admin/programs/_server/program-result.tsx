@@ -35,7 +35,6 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
           <TableHead>カテゴリー</TableHead>
           <TableHead>費用</TableHead>
           <TableHead>提供者</TableHead>
-          <TableHead>提供ジム</TableHead>
           <TableHead></TableHead>
         </TableRow>
       </TableHeader>
@@ -43,7 +42,7 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
         {programs.map((program) => (
           <TableRow key={program.id}>
             <TableCell>
-              <div className="max-w-80 text-sm truncate">{program.title}</div>
+              <div className="text-sm truncate">{program.title}</div>
             </TableCell>
             <TableCell>
               <div className="w-32 text-xs py-1 px-2 text-center border border-stone-200 rounded-full">
@@ -68,9 +67,6 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
-            </TableCell>
-            <TableCell>
-              <div className="w-24 text-sm truncate">ジム総数</div>
             </TableCell>
             <TableCell>
               <div className="w-28 flex gap-x-2">

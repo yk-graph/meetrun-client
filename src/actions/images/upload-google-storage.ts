@@ -8,7 +8,7 @@ export const uploadGoogleStorage = async ({
   dirName,
 }: {
   file: File
-  dirName: 'users' | 'gyms' | 'programs' | 'gym-recommends'
+  dirName: 'users' | 'gyms' | 'programs' | 'gym-recommends' | 'program-notes'
 }): Promise<ActionResponse<string>> => {
   // Tips: cloudStorageのバスケットの中に存在するフォルダに画像をアップロードしたい場合は、 [フォルダ名/ファイル名] としてfileNameを設定する
   const fileName = `${dirName}/${uuidv4()}`

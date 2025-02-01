@@ -13,7 +13,7 @@ export const ProgramSchema = z.object({
     .refine((val) => val?.userId.length, {
       message: 'この項目は必須です',
     }),
-  title: z.string().min(1, 'プログラム名の入力は必須です').max(30, '30文字以内で入力してください'),
+  title: z.string().min(1, 'プログラム名の入力は必須です'),
   description: z.string().min(1, 'プログラム説明の入力は必須です'),
   category: ProgramCategorySchema,
   imageFile: ImageFileSchema, // 入力フォームでは画像ファイルのバリデーションを実行 *実際に保存する値はGoogleCloudStorageのURLになる

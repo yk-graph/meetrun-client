@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label'
 import { useFetcher } from '@/hooks'
 import { ProgramSchemaType } from '@/validations'
 
-export const CreatorInputForm = () => {
+export const ProgramCreatorInputForm = () => {
   const { fetchUserByName } = useFetcher()
   const [inputUserName, setUserName] = useState('') // 検索フォームの入力値
   const form = useFormContext<ProgramSchemaType>()

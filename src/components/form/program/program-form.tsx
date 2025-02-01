@@ -1,27 +1,50 @@
 'use client'
 
-import Image from 'next/image'
-import { useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
 import { AdminFormHeading } from '@/components/common'
-import { GridContainer } from '@/components/container'
-import { ImageInput, SelectInput, TextareaInput, TextInput } from '@/components/input'
-import { Button } from '@/components/ui/button'
+import { SelectInput, TextareaInput, TextInput } from '@/components/input'
+import { Badge } from '@/components/ui/badge'
 import { Label } from '@/components/ui/label'
 import { useSelectList } from '@/hooks'
 import { ProgramSchemaType } from '@/validations'
 
-import { CreatorInputForm } from './creator-input-form'
+import { ProgramCreatorInputForm } from './program-creator-input-form'
+import { ProgramImageInputForm } from './program-image-input-form'
+import { ProgramNoteInputForm } from './program-note-input-form'
 
-interface Props {
-  type: 'create' | 'update'
-}
-
-export const ProgramForm = ({ type }: Props) => {
+export const ProgramForm = ({ type }: { type: 'create' | 'update' }) => {
   const form = useFormContext<ProgramSchemaType>()
   const { displayCategoryList } = useSelectList()
-  const [addImage, setAddImage] = useState(type === 'update') // 画像追加ボタンの表示制御
+
+  const watchNotes = form.watch('notes') || []
+
+  const handleAddNotes = () => {
+    const noteCount = form.getValues('notes')?.length
+
+    if (!noteCount) {
+      form.setValue('notes', [{ title: '', body: '' }], {
+        shouldValidate: true,
+        shouldDirty: true,
+      })
+    } else {
+      form.setValue('notes', [...form.getValues('notes'), { title: '', body: '' }], {
+        shouldValidate: true,
+        shouldDirty: true,
+      })
+    }
+  }
+
+  const handleRemoveNotes = (index: number) => {
+    form.setValue(
+      'notes',
+      watchNotes.filter((_, i) => i !== index),
+      {
+        shouldValidate: true,
+        shouldDirty: true,
+      },
+    )
+  }
 
   return (
     <div className="space-y-10">
@@ -30,7 +53,7 @@ export const ProgramForm = ({ type }: Props) => {
         {/* プログラム提供者 */}
         <div className="space-y-2">
           <Label className="text-sm">プログラム提供者</Label>
-          <CreatorInputForm />
+          <ProgramCreatorInputForm />
         </div>
 
         {/* 提供者からのメッセージ */}
@@ -45,7 +68,7 @@ export const ProgramForm = ({ type }: Props) => {
           name="title"
           label="タイトル"
           placeholder="平日出勤前のワークアウトでアンチエイジング&ダイエット"
-          description="30文字以内で設定してください *改行はそのまま反映されます"
+          description="改行はそのまま反映されます"
         />
 
         {/* プログラム内容 */}
@@ -72,7 +95,7 @@ export const ProgramForm = ({ type }: Props) => {
         <TextareaInput
           name="info"
           label="プログラム詳細情報"
-          placeholder="プログラムを受講する際の案内, 注意事項, 持ち物, 集合場所, 当日の連絡方法など"
+          placeholder="プログラムを受講する際の案内, 注意事項, 持ち物, 当日の連絡方法など"
           description="改行はそのまま反映されます"
         />
       </section>
@@ -82,31 +105,17 @@ export const ProgramForm = ({ type }: Props) => {
           title="プログラム画像"
           subText="画像ファイルが大きすぎると登録できないので圧縮ツールなどでサイズを調整してください"
         />
+        <ProgramImageInputForm type={type} />
+      </section>
 
-        {/* 既存の画像URL *更新のみ */}
-        {type === 'update' && (
-          <GridContainer minmax={480} gap={4}>
-            <Button variant={'outline'} type="reset" onClick={() => setAddImage((prev) => !prev)}>
-              {addImage ? '現在の画像から変更する' : '画像を変更せずに登録されている画像を使う'}
-            </Button>
-            <div className="relative aspect-video bg-stone-50 rounded-md overflow-hidden">
-              <Image
-                src={form.getValues('currentImageUrl')!}
-                alt="プログラム画像"
-                fill
-                sizes="100%"
-                priority={true}
-                className="absolute object-cover"
-              />
-            </div>
-          </GridContainer>
-        )}
-        {/* プログラムの画像 */}
-        {(type === 'create' || !addImage) && (
-          <GridContainer minmax={480} gap={4}>
-            <ImageInput name="imageFile" label="プログラムの画像" description="5MB以下 JPEGまたはPNG画像" />
-          </GridContainer>
-        )}
+      <section className="space-y-4">
+        <AdminFormHeading title="プログラム補足情報" />
+        <Badge onClick={handleAddNotes}>+情報を追加</Badge>
+        {/* 補足情報 */}
+        {watchNotes &&
+          watchNotes.map((note, index) => (
+            <ProgramNoteInputForm key={index} note={note} count={index} type={type} handleRemove={handleRemoveNotes} />
+          ))}
       </section>
 
       <section className="space-y-4">

@@ -31,32 +31,13 @@ export const RESPONSE_MESSAGE = {
   PROGRAM_UPDATE_SUCCESS: 'プログラムを更新しました',
   // PROGRAM_UPDATE_FAILED: 'プログラムの更新に失敗しました',
 
-  // EVENT_CREATE_SUCCESS: 'イベントを作成しました',
-  // EVENT_CREATE_FAILED: 'イベントの作成に失敗しました',
-  // EVENT_NOT_FOUND: 'イベントが見つかりません',
-  // DUPLICATE_CALENDAR_CODE: 'カレンダーコードが重複しています',
-
-  // ENTRY_EXISTS: '既にエントリーされています',
-  // ENTRY_CREATE_SUCCESS: 'エントリーしました',
-  // ENTRY_CREATE_FAILED: 'エントリーに失敗しました',
-  // ENTRY_UPDATE_SUCCESS: 'エントリーを更新しました',
-  // ENTRY_NOT_FOUND: 'エントリーが見つかりません',
-  // ENTRY_CANCEL_SUCCESS: 'エントリーをキャンセルしました',
+  NOTE_BAD_REQUEST: 'プログラムの補足情報が正しく登録されていません',
 
   IMAGE_BAD_REQUEST: '画像が正しく登録されていません',
   IMAGE_UPLOAD_SUCCESS: '画像をアップロードしました',
   IMAGE_UPLOAD_FAILED: '画像のアップロードに失敗しました',
   // INVALID_REQUEST: '入力された値が正しくありません',
 
-  // NOTICE_NOT_FOUND: 'お知らせが見つかりません',
-  // NOTICE_CREATE_SUCCESS: 'お知らせを作成しました',
-  // NOTICE_UPDATE_SUCCESS: 'お知らせを更新しました',
-  // NOTICE_UPDATE_FAILED: 'お知らせの更新に失敗しました',
-
-  // MATCH_SEND_SUCCESS: 'リクエストを送信しました',
-
-  // CHAT_CREATE_SUCCESS: 'チャットのメッセージを投稿しました！',
-  // CHAT_CREATE_FAILED: 'チャットのメッセージの投稿に失敗しました',
   UNAUTHORIZED: '認証に失敗しました',
   BAD_REQUEST: 'リクエストが正しくありません',
   INTERNAL_SERVER_ERROR: 'サーバーエラーが発生しました。しばらく時間をおいて再度お試しください',
