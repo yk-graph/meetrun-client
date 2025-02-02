@@ -110,6 +110,7 @@ export const ProgramModal = () => {
                 items={displayCategoryList}
                 selectedValue={selectedCategories || []}
                 defaultValue={selectedCategories || []}
+                minmax={120}
                 handleChange={hanedlChangeCategory}
               />
             </div>

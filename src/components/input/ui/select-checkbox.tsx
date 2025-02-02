@@ -2,20 +2,21 @@
 
 import { memo } from 'react'
 
-import { Checkbox } from '@/components/ui/checkbox'
 import { GridContainer } from '@/components/container'
+import { Checkbox } from '@/components/ui/checkbox'
 import { SelectOptionType } from '@/types'
 
 interface Props {
   items: SelectOptionType[]
   selectedValue: string[]
   defaultValue?: string[]
+  minmax: 120 | 160 | 200 | 240 | 280 | 320 | 360 | 420 | 480
   handleChange: (value: string) => void
 }
 
-export const SelectCheckboxComponent = ({ items, selectedValue, defaultValue, handleChange }: Props) => {
+export const SelectCheckboxComponent = ({ items, selectedValue, defaultValue, minmax, handleChange }: Props) => {
   return (
-    <GridContainer minmax={120} gap={4}>
+    <GridContainer minmax={minmax} gap={4}>
       {items.map((item) => (
         <div key={item.value} className="flex items-center gap-x-2">
           <Checkbox

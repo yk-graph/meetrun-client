@@ -253,10 +253,15 @@ const GymSearchTerms = ({ staffItems }: Props) => {
       <div className="h-fit max-h-32 overflow-y-auto">
         {searchMode === 'station' ? (
           // 駅のチェックボックスUI
-          <SelectCheckbox items={stationList} selectedValue={selectedStations} handleChange={handleChangeStation} />
+          <SelectCheckbox
+            items={stationList}
+            selectedValue={selectedStations}
+            handleChange={handleChangeStation}
+            minmax={160}
+          />
         ) : (
           // 市区町村のチェックボックスUI
-          <SelectCheckbox items={cityList} selectedValue={selectedCitys} handleChange={handleChangeCity} />
+          <SelectCheckbox items={cityList} selectedValue={selectedCitys} handleChange={handleChangeCity} minmax={160} />
         )}
       </div>
 

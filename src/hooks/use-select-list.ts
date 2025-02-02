@@ -3,12 +3,12 @@ import * as React from 'react'
 import { SelectOptionType } from '@/types'
 import { Category } from '@prisma/client'
 
+import { PROGRAM_CATEGORY } from '@/constants'
 import CityData from '@/data/city.json'
-import PrefectureData from '@/data/prefecture.json'
 import CompanyData from '@/data/company.json'
 import LineData from '@/data/line.json'
+import PrefectureData from '@/data/prefecture.json'
 import StationData from '@/data/station.json'
-import { PROGRAM_CATEGORY } from '@/constants'
 
 export function useSelectList() {
   const displayPrefectureList: SelectOptionType[] = React.useMemo(() => {

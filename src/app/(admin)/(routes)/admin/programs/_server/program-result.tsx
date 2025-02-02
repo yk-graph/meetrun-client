@@ -23,7 +23,7 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
   const programs = await fetchPrograms(props)
 
   if (!programs || !programs.length) {
-    return <p className="text-lg">Sorry... No programs!!</p>
+    return <p className="text-sm text-stone-500">Sorry... No programs!!</p>
   }
 
   return (

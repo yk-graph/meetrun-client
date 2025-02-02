@@ -3,13 +3,12 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useState } from 'react'
 
-import { SelectDropdown } from '@/components/input'
+import { SelectCheckbox, SelectDropdown } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useSelectList } from '@/hooks'
 import { SelectOptionType } from '@/types'
 import { generateProgramIndexQuery } from '@/utils'
-import { Category } from '@prisma/client'
 
 interface Props {
   creatorItems: SelectOptionType[]
@@ -18,17 +17,16 @@ interface Props {
 const ProgramSearchTerms = ({ creatorItems }: Props) => {
   const searchParams = useSearchParams()
   const router = useRouter()
-  const { displayCategoryList: categoryItems } = useSelectList()
+  const { displayCategoryList } = useSelectList()
 
   const creatorId = searchParams.get('creatorId')
-  const category = searchParams.get('category') as Category | undefined
+  const categories = searchParams.getAll('categories')
   const keyword = searchParams.get('keyword')
   const page = searchParams.get('page')
 
   const [selectedCreatorId, setSelectedCreatorId] = useState(creatorId)
   const [creatorKey, setCreatorKey] = useState(+new Date())
-  const [selectedCategory, setSelectedCategory] = useState<Category | undefined>(category)
-  const [categoryKey, setCategoryKey] = useState(+new Date() + 10)
+  const [selectedCategories, setSelectedCategories] = useState(categories)
   const [selectedKeyword, setSelectedKeyword] = useState(keyword)
   const [selectedPage, setSelectedPage] = useState(page)
   const [order, setOrder] = useState<'desc' | 'asc'>()
@@ -40,18 +38,20 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
     })
   }, [])
 
-  const handleChangeCategory = useCallback((value: string) => {
-    const categoryValue = value as Category
-    setSelectedCategory((prev) => {
-      if (prev === categoryValue) return undefined
-      return categoryValue
+  const hanedlChangeCategory = useCallback((value: string) => {
+    setSelectedCategories((prev) => {
+      if (prev.includes(value)) {
+        return prev.filter((category) => category !== value)
+      }
+
+      return [...prev, value]
     })
   }, [])
 
   const handleSearch = () => {
     const query = generateProgramIndexQuery({
       creatorId: selectedCreatorId || undefined,
-      category: selectedCategory || undefined,
+      categories: selectedCategories || undefined,
       keyword: selectedKeyword || undefined,
       page: selectedPage || undefined,
       order: order || undefined,
@@ -63,8 +63,7 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
   const hancleReset = () => {
     setSelectedCreatorId('')
     setCreatorKey(+new Date())
-    setSelectedCategory(undefined)
-    setCategoryKey(+new Date() + 10)
+    setSelectedCategories([])
     setSelectedKeyword('')
     setSelectedPage('')
     router.push('/admin/programs')
@@ -74,19 +73,25 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
     <div className="flex flex-col gap-y-4">
       <div className="flex gap-x-4">
         <SelectDropdown
+          key={creatorKey}
           items={creatorItems}
           placeholder="ジム運営者"
           width={40}
           defaultValue={selectedCreatorId || ''}
           handleChange={handleChangeCreator}
         />
-        <SelectDropdown
-          items={categoryItems}
-          placeholder="カテゴリー"
-          width={40}
-          defaultValue={selectedCategory || undefined}
-          handleChange={handleChangeCategory}
-        />
+        <div className="flex-1 mt-2">
+          <SelectCheckbox
+            items={displayCategoryList}
+            selectedValue={selectedCategories || []}
+            defaultValue={selectedCategories || []}
+            minmax={160}
+            handleChange={hanedlChangeCategory}
+          />
+        </div>
+      </div>
+
+      <div className="flex items-center gap-x-4">
         <div className="flex-1">
           <Input
             value={selectedKeyword || ''}
@@ -94,9 +99,6 @@ const ProgramSearchTerms = ({ creatorItems }: Props) => {
             placeholder="キーワードを入力"
           />
         </div>
-      </div>
-
-      <div className="flex justify-center gap-x-4">
         <Button onClick={handleSearch}>この条件で絞り込み</Button>
         <Button onClick={hancleReset} variant={'ghost'}>
           リセット
