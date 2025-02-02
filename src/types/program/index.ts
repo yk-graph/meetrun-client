@@ -2,7 +2,7 @@ import { Category, Program, ProgramNote, User } from '@prisma/client'
 
 export type ProgramIndexSearchParams = {
   creatorId?: string
-  category?: Category
+  categories?: string[]
   keyword?: string
   page?: string
   order?: 'desc' | 'asc'

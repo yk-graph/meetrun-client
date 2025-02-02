@@ -2,7 +2,7 @@
 import { User } from '@prisma/client'
 import useSWR from 'swr'
 
-import { GymLocation } from '@/types'
+import { GymLocation, SelectOptionType } from '@/types'
 
 // keyはuseSWR()の第１引数で渡されたURL
 async function fetcher(key: string) {
@@ -22,5 +22,14 @@ export function useFetcher() {
     return { gymLocations: data, error, isLoading }
   }
 
-  return { fetchUserByName, fetchGymLocations }
+  // プログラム提供者の情報をセレクトボックスで表示する形式で取得する
+  const fetchCreatorItems = () => {
+    const { data, error, isLoading } = useSWR<User[]>('/api/creators', fetcher)
+    const creatorItems: SelectOptionType[] = data
+      ? data.map((creator) => ({ value: creator.id, label: creator.name }))
+      : []
+    return { creatorItems, error, isLoading }
+  }
+
+  return { fetchUserByName, fetchGymLocations, fetchCreatorItems }
 }

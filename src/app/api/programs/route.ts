@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
   try {
     const searchParams = req.nextUrl.searchParams
     const creatorId = searchParams.get('creatorId')
-    const category = searchParams.get('category') as Category
+    const categories = searchParams.getAll('categories') as Category[]
     const keyword = searchParams.get('keyword')
     const page = Number(searchParams.get('page'))
     const order =
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     const programs = await prisma.program.findMany({
       where: {
         creatorId: creatorId || undefined,
-        category: category || undefined,
+        category: categories.length ? { in: categories } : undefined,
         OR: [{ title: { contains: keyword || '' } }, { description: { contains: keyword || '' } }],
       },
       take: FETCH_PROGRAM_LIMIT, // 1ページに表示する件数の指定

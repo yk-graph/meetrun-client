@@ -26,7 +26,7 @@ export const MainTopContent = ({ coverImage, title, headContents, bottomContents
         </h2>
         {headContents}
       </div>
-      {bottomContents && <div className="absolute z-10 inset-x-0 bottom-4 m-auto h-fit w-fit">{bottomContents}</div>}
+      {bottomContents && <div className="absolute z-10 inset-x-0 bottom-6 m-auto h-fit w-fit">{bottomContents}</div>}
     </div>
   )
 }

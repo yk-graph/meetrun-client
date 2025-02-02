@@ -1,6 +1,7 @@
 import * as React from 'react'
 
 import { SelectOptionType } from '@/types'
+import { Category } from '@prisma/client'
 
 import CityData from '@/data/city.json'
 import PrefectureData from '@/data/prefecture.json'
@@ -50,7 +51,7 @@ export function useSelectList() {
   const displayCategoryList = React.useMemo(() => {
     return Object.entries(PROGRAM_CATEGORY).map(([key, value]) => ({
       label: value,
-      value: key,
+      value: key as Category,
     }))
   }, [])
 

@@ -22,8 +22,8 @@ export function generateGymIndexQuery(searchParams: GymIndexSearchParams) {
 
 export function generateProgramIndexQuery(searchParams: ProgramIndexSearchParams) {
   const query = qs.stringify({
-    creator: searchParams.creatorId || undefined,
-    category: searchParams.category || undefined,
+    creatorId: searchParams.creatorId || undefined,
+    categories: searchParams.categories && !!searchParams.categories.length ? searchParams.categories : undefined,
     keyword: searchParams.keyword || undefined,
     page: searchParams.page || undefined,
     order: searchParams.order || undefined,

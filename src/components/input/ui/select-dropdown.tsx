@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils'
 interface Props {
   items: SelectOptionType[]
   placeholder: string
-  width?: 20 | 24 | 32 | 40 | 48 | 56 | 64 | 72 | 80
+  width?: 20 | 24 | 32 | 40 | 48 | 56 | 64 | 72 | 80 | 'full'
   defaultValue?: string
   key?: number
   handleChange?: (value: string) => void
@@ -29,6 +29,7 @@ export const SelectDropdownComponent = ({ items, placeholder, width = 40, defaul
           width === 64 && 'w-64',
           width === 72 && 'w-72',
           width === 80 && 'w-80',
+          width === 'full' && 'w-full',
         )}
       >
         <SelectValue placeholder={placeholder} />
