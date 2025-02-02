@@ -34,8 +34,8 @@ export const RESPONSE_MESSAGE = {
 
   NOTE_BAD_REQUEST: 'プログラムの補足情報が正しく登録されていません',
 
-  CONTENT_CREATE_SUCCESS: 'コンテンツを作成しました',
-  CONTENT_DELETE_SUCCESS: 'コンテンツを削除しました',
+  CONTENT_CREATE_SUCCESS: 'ジムとプログラムを連携しました',
+  CONTENT_DELETE_SUCCESS: 'ジムとプログラムの連携を解除しました',
   CONTENT_ALREADY_EXISTS: '既にコンテンツが存在します',
   CONTENT_NOT_FOUND: 'コンテンツが見つかりません',
 

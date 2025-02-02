@@ -1,21 +1,24 @@
 import { AdminH2Heading } from '@/components/common'
 import { ProgramContentRow } from '@/components/row'
-import { ProgramIndexResponse } from '@/types'
+import { ContentIndexResponse, ProgramIndexResponse } from '@/types'
 
-async function fetchPrograms(): Promise<ProgramIndexResponse[]> {
-  const res = await fetch(`${process.env.API_URL}/programs`, {
+async function fetchPrograms(gymId: string): Promise<ProgramIndexResponse[]> {
+  const contentRes = await fetch(`${process.env.API_URL}/contents?gymId=${gymId}`, {
     cache: 'no-store',
   })
+  const contents: ContentIndexResponse[] = await contentRes.json()
+  const contentIds = contents.map((content) => content.programId)
 
-  return await res.json()
+  const programRes = await fetch(`${process.env.API_URL}/programs/${contentIds.join('/')}`, {
+    cache: 'no-store',
+  })
+  const programs: ProgramIndexResponse[] = await programRes.json()
+
+  return programs
 }
 
-interface Props {
-  gymId: string
-}
-
-async function ProgramIndex({ gymId }: Props) {
-  const programs = await fetchPrograms()
+async function ProgramIndex({ gymId }: { gymId: string }) {
+  const programs = await fetchPrograms(gymId)
 
   return (
     <section className="space-y-4">
