@@ -54,6 +54,7 @@ export async function GET(req: NextRequest) {
           },
         },
         stations: true,
+        contents: true,
       },
     })
 

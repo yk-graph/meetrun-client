@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { Link as LinkIcon } from 'lucide-react'
+
 import { Avatar } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -39,6 +41,7 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
           <TableHead>所在地</TableHead>
           <TableHead>駅情報</TableHead>
           <TableHead>運営者</TableHead>
+          <TableHead>連携プログラム</TableHead>
           <TableHead></TableHead>
         </TableRow>
       </TableHeader>
@@ -52,14 +55,14 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
             </TableCell>
             <TableCell>
               {!gym.stations.length ? (
-                <p className="text-sm leading-8">未設定</p>
+                <p className="text-sm">未設定</p>
               ) : gym.stations.length === 1 ? (
-                <p className="text-sm leading-8 truncate">
+                <p className="text-sm truncate">
                   {convertLineCodeToName(gym.stations[0].lineCode)}{' '}
                   {convertStationCodeToName(gym.stations[0].stationCode)}
                 </p>
               ) : (
-                <div className="flex gap-x-1 text-sm leading-8">
+                <div className="flex gap-x-1 text-sm">
                   <span className="truncate">
                     {convertLineCodeToName(gym.stations[0].lineCode)}{' '}
                     {convertStationCodeToName(gym.stations[0].stationCode)}
@@ -86,6 +89,18 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
             </TableCell>
             <TableCell>
               <div className="flex items-center gap-x-2">
+                {gym.contents.length ? (
+                  <p className="text-sm">{gym.contents.length}件のプログラム</p>
+                ) : (
+                  <p className="text-sm text-stone-500">連携なし</p>
+                )}
+                <Link href={`/admin/gyms/${gym.id}/contents`}>
+                  <LinkIcon size={16} className="stroke-stone-500" />
+                </Link>
+              </div>
+            </TableCell>
+            <TableCell>
+              <div className="w-28 flex gap-x-2">
                 <Button size={'sm'} variant={'outline'}>
                   <Link href={`/gyms/${gym.id}`}>詳細</Link>
                 </Button>

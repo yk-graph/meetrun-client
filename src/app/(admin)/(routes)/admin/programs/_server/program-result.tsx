@@ -1,7 +1,8 @@
 import Link from 'next/link'
 
+import { Link as LinkIcon } from 'lucide-react'
+
 import { Avatar } from '@/components/common'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -35,23 +36,20 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
           <TableHead>カテゴリー</TableHead>
           <TableHead>費用</TableHead>
           <TableHead>提供者</TableHead>
+          <TableHead>連携ジム</TableHead>
           <TableHead></TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {programs.map((program) => (
           <TableRow key={program.id}>
-            <TableCell>
-              <div className="text-sm truncate">{program.title}</div>
-            </TableCell>
+            <TableCell className="text-sm truncate">{program.title}</TableCell>
             <TableCell>
               <div className="w-32 text-xs py-1 px-2 text-center border border-stone-200 rounded-full">
                 {PROGRAM_CATEGORY[program.category]}
               </div>
             </TableCell>
-            <TableCell>
-              <div className="w-24 text-sm">{program.fee}</div>
-            </TableCell>
+            <TableCell className="text-sm">{program.fee}</TableCell>
             <TableCell>
               <TooltipProvider delayDuration={0} skipDelayDuration={0}>
                 <Tooltip>
@@ -67,6 +65,18 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
+            </TableCell>
+            <TableCell>
+              <div className="flex items-center gap-x-2">
+                {program.contents.length ? (
+                  <p className="text-sm">{program.contents.length}件のジム</p>
+                ) : (
+                  <p className="text-sm text-stone-500">連携なし</p>
+                )}
+                <Link href={`/admin/programs/${program.id}/contents`}>
+                  <LinkIcon size={16} className="stroke-stone-500" />
+                </Link>
+              </div>
             </TableCell>
             <TableCell>
               <div className="w-28 flex gap-x-2">

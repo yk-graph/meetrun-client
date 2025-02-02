@@ -1,4 +1,4 @@
-import { Category, Program, ProgramNote, User } from '@prisma/client'
+import { Category, Content, Program, ProgramNote, User } from '@prisma/client'
 
 export type ProgramIndexSearchParams = {
   creatorId?: string
@@ -10,6 +10,7 @@ export type ProgramIndexSearchParams = {
 
 export type ProgramIndexResponse = Program & {
   creator: User
+  contents: Content[]
 }
 
 export type ProgramResponse = Program & {
