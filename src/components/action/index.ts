@@ -1,5 +1,5 @@
-export { ConnectProgramButton } from './connect-program-button'
-export { DisconnectProgramButton } from './disconnect-program-button'
+export { ConnectContentButton } from './connect-content-button'
+export { DisconnectContentButton } from './disconnect-content-button'
 export { Logout } from './logout'
 export { OpenModalButton } from './open-modal-button'
 export { OpenModalLogin } from './open-modal-login'

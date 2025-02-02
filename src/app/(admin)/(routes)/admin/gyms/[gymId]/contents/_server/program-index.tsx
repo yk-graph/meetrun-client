@@ -7,9 +7,9 @@ async function fetchPrograms(gymId: string): Promise<ProgramIndexResponse[]> {
     cache: 'no-store',
   })
   const contents: ContentIndexResponse[] = await contentRes.json()
-  const contentIds = contents.map((content) => content.programId)
+  const programIds = contents.map((content) => content.programId) // 連携済みのプログラムIDを取得
 
-  const programRes = await fetch(`${process.env.API_URL}/programs/${contentIds.join('/')}`, {
+  const programRes = await fetch(`${process.env.API_URL}/programs/exclude?programIds=${programIds}`, {
     cache: 'no-store',
   })
   const programs: ProgramIndexResponse[] = await programRes.json()

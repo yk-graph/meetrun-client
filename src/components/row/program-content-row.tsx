@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import { ConnectProgramButton, DisconnectProgramButton } from '@/components/action'
+import { ConnectContentButton, DisconnectContentButton } from '@/components/action'
 import { Avatar } from '@/components/common'
 import { Badge } from '@/components/ui/badge'
 import { PROGRAM_CATEGORY } from '@/constants'
@@ -36,8 +36,8 @@ export const ProgramContentRow = ({ program, gymId, actionType }: Props) => {
           <p className="text-sm">{program.creator.name}</p>
         </div>
       </div>
-      {actionType === 'connect' && <ConnectProgramButton gymId={gymId} programId={program.id} />}
-      {actionType === 'disconnect' && <DisconnectProgramButton gymId={gymId} programId={program.id} />}
+      {actionType === 'connect' && <ConnectContentButton gymId={gymId} programId={program.id} />}
+      {actionType === 'disconnect' && <DisconnectContentButton gymId={gymId} programId={program.id} />}
     </div>
   )
 }

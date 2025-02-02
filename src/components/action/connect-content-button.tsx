@@ -13,7 +13,7 @@ interface Props {
   programId: string
 }
 
-export const ConnectProgramButton = ({ gymId, programId }: Props) => {
+export const ConnectContentButton = ({ gymId, programId }: Props) => {
   const router = useRouter()
   const [isPending, setIsPending] = useState(false)
 
