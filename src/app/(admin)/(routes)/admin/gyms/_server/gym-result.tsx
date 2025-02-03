@@ -29,7 +29,7 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
   const gyms = await fetchGyms(props)
 
   if (!gyms || !gyms.length) {
-    return <p className="text-lg">Sorry... No gyms!!</p>
+    return <p className="text-sm text-stone-500">Sorry... No gyms!!</p>
   }
 
   return (
@@ -105,7 +105,7 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
               </div>
             </TableCell>
             <TableCell>
-              <div className="w-28 flex gap-x-2">
+              <div className="flex gap-x-2 w-28">
                 <Button size={'sm'} variant={'outline'}>
                   <Link href={`/gyms/${gym.id}`}>詳細</Link>
                 </Button>

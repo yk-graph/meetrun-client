@@ -24,9 +24,9 @@ export const DetailHoverCard = ({ imageUrl, title, body }: Props) => {
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition group-hover:duration-300" />
       <div className="absolute z-10 inset-0 m-auto h-fit w-fit flex flex-col items-center gap-y-2 px-4">
         {title && (
-          <p className="text-white text-center text-lg font-bold opacity-0 group-hover:opacity-100 group-hover:duration-300">
+          <h3 className="text-white text-center text-lg opacity-0 group-hover:opacity-100 group-hover:duration-300">
             {title}
-          </p>
+          </h3>
         )}
         {body && (
           <p className="text-white text-center whitespace-pre-wrap opacity-0 group-hover:opacity-100 group-hover:duration-300">

@@ -43,14 +43,18 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
       <TableBody>
         {programs.map((program) => (
           <TableRow key={program.id}>
-            <TableCell className="text-sm truncate">{program.title}</TableCell>
+            {/* タイトル */}
+            <TableCell className="text-sm truncate max-w-[480px]">{program.title}</TableCell>
+            {/* カテゴリー */}
             <TableCell>
-              <div className="w-32 text-xs py-1 px-2 text-center border border-stone-200 rounded-full">
+              <div className="text-xs py-1 px-2 text-center border border-stone-200 rounded-full w-32">
                 {PROGRAM_CATEGORY[program.category]}
               </div>
             </TableCell>
-            <TableCell className="text-sm">{program.fee}</TableCell>
-            <TableCell>
+            {/* 費用 */}
+            <TableCell className="text-sm min-w-24">{program.fee}</TableCell>
+            {/* 提供者 */}
+            <TableCell className="w-24">
               <TooltipProvider delayDuration={0} skipDelayDuration={0}>
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -66,8 +70,9 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
                 </Tooltip>
               </TooltipProvider>
             </TableCell>
+            {/* 連携ジム */}
             <TableCell>
-              <div className="flex items-center gap-x-2">
+              <div className="flex items-center gap-x-2 w-40">
                 {program.contents.length ? (
                   <p className="text-sm">{program.contents.length}件のジム</p>
                 ) : (
@@ -79,7 +84,7 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
               </div>
             </TableCell>
             <TableCell>
-              <div className="w-28 flex gap-x-2">
+              <div className="flex gap-x-2 w-28">
                 <Button size={'sm'} variant={'outline'}>
                   <Link href={`/programs/${program.id}`}>詳細</Link>
                 </Button>
