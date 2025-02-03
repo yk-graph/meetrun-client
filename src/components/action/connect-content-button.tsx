@@ -35,7 +35,7 @@ export const ConnectContentButton = ({ gymId, programId }: Props) => {
   }
 
   return (
-    <LoadingButton size="sm" loading={isPending} onClick={handleConnectProgram}>
+    <LoadingButton size={'sm'} loading={isPending} onClick={handleConnectProgram}>
       連携する
     </LoadingButton>
   )

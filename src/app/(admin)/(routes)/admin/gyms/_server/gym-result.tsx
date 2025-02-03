@@ -48,11 +48,14 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
       <TableBody>
         {gyms.map((gym) => (
           <TableRow key={gym.id}>
+            {/* ジム名 */}
             <TableCell className="text-sm truncate max-w-[480px]">{gym.name}</TableCell>
+            {/* 所在地 */}
             <TableCell className="text-sm truncate">
               <span>{convertPrefectureCodeToName(gym.prefectureCode)}</span>
               <span className="truncate">{convertCityCodeToName(gym.cityCode)}</span>
             </TableCell>
+            {/* 駅情報 */}
             <TableCell>
               {!gym.stations.length ? (
                 <p className="text-sm">未設定</p>
@@ -71,7 +74,8 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
                 </div>
               )}
             </TableCell>
-            <TableCell className="flex gap-x-1">
+            {/* 運営者 */}
+            <TableCell className="flex gap-x-1 w-32">
               {gym.staffs.map(({ user }) => (
                 <TooltipProvider key={user.id} delayDuration={0} skipDelayDuration={0}>
                   <Tooltip>
@@ -87,8 +91,9 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
                 </TooltipProvider>
               ))}
             </TableCell>
+            {/* 連携プログラム */}
             <TableCell>
-              <div className="flex items-center gap-x-2">
+              <div className="flex items-center gap-x-2 w-40">
                 {gym.contents.length ? (
                   <p className="text-sm">{gym.contents.length}件のプログラム</p>
                 ) : (
