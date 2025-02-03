@@ -4,7 +4,7 @@ import { GridContainer } from '@/components/container'
 import { ContentIndexResponse } from '@/types'
 
 async function fetchContents(gymId: string): Promise<ContentIndexResponse[]> {
-  const res = await fetch(`${process.env.API_URL}/contents?${gymId}`, {
+  const res = await fetch(`${process.env.API_URL}/contents?gymId=${gymId}`, {
     next: { revalidate: 60 },
   })
 
