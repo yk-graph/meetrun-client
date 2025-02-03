@@ -1,5 +1,6 @@
 export { ConnectContentButton } from './connect-content-button'
 export { DisconnectContentButton } from './disconnect-content-button'
+export { EntryContentButton } from './entry-content-button'
 export { Logout } from './logout'
 export { OpenModalButton } from './open-modal-button'
 export { OpenModalLogin } from './open-modal-login'

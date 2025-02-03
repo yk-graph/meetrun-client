@@ -11,7 +11,7 @@ import { type GymResponse } from '@/types'
 import DetailSection from './_server/detail-section'
 import NearAreaGymsSection from './_server/near-area-gyms-section'
 import ProgramSection from './_server/program-section'
-import { RecommendSection } from './_server/recommend-section'
+import RecommendSection from './_server/recommend-section'
 import StaffSection from './_server/staff-section'
 import TaglineSection from './_server/tagline-section'
 

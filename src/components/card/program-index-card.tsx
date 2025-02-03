@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Avatar } from '@/components/common'
+import { Avatar, SmallHeading } from '@/components/common'
 import { Badge } from '@/components/ui/badge'
 import { JOB, PROGRAM_CATEGORY } from '@/constants'
 import { ProgramIndexResponse } from '@/types'
@@ -39,8 +39,7 @@ export const ProgramIndexCard = ({ program }: Props) => {
           <div className="flex items-center gap-4">
             <Avatar src={program.creator.avatarUrl} alt={program.creator.name} size={'xl'} />
             <div className="flex flex-col gap-y-1">
-              <h3 className="text-sm text-stone-500">プログラム提供者</h3>
-              <div className="h-[1px] w-20 bg-stone-200" />
+              <SmallHeading title="プログラム提供者" />
               <div className="space-y-0">
                 <p className="text-sm">{program.creator.name}</p>
                 <p className="text-sm">{JOB[program.creator.job]}</p>
@@ -48,8 +47,7 @@ export const ProgramIndexCard = ({ program }: Props) => {
             </div>
           </div>
           <div className="flex flex-col gap-y-1">
-            <h3 className="text-sm text-stone-500">プログラム概要</h3>
-            <div className="h-[1px] w-20 bg-stone-200" />
+            <SmallHeading title="プログラム概要" />
             <p className="text-sm whitespace-pre-wrap">{program.description}</p>
           </div>
         </div>

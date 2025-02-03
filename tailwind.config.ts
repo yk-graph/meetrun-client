@@ -58,6 +58,10 @@ const config: Config = {
           ring: 'hsl(var(--sidebar-ring))',
         },
       },
+      fontFamily: {
+        hPro3: 'var(--font-hiragino-pro-w3)',
+        hPro6: 'var(--font-hiragino-pro-w6)',
+      },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',

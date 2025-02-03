@@ -13,7 +13,7 @@ interface Props {
 export const ContentCard = ({ content }: Props) => {
   return (
     <div className="relative min-h-56 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
-      <Link href={`/contents/${content.gym.id}`}>
+      <Link href={`/contents/${content.id}`}>
         <Image
           src={content.program.imageUrl}
           alt={content.program.title}
