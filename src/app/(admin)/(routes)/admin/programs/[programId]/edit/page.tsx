@@ -1,28 +1,20 @@
-import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
-import { ProgramForm, UpdateProgramProvider } from '@/components/form'
-import { type ProgramResponse } from '@/types'
+import { LoadingDot } from '@/components/common'
 
-async function fetchProgram(programId: string): Promise<ProgramResponse | null> {
-  const res = await fetch(`${process.env.API_URL}/programs/${programId}`, {
-    cache: 'no-store',
-  })
-  return res.ok ? await res.json() : null
-}
+import ProgramContents from './_server/program-contents'
+import UpdateProgramSection from './_server/update-programSection'
 
 export default async function AdminProgramUpdatePage({ params }: { params: { programId: string } }) {
-  const program = await fetchProgram(params.programId)
-
-  if (!program) {
-    notFound()
-  }
-
   return (
-    <section className="space-y-4">
-      <h1 className="text-lg">プログラム情報の更新</h1>
-      <UpdateProgramProvider program={program}>
-        <ProgramForm type="update" />
-      </UpdateProgramProvider>
+    <section className="space-y-8">
+      <Suspense fallback={<LoadingDot />}>
+        <ProgramContents programId={params.programId} />
+      </Suspense>
+
+      <Suspense fallback={<LoadingDot />}>
+        <UpdateProgramSection programId={params.programId} />
+      </Suspense>
     </section>
   )
 }
