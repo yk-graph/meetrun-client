@@ -9,6 +9,7 @@ export async function GET(req: NextRequest) {
   try {
     const searchParams = req.nextUrl.searchParams
     const gymId = searchParams.get('gymId')
+    const programId = searchParams.get('programId')
     const page = Number(searchParams.get('page'))
     const order =
       searchParams.get('order') === 'asc' || searchParams.get('order') === 'desc'
@@ -19,6 +20,7 @@ export async function GET(req: NextRequest) {
     const contents = await prisma.content.findMany({
       where: {
         gymId: gymId || undefined,
+        programId: programId || undefined,
       },
       take: FETCH_PROGRAM_LIMIT, // 1ページに表示する件数の指定
       skip, // 何件目から取得するかの指定
