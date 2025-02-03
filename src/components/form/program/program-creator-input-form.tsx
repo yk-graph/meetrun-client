@@ -1,6 +1,5 @@
 'use client'
 
-import { User } from '@prisma/client'
 import { useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
@@ -10,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useFetcher } from '@/hooks'
+import { UserType } from '@/types'
 import { ProgramSchemaType } from '@/validations'
 
 export const ProgramCreatorInputForm = () => {
@@ -24,7 +24,7 @@ export const ProgramCreatorInputForm = () => {
   // useSWRを使って入力値が変更されたらクライアントから情報を取得
   const { users, isLoading } = fetchUserByName(inputUserName)
 
-  const handleSelectCreator = (user: User) => {
+  const handleSelectCreator = (user: UserType) => {
     form.setValue(
       'creator',
       { userId: user.id, name: user.name, avatarUrl: user.avatarUrl },

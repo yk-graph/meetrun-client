@@ -2,10 +2,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { Logout, OpenModalLogin } from '@/components/action'
-import { User } from '@prisma/client'
+import { UserType } from '@/types'
 
 interface Props {
-  currentUser: User | null
+  currentUser: UserType | null
 }
 
 export const Header = ({ currentUser }: Props) => {

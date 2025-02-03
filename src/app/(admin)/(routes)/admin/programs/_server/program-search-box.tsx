@@ -1,8 +1,8 @@
-import { User } from '@prisma/client'
+import { UserType } from '@/types'
 
 import ProgramSearchTerms from '../_components/program-search-terms'
 
-async function fetchCreators(): Promise<User[]> {
+async function fetchCreators(): Promise<UserType[]> {
   const res = await fetch(`${process.env.API_URL}/creators`, {
     cache: 'no-store',
   })

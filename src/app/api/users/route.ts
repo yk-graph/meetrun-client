@@ -24,13 +24,16 @@ export async function GET(req: NextRequest) {
       return NextResponse.json(null)
     }
 
-    const users = await prisma.user.findMany({
+    const fetchData = await prisma.user.findMany({
       where: {
         name: {
           contains: name,
         },
       },
     })
+
+    // Tips: 特定のプロパティを取り除く方法 | mapの引数にオブジェクトを渡して、必要なプロパティだけを取り出す
+    const users = fetchData.map(({ password, ...user }) => user)
 
     return NextResponse.json(users)
   } catch (error) {

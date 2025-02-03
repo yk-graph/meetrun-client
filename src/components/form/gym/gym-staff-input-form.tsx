@@ -1,6 +1,5 @@
 'use client'
 
-import { User } from '@prisma/client'
 import { useState } from 'react'
 import { useFormContext } from 'react-hook-form'
 
@@ -10,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useFetcher } from '@/hooks'
+import { UserType } from '@/types'
 import { GymSchemaType } from '@/validations'
 
 export const GymStaffInputForm = () => {
@@ -25,7 +25,7 @@ export const GymStaffInputForm = () => {
   // useSWRを使って入力値が変更されたらクライアントから情報を取得
   const { users, isLoading } = fetchUserByName(inputUserName)
 
-  const handleSelectCreator = (user: User) => {
+  const handleSelectCreator = (user: UserType) => {
     form.setValue('staffs', [...watchedStaffs, user.id], {
       shouldValidate: true, // Tips: バリデーションを強制的に実行する方法
       shouldDirty: true, // Tips: そのフィールドの値が初期値から変更されたかどうかを確認する方法

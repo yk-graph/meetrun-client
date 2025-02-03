@@ -1,11 +1,10 @@
-import { User } from '@prisma/client'
-
 import { Avatar, Heading } from '@/components/common'
 import { GridContainer } from '@/components/container'
+import { UserType } from '@/types'
 
 interface Props {
   staffs: {
-    user: User
+    user: UserType
   }[]
 }
 

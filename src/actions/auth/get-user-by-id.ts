@@ -1,19 +1,20 @@
-import { User } from '@prisma/client'
-
 import { RESPONSE_MESSAGE } from '@/constants'
 import { prisma } from '@/lib/prisma'
-import { ActionResponse } from '@/types'
+import { ActionResponse, UserType } from '@/types'
 import { createErrorResponse, createSuccessResponse } from '@/utils'
 
-export const getUserById = async (id: string): Promise<ActionResponse<User>> => {
+export const getUserById = async (id: string): Promise<ActionResponse<UserType>> => {
   try {
-    const user = await prisma.user.findUnique({
+    const fetchData = await prisma.user.findUnique({
       where: { id },
     })
 
-    if (!user) {
+    if (!fetchData) {
       return createErrorResponse(RESPONSE_MESSAGE.USER_NOT_FOUND, 404)
     }
+
+    // Tips: 特定のプロパティを取り除き削除する方法
+    const { password, ...user } = fetchData
 
     return createSuccessResponse(user)
   } catch (error) {

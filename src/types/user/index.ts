@@ -1,6 +1,8 @@
 import { ActiveArea, Entry, Program, Staff, Story, User } from '@prisma/client'
 
-export type UserResponse = User & {
+export type UserType = Omit<User, 'password'>
+
+export type UserResponse = UserType & {
   activeAreas: ActiveArea[]
   stories: Story[]
   staffs: Staff[]

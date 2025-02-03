@@ -17,4 +17,4 @@ export { type ProgramIndexResponse, type ProgramIndexSearchParams, type ProgramR
 // staff
 export { type StaffIndexResponse } from './staff'
 // user
-export { type UserResponse } from './user'
+export { type UserType, type UserResponse } from './user'
