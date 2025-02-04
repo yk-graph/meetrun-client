@@ -9,13 +9,14 @@ export const FETCH_CONTENT_LIMIT = 40 // コンテンツ一覧の取得件数
 export const RESPONSE_MESSAGE = {
   USER_NOT_FOUND: 'ユーザーが見つかりませんでした',
   USER_EXISTS: '既に登録されているユーザーが存在します',
+  USER_CREATE_FAILED: 'ユーザーの作成に失敗しました',
   // USER_NOT_ACTIVATED: 'アカウントが有効化されていないためアカウントを有効化してください',
   // USER_UPDATE_SUCCESS: 'ユーザー情報を更新しました',
   // USER_UPDATE_FAILED: 'ユーザー情報の更新に失敗しました',
 
   // ACTIVATE_SUCCESS: 'アクティベートしました',
   // ACTIVATE_FAILED: 'アクティベートに失敗しました',
-  REGISTRATION_SUCCESS: '登録されたメールアドレスにメールを送信しましたのでご確認ください',
+  REGISTRATION_SUCCESS: '登録完了しました！MeetRunをお楽しみください！',
   // REGISTRATION_FAILED: 'ユーザーの登録に失敗しました',
   // PASSWORD_CONFIRM_FAILED: 'パスワードが一致しません',
   LOGIN_SUCCESS: 'ログインしました！',
