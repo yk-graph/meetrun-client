@@ -60,8 +60,8 @@ export const {
           const { email, password } = validatedFields.data
 
           const user = await getUserByEmail(email).then((res) => res.data)
-          // ユーザーが存在しない、パスワードが存在しない、またはユーザーが認証されていない場合は、null を返す
-          if (!user || !user.password || !user.isActivate) return null
+          // ユーザーが存在しない、パスワードが存在しない場合は null を返す
+          if (!user || !user.password) return null
 
           const isMatchPassword = await bcrypt.compare(password, user.password)
 
