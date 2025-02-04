@@ -75,7 +75,7 @@ export const RegisterProvider: React.FC<PropsWithChildren> = ({ children }) => {
             loading={isPending}
             size={'sm'}
           >
-            会員登録
+            メンバー登録
           </LoadingButton>
         </div>
       </form>

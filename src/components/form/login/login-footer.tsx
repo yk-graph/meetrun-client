@@ -1,7 +1,5 @@
-'use client'
-
 import { LoadingButton } from '@/components/ui/loading-button'
-import { useLoginModal, useRegisterModal } from '@/stores'
+import Link from 'next/link'
 
 interface Props {
   isDisabled: boolean
@@ -9,14 +7,6 @@ interface Props {
 }
 
 export const LoginFooter = ({ isDisabled, isPending }: Props) => {
-  const loginModal = useLoginModal()
-  const registerModal = useRegisterModal()
-
-  const handleSwitchAuthModal = () => {
-    loginModal.onClose()
-    registerModal.onOpen()
-  }
-
   return (
     <div className="w-full space-y-2">
       {/* Tips: formとsubmitボタンとコンポーネントが同一でない場合、formのidをsubmitボタンのformタグに指定すると動作する */}
@@ -31,9 +21,9 @@ export const LoginFooter = ({ isDisabled, isPending }: Props) => {
         ログイン
       </LoadingButton>
       <div className="text-sm text-center">
-        会員登録は
-        <button className="underline cursor-pointer" onClick={handleSwitchAuthModal}>
-          こちら
+        メンバー登録は
+        <button className="underline cursor-pointer">
+          <Link href={'/register'}>こちら</Link>
         </button>
       </div>
     </div>
