@@ -3,7 +3,7 @@ import localFont from 'next/font/local'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import '@/styles/globals.css'
 
-import { LoginModal, RegisterModal } from '@/components/modal'
+import { LoginModal } from '@/components/modal'
 import { ToastProvider } from '@/providers'
 
 // Tips: local でフォントを読み込む方法
@@ -45,7 +45,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
         {/* modal */}
         <LoginModal />
-        <RegisterModal />
 
         {/* Body */}
         {children}
