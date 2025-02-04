@@ -2,7 +2,7 @@ import { getCurrentUser } from '@/actions'
 import { ProgramModal } from '@/components/modal'
 import { Footer, Header } from '@/components/template'
 
-export default async function ClientLayout({ children }: { children: React.ReactNode }) {
+export default async function ClientMainLayout({ children }: { children: React.ReactNode }) {
   const currentUser = await getCurrentUser().then((res) => (res.success && res.data) || null)
 
   return (
