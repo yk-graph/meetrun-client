@@ -21,6 +21,7 @@ export async function GET(req: NextRequest) {
         OR: [
           { name: { contains: keyword || '' } },
           { email: { contains: keyword || '' } },
+          { tel: { contains: keyword || '' } },
           { company: { contains: keyword || '' } },
         ],
       },

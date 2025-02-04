@@ -41,7 +41,7 @@ const UserSearchTerms = () => {
           <Input
             value={selectedKeyword || ''}
             onChange={(e) => setSelectedKeyword(e.target.value)}
-            placeholder="ユーザー名,アドレス,会社名 がキーワード検索に適用されます"
+            placeholder="ユーザー名,アドレス,電話番号,会社名 が部分一致検索されます"
           />
         </div>
         <Button onClick={handleSearch}>この条件で絞り込み</Button>
