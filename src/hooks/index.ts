@@ -1,3 +1,4 @@
+export { useAreaList } from './use-area-list'
 export { useFetcher } from './use-fetcher'
 export { useImage } from './use-image'
 export { useIsMobile } from './use-mobile'
