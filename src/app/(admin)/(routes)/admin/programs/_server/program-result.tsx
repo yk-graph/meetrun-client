@@ -78,7 +78,7 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
                 ) : (
                   <p className="text-sm text-stone-500">連携なし</p>
                 )}
-                <Link href={`/admin/programs/${program.id}/contents`}>
+                <Link prefetch href={`/admin/programs/${program.id}/contents`}>
                   <LinkIcon size={16} className="stroke-stone-500" />
                 </Link>
               </div>
@@ -86,10 +86,14 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
             <TableCell>
               <div className="flex gap-x-2 w-28">
                 <Button size={'sm'} variant={'outline'}>
-                  <Link href={`/programs/${program.id}`}>詳細</Link>
+                  <Link prefetch href={`/programs/${program.id}`}>
+                    詳細
+                  </Link>
                 </Button>
                 <Button size={'sm'}>
-                  <Link href={`/admin/programs/${program.id}/edit`}>編集</Link>
+                  <Link prefetch href={`/admin/programs/${program.id}/edit`}>
+                    編集
+                  </Link>
                 </Button>
               </div>
             </TableCell>

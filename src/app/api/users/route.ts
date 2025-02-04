@@ -2,33 +2,27 @@ export const dynamic = 'force-dynamic'
 
 import { NextRequest, NextResponse } from 'next/server'
 
-import { RESPONSE_MESSAGE } from '@/constants'
-import { auth } from '@/lib/auth'
+import { FETCH_USER_LIMIT, RESPONSE_MESSAGE } from '@/constants'
 import { prisma } from '@/lib/prisma'
 
 export async function GET(req: NextRequest) {
   try {
-    const session = await auth()
-    const userId = session?.user.id
-
-    // 認証チェック
-    if (!userId) {
-      return NextResponse.json({ error: RESPONSE_MESSAGE.UNAUTHORIZED }, { status: 401 })
-    }
-
     const searchParams = req.nextUrl.searchParams
-    const name = searchParams.get('name')
-
-    // クエリパラメーターに何も含まれない場合はnull
-    if (name === null || name === '') {
-      return NextResponse.json(null)
-    }
+    const keyword = searchParams.get('keyword')
+    const page = Number(searchParams.get('page'))
+    const order =
+      searchParams.get('order') === 'asc' || searchParams.get('order') === 'desc'
+        ? (searchParams.get('order') as 'asc' | 'desc')
+        : 'desc'
+    const skip = page ? (page - 1) * FETCH_USER_LIMIT : undefined // 指定した件数ごとにページネーションする
 
     const fetchData = await prisma.user.findMany({
       where: {
-        name: {
-          contains: name,
-        },
+        OR: [
+          { name: { contains: keyword || '' } },
+          { email: { contains: keyword || '' } },
+          { company: { contains: keyword || '' } },
+        ],
       },
     })
 
