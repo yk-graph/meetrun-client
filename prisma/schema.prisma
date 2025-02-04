@@ -69,9 +69,9 @@ enum EntryStatus {
 model User {
   id                  String               @id @db.VarChar(10) // nanoId で生成したユニークID
   email               String               @unique
-  password            String?
+  tel                 String               @unique @db.VarChar(15) // 電話番号
+  password            String
   name                String               @db.VarChar(30) // 日本語で10文字以内に制限 | 日本語1文字を3バイトとし、UTF-8で3バイト×10文字を指定
-  isActivate          Boolean              @default(false) @map("is_activate") // メールアドレスが確認済みかどうか
   role                UserRole             @default(USER) // ユーザーロール
   avatarUrl           String               @map("avatar_url") // アバター用の画像のURL
   coverImage          String               @map("cover_image") // カバー用の画像の文字列
@@ -79,14 +79,16 @@ model User {
   age                 Age                  @default(UNSPECIFIED) // 年齢
   job                 Job                  @default(UNSPECIFIED) // 職業
   profile             String?              @db.Text // プロフィール
+  message             String?              @db.Text // メッセージ
   company             String? // 所属会社名 | *条件(日本語で15文字以内に制限するために VARCHAR(45) に設定)は仕様変更のために一時退避
   position            String? // 役職 | *条件(日本語で15文字以内に制限するために VARCHAR(45) に設定)は仕様変更のために一時退避
+  travel              String? // 今まで行った旅行先
+  sport               String? // スポーツ歴
   requireMatching     Boolean              @default(true) @map("require_matching") // マッチングリクエストを受け取るかどうか
   // timestamps
   createdAt           DateTime             @default(now()) @map("created_at")
   updatedAt           DateTime             @updatedAt @map("updated_at")
   // has_many
-  activateTokens      ActivateToken[] // アクティベートトークン
   passwordResetTokens PasswordResetToken[] // パスワードリセットトークン
   activeAreas         ActiveArea[] // ユーザーの活動エリア
   stories             Story[] // ユーザーのストーリー
@@ -96,20 +98,6 @@ model User {
 
   @@index([age, gender, job]) // よく組み合わせる検索条件にインデックスを設定
   @@map("users")
-}
-
-model ActivateToken {
-  id          Int       @id @default(autoincrement())
-  token       String    @unique
-  userId      String    @map("user_id") @db.VarChar(10)
-  // timestamps
-  createdAt   DateTime  @default(now()) @map("created_at") // トークン作成日時
-  expiredAt   DateTime  @map("expired_at") // トークンの有効期限
-  activatedAt DateTime? @map("activated_at") // トークンがアクティベートされた日時
-  // belongs_to
-  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@map("activate_tokens")
 }
 
 model PasswordResetToken {
