@@ -63,6 +63,7 @@ export default async function GymDetailPage({ params }: Props) {
               edit
             </Link>
           }
+          spFullHeight
         />
       }
     >

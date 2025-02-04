@@ -5,21 +5,34 @@ import Link from 'next/link'
 interface Props {
   coverImage: string
   title: string
-  containerHeight?: 'sm' | 'md' | 'lg'
+  containerPCHeight?: 'sm' | 'md' | 'lg'
+  spFullHeight?: boolean
   headContents?: React.ReactNode
   bottomContents?: React.ReactNode
 }
 
-export const MainTopContent = ({ coverImage, title, containerHeight = 'lg', headContents, bottomContents }: Props) => {
+export const MainTopContent = ({
+  coverImage,
+  title,
+  containerPCHeight = 'lg',
+  spFullHeight = false,
+  headContents,
+  bottomContents,
+}: Props) => {
+  const heightMap = {
+    sm: 'h-48',
+    md: 'h-72',
+    lg: 'h-96',
+  } as const
+
+  const getHeight = () => {
+    const pcHeight = heightMap[containerPCHeight]
+    if (!spFullHeight) return pcHeight
+    return `h-svh sm:${pcHeight}`
+  }
+
   return (
-    <div
-      className={cn(
-        'w-full relative',
-        containerHeight === 'sm' && 'h-48',
-        containerHeight === 'md' && 'h-72',
-        containerHeight === 'lg' && 'h-96',
-      )}
-    >
+    <div className={cn('w-full relative', getHeight())}>
       <Image
         src={coverImage}
         alt="カバー画像"

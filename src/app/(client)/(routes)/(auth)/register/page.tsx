@@ -7,7 +7,7 @@ export default async function RegisterPage() {
     <PageContainer
       containerSize="sm"
       topContent={
-        <MainTopContent coverImage={'/image/common/register.jpg'} title={'メンバー登録'} containerHeight="sm" />
+        <MainTopContent coverImage={'/image/common/register.jpg'} title={'メンバー登録'} containerPCHeight="sm" />
       }
     >
       <RegisterProvider>
