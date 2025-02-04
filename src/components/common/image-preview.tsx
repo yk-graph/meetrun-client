@@ -23,7 +23,7 @@ const ImagePreviewComponent = ({ file, defaultImageUrl }: ImagePreviewProps) => 
 
   if (!file)
     return (
-      <div className="w-full aspect-video bg-stone-50 flex justify-center items-center rounded-md text-sm">
+      <div className="w-full aspect-video bg-white flex justify-center items-center rounded-md text-sm">
         プレビュー画面
       </div>
     )

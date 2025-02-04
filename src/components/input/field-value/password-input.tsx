@@ -10,9 +10,10 @@ interface Props<T extends FieldValues> {
   label: string
   placeholder?: string
   description?: string
+  required?: boolean
 }
 
-export const PasswordInput = <T extends FieldValues>({ name, label, placeholder, description }: Props<T>) => {
+export const PasswordInput = <T extends FieldValues>({ name, label, placeholder, description, required }: Props<T>) => {
   const { control } = useFormContext<T>()
 
   return (
@@ -21,7 +22,14 @@ export const PasswordInput = <T extends FieldValues>({ name, label, placeholder,
       name={name}
       render={({ field }) => (
         <FormItem>
-          <FormLabel>{label}</FormLabel>
+          {label && required ? (
+            <FormLabel>
+              {label}
+              <span className="text-red-500 pl-0.5">*</span>
+            </FormLabel>
+          ) : (
+            <FormLabel>{label}</FormLabel>
+          )}
           <FormControl>
             <Password placeholder={placeholder} {...field} />
           </FormControl>

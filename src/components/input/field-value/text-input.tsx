@@ -13,6 +13,7 @@ interface Props<T extends FieldValues> {
   placeholder?: string
   description?: string
   disabled?: boolean
+  required?: boolean
 }
 
 export const TextInput = <T extends FieldValues>({
@@ -23,6 +24,7 @@ export const TextInput = <T extends FieldValues>({
   placeholder,
   description,
   disabled = false,
+  required = false,
 }: Props<T>) => {
   const { control } = useFormContext<T>()
 
@@ -32,7 +34,14 @@ export const TextInput = <T extends FieldValues>({
       name={name}
       render={({ field }) => (
         <FormItem>
-          {label && <FormLabel>{label}</FormLabel>}
+          {label && required ? (
+            <FormLabel>
+              {label}
+              <span className="text-red-500 pl-0.5">*</span>
+            </FormLabel>
+          ) : (
+            <FormLabel>{label}</FormLabel>
+          )}
           <FormControl>
             <Input placeholder={placeholder} type={type} step={step} {...field} disabled={disabled} />
           </FormControl>

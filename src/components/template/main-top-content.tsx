@@ -1,16 +1,25 @@
+import { cn } from '@/lib/utils'
 import Image from 'next/image'
 import Link from 'next/link'
 
 interface Props {
   coverImage: string
   title: string
+  containerHeight?: 'sm' | 'md' | 'lg'
   headContents?: React.ReactNode
   bottomContents?: React.ReactNode
 }
 
-export const MainTopContent = ({ coverImage, title, headContents, bottomContents }: Props) => {
+export const MainTopContent = ({ coverImage, title, containerHeight = 'lg', headContents, bottomContents }: Props) => {
   return (
-    <div className="h-96 w-full relative">
+    <div
+      className={cn(
+        'w-full relative',
+        containerHeight === 'sm' && 'h-48',
+        containerHeight === 'md' && 'h-72',
+        containerHeight === 'lg' && 'h-96',
+      )}
+    >
       <Image
         src={coverImage}
         alt="カバー画像"

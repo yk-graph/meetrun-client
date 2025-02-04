@@ -1,6 +1,8 @@
 export { ImageInput } from './field-value/image-input'
+export { MultipleAreaSelectInput } from './field-value/multiple-area-select-input'
 export { PasswordInput } from './field-value/password-input'
 export { SelectInput } from './field-value/select-input'
+export { SwitchToggleInput } from './field-value/switch-toggle-input'
 export { TextInput } from './field-value/text-input'
 export { TextareaInput } from './field-value/textarea-input'
 export { SelectCheckbox } from './ui/select-checkbox'
