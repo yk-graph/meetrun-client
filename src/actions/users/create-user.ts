@@ -22,14 +22,10 @@ export const createUser = async (values: UserSchemaType): Promise<ActionResponse
     // ユーザー作成時のパスワードは【password】 この文字列をハッシュ化
     const hashedPassword = await hash('password', 10)
 
-    // imageUrl が存在しない場合はエラーを返す
-    let updateAvatarUrl: string
-    if (!values.currentAvatarUrl) {
+    // avatarUrl が存在しない場合はエラーを返す
+    const avatarUrl = values.avatarUrl
+    if (!avatarUrl || avatarUrl === undefined || avatarUrl === '') {
       return createErrorResponse(RESPONSE_MESSAGE.IMAGE_BAD_REQUEST, 400)
-    } else if (!values.avatarUrl) {
-      updateAvatarUrl = values.currentAvatarUrl
-    } else {
-      updateAvatarUrl = values.avatarUrl
     }
 
     // 入力された活動エリアの市区町村コードをActiveAreaテーブルに適した形に変換
@@ -45,7 +41,7 @@ export const createUser = async (values: UserSchemaType): Promise<ActionResponse
         email: values.email,
         tel: values.tel,
         role: values.role,
-        avatarUrl: updateAvatarUrl,
+        avatarUrl,
         coverImage: values.coverImage,
         gender: values.gender,
         age: values.age,
