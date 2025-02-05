@@ -25,6 +25,9 @@ export async function GET(req: NextRequest) {
           { company: { contains: keyword || '' } },
         ],
       },
+      include: {
+        activeAreas: true,
+      },
     })
 
     // Tips: 特定のプロパティを取り除く方法 | mapの引数にオブジェクトを渡して、必要なプロパティだけを取り出す
