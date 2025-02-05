@@ -1,8 +1,9 @@
 'use client'
 
-import { useImage } from '@/hooks'
 import Image from 'next/image'
 import { memo, use } from 'react'
+
+import { useImage } from '@/hooks'
 
 interface ImagePreviewProps {
   file?: File | null

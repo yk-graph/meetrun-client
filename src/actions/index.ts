@@ -16,3 +16,5 @@ export { uploadGoogleStorage } from './images/upload-google-storage'
 // programs
 export { createProgram } from './programs/create-program'
 export { updateProgram } from './programs/update-program'
+// users
+export { updateUser } from './users/update-user'

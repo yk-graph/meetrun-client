@@ -1,3 +1,4 @@
+export { CoverImageInput } from './field-value/cover-image-input'
 export { ImageInput } from './field-value/image-input'
 export { MultipleAreaSelectInput } from './field-value/multiple-area-select-input'
 export { PasswordInput } from './field-value/password-input'

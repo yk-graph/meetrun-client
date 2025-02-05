@@ -11,8 +11,8 @@ export const RESPONSE_MESSAGE = {
   USER_EXISTS: '既に登録されているユーザーが存在します',
   USER_CREATE_FAILED: 'ユーザーの作成に失敗しました',
   // USER_NOT_ACTIVATED: 'アカウントが有効化されていないためアカウントを有効化してください',
-  // USER_UPDATE_SUCCESS: 'ユーザー情報を更新しました',
-  // USER_UPDATE_FAILED: 'ユーザー情報の更新に失敗しました',
+  USER_UPDATE_SUCCESS: 'ユーザー情報を更新しました',
+  USER_UPDATE_FAILED: 'ユーザー情報の更新に失敗しました',
 
   // ACTIVATE_SUCCESS: 'アクティベートしました',
   // ACTIVATE_FAILED: 'アクティベートに失敗しました',
@@ -50,6 +50,13 @@ export const RESPONSE_MESSAGE = {
   UNAUTHORIZED: '認証に失敗しました',
   BAD_REQUEST: 'リクエストが正しくありません',
   INTERNAL_SERVER_ERROR: 'サーバーエラーが発生しました。しばらく時間をおいて再度お試しください',
+} as const
+
+export const ROLE = {
+  ADMIN: '管理者',
+  CREATOR: 'プログラム提供者',
+  STAFF: 'ジムスタッフ',
+  USER: '一般',
 } as const
 
 export const GENDER = {

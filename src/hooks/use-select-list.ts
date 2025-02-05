@@ -1,9 +1,9 @@
 import * as React from 'react'
 
 import { SelectOptionType } from '@/types'
-import { Category } from '@prisma/client'
+import { Age, Category, Gender, Job, UserRole } from '@prisma/client'
 
-import { PROGRAM_CATEGORY } from '@/constants'
+import { AGE, GENDER, JOB, PROGRAM_CATEGORY, ROLE } from '@/constants'
 import CityData from '@/data/city.json'
 import CompanyData from '@/data/company.json'
 import LineData from '@/data/line.json'
@@ -55,6 +55,34 @@ export function useSelectList() {
     }))
   }, [])
 
+  const displayUserRoleList = React.useMemo(() => {
+    return Object.entries(ROLE).map(([key, value]) => ({
+      label: value,
+      value: key as UserRole,
+    }))
+  }, [])
+
+  const displayGenderList = React.useMemo(() => {
+    return Object.entries(GENDER).map(([key, value]) => ({
+      label: value,
+      value: key as Gender,
+    }))
+  }, [])
+
+  const displayAgeList = React.useMemo(() => {
+    return Object.entries(AGE).map(([key, value]) => ({
+      label: value,
+      value: key as Age,
+    }))
+  }, [])
+
+  const displayJobList = React.useMemo(() => {
+    return Object.entries(JOB).map(([key, value]) => ({
+      label: value,
+      value: key as Job,
+    }))
+  }, [])
+
   return {
     displayPrefectureList,
     displayCityList,
@@ -62,5 +90,9 @@ export function useSelectList() {
     displayLineList,
     displayStationList,
     displayCategoryList,
+    displayUserRoleList,
+    displayGenderList,
+    displayAgeList,
+    displayJobList,
   }
 }

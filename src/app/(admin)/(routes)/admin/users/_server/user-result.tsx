@@ -63,7 +63,7 @@ async function UserResult({ ...props }: UserIndexSearchParams) {
             <TableCell>
               <div className="flex gap-x-2 w-28">
                 <Button size={'sm'} variant={'outline'}>
-                  <Link prefetch href={`admin/users/${user.id}`}>
+                  <Link prefetch href={`/admin/users/${user.id}`}>
                     詳細
                   </Link>
                 </Button>
