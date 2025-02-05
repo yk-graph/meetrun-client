@@ -1,8 +1,7 @@
+import { Job } from '@prisma/client'
 import { z } from 'zod'
 
-import { JOB } from '@/constants'
-
-const jobKeys = Object.keys(JOB) as [keyof typeof JOB] // JOBのキーを配列として取得
+const jobKeys = Object.keys(Job) as [keyof typeof Job] // JOBのキーを配列として取得
 
 // 職業のスキーマ
 export const JobSchema = z.enum(jobKeys, {

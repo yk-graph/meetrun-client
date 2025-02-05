@@ -1,8 +1,7 @@
+import { Age } from '@prisma/client'
 import { z } from 'zod'
 
-import { AGE } from '@/constants'
-
-const ageKeys = Object.keys(AGE) as [keyof typeof AGE] // AGEのキーを配列として取得
+const ageKeys = Object.keys(Age) as [keyof typeof Age] // AGEのキーを配列として取得
 
 // 年齢のスキーマ
 export const AgeSchema = z.enum(ageKeys, {

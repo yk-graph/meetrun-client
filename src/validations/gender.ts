@@ -1,8 +1,7 @@
+import { Gender } from '@prisma/client'
 import { z } from 'zod'
 
-import { GENDER } from '@/constants'
-
-const genderKeys = Object.keys(GENDER) as [keyof typeof GENDER] // GENDERのキーを配列として取得
+const genderKeys = Object.keys(Gender) as [keyof typeof Gender] // GENDERのキーを配列として取得
 
 // 性別のスキーマ
 export const GenderSchema = z.enum(genderKeys, {

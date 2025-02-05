@@ -1,8 +1,7 @@
+import { UserRole } from '@prisma/client'
 import { z } from 'zod'
 
-import { ROLE } from '@/constants'
-
-const roleKeys = Object.keys(ROLE) as [keyof typeof ROLE] // ROLEのキーを配列として取得
+const roleKeys = Object.keys(UserRole) as [keyof typeof UserRole] // ROLEのキーを配列として取得
 
 // 職業のスキーマ
 export const RoleSchema = z.enum(roleKeys, {
