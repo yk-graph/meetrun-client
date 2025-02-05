@@ -59,7 +59,7 @@ async function UserResult({ ...props }: UserIndexSearchParams) {
             {/* ポジション */}
             <TableCell className="text-sm truncate">{user.position || '未設定'}</TableCell>
             {/* 活動エリア */}
-            <TableCell className="text-sm truncate">{displayActiveArea(user.activeAreas)}</TableCell>
+            <TableCell className="text-sm truncate max-w-80">{displayActiveArea(user.activeAreas)}</TableCell>
             <TableCell>
               <div className="flex gap-x-2 w-28">
                 <Button size={'sm'} variant={'outline'}>

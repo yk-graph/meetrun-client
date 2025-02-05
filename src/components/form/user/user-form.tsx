@@ -107,10 +107,20 @@ export const UserForm = ({ type }: { type: 'create' | 'update' }) => {
         <TextInput label="役職" name="position" placeholder="CTO/Engineer" />
 
         {/* 行った旅行先 */}
-        <TextInput label="行った旅行先" name="travel" placeholder="グアム, ハワイ, オーストラリア" />
+        <TextInput
+          label="行った旅行先"
+          name="travel"
+          description="複数ある場合は半角スペース もしくは 全角スペースを開けて入力してください"
+          placeholder="グアム ハワイ オーストラリア"
+        />
 
         {/* 好きなスポーツ */}
-        <TextInput label="好きなスポーツ" name="sport" placeholder="アメフト, テニス, 野球" />
+        <TextInput
+          label="好きなスポーツ"
+          name="sport"
+          description="複数ある場合は半角スペース もしくは 全角スペースを開けて入力してください"
+          placeholder="アメフト テニス 野球"
+        />
 
         {/* マッチング機能 */}
         <div className="pt-4">

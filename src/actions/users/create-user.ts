@@ -54,8 +54,8 @@ export const createUser = async (values: UserSchemaType): Promise<ActionResponse
         message: values.message,
         company: values.company,
         position: values.position,
-        travel: values.travel,
-        sport: values.sport,
+        travel: values.travel ? values.travel.split(/\s+/).join(', ') : undefined, // 空白文字をカンマ区切りに変換
+        sport: values.sport ? values.sport.split(/\s+/).join(', ') : undefined, // 空白文字をカンマ区切りに変換
         requireMatching: values.requireMatching,
         activeAreas: {
           createMany: {
