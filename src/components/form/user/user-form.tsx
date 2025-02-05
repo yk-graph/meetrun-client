@@ -106,12 +106,6 @@ export const UserForm = ({ type }: { type: 'create' | 'update' }) => {
         {/* 役職 */}
         <TextInput label="役職" name="position" placeholder="CTO/Engineer" />
 
-        {/* 所属会社名 */}
-        <TextInput label="所属会社名" name="company" placeholder="MeetRun株式会社" />
-
-        {/* 役職 */}
-        <TextInput label="役職" name="position" placeholder="CTO/Engineer" />
-
         {/* 行った旅行先 */}
         <TextInput label="行った旅行先" name="travel" placeholder="グアム, ハワイ, オーストラリア" />
 
@@ -136,7 +130,7 @@ export const UserForm = ({ type }: { type: 'create' | 'update' }) => {
             <Label>ユーザー画像</Label>
             <FormDescription>プロフィール画像の登録は任意です</FormDescription>
           </div>
-          <UserImageInputForm />
+          <UserImageInputForm type={type} />
         </div>
 
         {/* カバー画像 */}

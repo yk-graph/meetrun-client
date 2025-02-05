@@ -10,7 +10,7 @@ export const RESPONSE_MESSAGE = {
   USER_NOT_FOUND: 'ユーザーが見つかりませんでした',
   USER_EXISTS: '既に登録されているユーザーが存在します',
   USER_CREATE_FAILED: 'ユーザーの作成に失敗しました',
-  // USER_NOT_ACTIVATED: 'アカウントが有効化されていないためアカウントを有効化してください',
+  USER_CREATE_SUCCESS: 'ユーザーを作成しました',
   USER_UPDATE_SUCCESS: 'ユーザー情報を更新しました',
   USER_UPDATE_FAILED: 'ユーザー情報の更新に失敗しました',
 

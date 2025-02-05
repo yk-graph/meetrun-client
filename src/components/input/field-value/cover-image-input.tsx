@@ -4,7 +4,8 @@ import Image from 'next/image'
 import { FieldValues, Path, PathValue, useFormContext } from 'react-hook-form'
 
 import { GridContainer } from '@/components/container'
-import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
+import { FormControl, FormDescription, FormField, FormItem, FormMessage } from '@/components/ui/form'
+import { Label } from '@/components/ui/label'
 
 const coverImages = [
   'image-0.jpg',
@@ -36,8 +37,10 @@ export const CoverImageInput = <T extends FieldValues>({ name, label, descriptio
       name={name}
       render={() => (
         <FormItem>
-          <FormLabel>{label}</FormLabel>
-          {description && <FormDescription>{description}</FormDescription>}
+          <div className="space-y-1 pb-2">
+            <Label>{label}</Label>
+            {description && <FormDescription>{description}</FormDescription>}
+          </div>
           <FormControl>
             <GridContainer minmax={120} gap={4}>
               {coverImages.map((image, index) => (

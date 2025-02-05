@@ -13,7 +13,7 @@ import { LoadingButton } from '@/components/ui/loading-button'
 import { RESPONSE_MESSAGE } from '@/constants'
 import { UserSchemaType } from '@/validations'
 
-export const UserImageInputForm = () => {
+export const UserImageInputForm = ({ type }: { type: 'create' | 'update' }) => {
   const form = useFormContext<UserSchemaType>()
   const [isUploading, setIsUploading] = useState(false)
 

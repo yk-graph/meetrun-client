@@ -1,13 +1,12 @@
 'use server'
 
-import jwt from 'jsonwebtoken'
 import { hash } from 'bcryptjs'
 
+import { RESPONSE_MESSAGE } from '@/constants'
 import { prisma } from '@/lib/prisma'
 import { ActionResponse } from '@/types'
-import { generateNanoId, createErrorResponse, createSuccessResponse, convertCityCodesToActiveAreaData } from '@/utils'
-import { RegisterSchema, RegisterSchemaType } from '@/validations'
-import { RESPONSE_MESSAGE } from '@/constants'
+import { convertCityCodesToActiveAreaData, createErrorResponse, createSuccessResponse, generateNanoId } from '@/utils'
+import { RegisterSchemaType } from '@/validations'
 
 export const register = async (values: RegisterSchemaType): Promise<ActionResponse<string>> => {
   try {
@@ -35,7 +34,7 @@ export const register = async (values: RegisterSchemaType): Promise<ActionRespon
         email: values.email,
         tel: values.tel,
         avatarUrl: values.avatarUrl || '/image/common/default-user.png',
-        coverImage: '/image/cover/image-0.jpg',
+        coverImage: 'image-0.jpg',
         password: hashedPassword,
         requireMatching: values.requireMatching,
         activeAreas: {
