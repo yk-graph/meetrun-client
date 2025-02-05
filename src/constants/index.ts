@@ -54,8 +54,8 @@ export const RESPONSE_MESSAGE = {
 
 export const ROLE = {
   ADMIN: '管理者',
-  CREATOR: 'プログラム提供者',
-  STAFF: 'ジムスタッフ',
+  // CREATOR: 'プログラム提供者',
+  // STAFF: 'ジムスタッフ',
   USER: '一般',
 } as const
 
