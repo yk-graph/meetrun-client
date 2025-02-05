@@ -32,7 +32,7 @@ async function NearAreaMembersSection({ prefectureCode, cityCode }: Props) {
 
   return (
     <section>
-      <Heading tag="h2" text="メンバー" subText="Near Area Members" />
+      <Heading tag="h2" text="地元メンバー" subText="Near Area Members" />
       {!!users.length ? (
         <GridContainer minmax={120} gap={8}>
           {users.map((user) => (
