@@ -8,8 +8,11 @@ import { prisma } from '@/lib/prisma'
 export async function GET(req: NextRequest) {
   try {
     const searchParams = req.nextUrl.searchParams
+    const prefectureCode = Number(searchParams.get('prefectureCode'))
+    const cityCode = Number(searchParams.get('cityCode'))
     const keyword = searchParams.get('keyword')
     const page = Number(searchParams.get('page'))
+    const take = Number(searchParams.get('take')) || FETCH_USER_LIMIT // 1ページに表示する件数の指定
     const order =
       searchParams.get('order') === 'asc' || searchParams.get('order') === 'desc'
         ? (searchParams.get('order') as 'asc' | 'desc')
@@ -18,6 +21,12 @@ export async function GET(req: NextRequest) {
 
     const fetchData = await prisma.user.findMany({
       where: {
+        activeAreas: {
+          some: {
+            prefectureCode: prefectureCode || undefined,
+            cityCode: cityCode || undefined,
+          },
+        },
         OR: [
           { name: { contains: keyword || '' } },
           { email: { contains: keyword || '' } },
@@ -28,6 +37,7 @@ export async function GET(req: NextRequest) {
       include: {
         activeAreas: true,
       },
+      take,
     })
 
     // Tips: 特定のプロパティを取り除く方法 | mapの引数にオブジェクトを渡して、必要なプロパティだけを取り出す

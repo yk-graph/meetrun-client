@@ -17,6 +17,7 @@ export async function GET(req: NextRequest) {
     const lat = Number(searchParams.get('lat'))
     const lng = Number(searchParams.get('lng'))
     const page = Number(searchParams.get('page'))
+    const take = Number(searchParams.get('take')) || FETCH_GYM_LIMIT // 1ページに表示する件数の指定
     const order =
       searchParams.get('order') === 'asc' || searchParams.get('order') === 'desc'
         ? (searchParams.get('order') as 'asc' | 'desc')
@@ -28,8 +29,8 @@ export async function GET(req: NextRequest) {
         prefectureCode: prefectureCode || undefined,
         cityCode: cityCodes.length ? { in: cityCodes } : undefined,
         staffs: staffId ? { some: { userId: staffId } } : undefined,
-        lat: lat ? { gt: lat - 0.015, lt: lat + 0.015 } : undefined,
-        lng: lng ? { gt: lng - 0.015, lt: lng + 0.015 } : undefined,
+        lat: lat ? { gt: lat - 0.02, lt: lat + 0.02 } : undefined,
+        lng: lng ? { gt: lng - 0.02, lt: lng + 0.02 } : undefined,
         stations: lineCode
           ? { some: { lineCode } }
           : stationCodes.length
@@ -42,7 +43,7 @@ export async function GET(req: NextRequest) {
           { location: { contains: keyword || '' } },
         ],
       },
-      take: FETCH_GYM_LIMIT, // 1ページに表示する件数の指定
+      take,
       skip, // 何件目から取得するかの指定
       orderBy: {
         updatedAt: order,

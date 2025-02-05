@@ -10,6 +10,7 @@ import { type GymResponse } from '@/types'
 
 import DetailSection from './_server/detail-section'
 import NearAreaGymsSection from './_server/near-area-gyms-section'
+import NearAreaMembersSection from './_server/near-area-members-section'
 import ProgramSection from './_server/program-section'
 import RecommendSection from './_server/recommend-section'
 import StaffSection from './_server/staff-section'
@@ -74,6 +75,9 @@ export default async function GymDetailPage({ params }: Props) {
       <StaffSection staffs={gym.staffs} />
       <ProgramSection gymId={gym.id} />
       <DetailSection gym={gym} />
+      <Suspense fallback={<LoadingDot />}>
+        <NearAreaMembersSection prefectureCode={gym.prefectureCode.toString()} cityCode={gym.cityCode.toString()} />
+      </Suspense>
       <Suspense fallback={<LoadingDot />}>
         <NearAreaGymsSection lat={gym.lat.toString()} lng={gym.lng.toString()} gymId={gym.id} />
       </Suspense>

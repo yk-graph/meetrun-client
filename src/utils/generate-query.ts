@@ -14,6 +14,7 @@ export function generateGymIndexQuery(searchParams: GymIndexSearchParams) {
     lat: searchParams.lat || undefined,
     lng: searchParams.lng || undefined,
     page: searchParams.page || undefined,
+    take: searchParams.take || undefined,
     order: searchParams.order || undefined,
   })
 
@@ -34,8 +35,11 @@ export function generateProgramIndexQuery(searchParams: ProgramIndexSearchParams
 
 export function generateUserIndexQuery(searchParams: UserIndexSearchParams) {
   const query = qs.stringify({
+    prefectureCode: searchParams.prefectureCode || undefined,
+    cityCode: searchParams.cityCode || undefined,
     keyword: searchParams.keyword || undefined,
     page: searchParams.page || undefined,
+    take: searchParams.take || undefined,
     order: searchParams.order || undefined,
   })
 

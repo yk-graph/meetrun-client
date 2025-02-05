@@ -12,6 +12,7 @@ export type GymIndexSearchParams = {
   lat?: string
   lng?: string
   page?: string
+  take?: string
   order?: 'desc' | 'asc'
 }
 

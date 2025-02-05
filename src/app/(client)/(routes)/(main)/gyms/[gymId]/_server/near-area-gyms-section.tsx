@@ -4,7 +4,7 @@ import { GridContainer } from '@/components/container'
 import { GymIndexResponse } from '@/types'
 import { generateGymIndexQuery } from '@/utils'
 
-async function fetchGyms(searchParams: { lat: string; lng: string }): Promise<GymIndexResponse[]> {
+async function fetchGyms(searchParams: { lat: string; lng: string; take: string }): Promise<GymIndexResponse[]> {
   const query = generateGymIndexQuery(searchParams)
 
   const res = await fetch(`${process.env.API_URL}/gyms?${query}`, {
@@ -21,7 +21,7 @@ interface Props {
 }
 
 async function NearAreaGymsSection({ lat, lng, gymId }: Props) {
-  const fetchData = await fetchGyms({ lat, lng })
+  const fetchData = await fetchGyms({ lat, lng, take: '6' }) // 取得するときにtakeを指定して取得したいジムの件数を指定する
   const gyms = fetchData.filter((gym) => gym.id !== gymId)
 
   return (

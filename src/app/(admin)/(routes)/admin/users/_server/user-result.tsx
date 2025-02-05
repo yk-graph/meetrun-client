@@ -4,10 +4,10 @@ import Link from 'next/link'
 import { Avatar } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { UserIndexResult, UserIndexSearchParams } from '@/types'
+import { UserIndexResponse, UserIndexSearchParams } from '@/types'
 import { convertCityCodeToName, generateUserIndexQuery } from '@/utils'
 
-async function fetchUsers(searchParams: UserIndexSearchParams): Promise<UserIndexResult[]> {
+async function fetchUsers(searchParams: UserIndexSearchParams): Promise<UserIndexResponse[]> {
   const query = generateUserIndexQuery(searchParams)
 
   const res = await fetch(`${process.env.API_URL}/users?${query}`, {

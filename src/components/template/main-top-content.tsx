@@ -1,6 +1,5 @@
 import { cn } from '@/lib/utils'
 import Image from 'next/image'
-import Link from 'next/link'
 
 interface Props {
   coverImage: string
@@ -20,19 +19,27 @@ export const MainTopContent = ({
   bottomContents,
 }: Props) => {
   const heightMap = {
-    sm: 'h-48',
-    md: 'h-72',
-    lg: 'h-96',
+    sm: {
+      default: 'h-48',
+      fullHeight: 'h-svh sm:h-48',
+    },
+    md: {
+      default: 'h-72',
+      fullHeight: 'h-svh sm:h-72',
+    },
+    lg: {
+      default: 'h-96',
+      fullHeight: 'h-svh sm:h-96',
+    },
   } as const
 
-  const getHeight = () => {
-    const pcHeight = heightMap[containerPCHeight]
-    if (!spFullHeight) return pcHeight
-    return `h-svh sm:${pcHeight}`
-  }
-
   return (
-    <div className={cn('w-full relative', getHeight())}>
+    <div
+      className={cn(
+        'w-full relative',
+        spFullHeight ? heightMap[containerPCHeight].fullHeight : heightMap[containerPCHeight].default,
+      )}
+    >
       <Image
         src={coverImage}
         alt="カバー画像"
