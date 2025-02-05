@@ -47,7 +47,7 @@ async function UserResult({ ...props }: UserIndexSearchParams) {
           <TableRow key={user.id}>
             {/* ユーザー名 */}
             <TableCell>
-              <Link prefetch href={`/users/${user.id}`} className="max-w-64 flex items-center gap-x-2">
+              <Link prefetch href={`/users/${user.id}`} className="w-32 flex items-center gap-x-2">
                 <Avatar src={user.avatarUrl} size={'xs'} alt="アバター画像" />
                 <p className="text-sm">{user.name}</p>
               </Link>

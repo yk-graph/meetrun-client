@@ -40,8 +40,8 @@ export const UpdateUserProvider = ({ user, children }: Props) => {
       message: user.message,
       company: user.company,
       position: user.position,
-      travel: user.travel,
-      sport: user.sport,
+      travel: user.travel ? user.travel.replaceAll(',', '') : undefined,
+      sport: user.sport ? user.sport.replaceAll(',', '') : undefined,
       requireMatching: user.requireMatching,
       stories: user.stories.map((story) => ({
         title: story.title,
