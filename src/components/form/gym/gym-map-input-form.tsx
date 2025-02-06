@@ -16,7 +16,9 @@ interface Props {
 
 export const GymMapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.7673068 }: Props) => {
   const form = useFormContext<GymSchemaType>()
-  const [searchAddress, setSearchAddress] = useState('')
+  const defaultLocation = form.getValues('location') || ''
+
+  const [searchAddress, setSearchAddress] = useState(defaultLocation)
   const [position, setPosition] = useState({ lat: defaultLat, lng: defaultLng })
   const [center, setCenter] = useState({ lat: defaultLat, lng: defaultLng })
 
@@ -104,7 +106,9 @@ export const GymMapInputForm = ({ defaultLat = 35.681236, defaultLng = 139.76730
         <Label className="text-sm">ロケーション情報</Label>
         <div className="flex items-center gap-x-2">
           <Input value={searchAddress} onChange={handleChangeValue} placeholder="公園名を入力" className="w-80" />
-          <Button onClick={handleSearch}>検索</Button>
+          <Button type={'reset'} onClick={handleSearch}>
+            検索
+          </Button>
         </div>
         {errorMessage && <p className="text-sm text-red-500 mt-1">{errorMessage}</p>}
       </div>

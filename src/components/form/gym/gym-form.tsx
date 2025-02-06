@@ -149,6 +149,8 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
           placeholder="ジムまでのアクセス, 近隣の施設情報, ジムの特徴など"
           description="改行はそのまま反映されます"
         />
+
+        {/* ロケーション情報 */}
         <GymMapInputForm defaultLat={form.getValues('lat')} defaultLng={form.getValues('lng')} />
       </section>
 
