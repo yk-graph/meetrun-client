@@ -2,23 +2,12 @@
 
 import { useRouter } from 'next/navigation'
 
-import { LoginForm, RegisterForm } from '@/components/form'
 import { DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
-import { useAuthModal } from '@/stores'
+import { useLoginModal } from '@/stores'
 
 export const GuestNavMenu = () => {
   const router = useRouter()
-  const { onOpen, setContent } = useAuthModal()
-
-  const handleLogin = () => {
-    setContent(<LoginForm />)
-    onOpen()
-  }
-
-  const handleRegister = () => {
-    setContent(<RegisterForm />)
-    onOpen()
-  }
+  const { onOpen } = useLoginModal()
 
   return (
     <>
@@ -27,8 +16,8 @@ export const GuestNavMenu = () => {
       <DropdownMenuCheckboxItem onClick={() => router.push('/gyms')}>ジム一覧</DropdownMenuCheckboxItem>
       <DropdownMenuCheckboxItem onClick={() => router.push('/users')}>メンバー一覧</DropdownMenuCheckboxItem>
       <DropdownMenuSeparator />
-      <DropdownMenuCheckboxItem onClick={handleLogin}>ログイン</DropdownMenuCheckboxItem>
-      <DropdownMenuCheckboxItem onClick={handleRegister}>メンバー登録</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem onClick={() => onOpen}>ログイン</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem onClick={() => router.push('/register')}>メンバー登録</DropdownMenuCheckboxItem>
     </>
   )
 }
