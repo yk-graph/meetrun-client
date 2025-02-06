@@ -33,10 +33,8 @@ export const UserSchema = z.object({
     .array(z.object({ title: z.string(), content: z.string() }))
     .nullable()
     .optional(),
-  activeAreaCityCodes: z
-    .array(z.string())
-    .min(1, '活動エリアを1つ以上選択してください')
-    .max(10, '活動エリアは最大10個まで選択可能です'),
+  activeAreaCityCodes: z.array(z.string()).min(1, '活動エリアを1つ以上選択してください'),
+  // .max(10, '活動エリアは最大10個まで選択可能です'), // 使用変更につき活動エリアは無制限で選択可能に変更
 })
 
 export type UserSchemaType = z.infer<typeof UserSchema>
