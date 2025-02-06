@@ -18,7 +18,7 @@ export const ProgramContentRow = ({ program, gymId, actionType }: Props) => {
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-x-8">
         <Link href={`/admin/programs/${program.id}/edit`} className="flex items-center gap-x-4">
-          <div className="relative h-16 w-24 rounded-md overflow-hidden">
+          <div className="relative h-12 w-24 rounded-md overflow-hidden">
             <Image
               src={program.imageUrl}
               alt={program.title}
@@ -28,9 +28,11 @@ export const ProgramContentRow = ({ program, gymId, actionType }: Props) => {
               className="absolute inset-0 object-cover"
             />
           </div>
-          <p className="text-sm whitespace-pre-wrap">{program.title}</p>
+          <p className="text-sm whitespace-pre-wrap w-80">{program.title}</p>
         </Link>
-        <Badge variant={'outline'}>{PROGRAM_CATEGORY[program.category]}</Badge>
+        <div className="w-36">
+          <Badge variant={'outline'}>{PROGRAM_CATEGORY[program.category]}</Badge>
+        </div>
         <div className="flex items-center space-x-2">
           <Avatar src={program.creator.avatarUrl} alt="アバター画像" />
           <p className="text-sm">{program.creator.name}</p>

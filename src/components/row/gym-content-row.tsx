@@ -16,7 +16,7 @@ export const GymContentRow = ({ gym, programId, actionType }: Props) => {
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-x-8">
         <Link href={`/admin/gyms/${gym.id}/edit`} className="flex items-center gap-x-4">
-          <div className="relative h-16 w-24 rounded-md overflow-hidden">
+          <div className="relative h-12 w-24 rounded-md overflow-hidden">
             <Image
               src={gym.imageUrl}
               alt={gym.name}
@@ -26,7 +26,7 @@ export const GymContentRow = ({ gym, programId, actionType }: Props) => {
               className="absolute inset-0 object-cover"
             />
           </div>
-          <p className="text-sm whitespace-pre-wrap">{gym.name}</p>
+          <p className="text-sm whitespace-pre-wrap w-40">{gym.name}</p>
         </Link>
         <p className="text-sm">
           {convertPrefectureCodeToName(gym.prefectureCode)} {convertCityCodeToName(gym.cityCode)}

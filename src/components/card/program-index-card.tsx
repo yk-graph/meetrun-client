@@ -14,7 +14,7 @@ interface Props {
 export const ProgramIndexCard = ({ program, href }: Props) => {
   return (
     <div className="rounded-lg shadow-lg overflow-hidden bg-white hover:-translate-y-1 transform duration-300">
-      <Link href={href}>
+      <Link href={href} prefetch>
         <div className="relative h-48">
           <Image
             src={program.imageUrl}
