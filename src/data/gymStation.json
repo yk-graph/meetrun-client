@@ -1,0 +1,758 @@
+[
+  {
+    "gymId": "Kh1yxv1zxu",
+    "companyCode": 2,
+    "lineCode": 11320,
+    "stationCode": 1132005
+  },
+  {
+    "gymId": "Kh1yxv1zxu",
+    "companyCode": 18,
+    "lineCode": 28003,
+    "stationCode": 2800301
+  },
+  {
+    "gymId": "Kh1yxv1zxu",
+    "companyCode": 18,
+    "lineCode": 28005,
+    "stationCode": 2800503
+  },
+  {
+    "gymId": "Kh1yxv1zxu",
+    "companyCode": 11,
+    "lineCode": 21002,
+    "stationCode": 2100209
+  },
+  {
+    "gymId": "Kh1yxv1zxu",
+    "companyCode": 123,
+    "lineCode": 99309,
+    "stationCode": 9930905
+  },
+  {
+    "gymId": "E2NrYaxmJG",
+    "companyCode": 2,
+    "lineCode": 11320,
+    "stationCode": 1132004
+  },
+  {
+    "gymId": "E2NrYaxmJG",
+    "companyCode": 18,
+    "lineCode": 28003,
+    "stationCode": 2800302
+  },
+  {
+    "gymId": "E2NrYaxmJG",
+    "companyCode": 123,
+    "lineCode": 99309,
+    "stationCode": 9930904
+  },
+  {
+    "gymId": "mmsoBDKiXi",
+    "companyCode": 2,
+    "lineCode": 11320,
+    "stationCode": 1132007
+  },
+  {
+    "gymId": "sLn9iT2dkN",
+    "companyCode": 2,
+    "lineCode": 11320,
+    "stationCode": 1132006
+  },
+  {
+    "gymId": "sLn9iT2dkN",
+    "companyCode": 18,
+    "lineCode": 28005,
+    "stationCode": 2800502
+  },
+  {
+    "gymId": "VoIBMWPOnZ",
+    "companyCode": 13,
+    "lineCode": 23003,
+    "stationCode": 2300303
+  },
+  {
+    "gymId": "VoIBMWPOnZ",
+    "companyCode": 2,
+    "lineCode": 11320,
+    "stationCode": 1132008
+  },
+  {
+    "gymId": "7nzksjApvH",
+    "companyCode": 2,
+    "lineCode": 11320,
+    "stationCode": 1132003
+  },
+  {
+    "gymId": "IVmMJfkYGX",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130218
+  },
+  {
+    "gymId": "IVmMJfkYGX",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133216
+  },
+  {
+    "gymId": "IVmMJfkYGX",
+    "companyCode": 2,
+    "lineCode": 11320,
+    "stationCode": 1132002
+  },
+  {
+    "gymId": "IVmMJfkYGX",
+    "companyCode": 13,
+    "lineCode": 23001,
+    "stationCode": 2300102
+  },
+  {
+    "gymId": "IVmMJfkYGX",
+    "companyCode": 119,
+    "lineCode": 99342,
+    "stationCode": 9934201
+  },
+  {
+    "gymId": "IVmMJfkYGX",
+    "companyCode": 13,
+    "lineCode": 23006,
+    "stationCode": 2300602
+  },
+  {
+    "gymId": "DkEc1kTzf9",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130220
+  },
+  {
+    "gymId": "DkEc1kTzf9",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133218
+  },
+  {
+    "gymId": "DkEc1kTzf9",
+    "companyCode": 2,
+    "lineCode": 11320,
+    "stationCode": 1132001
+  },
+  {
+    "gymId": "DkEc1kTzf9",
+    "companyCode": 2,
+    "lineCode": 11323,
+    "stationCode": 1132301
+  },
+  {
+    "gymId": "DkEc1kTzf9",
+    "companyCode": 2,
+    "lineCode": 11343,
+    "stationCode": 1134302
+  },
+  {
+    "gymId": "DkEc1kTzf9",
+    "companyCode": 18,
+    "lineCode": 28001,
+    "stationCode": 2800104
+  },
+  {
+    "gymId": "DkEc1kTzf9",
+    "companyCode": 18,
+    "lineCode": 28003,
+    "stationCode": 2800305
+  },
+  {
+    "gymId": "4Mmpt0wZU9",
+    "companyCode": 2,
+    "lineCode": 11301,
+    "stationCode": 1130101
+  },
+  {
+    "gymId": "4Mmpt0wZU9",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130224
+  },
+  {
+    "gymId": "4Mmpt0wZU9",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133222
+  },
+  {
+    "gymId": "4Mmpt0wZU9",
+    "companyCode": 2,
+    "lineCode": 11308,
+    "stationCode": 1130801
+  },
+  {
+    "gymId": "4Mmpt0wZU9",
+    "companyCode": 2,
+    "lineCode": 11314,
+    "stationCode": 1131401
+  },
+  {
+    "gymId": "4Mmpt0wZU9",
+    "companyCode": 2,
+    "lineCode": 11326,
+    "stationCode": 1132601
+  },
+  {
+    "gymId": "4Mmpt0wZU9",
+    "companyCode": 2,
+    "lineCode": 11312,
+    "stationCode": 1131201
+  },
+  {
+    "gymId": "4Mmpt0wZU9",
+    "companyCode": 2,
+    "lineCode": 11311,
+    "stationCode": 1131101
+  },
+  {
+    "gymId": "4Mmpt0wZU9",
+    "companyCode": 2,
+    "lineCode": 11343,
+    "stationCode": 1134301
+  },
+  {
+    "gymId": "4Mmpt0wZU9",
+    "companyCode": 18,
+    "lineCode": 28002,
+    "stationCode": 2800209
+  },
+  {
+    "gymId": "zEY3gWhoGZ",
+    "companyCode": 2,
+    "lineCode": 11301,
+    "stationCode": 1130102
+  },
+  {
+    "gymId": "zEY3gWhoGZ",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130226
+  },
+  {
+    "gymId": "zEY3gWhoGZ",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133224
+  },
+  {
+    "gymId": "zEY3gWhoGZ",
+    "companyCode": 2,
+    "lineCode": 11308,
+    "stationCode": 1130802
+  },
+  {
+    "gymId": "zEY3gWhoGZ",
+    "companyCode": 18,
+    "lineCode": 28001,
+    "stationCode": 2800112
+  },
+  {
+    "gymId": "zEY3gWhoGZ",
+    "companyCode": 119,
+    "lineCode": 99302,
+    "stationCode": 9930210
+  },
+  {
+    "gymId": "zEY3gWhoGZ",
+    "companyCode": 125,
+    "lineCode": 99311,
+    "stationCode": 9931101
+  },
+  {
+    "gymId": "N86w9cjkuE",
+    "companyCode": 2,
+    "lineCode": 11301,
+    "stationCode": 1130103
+  },
+  {
+    "gymId": "N86w9cjkuE",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130229
+  },
+  {
+    "gymId": "N86w9cjkuE",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133227
+  },
+  {
+    "gymId": "N86w9cjkuE",
+    "companyCode": 2,
+    "lineCode": 11308,
+    "stationCode": 1130803
+  },
+  {
+    "gymId": "N86w9cjkuE",
+    "companyCode": 17,
+    "lineCode": 27001,
+    "stationCode": 2700102
+  },
+  {
+    "gymId": "TCz8lNJqPu",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130201
+  },
+  {
+    "gymId": "TCz8lNJqPu",
+    "companyCode": 2,
+    "lineCode": 11321,
+    "stationCode": 1132101
+  },
+  {
+    "gymId": "TCz8lNJqPu",
+    "companyCode": 2,
+    "lineCode": 11333,
+    "stationCode": 1133307
+  },
+  {
+    "gymId": "pivo8s1QXb",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130202
+  },
+  {
+    "gymId": "pivo8s1QXb",
+    "companyCode": 119,
+    "lineCode": 99302,
+    "stationCode": 9930205
+  },
+  {
+    "gymId": "pivo8s1QXb",
+    "companyCode": 16,
+    "lineCode": 26005,
+    "stationCode": 2600501
+  },
+  {
+    "gymId": "rF0hSLTFCC",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130203
+  },
+  {
+    "gymId": "rF0hSLTFCC",
+    "companyCode": 18,
+    "lineCode": 28009,
+    "stationCode": 2800919
+  },
+  {
+    "gymId": "rF0hSLTFCC",
+    "companyCode": 119,
+    "lineCode": 99303,
+    "stationCode": 9930301
+  },
+  {
+    "gymId": "rF0hSLTFCC",
+    "companyCode": 16,
+    "lineCode": 26002,
+    "stationCode": 2600201
+  },
+  {
+    "gymId": "HOEpTbGqkP",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130204
+  },
+  {
+    "gymId": "HOEpTbGqkP",
+    "companyCode": 2,
+    "lineCode": 11321,
+    "stationCode": 1132102
+  },
+  {
+    "gymId": "HOEpTbGqkP",
+    "companyCode": 2,
+    "lineCode": 11333,
+    "stationCode": 1133306
+  },
+  {
+    "gymId": "HOEpTbGqkP",
+    "companyCode": 18,
+    "lineCode": 28003,
+    "stationCode": 2800320
+  },
+  {
+    "gymId": "aAdfPMByRJ",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130205
+  },
+  {
+    "gymId": "aAdfPMByRJ",
+    "companyCode": 2,
+    "lineCode": 11321,
+    "stationCode": 1132103
+  },
+  {
+    "gymId": "aAdfPMByRJ",
+    "companyCode": 2,
+    "lineCode": 11333,
+    "stationCode": 1133305
+  },
+  {
+    "gymId": "aAdfPMByRJ",
+    "companyCode": 18,
+    "lineCode": 28001,
+    "stationCode": 2800119
+  },
+  {
+    "gymId": "aAdfPMByRJ",
+    "companyCode": 18,
+    "lineCode": 28008,
+    "stationCode": 2800801
+  },
+  {
+    "gymId": "aAdfPMByRJ",
+    "companyCode": 18,
+    "lineCode": 28010,
+    "stationCode": 2801016
+  },
+  {
+    "gymId": "aAdfPMByRJ",
+    "companyCode": 14,
+    "lineCode": 24006,
+    "stationCode": 2400601
+  },
+  {
+    "gymId": "aAdfPMByRJ",
+    "companyCode": 16,
+    "lineCode": 26001,
+    "stationCode": 2600101
+  },
+  {
+    "gymId": "aAdfPMByRJ",
+    "companyCode": 16,
+    "lineCode": 26003,
+    "stationCode": 2600301
+  },
+  {
+    "gymId": "Tkca0q0saj",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130206
+  },
+  {
+    "gymId": "Tkca0q0saj",
+    "companyCode": 18,
+    "lineCode": 28005,
+    "stationCode": 2800518
+  },
+  {
+    "gymId": "Tkca0q0saj",
+    "companyCode": 18,
+    "lineCode": 28010,
+    "stationCode": 2801015
+  },
+  {
+    "gymId": "Q6vWj4QCbu",
+    "companyCode": 2,
+    "lineCode": 11313,
+    "stationCode": 1131311
+  },
+  {
+    "gymId": "Q6vWj4QCbu",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130207
+  },
+  {
+    "gymId": "Q6vWj4QCbu",
+    "companyCode": 119,
+    "lineCode": 99301,
+    "stationCode": 9930127
+  },
+  {
+    "gymId": "DdzimrLOgJ",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130208
+  },
+  {
+    "gymId": "DdzimrLOgJ",
+    "companyCode": 2,
+    "lineCode": 11321,
+    "stationCode": 1132104
+  },
+  {
+    "gymId": "DdzimrLOgJ",
+    "companyCode": 2,
+    "lineCode": 11333,
+    "stationCode": 1133304
+  },
+  {
+    "gymId": "DdzimrLOgJ",
+    "companyCode": 2,
+    "lineCode": 11311,
+    "stationCode": 1131103
+  },
+  {
+    "gymId": "DdzimrLOgJ",
+    "companyCode": 14,
+    "lineCode": 24001,
+    "stationCode": 2400101
+  },
+  {
+    "gymId": "DdzimrLOgJ",
+    "companyCode": 15,
+    "lineCode": 25001,
+    "stationCode": 2500101
+  },
+  {
+    "gymId": "DdzimrLOgJ",
+    "companyCode": 18,
+    "lineCode": 28002,
+    "stationCode": 2800218
+  },
+  {
+    "gymId": "DdzimrLOgJ",
+    "companyCode": 119,
+    "lineCode": 99304,
+    "stationCode": 9930401
+  },
+  {
+    "gymId": "Lq2YQg2NP1",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130210
+  },
+  {
+    "gymId": "Lq2YQg2NP1",
+    "companyCode": 12,
+    "lineCode": 22007,
+    "stationCode": 2200702
+  },
+  {
+    "gymId": "hfz8vs3Pb3",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130211
+  },
+  {
+    "gymId": "vXmzwtSHyO",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130212
+  },
+  {
+    "gymId": "vXmzwtSHyO",
+    "companyCode": 2,
+    "lineCode": 11321,
+    "stationCode": 1132105
+  },
+  {
+    "gymId": "vXmzwtSHyO",
+    "companyCode": 2,
+    "lineCode": 11333,
+    "stationCode": 1133303
+  },
+  {
+    "gymId": "vXmzwtSHyO",
+    "companyCode": 18,
+    "lineCode": 28002,
+    "stationCode": 2800201
+  },
+  {
+    "gymId": "vXmzwtSHyO",
+    "companyCode": 18,
+    "lineCode": 28006,
+    "stationCode": 2800609
+  },
+  {
+    "gymId": "vXmzwtSHyO",
+    "companyCode": 18,
+    "lineCode": 28010,
+    "stationCode": 2801009
+  },
+  {
+    "gymId": "vXmzwtSHyO",
+    "companyCode": 12,
+    "lineCode": 22001,
+    "stationCode": 2200101
+  },
+  {
+    "gymId": "vXmzwtSHyO",
+    "companyCode": 11,
+    "lineCode": 21001,
+    "stationCode": 2100101
+  },
+  {
+    "gymId": "P0ef0GFKrj",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130213
+  },
+  {
+    "gymId": "XIrmMVQasK",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130214
+  },
+  {
+    "gymId": "XIrmMVQasK",
+    "companyCode": 119,
+    "lineCode": 99303,
+    "stationCode": 9930315
+  },
+  {
+    "gymId": "Y2W2sGe7m8",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130215
+  },
+  {
+    "gymId": "Y2W2sGe7m8",
+    "companyCode": 18,
+    "lineCode": 28009,
+    "stationCode": 2800906
+  },
+  {
+    "gymId": "QOUxe96PI5",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130216
+  },
+  {
+    "gymId": "QOUxe96PI5",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133214
+  },
+  {
+    "gymId": "S0svZFdhOC",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130217
+  },
+  {
+    "gymId": "S0svZFdhOC",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133215
+  },
+  {
+    "gymId": "S0svZFdhOC",
+    "companyCode": 18,
+    "lineCode": 28005,
+    "stationCode": 2800505
+  },
+  {
+    "gymId": "8jwh4Dw6lX",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130219
+  },
+  {
+    "gymId": "8jwh4Dw6lX",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133217
+  },
+  {
+    "gymId": "FjRCvOsHms",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130221
+  },
+  {
+    "gymId": "d7tCCPz5WY",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130222
+  },
+  {
+    "gymId": "d7tCCPz5WY",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133220
+  },
+  {
+    "gymId": "d7tCCPz5WY",
+    "companyCode": 2,
+    "lineCode": 11313,
+    "stationCode": 1131319
+  },
+  {
+    "gymId": "B1USIiWqsk",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130223
+  },
+  {
+    "gymId": "B1USIiWqsk",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133221
+  },
+  {
+    "gymId": "B1USIiWqsk",
+    "companyCode": 2,
+    "lineCode": 11312,
+    "stationCode": 1131202
+  },
+  {
+    "gymId": "B1USIiWqsk",
+    "companyCode": 18,
+    "lineCode": 28001,
+    "stationCode": 2800107
+  },
+  {
+    "gymId": "x8cJMcbEsD",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130225
+  },
+  {
+    "gymId": "x8cJMcbEsD",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133223
+  },
+  {
+    "gymId": "x8cJMcbEsD",
+    "companyCode": 18,
+    "lineCode": 28006,
+    "stationCode": 2800618
+  },
+  {
+    "gymId": "03fN8JtT9Z",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130227
+  },
+  {
+    "gymId": "03fN8JtT9Z",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133225
+  },
+  {
+    "gymId": "03fN8JtT9Z",
+    "companyCode": 148,
+    "lineCode": 99336,
+    "stationCode": 9933601
+  },
+  {
+    "gymId": "kZ7AnZXPlD",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130228
+  },
+  {
+    "gymId": "kZ7AnZXPlD",
+    "companyCode": 2,
+    "lineCode": 11332,
+    "stationCode": 1133226
+  },
+  {
+    "gymId": "kyBh8DS3ZV",
+    "companyCode": 2,
+    "lineCode": 11302,
+    "stationCode": 1130230
+  }
+]

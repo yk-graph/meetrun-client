@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "gymId": "Kh1yxv1zxu",
+    "title": "荒川河川敷",
+    "body": "荒川の河川敷は、開放的な景観が広がり、散策やジョギングに最適な場所です。特に、テレビドラマ『3年B組金八先生』のロケ地としても知られています。毎年7月には「足立の花火」が開催され、多くの人々が訪れます。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/b42d15be-e136-45a7-aaa6-7e2817a58b44",
+    "createdAt": "2025-02-04T09:42:30.993Z",
+    "updatedAt": "2025-02-04T09:42:30.993Z"
+  },
+  {
+    "id": 2,
+    "gymId": "Kh1yxv1zxu",
+    "title": "隅田川テラス",
+    "body": "隅田川沿いに整備されたテラスは、水辺の散策路として親しまれています。川沿いを歩きながら、四季折々の風景を楽しむことができます。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/dd022352-f846-410b-988c-4349c9a9099a",
+    "createdAt": "2025-02-04T09:42:30.993Z",
+    "updatedAt": "2025-02-04T09:42:30.993Z"
+  },
+  {
+    "id": 3,
+    "gymId": "E2NrYaxmJG",
+    "title": "隅田川沿いの景観と散策",
+    "body": "南千住は隅田川に面しており、川沿いの遊歩道が整備されています。\n朝や夕方の散歩、ジョギング、自転車での移動に最適です。\n春には桜が咲き、花見を楽しむことができます。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/09269e56-ea54-41ba-a308-9345810c27de",
+    "createdAt": "2025-02-04T09:55:01.044Z",
+    "updatedAt": "2025-02-04T09:55:01.044Z"
+  },
+  {
+    "id": 4,
+    "gymId": "E2NrYaxmJG",
+    "title": "汐入公園",
+    "body": "隅田川沿いに広がる大規模な公園で、緑が豊かです。\n芝生広場、遊具、スポーツ施設があり、家族連れやピクニックにも最適。\n川辺に面しており、夕日を眺めるのにもぴったり。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/33a0dd98-9d83-47c1-b350-59fc4ae1129f",
+    "createdAt": "2025-02-04T09:55:01.044Z",
+    "updatedAt": "2025-02-04T09:55:01.044Z"
+  },
+  {
+    "id": 5,
+    "gymId": "mmsoBDKiXi",
+    "title": "中川沿いの自然",
+    "body": "亀有エリアには中川が流れており、川沿いには遊歩道が整備されています。春には桜が咲き誇り、秋には紅葉が楽しめる自然スポットです。ジョギングやサイクリングをする人も多く、四季折々の風景を楽しめます。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/f8516ca5-39cd-4239-a6fb-7de78f99dc5b",
+    "createdAt": "2025-02-05T06:23:13.705Z",
+    "updatedAt": "2025-02-05T06:23:13.705Z"
+  },
+  {
+    "id": 6,
+    "gymId": "sLn9iT2dkN",
+    "title": "東綾瀬公園",
+    "body": "広い敷地：ジョギングコースや遊歩道が整備され、四季折々の木々や草花を楽しめます。\n\n池や芝生エリア：ピクニックやのんびりとした散策に最適です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/cc78ac1b-9c76-49bb-856f-aa226c5d036c",
+    "createdAt": "2025-02-05T06:26:24.657Z",
+    "updatedAt": "2025-02-05T06:26:24.657Z"
+  },
+  {
+    "id": 7,
+    "gymId": "sLn9iT2dkN",
+    "title": "綾瀬川の自然",
+    "body": "綾瀬川沿いには緑豊かな遊歩道が整備されており、春には桜が咲き誇ります。\n\nウォーキングやサイクリングに最適\n川沿いのベンチでのんびりできる\n水鳥や魚などの生き物を観察できる",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/4e6b43c2-6a0d-4b56-9999-c9d88bd4c564",
+    "createdAt": "2025-02-05T06:26:24.657Z",
+    "updatedAt": "2025-02-05T06:26:24.657Z"
+  }
+]

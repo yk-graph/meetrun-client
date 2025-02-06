@@ -139,7 +139,8 @@ model Story {
 
 model Gym {
   id              String         @id @db.VarChar(10) // nanoId で生成したユニークID
-  name            String         @db.Text // ジム名
+  name            String         @db.VarChar(45) // 参加費用*記載形式は自由設定 | 日本語で15文字以内に制限// ジム名
+  subName         String         @map("sub_name") // ジムのサブ名
   tagline         String         @db.Text // PR文
   imageUrl        String         @map("image_url") // ジムのTOP画像のURL
   info            String         @db.Text // ジムのインフォメーション*アクセス情報や公園名,公園の特徴など
