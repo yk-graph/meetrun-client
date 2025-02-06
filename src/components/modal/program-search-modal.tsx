@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useFetcher, useSelectList } from '@/hooks'
-import { useProgramModal } from '@/stores'
+import { useProgramSearchModal } from '@/stores'
 import { generateProgramIndexQuery } from '@/utils'
 
 const Buttons = ({ handleSearch, handleReset }: { handleSearch: () => void; handleReset: () => void }) => {
@@ -25,10 +25,10 @@ const Buttons = ({ handleSearch, handleReset }: { handleSearch: () => void; hand
   )
 }
 
-export const ProgramModal = () => {
+export const ProgramSearchModal = () => {
   const searchParams = useSearchParams()
   const router = useRouter()
-  const { isOpen, onClose } = useProgramModal()
+  const { isOpen, onClose } = useProgramSearchModal()
   const { fetchCreatorItems } = useFetcher()
   const { displayCategoryList } = useSelectList()
 

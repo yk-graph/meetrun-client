@@ -1,6 +1,11 @@
 import qs from 'query-string'
 
-import { GymIndexSearchParams, ProgramIndexSearchParams, UserIndexSearchParams } from '@/types'
+import {
+  ContentIndexSearchParams,
+  GymIndexSearchParams,
+  ProgramIndexSearchParams,
+  UserIndexSearchParams,
+} from '@/types'
 
 export function generateGymIndexQuery(searchParams: GymIndexSearchParams) {
   const query = qs.stringify({
@@ -27,6 +32,20 @@ export function generateProgramIndexQuery(searchParams: ProgramIndexSearchParams
     categories: searchParams.categories && !!searchParams.categories.length ? searchParams.categories : undefined,
     keyword: searchParams.keyword || undefined,
     page: searchParams.page || undefined,
+    order: searchParams.order || undefined,
+  })
+
+  return query
+}
+
+export function generateContentIndexQuery(searchParams: ContentIndexSearchParams) {
+  const query = qs.stringify({
+    companyCode: searchParams.companyCode || undefined,
+    lineCode: searchParams.lineCode || undefined,
+    stationCode: searchParams.stationCode || undefined,
+    keyword: searchParams.keyword || undefined,
+    page: searchParams.page || undefined,
+    take: searchParams.take || undefined,
     order: searchParams.order || undefined,
   })
 

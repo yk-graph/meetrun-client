@@ -11,5 +11,10 @@ export {
   convertUTCtoJST,
 } from './convert-handler'
 export { generateNanoId } from './generate-nano-id'
-export { generateGymIndexQuery, generateProgramIndexQuery, generateUserIndexQuery } from './generate-query'
+export {
+  generateContentIndexQuery,
+  generateGymIndexQuery,
+  generateProgramIndexQuery,
+  generateUserIndexQuery,
+} from './generate-query'
 export { createErrorResponse, createSuccessResponse } from './response-handler'

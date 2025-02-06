@@ -1,2 +1,3 @@
+export { useContentSearchModal } from './modal/use-content-search-modal'
 export { useLoginModal } from './modal/use-login-modal'
-export { useProgramModal } from './modal/use-program-modal'
+export { useProgramSearchModal } from './modal/use-program-search-modal'

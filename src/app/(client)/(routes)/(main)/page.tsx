@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { Heading } from '@/components/common'
+import { OpenModalButton } from '@/components/action'
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL || 'https://www.meetrun.jp'),
@@ -26,6 +27,7 @@ export default async function TopPage() {
         <div className="absolute z-10 inset-0 bottom-20 m-auto h-fit w-fit flex flex-col items-center l-container">
           <h2 className="text-xl text-white text-center font-bold mb-4">さあ、今日はどこで運動しよう</h2>
           <Image src="/logo/main-logo-white.svg" alt="MeetRun" height={80} width={320} priority />
+          <OpenModalButton label="プログラムを探す" variant={'transparent'} modalKey="contents" className="mt-8" />
         </div>
       </section>
 
