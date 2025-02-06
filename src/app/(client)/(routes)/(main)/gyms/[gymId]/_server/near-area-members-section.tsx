@@ -38,7 +38,7 @@ async function NearAreaMembersSection({ prefectureCode, cityCode }: Props) {
           {users.map((user) => (
             <Link key={user.id} href={`/users/${user.id}`} className="flex flex-col gap-y-2 items-center">
               <Avatar src={user.avatarUrl || '/image/common/default-user.png'} alt={user.name!} size="2xl" />
-              <p className="text-sm text-slate-500 font-bold">{user.name}</p>
+              <p className="text-sm text-slate-500 font-hPro6">{user.name}</p>
             </Link>
           ))}
         </GridContainer>
