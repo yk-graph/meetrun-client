@@ -1,0 +1,44 @@
+'use client'
+
+import { useRouter } from 'next/navigation'
+import { toast } from 'react-hot-toast'
+
+import { logout } from '@/actions'
+import { DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu'
+import { UserType } from '@/types'
+
+interface Props {
+  currentUser: UserType
+}
+
+export const MemberNavMenu = ({ currentUser }: Props) => {
+  const router = useRouter()
+
+  const handleLogout = async () => {
+    await logout()
+      .then(() => {
+        toast.success('ログアウトしました')
+        router.refresh()
+      })
+      .catch(() => {
+        toast.error('ログアウトに失敗しました。時間をおいて再度お試しください。')
+      })
+  }
+
+  return (
+    <>
+      <DropdownMenuLabel>{currentUser.name} さん</DropdownMenuLabel>
+      {currentUser.role === 'ADMIN' && (
+        <DropdownMenuCheckboxItem onClick={() => router.push('/admin')}>管理者ページ</DropdownMenuCheckboxItem>
+      )}
+      <DropdownMenuSeparator />
+      <DropdownMenuCheckboxItem onClick={() => router.push('/gyms')}>ジムMAP</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem onClick={() => router.push('/programs')}>プログラム一覧</DropdownMenuCheckboxItem>
+      <DropdownMenuCheckboxItem onClick={() => router.push('/users')}>メンバー一覧</DropdownMenuCheckboxItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuCheckboxItem onClick={() => router.push('/account/mypage')}>マイページ</DropdownMenuCheckboxItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuCheckboxItem onClick={handleLogout}>ログアウト</DropdownMenuCheckboxItem>
+    </>
+  )
+}

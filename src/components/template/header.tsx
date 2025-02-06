@@ -1,22 +1,51 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useRef } from 'react'
 
-import { Logout, OpenModalLogin } from '@/components/action'
+import { UserNav } from '@/components/navigation'
+import { SWITCH_OFFSET_HEIGHT } from '@/constants'
+import { useOffsetTop } from '@/hooks'
+import { cn } from '@/lib/utils'
 import { UserType } from '@/types'
 
 interface Props {
-  currentUser: UserType | null
+  currentUser?: UserType | null
 }
 
 export const Header = ({ currentUser }: Props) => {
+  const headerRef = useRef(null)
+  const pathname = usePathname()
+  const { pageOffsetTop } = useOffsetTop(headerRef)
+
   return (
-    <header className="l-container h-14 w-full fixed flex justify-between items-center z-20">
+    <header
+      className={cn(
+        'l-container h-14 w-full fixed flex justify-between items-center z-20',
+        SWITCH_OFFSET_HEIGHT < pageOffsetTop && 'bg-white shadow-md',
+        pathname === '/' && 'bg-transparent shadow-none',
+      )}
+      ref={headerRef}
+    >
       {/* Logo */}
       <Link href="/" className="relative w-28 md:w-32 h-5 md:h-6" prefetch>
-        <Image src="/logo/main-logo-white.svg" fill alt="MeetRun" priority className="cursor-pointer object-contain" />
+        {pathname === '/' ? null : SWITCH_OFFSET_HEIGHT < pageOffsetTop ? (
+          <Image src="/logo/main-logo.svg" fill alt="MeetRun" priority className="cursor-pointer object-contain" />
+        ) : (
+          <Image
+            src="/logo/main-logo-white.svg"
+            fill
+            alt="MeetRun"
+            priority
+            className="cursor-pointer object-contain"
+          />
+        )}
       </Link>
+
       {/* Navigation */}
-      {currentUser ? <Logout /> : <OpenModalLogin />}
+      <UserNav currentUser={currentUser} />
     </header>
   )
 }
