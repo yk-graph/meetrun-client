@@ -8,12 +8,13 @@ import { ProgramIndexResponse } from '@/types'
 
 interface Props {
   program: ProgramIndexResponse
+  href: string
 }
 
-export const ProgramIndexCard = ({ program }: Props) => {
+export const ProgramIndexCard = ({ program, href }: Props) => {
   return (
     <div className="rounded-lg shadow-lg overflow-hidden bg-white hover:-translate-y-1 transform duration-300">
-      <Link href={`/programs/${program.id}`}>
+      <Link href={href}>
         <div className="relative h-48">
           <Image
             src={program.imageUrl}
@@ -47,8 +48,8 @@ export const ProgramIndexCard = ({ program }: Props) => {
             </div>
           </div>
           <div className="flex flex-col gap-y-1">
-            <SmallHeading title="プログラム概要" />
-            <p className="text-sm whitespace-pre-wrap">{program.description}</p>
+            <SmallHeading title="メッセージ" />
+            <p className="text-sm whitespace-pre-wrap line-clamp-3">{program.message}</p>
           </div>
         </div>
       </div>

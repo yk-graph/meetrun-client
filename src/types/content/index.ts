@@ -6,6 +6,7 @@ export type ContentIndexSearchParams = {
   companyCode?: string
   lineCode?: string
   stationCode?: string
+  category?: string
   keyword?: string
   page?: string
   take?: string

@@ -34,7 +34,7 @@ export const SelectDropdownComponent = ({ items, placeholder, width = 40, defaul
       >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
-      <SelectContent className="h-60 sm:h-80">
+      <SelectContent className="max-h-60 sm:max-h-80">
         <SelectGroup>
           {items.map(({ value, label }) => (
             <SelectItem key={value} value={value}>

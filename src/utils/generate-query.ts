@@ -43,6 +43,7 @@ export function generateContentIndexQuery(searchParams: ContentIndexSearchParams
     companyCode: searchParams.companyCode || undefined,
     lineCode: searchParams.lineCode || undefined,
     stationCode: searchParams.stationCode || undefined,
+    category: searchParams.category || undefined,
     keyword: searchParams.keyword || undefined,
     page: searchParams.page || undefined,
     take: searchParams.take || undefined,

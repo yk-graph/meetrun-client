@@ -39,7 +39,7 @@ const Buttons = ({
 export const ContentSearchModal = () => {
   const router = useRouter()
   const { isOpen, onClose } = useContentSearchModal()
-  const { displayPrefectureList } = useSelectList()
+  const { displayPrefectureList, displayCategoryList } = useSelectList()
 
   // state
   const [selectedPrefecture, setSelectedPrefecture] = useState<string>()
@@ -50,6 +50,8 @@ export const ContentSearchModal = () => {
   const [lineKey, setLineKey] = useState(+new Date() + 20)
   const [selectedStation, setSelectedStation] = useState<string>()
   const [stationKey, setStationKey] = useState(+new Date() + 30)
+  const [selectedCategory, setSelectedCategory] = useState<string>()
+  const [categoryKey, setCategoryKey] = useState(+new Date() + 40)
 
   const companyList = useMemo(
     () =>
@@ -125,11 +127,20 @@ export const ContentSearchModal = () => {
     })
   }
 
+  const hancleChangeCategory = (value: string) => {
+    setSelectedCategory((prev) => {
+      if (prev === value) return undefined
+
+      return value
+    })
+  }
+
   const handleSearch = () => {
     const query = generateContentIndexQuery({
       companyCode: selectedCompany,
       lineCode: selectedLine,
       stationCode: selectedStation,
+      category: selectedCategory,
     })
 
     router.push(`/contents?${query}`)
@@ -144,11 +155,13 @@ export const ContentSearchModal = () => {
     setLineKey(+new Date() + 20)
     setSelectedStation(undefined) // 鉄道会社が変更された場合は、駅の選択状態をリセットする
     setStationKey(+new Date() + 30)
+    setSelectedCategory(undefined)
+    setCategoryKey(+new Date() + 40)
   }
 
   const isDisabled = useMemo(() => {
-    return !selectedPrefecture || !selectedCompany || !selectedLine
-  }, [selectedPrefecture, selectedCompany, selectedLine])
+    return !selectedPrefecture || !selectedCompany || !selectedLine || !selectedStation
+  }, [selectedPrefecture, selectedCompany, selectedLine, selectedStation])
 
   return (
     <ModalBaseContainer isOpen={isOpen} onClose={onClose}>
@@ -156,10 +169,10 @@ export const ContentSearchModal = () => {
         title="プログラムを探す"
         footerContents={<Buttons handleSearch={handleSearch} handleReset={handleReset} isDisabled={isDisabled} />}
       >
-        <div className="flex flex-col gap-y-8">
+        <div className="flex flex-col gap-y-4">
           {/* エリア */}
           <div className="flex items-center gap-x-2">
-            <Label className="w-20">エリア</Label>
+            <Label className="w-24">エリア</Label>
             <div className="flex-1">
               <SelectDropdown
                 key={prefectureKey}
@@ -174,7 +187,7 @@ export const ContentSearchModal = () => {
 
           {/* 鉄道会社 */}
           <div className="flex items-center gap-x-2">
-            <Label className="w-20">鉄道会社</Label>
+            <Label className="w-24">鉄道会社</Label>
             <div className="flex-1">
               <SelectDropdown
                 items={companyList}
@@ -189,7 +202,7 @@ export const ContentSearchModal = () => {
 
           {/* 路線 */}
           <div className="flex items-center gap-x-2">
-            <Label className="w-20">路線</Label>
+            <Label className="w-24">路線</Label>
             <div className="flex-1">
               <SelectDropdown
                 items={lineList}
@@ -204,7 +217,7 @@ export const ContentSearchModal = () => {
 
           {/* 最寄り駅 */}
           <div className="flex items-center gap-x-2">
-            <Label className="w-20">最寄り駅</Label>
+            <Label className="w-24">最寄り駅</Label>
             <div className="flex-1">
               <SelectDropdown
                 items={stationList}
@@ -213,6 +226,21 @@ export const ContentSearchModal = () => {
                 width={'full'}
                 key={stationKey}
                 handleChange={hancleChangeStation}
+              />
+            </div>
+          </div>
+
+          {/* カテゴリー */}
+          <div className="flex items-center gap-x-2">
+            <Label className="w-24">カテゴリー</Label>
+            <div className="flex-1">
+              <SelectDropdown
+                items={displayCategoryList}
+                placeholder="カテゴリー"
+                defaultValue={selectedCategory}
+                width={'full'}
+                key={categoryKey}
+                handleChange={hancleChangeCategory}
               />
             </div>
           </div>
