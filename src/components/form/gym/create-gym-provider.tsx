@@ -20,6 +20,7 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
     defaultValues: {
       id: '',
       name: '',
+      subName: '',
       metaTitle: '',
       metaDescription: '',
       tagline: '',

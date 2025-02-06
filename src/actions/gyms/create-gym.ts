@@ -18,6 +18,7 @@ export const createGym = async (values: GymSchemaType): Promise<ActionResponse<s
       data: {
         id: generateNanoId(),
         name: values.name,
+        subName: values.subName,
         tagline: values.tagline,
         imageUrl,
         info: values.info,

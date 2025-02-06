@@ -26,6 +26,7 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
     defaultValues: {
       id: gym.id,
       name: gym.name,
+      subName: gym.subName,
       metaTitle: gym.metaTitle,
       metaDescription: gym.metaDescription,
       tagline: gym.tagline,

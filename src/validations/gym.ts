@@ -6,7 +6,8 @@ import { GymRecommendSchema } from './gym-recommend'
 
 export const GymSchema = z.object({
   id: z.string(),
-  name: z.string().min(1, 'ジム名の入力は必須です'),
+  name: z.string().min(1, 'ジム名の入力は必須です').max(15, '15文字以内で入力してください'),
+  subName: z.string().min(1, 'サブタイトルの入力は必須です'),
   tagline: z.string().min(1, 'キャッチコピーの入力は必須です'),
   imageFile: ImageFileSchema, // 入力フォームでは画像ファイルのバリデーションを実行 *実際に保存する値はGoogleCloudStorageのURLになる
   imageUrl: z.string().nullable().optional(), // 画像ファイルのGoogleCloudStorageのURL

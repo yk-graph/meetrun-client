@@ -91,10 +91,13 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
       <section className="space-y-4">
         <AdminH2Heading title="ジム情報" subText="すべての項目は入力必須です" />
         {/* ジム名 */}
+        <TextInput name="name" label="ジム名" placeholder="MeetRun恵比寿" description="15文字以内" />
+
+        {/* ジムのサブタイトル */}
         <TextareaInput
-          name="name"
-          label="ジム名"
-          placeholder="MeetRun恵比寿"
+          name="subName"
+          label="ジムのサブタイトル"
+          placeholder="公園の自然を存分に味わう"
           rows={2}
           description="改行はそのまま反映されます"
         />

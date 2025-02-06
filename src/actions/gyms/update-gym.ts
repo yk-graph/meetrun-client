@@ -25,6 +25,7 @@ export const updateGym = async (values: GymSchemaType): Promise<ActionResponse<s
         where: { id: values.id },
         data: {
           name: values.name,
+          subName: values.subName,
           tagline: values.tagline,
           imageUrl: updateImageUrl,
           info: values.info,
