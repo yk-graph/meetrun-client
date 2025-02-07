@@ -13,7 +13,7 @@ interface Props {
 export const RecommendCard = ({ imageUrl, title, body, isLast }: Props) => {
   return (
     <div className="flex flex-col sm:flex-row gap-4">
-      <div className="relative w-full sm::w-1/3 aspect-video rounded-lg overflow-hidden">
+      <div className="relative w-full sm:w-1/3 aspect-video rounded-lg overflow-hidden">
         {imageUrl ? (
           <Image src={imageUrl} alt="おすすめ画像" fill sizes="100%" priority className="object-cover" />
         ) : (

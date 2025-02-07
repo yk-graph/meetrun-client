@@ -90,7 +90,7 @@ export const ProgramSlider = ({ programs }: Props) => {
                       <SmallHeading title="プログラム提供者" subTitle={program.creator.name} color="white" />
                     </div>
                   </div>
-                  <p className="text-sm text-white whitespace-pre-wrap line-clamp-4">{program.message}</p>
+                  <p className="text-sm text-white whitespace-pre-wrap line-clamp-3">{program.message}</p>
                 </div>
                 <div className="flex justify-center">
                   <Button size={'sm'} variant={'transparent'}>
