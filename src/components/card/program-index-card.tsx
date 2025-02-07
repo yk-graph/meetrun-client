@@ -8,13 +8,12 @@ import { ProgramIndexResponse } from '@/types'
 
 interface Props {
   program: ProgramIndexResponse
-  href: string
 }
 
-export const ProgramIndexCard = ({ program, href }: Props) => {
+export const ProgramIndexCard = ({ program }: Props) => {
   return (
     <div className="rounded-lg shadow-lg overflow-hidden bg-white hover:-translate-y-1 transform duration-300">
-      <Link href={href} prefetch>
+      <Link href={`/programs/${program.id}`} prefetch>
         <div className="relative h-48">
           <Image
             src={program.imageUrl}

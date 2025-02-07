@@ -1,4 +1,4 @@
-import { ProgramIndexCard } from '@/components/card'
+import { ContentIndexCard } from '@/components/card'
 import { Heading, SmallHeading } from '@/components/common'
 import { GridContainer } from '@/components/container'
 import { ContentIndexResponse, ContentIndexSearchParams } from '@/types'
@@ -24,13 +24,13 @@ async function ContentResultSection({ searchParams }: { searchParams: ContentInd
 
   return (
     <section className="space-y-4">
-      <Heading tag="h2" text="プログラム検索結果" subText="MeetRun's Programs" />
+      <Heading tag="h2" text="プログラム検索結果" subText="MeetRun Programs" />
 
       <div className="space-y-8">
         {contents.length > 0 ? (
           <GridContainer minmax={320} gap={4}>
             {contents.map((content) => (
-              <ProgramIndexCard key={content.program.id} program={content.program} href={`/contents/${content.id}`} />
+              <ContentIndexCard key={content.id} content={content} />
             ))}
           </GridContainer>
         ) : (
@@ -42,7 +42,7 @@ async function ContentResultSection({ searchParams }: { searchParams: ContentInd
             <SmallHeading title="指定したカテゴリー以外のプログラム" fullWidth />
             <GridContainer minmax={320} gap={4}>
               {categoryContents.map((content) => (
-                <ProgramIndexCard key={content.program.id} program={content.program} href={`/contents/${content.id}`} />
+                <ContentIndexCard key={content.program.id} content={content} />
               ))}
             </GridContainer>
           </div>

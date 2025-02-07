@@ -1,4 +1,4 @@
-import { ContentCard } from '@/components/card'
+import { ContentIndexCard } from '@/components/card'
 import { Heading } from '@/components/common'
 import { GridContainer } from '@/components/container'
 import { ContentIndexResponse } from '@/types'
@@ -20,7 +20,7 @@ async function ProgramSection({ gymId }: { gymId: string }) {
       {!!contents.length ? (
         <GridContainer minmax={320} gap={4}>
           {contents.map((content) => (
-            <ContentCard key={content.id} content={content} />
+            <ContentIndexCard key={content.id} content={content} />
           ))}
         </GridContainer>
       ) : (

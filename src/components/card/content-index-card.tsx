@@ -10,7 +10,7 @@ interface Props {
   content: ContentIndexResponse
 }
 
-export const ContentCard = ({ content }: Props) => {
+export const ContentIndexCard = ({ content }: Props) => {
   return (
     <div className="relative min-h-56 rounded-lg shadow-lg overflow-hidden hover:-translate-y-1 transform duration-300">
       <Link href={`/contents/${content.id}`}>

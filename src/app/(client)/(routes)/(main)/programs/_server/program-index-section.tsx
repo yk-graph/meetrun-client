@@ -60,7 +60,7 @@ async function ProgramIndexSection({ searchParams }: { searchParams: ProgramInde
       {/* プログラム一覧 */}
       <GridContainer minmax={320} gap={4}>
         {programs.map((program) => (
-          <ProgramIndexCard key={program.id} program={program} href={`/programs/${program.id}`} />
+          <ProgramIndexCard key={program.id} program={program} />
         ))}
       </GridContainer>
     </section>
