@@ -18,12 +18,13 @@ async function RecommendSection({ gymId }: { gymId: string }) {
   return (
     <section className="relative h-fit w-full z-10 bg-stone-50 m-container pb-4">
       <GridContainer minmax={480} gap={4}>
-        {recommends.map((recommend) => (
+        {recommends.map((recommend, index) => (
           <RecommendCard
             key={recommend.id}
             imageUrl={recommend.imageUrl}
             title={recommend.title}
             body={recommend.body}
+            isLast={index === recommends.length - 1}
           />
         ))}
       </GridContainer>

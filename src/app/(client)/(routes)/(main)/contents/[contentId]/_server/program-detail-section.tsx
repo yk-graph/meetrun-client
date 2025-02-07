@@ -23,12 +23,13 @@ async function ContentInfoSection({ programId }: { programId: string }) {
       {program.notes.length > 0 && (
         <div className="mt-4 sm:mt-8">
           <GridContainer minmax={480} gap={4}>
-            {program.notes.map((recommend) => (
+            {program.notes.map((note, index) => (
               <RecommendCard
-                key={recommend.id}
-                imageUrl={recommend.imageUrl}
-                title={recommend.title}
-                body={recommend.body}
+                key={note.id}
+                imageUrl={note.imageUrl}
+                title={note.title}
+                body={note.body}
+                isLast={index === program.notes.length - 1}
               />
             ))}
           </GridContainer>

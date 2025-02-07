@@ -4,14 +4,12 @@ import { Suspense } from 'react'
 
 import { EntryContentButton } from '@/components/action'
 import { LoadingDot } from '@/components/common'
-import { PageContainer, ParallaxContainer, ParallaxContentsContainer } from '@/components/container'
-import { MainTopContent } from '@/components/template'
+import { ParallaxContainer, ParallaxContentsContainer } from '@/components/container'
 import { type ContentResponse } from '@/types'
 
 import ContentInfoSection from './_server/content-info-section'
-import GymDetailSection from './_server/gym-detail-section'
-import ProgramDetailSection from './_server/program-detail-section'
 import CreatorDetailSection from './_server/creator-detail-section'
+import ProgramDetailSection from './_server/program-detail-section'
 
 interface Props {
   params: { contentId: string }
@@ -61,6 +59,11 @@ export default async function ContentDetailPage({ params }: Props) {
           <p className="text-lg text-white font-hPro6">in {content.gym.location}</p>
         </div>
       </section>
+
+      {/* エントリーボタン */}
+      {/* <EntryContentButton contentId={content.programId} /> */}
+
+      {/* ジムについて */}
 
       {/* プログラムについて */}
       <Suspense fallback={<LoadingDot />}>
