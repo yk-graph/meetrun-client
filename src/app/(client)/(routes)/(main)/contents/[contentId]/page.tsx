@@ -4,13 +4,14 @@ import { Suspense } from 'react'
 
 import { EntryContentButton } from '@/components/action'
 import { LoadingDot } from '@/components/common'
-import { PageContainer } from '@/components/container'
+import { PageContainer, ParallaxContainer, ParallaxContentsContainer } from '@/components/container'
 import { MainTopContent } from '@/components/template'
 import { type ContentResponse } from '@/types'
 
 import ContentInfoSection from './_server/content-info-section'
 import GymDetailSection from './_server/gym-detail-section'
 import ProgramDetailSection from './_server/program-detail-section'
+import CreatorDetailSection from './_server/creator-detail-section'
 
 interface Props {
   params: { contentId: string }
@@ -49,29 +50,34 @@ export default async function ContentDetailPage({ params }: Props) {
   if (!content) notFound()
 
   return (
-    <PageContainer
-      containerSize="md"
-      topContent={
-        <MainTopContent
-          coverImage={content.program.imageUrl}
-          title={content.program.title}
-          headContents={<h3 className="text-lg text-white">{`in ${content.gym.location}`}</h3>}
-          bottomContents={<EntryContentButton variant={'transparent'} />}
-        />
-      }
-    >
+    <ParallaxContainer imageUrl={content.program.imageUrl}>
+      {/* FirstView */}
+      <section className="relative h-svh w-full">
+        <div className="absolute z-10 inset-0 bg-black/25" />
+        <div className="absolute z-10 inset-0 my-auto h-fit w-fit flex flex-col gap-y-2 m-container">
+          <h2 className="sm:leading-10 text-xl sm:text-2xl text-white font-hPro6 whitespace-pre-wrap">
+            {content.program.title}
+          </h2>
+          <p className="text-lg text-white font-hPro6">in {content.gym.location}</p>
+        </div>
+      </section>
+
       {/* プログラムについて */}
       <Suspense fallback={<LoadingDot />}>
         <ProgramDetailSection programId={content.programId} />
       </Suspense>
-      <div className="m-auto">
-        <EntryContentButton size={'lg'} />
-      </div>
+
+      {/* プログラム提供者 */}
+      <Suspense fallback={<LoadingDot />}>
+        <CreatorDetailSection programId={content.programId} />
+      </Suspense>
+
+      <ParallaxContentsContainer title="エントリー" height={320}>
+        <p className="text-sm text-white text-center">一緒にジムを盛り上げてくれるメンバーを募集中です！</p>
+      </ParallaxContentsContainer>
+
       {/* プログラム情報 */}
       <ContentInfoSection gymId={content.gymId} programId={content.programId} />
-      <div className="m-auto">
-        <EntryContentButton size={'lg'} />
-      </div>
-    </PageContainer>
+    </ParallaxContainer>
   )
 }

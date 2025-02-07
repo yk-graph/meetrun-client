@@ -1,7 +1,5 @@
-import Image from 'next/image'
-
-import { DetailHoverCard } from '@/components/card'
-import { Heading, SmallHeading } from '@/components/common'
+import { RecommendCard } from '@/components/card'
+import { Heading } from '@/components/common'
 import { GridContainer } from '@/components/container'
 import { type ProgramResponse } from '@/types'
 
@@ -20,51 +18,26 @@ async function ContentInfoSection({ programId }: { programId: string }) {
   }
 
   return (
-    <>
-      {/* プログラム説明 */}
-      <section>
-        <Heading tag="h2" text="プログラムについて" subText="About Program" />
-        <p className="whitespace-pre-wrap">{program.description}</p>
-      </section>
-
-      {/* プログラム提供者情報 */}
-      <section className="-mt-4 sm:-mt-8">
-        <GridContainer minmax={480} gap={8}>
-          <div className="relative w-full aspect-video rounded-lg overflow-hidden">
-            <Image
-              src={program.creator.avatarUrl}
-              alt="プログラム提供者"
-              fill
-              sizes="100%"
-              priority={true}
-              className="absolute object-cover"
-            />
-          </div>
-          <div className="space-y-4">
-            <div className="space-y-1">
-              <SmallHeading title="プログラム提供者" subTitle={program.creator.name} />
-              <p className="text-sm text-stone-500">
-                {program.creator.company} {program.creator.position}
-              </p>
-            </div>
-            <div className="space-y-1">
-              <SmallHeading title="メッセージ" subTitle={program.message} />
-            </div>
-          </div>
-        </GridContainer>
-      </section>
+    <section className="relative h-fit w-full z-10 bg-stone-50 m-container pt-8 pb-4">
+      <Heading tag="h2" text="プログラムについて" subText="About Program" />
+      <p className="text-sm whitespace-pre-wrap">{program.description}</p>
 
       {/* プログラムの特徴 */}
       {program.notes.length > 0 && (
-        <section className="-mt-4 sm:-mt-8">
-          <GridContainer minmax={320} gap={4}>
-            {program.notes.map((note) => (
-              <DetailHoverCard key={note.id} imageUrl={note.imageUrl} title={note.title} body={note.body} />
+        <div className="mt-4 sm:mt-8">
+          <GridContainer minmax={480} gap={4}>
+            {program.notes.map((recommend) => (
+              <RecommendCard
+                key={recommend.id}
+                imageUrl={recommend.imageUrl}
+                title={recommend.title}
+                body={recommend.body}
+              />
             ))}
           </GridContainer>
-        </section>
+        </div>
       )}
-    </>
+    </section>
   )
 }
 

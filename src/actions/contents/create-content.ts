@@ -3,7 +3,7 @@
 import { RESPONSE_MESSAGE } from '@/constants'
 import { prisma } from '@/lib/prisma'
 import { ActionResponse } from '@/types'
-import { createErrorResponse, createSuccessResponse, generateNanoId } from '@/utils'
+import { createErrorResponse, createSuccessResponse } from '@/utils'
 
 export const createContent = async ({
   gymId,

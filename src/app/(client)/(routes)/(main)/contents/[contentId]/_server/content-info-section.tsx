@@ -41,7 +41,7 @@ async function ContentInfomationSection({ gymId, programId }: { gymId: string; p
     : '未登録'
 
   return (
-    <section>
+    <section className="relative h-fit w-full z-10 bg-stone-50 m-container py-8">
       <Heading tag="h2" text="プログラム情報" subText="Program Infomation" />
       <div className="flex flex-col sm:flex-row gap-y-4 sm:gap-x-8">
         <div className="space-y-4 sm:w-1/2">
