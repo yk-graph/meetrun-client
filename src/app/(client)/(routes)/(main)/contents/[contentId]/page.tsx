@@ -61,9 +61,10 @@ export default async function ContentDetailPage({ params }: Props) {
       </section>
 
       {/* エントリーボタン */}
-      {/* <EntryContentButton contentId={content.programId} /> */}
-
-      {/* ジムについて */}
+      <EntryContentButton
+        text={`参加費 ${content.program.fee}`}
+        className="fixed z-30 inset-x-0 mx-auto h-fit w-fit bottom-4"
+      />
 
       {/* プログラムについて */}
       <Suspense fallback={<LoadingDot />}>
@@ -75,8 +76,12 @@ export default async function ContentDetailPage({ params }: Props) {
         <CreatorDetailSection programId={content.programId} />
       </Suspense>
 
-      <ParallaxContentsContainer title="エントリー" height={320}>
-        <p className="text-sm text-white text-center">一緒にジムを盛り上げてくれるメンバーを募集中です！</p>
+      <ParallaxContentsContainer title="エントリーした後について" height={320}>
+        <p className="text-sm text-white text-center leading-6">
+          プログラム提供者からの連絡があるのでお待ちください
+          <br />
+          実施する日程や時間などはそこで決めていただきます
+        </p>
       </ParallaxContentsContainer>
 
       {/* プログラム情報 */}

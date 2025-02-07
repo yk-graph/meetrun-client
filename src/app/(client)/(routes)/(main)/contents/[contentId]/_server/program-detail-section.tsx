@@ -21,7 +21,8 @@ async function ContentInfoSection({ programId }: { programId: string }) {
     <section className="relative h-fit w-full z-10 bg-stone-50 m-container pt-8 pb-4">
       {/* プログラムの特徴 */}
       {program.notes.length > 0 && (
-        <div className="mt-4 sm:mt-8">
+        <>
+          <Heading tag="h2" text="おすすめポイント" subText="Recommend" />
           <GridContainer minmax={480} gap={4}>
             {program.notes.map((note, index) => (
               <RecommendCard
@@ -33,7 +34,7 @@ async function ContentInfoSection({ programId }: { programId: string }) {
               />
             ))}
           </GridContainer>
-        </div>
+        </>
       )}
 
       <Heading tag="h2" text="プログラムについて" subText="About Program" />

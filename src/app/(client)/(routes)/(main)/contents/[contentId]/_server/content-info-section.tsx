@@ -43,14 +43,14 @@ async function ContentInfomationSection({ gymId, programId }: { gymId: string; p
   return (
     <section className="relative h-fit w-full z-10 bg-stone-50 m-container py-8">
       <Heading tag="h2" text="プログラム情報" subText="Program Infomation" />
-      <div className="flex flex-col sm:flex-row gap-y-4 sm:gap-x-8">
-        <div className="space-y-4 sm:w-1/2">
+      <div className="flex flex-col lg:flex-row gap-y-4 lg:gap-x-8">
+        <div className="space-y-4 lg:w-1/2">
           <InfoRow title="プログラム費用" body={program.fee} />
           <InfoRow title="駅情報" body={displayStations} />
           <InfoRow title="ロケーション" body={gym.location} />
           <InfoRow title="その他案内" body={program.info} />
         </div>
-        <div className="sm:w-1/2">
+        <div className="lg:w-1/2">
           <InfoMap lat={Number(gym.lat)} lng={Number(gym.lng)} />
         </div>
       </div>

@@ -34,12 +34,13 @@ export const TopSearchContentButton = ({ className }: Props) => {
   }, [pageOffsetTop])
 
   return (
-    <div
+    <button
       className={cn(
         'flex flex-col sm:flex-row items-center shadow-lg shadow-slate-900/50 rounded-md',
         className && className,
       )}
       ref={buttonRef}
+      onClick={onOpen}
     >
       <div
         className={cn(
@@ -50,15 +51,14 @@ export const TopSearchContentButton = ({ className }: Props) => {
         <p>全世界1万ヶ所にて1,000プログラム提供中</p>
         <p>参加メンバー1,000名突破！</p>
       </div>
-      <button
-        onClick={onOpen}
+      <div
         className={cn(
           'flex justify-center items-center w-full sm:w-32 h-10 bg-white text-sm font-hPro6 py-2 sm:py-4 rounded-b-md sm:rounded-b-none sm:rounded-r-md duration-300',
           isOverFV && 'bg-stone-900 text-white',
         )}
       >
         参加する
-      </button>
-    </div>
+      </div>
+    </button>
   )
 }
