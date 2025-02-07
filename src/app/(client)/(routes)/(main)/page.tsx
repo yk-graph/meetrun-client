@@ -5,7 +5,7 @@ import { Suspense } from 'react'
 
 import { MapPinned } from 'lucide-react'
 
-import { OpenModalButton, TopSearchContentButton } from '@/components/action'
+import { TopSearchContentButton } from '@/components/action'
 import { Heading, LoadingDot } from '@/components/common'
 import { ParallaxContainer, ParallaxContentsContainer } from '@/components/container'
 
@@ -32,9 +32,9 @@ export default async function TopPage() {
             <h2>大自然の中で仲間と体を動かそう</h2>
             <p className="font-hPro6">アウトドアフィットネスジム</p>
           </div>
-          <Image src="/logo/main-logo-white.svg" alt="MeetRun" height={80} width={320} priority className="mb-16" />
-          <TopSearchContentButton />
+          <Image src="/logo/main-logo-white.svg" alt="MeetRun" height={80} width={320} priority />
         </div>
+        <TopSearchContentButton className="fixed z-30 inset-x-0 mx-auto h-fit w-fit bottom-4" />
       </section>
 
       {/* program */}

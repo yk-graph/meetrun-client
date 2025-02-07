@@ -170,6 +170,21 @@ export const ContentSearchModal = () => {
         footerContents={<Buttons handleSearch={handleSearch} handleReset={handleReset} isDisabled={isDisabled} />}
       >
         <div className="flex flex-col gap-y-4">
+          {/* カテゴリー */}
+          <div className="flex items-center gap-x-2">
+            <Label className="w-24">カテゴリー</Label>
+            <div className="flex-1">
+              <SelectDropdown
+                items={displayCategoryList}
+                placeholder="カテゴリー"
+                defaultValue={selectedCategory}
+                width={'full'}
+                key={categoryKey}
+                handleChange={hancleChangeCategory}
+              />
+            </div>
+          </div>
+
           {/* エリア */}
           <div className="flex items-center gap-x-2">
             <Label className="w-24">エリア</Label>
@@ -226,21 +241,6 @@ export const ContentSearchModal = () => {
                 width={'full'}
                 key={stationKey}
                 handleChange={hancleChangeStation}
-              />
-            </div>
-          </div>
-
-          {/* カテゴリー */}
-          <div className="flex items-center gap-x-2">
-            <Label className="w-24">カテゴリー</Label>
-            <div className="flex-1">
-              <SelectDropdown
-                items={displayCategoryList}
-                placeholder="カテゴリー"
-                defaultValue={selectedCategory}
-                width={'full'}
-                key={categoryKey}
-                handleChange={hancleChangeCategory}
               />
             </div>
           </div>
