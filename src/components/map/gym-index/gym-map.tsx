@@ -23,8 +23,8 @@ const GymMap = ({ gymLocations, buttonLabel, prefixHref }: Props) => {
     <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAP_API_KEY!}>
       <Map
         mapId="meetrun-gym-map"
-        defaultCenter={{ lat: 35.647129, lng: 139.7019526 }}
-        defaultZoom={10}
+        defaultCenter={{ lat: 35.6846011, lng: 139.7532541 }} // 皇居の座標
+        defaultZoom={12}
         // disableDefaultUI // コントロールパネルを非表示にしたい時はコメントアウトを外す
         mapTypeControl={false}
         fullscreenControl={false}
