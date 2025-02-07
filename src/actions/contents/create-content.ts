@@ -26,7 +26,7 @@ export const createContent = async ({
 
     await prisma.content.create({
       data: {
-        id: generateNanoId(),
+        id: `${gymId}${programId}`,
         gymId,
         programId,
       },

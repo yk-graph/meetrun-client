@@ -250,7 +250,7 @@ model ProgramNote {
 }
 
 model Content {
-  id        String  @id @db.VarChar(10)
+  id        String  @id @db.VarChar(20) // gymId + programId の組み合わせでユニーク
   gymId     String  @map("gym_id") @db.VarChar(10)
   programId String  @map("program_id") @db.VarChar(10)
   // has_many
@@ -267,7 +267,7 @@ model Content {
 model Entry {
   id        Int         @id @default(autoincrement())
   userId    String      @map("user_id") @db.VarChar(10)
-  contentId String      @map("content_id") @db.VarChar(10)
+  contentId String      @map("content_id") @db.VarChar(20)
   status    EntryStatus @default(PENDING) // エントリーのステータス
   // timestamps
   createdAt DateTime    @default(now()) @map("created_at")
