@@ -10,15 +10,15 @@ interface Props {
 
 export const RecommendCard = ({ imageUrl, title, body }: Props) => {
   return (
-    <div className="flex gap-x-4">
-      <div className="relative w-1/3 aspect-video rounded-lg overflow-hidden">
+    <div className="flex flex-col sm:flex-row gap-4">
+      <div className="relative w-full sm::w-1/3 aspect-video rounded-lg overflow-hidden">
         {imageUrl ? (
           <Image src={imageUrl} alt="おすすめ画像" fill sizes="100%" priority className="object-cover" />
         ) : (
           <div className="absolute inset-0 bg-gray-300" />
         )}
       </div>
-      <div className="w-2/3 space-y-1">
+      <div className="w-full sm:w-2/3 space-y-1">
         {title && <SmallHeading title={title} />}
         {body && <p className="text-sm whitespace-pre-wrap">{body}</p>}
       </div>
