@@ -42,15 +42,13 @@ async function ContentInfoSection({ programId }: { programId: string }) {
           </div>
           <div className="space-y-4">
             <div className="space-y-1">
-              <SmallHeading title="プログラム提供者" />
-              <p className="font-hPro6">{program.creator.name}</p>
+              <SmallHeading title="プログラム提供者" subTitle={program.creator.name} />
               <p className="text-sm text-stone-500">
                 {program.creator.company} {program.creator.position}
               </p>
             </div>
             <div className="space-y-1">
-              <SmallHeading title="メッセージ" />
-              <p className="whitespace-pre-wrap">{program.message}</p>
+              <SmallHeading title="メッセージ" subTitle={program.message} />
             </div>
           </div>
         </GridContainer>

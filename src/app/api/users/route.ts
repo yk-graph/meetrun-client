@@ -38,6 +38,7 @@ export async function GET(req: NextRequest) {
         activeAreas: true,
       },
       take,
+      orderBy: { createdAt: order },
     })
 
     // Tips: 特定のプロパティを取り除く方法 | mapの引数にオブジェクトを渡して、必要なプロパティだけを取り出す
