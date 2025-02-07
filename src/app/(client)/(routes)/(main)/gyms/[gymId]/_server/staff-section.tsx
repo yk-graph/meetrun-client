@@ -10,7 +10,7 @@ interface Props {
 
 async function StaffSection({ staffs }: Props) {
   return (
-    <section>
+    <section className="relative h-fit w-full z-10 bg-stone-50 m-container py-4">
       <Heading tag="h2" text="運営スタッフ" subText="Gym Staffs" />
       <GridContainer minmax={320} gap={4}>
         {staffs.map(({ user }) => (

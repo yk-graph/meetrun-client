@@ -75,10 +75,10 @@
     @apply base-container;
   }
   .m-container {
-    @apply base-container sm:max-w-7xl;
+    @apply base-container sm:px-20 md:px-40;
   }
   .s-container {
-    @apply base-container sm:max-w-3xl;
+    @apply base-container sm:px-40 md:px-80;
   }
 }
 

@@ -25,7 +25,7 @@ async function NearAreaGymsSection({ lat, lng, gymId }: Props) {
   const gyms = fetchData.filter((gym) => gym.id !== gymId)
 
   return (
-    <section>
+    <section className="relative h-fit w-full z-10 bg-stone-50 m-container pt-4 pb-8">
       <Heading tag="h2" text="近隣のジム" subText="Near Area Gyms" />
       {!!gyms.length ? (
         <GridContainer minmax={160} gap={4}>

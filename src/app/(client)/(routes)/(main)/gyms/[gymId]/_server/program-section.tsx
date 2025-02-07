@@ -15,7 +15,7 @@ async function ProgramSection({ gymId }: { gymId: string }) {
   const contents = await fetchContents(gymId)
 
   return (
-    <section>
+    <section className="relative h-fit w-full z-10 bg-stone-50 m-container py-4">
       <Heading tag="h2" text="プログラム一覧" subText="MeetRun Programs" />
       {!!contents.length ? (
         <GridContainer minmax={320} gap={4}>

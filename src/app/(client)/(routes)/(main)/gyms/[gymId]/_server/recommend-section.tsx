@@ -1,8 +1,7 @@
-import Image from 'next/image'
 import { GymRecommend } from '@prisma/client'
 
+import { RecommendCard } from '@/components/card'
 import { GridContainer } from '@/components/container'
-import { DetailHoverCard } from '@/components/card'
 
 async function fetchRecommends(gymId: string): Promise<GymRecommend[]> {
   const res = await fetch(`${process.env.API_URL}/gyms/${gymId}/recommends`, {
@@ -17,10 +16,10 @@ async function RecommendSection({ gymId }: { gymId: string }) {
   if (!recommends.length) return null
 
   return (
-    <section className="sm:-mt-8">
-      <GridContainer minmax={320} gap={4}>
+    <section className="relative h-fit w-full z-10 bg-stone-50 m-container pb-4">
+      <GridContainer minmax={480} gap={4}>
         {recommends.map((recommend) => (
-          <DetailHoverCard
+          <RecommendCard
             key={recommend.id}
             imageUrl={recommend.imageUrl}
             title={recommend.title}

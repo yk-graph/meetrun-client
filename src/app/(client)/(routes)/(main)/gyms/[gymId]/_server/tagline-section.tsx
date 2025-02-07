@@ -6,9 +6,9 @@ interface Props {
 
 async function TaglineSection({ tagline }: Props) {
   return (
-    <section>
+    <section className="relative h-fit w-full z-10 bg-stone-50 m-container pt-8 pb-4">
       <Heading tag="h2" text="ジム概要" subText="About Gym" />
-      <p className="whitespace-pre-wrap">{tagline}</p>
+      <p className="text-sm whitespace-pre-wrap">{tagline}</p>
     </section>
   )
 }

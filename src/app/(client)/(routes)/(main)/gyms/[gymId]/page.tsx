@@ -1,11 +1,9 @@
 import type { Metadata, ResolvingMetadata } from 'next'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
 import { LoadingDot } from '@/components/common'
-import { PageContainer } from '@/components/container'
-import { MainTopContent } from '@/components/template'
+import { ParallaxContainer, ParallaxContentsContainer } from '@/components/container'
 import { type GymResponse } from '@/types'
 
 import DetailSection from './_server/detail-section'
@@ -53,34 +51,47 @@ export default async function GymDetailPage({ params }: Props) {
   if (!gym) notFound()
 
   return (
-    <PageContainer
-      containerSize="md"
-      topContent={
-        <MainTopContent
-          coverImage={gym.imageUrl}
-          title={gym.name}
-          headContents={
-            <p className="sm:leading-8 text-lg sm:text-xl text-white text-center font-hPro6 whitespace-pre-wrap">
-              {gym.subName}
-            </p>
-          }
-          spFullHeight
-        />
-      }
-    >
+    <ParallaxContainer imageUrl={gym.imageUrl}>
+      {/* FirstView */}
+      <section className="relative h-svh w-full">
+        <div className="absolute z-10 inset-0 bg-black/25" />
+        <div className="absolute z-10 inset-0 my-auto h-fit w-fit flex flex-col gap-y-2 m-container">
+          <h2 className="text-lg text-white/75 font-bold">{gym.name}</h2>
+          <p className="sm:leading-10 text-xl sm:text-2xl text-white font-hPro6 whitespace-pre-wrap">{gym.subName}</p>
+          <p className="text-lg text-white font-hPro6">in {gym.location}</p>
+        </div>
+      </section>
+
+      {/* ジム概要 */}
       <TaglineSection tagline={gym.tagline} />
       <Suspense fallback={<LoadingDot />}>
         <RecommendSection gymId={gym.id} />
       </Suspense>
+
+      {/* 運営スタッフ */}
       <StaffSection staffs={gym.staffs} />
+
+      {/* プログラム一覧 */}
       <ProgramSection gymId={gym.id} />
+
+      {/* ジムの情報 */}
       <DetailSection gym={gym} />
+
+      <ParallaxContentsContainer title="運営スタッフ募集中" height={320}>
+        <p className="text-sm text-white text-center">
+          {gym.name}では一緒にジムを盛り上げてくれるメンバーを募集中です！
+        </p>
+      </ParallaxContentsContainer>
+
+      {/* 地元メンバー */}
       <Suspense fallback={<LoadingDot />}>
         <NearAreaMembersSection prefectureCode={gym.prefectureCode.toString()} cityCode={gym.cityCode.toString()} />
       </Suspense>
+
+      {/* 近隣のジム */}
       <Suspense fallback={<LoadingDot />}>
         <NearAreaGymsSection lat={gym.lat.toString()} lng={gym.lng.toString()} gymId={gym.id} />
       </Suspense>
-    </PageContainer>
+    </ParallaxContainer>
   )
 }

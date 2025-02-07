@@ -31,7 +31,7 @@ async function NearAreaMembersSection({ prefectureCode, cityCode }: Props) {
   if (!users.length) return null
 
   return (
-    <section>
+    <section className="relative h-fit w-full z-10 bg-stone-50 m-container pt-8 pb-4">
       <Heading tag="h2" text="地元メンバー" subText="Near Area Members" />
       {!!users.length ? (
         <GridContainer minmax={120} gap={8}>
