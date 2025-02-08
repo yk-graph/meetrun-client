@@ -42,7 +42,11 @@ export async function GET(req: NextRequest) {
       take: FETCH_PROGRAM_LIMIT, // 1ページに表示する件数の指定
       skip, // 何件目から取得するかの指定
       include: {
-        gym: true,
+        gym: {
+          include: {
+            stations: true,
+          },
+        },
         program: {
           include: {
             creator: true,
