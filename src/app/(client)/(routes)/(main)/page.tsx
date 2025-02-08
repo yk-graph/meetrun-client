@@ -28,7 +28,7 @@ export default async function TopPage() {
       <section className="relative h-svh w-full">
         <div className="absolute z-10 inset-0 bg-black/25" />
         <div className="absolute z-10 inset-0 bottom-10 m-auto h-fit w-fit flex flex-col items-center l-container">
-          <div className="text-xl text-white/80 text-center space-y-2 mb-4">
+          <div className="text-xl text-white/75 text-center space-y-2 mb-4">
             <h2>大自然の中で仲間と体を動かそう</h2>
             <p className="font-hPro6">アウトドアフィットネスジム</p>
           </div>

@@ -84,7 +84,12 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
               </div>
             </TableCell>
             <TableCell>
-              <div className="flex justify-end w-16">
+              <div className="flex gap-x-2 w-28">
+                <Button size={'sm'} variant={'outline'}>
+                  <Link prefetch href={`/programs/${program.id}`}>
+                    詳細
+                  </Link>
+                </Button>
                 <Button size={'sm'}>
                   <Link prefetch href={`/admin/programs/${program.id}/edit`}>
                     編集
