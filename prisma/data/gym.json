@@ -9,12 +9,52 @@
     "location": "東綾瀬公園",
     "prefectureCode": 13,
     "cityCode": 13121,
-    "lat": 35.770788,
-    "lng": 139.831262,
+    "lat": "35.770788",
+    "lng": "139.831262",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）綾瀬",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）綾瀬",
-    "createdAt": "2025-02-05T06:08:39.45Z",
-    "updatedAt": "2025-02-05T06:26:23.793Z"
+    "createdAt": "2025-02-05T06:08:39.450Z",
+    "updatedAt": "2025-02-05T06:26:23.793Z",
+    "staffs": [
+      {
+        "gymId": "sLn9iT2dkN",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "sLn9iT2dkN",
+        "companyCode": 2,
+        "lineCode": 11320,
+        "stationCode": 1132006
+      },
+      {
+        "gymId": "sLn9iT2dkN",
+        "companyCode": 18,
+        "lineCode": 28005,
+        "stationCode": 2800502
+      }
+    ],
+    "recommends": [
+      {
+        "id": 6,
+        "gymId": "sLn9iT2dkN",
+        "title": "東綾瀬公園",
+        "body": "広い敷地：ジョギングコースや遊歩道が整備され、四季折々の木々や草花を楽しめます。\n\n池や芝生エリア：ピクニックやのんびりとした散策に最適です。",
+        "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/cc78ac1b-9c76-49bb-856f-aa226c5d036c",
+        "createdAt": "2025-02-05T06:26:24.657Z",
+        "updatedAt": "2025-02-05T06:26:24.657Z"
+      },
+      {
+        "id": 7,
+        "gymId": "sLn9iT2dkN",
+        "title": "綾瀬川の自然",
+        "body": "綾瀬川沿いには緑豊かな遊歩道が整備されており、春には桜が咲き誇ります。\n\nウォーキングやサイクリングに最適\n川沿いのベンチでのんびりできる\n水鳥や魚などの生き物を観察できる",
+        "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/4e6b43c2-6a0d-4b56-9999-c9d88bd4c564",
+        "createdAt": "2025-02-05T06:26:24.657Z",
+        "updatedAt": "2025-02-05T06:26:24.657Z"
+      }
+    ]
   },
   {
     "id": "E2NrYaxmJG",
@@ -26,29 +66,58 @@
     "location": "汐入公園",
     "prefectureCode": 13,
     "cityCode": 13118,
-    "lat": 35.736576,
-    "lng": 139.809716,
+    "lat": "35.736576",
+    "lng": "139.809716",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）南千住",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）南千住",
     "createdAt": "2025-02-04T06:48:29.947Z",
-    "updatedAt": "2025-02-04T09:55:00.182Z"
-  },
-  {
-    "id": "Kh1yxv1zxu",
-    "name": "MeetRun北千住",
-    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
-    "tagline": "【自然に囲まれたトレーニング体験】\n\n北千住の豊かな自然を活かした、開放的なアウトドアフィットネスジムをご紹介します。\n\n緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
-    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/70281f36-2e1b-4812-af10-4aa291e377b2",
-    "info": "北千住徒歩10分の虹の広場中心に様々なアウトドアフィットネスプログラムを提供しています。",
-    "location": "虹の広場",
-    "prefectureCode": 13,
-    "cityCode": 13121,
-    "lat": 35.757171,
-    "lng": 139.805374,
-    "metaTitle": "北千住アウトドアフィットネスジム Meet Run（ミートラン）北千住",
-    "metaDescription": "北千住アウトドアフィットネスジム Meet Run（ミートラン）北千住",
-    "createdAt": "2025-01-31T22:57:58.855Z",
-    "updatedAt": "2025-02-04T09:42:30.41Z"
+    "updatedAt": "2025-02-04T09:55:00.182Z",
+    "staffs": [
+      {
+        "gymId": "E2NrYaxmJG",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "E2NrYaxmJG",
+        "companyCode": 2,
+        "lineCode": 11320,
+        "stationCode": 1132004
+      },
+      {
+        "gymId": "E2NrYaxmJG",
+        "companyCode": 18,
+        "lineCode": 28003,
+        "stationCode": 2800302
+      },
+      {
+        "gymId": "E2NrYaxmJG",
+        "companyCode": 123,
+        "lineCode": 99309,
+        "stationCode": 9930904
+      }
+    ],
+    "recommends": [
+      {
+        "id": 3,
+        "gymId": "E2NrYaxmJG",
+        "title": "隅田川沿いの景観と散策",
+        "body": "南千住は隅田川に面しており、川沿いの遊歩道が整備されています。\n朝や夕方の散歩、ジョギング、自転車での移動に最適です。\n春には桜が咲き、花見を楽しむことができます。",
+        "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/09269e56-ea54-41ba-a308-9345810c27de",
+        "createdAt": "2025-02-04T09:55:01.044Z",
+        "updatedAt": "2025-02-04T09:55:01.044Z"
+      },
+      {
+        "id": 4,
+        "gymId": "E2NrYaxmJG",
+        "title": "汐入公園",
+        "body": "隅田川沿いに広がる大規模な公園で、緑が豊かです。\n芝生広場、遊具、スポーツ施設があり、家族連れやピクニックにも最適。\n川辺に面しており、夕日を眺めるのにもぴったり。",
+        "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/33a0dd98-9d83-47c1-b350-59fc4ae1129f",
+        "createdAt": "2025-02-04T09:55:01.044Z",
+        "updatedAt": "2025-02-04T09:55:01.044Z"
+      }
+    ]
   },
   {
     "id": "VoIBMWPOnZ",
@@ -60,12 +129,33 @@
     "location": "水元公園",
     "prefectureCode": 13,
     "cityCode": 13122,
-    "lat": 35.791258,
-    "lng": 139.871366,
+    "lat": "35.791258",
+    "lng": "139.871366",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）金町",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）金町",
     "createdAt": "2025-02-05T06:33:29.337Z",
-    "updatedAt": "2025-02-05T06:35:57.891Z"
+    "updatedAt": "2025-02-05T06:35:57.891Z",
+    "staffs": [
+      {
+        "gymId": "VoIBMWPOnZ",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "VoIBMWPOnZ",
+        "companyCode": 13,
+        "lineCode": 23003,
+        "stationCode": 2300303
+      },
+      {
+        "gymId": "VoIBMWPOnZ",
+        "companyCode": 2,
+        "lineCode": 11320,
+        "stationCode": 1132008
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "mmsoBDKiXi",
@@ -77,12 +167,37 @@
     "location": "中川公園",
     "prefectureCode": 13,
     "cityCode": 13122,
-    "lat": 35.774755,
-    "lng": 139.845443,
+    "lat": "35.774755",
+    "lng": "139.845443",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）亀有",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）亀有",
     "createdAt": "2025-02-05T06:17:51.684Z",
-    "updatedAt": "2025-02-05T06:23:12.842Z"
+    "updatedAt": "2025-02-05T06:23:12.842Z",
+    "staffs": [
+      {
+        "gymId": "mmsoBDKiXi",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "mmsoBDKiXi",
+        "companyCode": 2,
+        "lineCode": 11320,
+        "stationCode": 1132007
+      }
+    ],
+    "recommends": [
+      {
+        "id": 5,
+        "gymId": "mmsoBDKiXi",
+        "title": "中川沿いの自然",
+        "body": "亀有エリアには中川が流れており、川沿いには遊歩道が整備されています。春には桜が咲き誇り、秋には紅葉が楽しめる自然スポットです。ジョギングやサイクリングをする人も多く、四季折々の風景を楽しめます。",
+        "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/f8516ca5-39cd-4239-a6fb-7de78f99dc5b",
+        "createdAt": "2025-02-05T06:23:13.705Z",
+        "updatedAt": "2025-02-05T06:23:13.705Z"
+      }
+    ]
   },
   {
     "id": "7nzksjApvH",
@@ -94,12 +209,27 @@
     "location": "荒川公園",
     "prefectureCode": 13,
     "cityCode": 13118,
-    "lat": 35.735832,
-    "lng": 139.783956,
+    "lat": "35.735832",
+    "lng": "139.783956",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）三河島",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）三河島",
     "createdAt": "2025-02-05T06:37:37.546Z",
-    "updatedAt": "2025-02-05T06:37:37.546Z"
+    "updatedAt": "2025-02-05T06:37:37.546Z",
+    "staffs": [
+      {
+        "gymId": "7nzksjApvH",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "7nzksjApvH",
+        "companyCode": 2,
+        "lineCode": 11320,
+        "stationCode": 1132003
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "IVmMJfkYGX",
@@ -111,12 +241,57 @@
     "location": "日暮里南公園",
     "prefectureCode": 13,
     "cityCode": 13118,
-    "lat": 35.726783,
-    "lng": 139.776998,
+    "lat": "35.726783",
+    "lng": "139.776998",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）日暮里",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）日暮里",
     "createdAt": "2025-02-05T06:46:44.755Z",
-    "updatedAt": "2025-02-05T06:46:44.755Z"
+    "updatedAt": "2025-02-05T06:46:44.755Z",
+    "staffs": [
+      {
+        "gymId": "IVmMJfkYGX",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "IVmMJfkYGX",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130218
+      },
+      {
+        "gymId": "IVmMJfkYGX",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133216
+      },
+      {
+        "gymId": "IVmMJfkYGX",
+        "companyCode": 2,
+        "lineCode": 11320,
+        "stationCode": 1132002
+      },
+      {
+        "gymId": "IVmMJfkYGX",
+        "companyCode": 13,
+        "lineCode": 23001,
+        "stationCode": 2300102
+      },
+      {
+        "gymId": "IVmMJfkYGX",
+        "companyCode": 119,
+        "lineCode": 99342,
+        "stationCode": 9934201
+      },
+      {
+        "gymId": "IVmMJfkYGX",
+        "companyCode": 13,
+        "lineCode": 23006,
+        "stationCode": 2300602
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "DkEc1kTzf9",
@@ -128,12 +303,63 @@
     "location": "上野公園",
     "prefectureCode": 13,
     "cityCode": 13106,
-    "lat": 35.714756,
-    "lng": 139.773431,
+    "lat": "35.714756",
+    "lng": "139.773431",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）上野",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）上野",
     "createdAt": "2025-02-05T06:55:02.193Z",
-    "updatedAt": "2025-02-05T06:55:02.193Z"
+    "updatedAt": "2025-02-05T06:55:02.193Z",
+    "staffs": [
+      {
+        "gymId": "DkEc1kTzf9",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "DkEc1kTzf9",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130220
+      },
+      {
+        "gymId": "DkEc1kTzf9",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133218
+      },
+      {
+        "gymId": "DkEc1kTzf9",
+        "companyCode": 2,
+        "lineCode": 11320,
+        "stationCode": 1132001
+      },
+      {
+        "gymId": "DkEc1kTzf9",
+        "companyCode": 2,
+        "lineCode": 11323,
+        "stationCode": 1132301
+      },
+      {
+        "gymId": "DkEc1kTzf9",
+        "companyCode": 2,
+        "lineCode": 11343,
+        "stationCode": 1134302
+      },
+      {
+        "gymId": "DkEc1kTzf9",
+        "companyCode": 18,
+        "lineCode": 28001,
+        "stationCode": 2800104
+      },
+      {
+        "gymId": "DkEc1kTzf9",
+        "companyCode": 18,
+        "lineCode": 28003,
+        "stationCode": 2800305
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "4Mmpt0wZU9",
@@ -145,12 +371,81 @@
     "location": "皇居前広場",
     "prefectureCode": 13,
     "cityCode": 13101,
-    "lat": 35.680671,
-    "lng": 139.757287,
+    "lat": "35.680671",
+    "lng": "139.757287",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）東京",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）東京",
     "createdAt": "2025-02-05T07:05:46.745Z",
-    "updatedAt": "2025-02-05T07:05:46.745Z"
+    "updatedAt": "2025-02-05T07:05:46.745Z",
+    "staffs": [
+      {
+        "gymId": "4Mmpt0wZU9",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "4Mmpt0wZU9",
+        "companyCode": 2,
+        "lineCode": 11301,
+        "stationCode": 1130101
+      },
+      {
+        "gymId": "4Mmpt0wZU9",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130224
+      },
+      {
+        "gymId": "4Mmpt0wZU9",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133222
+      },
+      {
+        "gymId": "4Mmpt0wZU9",
+        "companyCode": 2,
+        "lineCode": 11308,
+        "stationCode": 1130801
+      },
+      {
+        "gymId": "4Mmpt0wZU9",
+        "companyCode": 2,
+        "lineCode": 11314,
+        "stationCode": 1131401
+      },
+      {
+        "gymId": "4Mmpt0wZU9",
+        "companyCode": 2,
+        "lineCode": 11326,
+        "stationCode": 1132601
+      },
+      {
+        "gymId": "4Mmpt0wZU9",
+        "companyCode": 2,
+        "lineCode": 11312,
+        "stationCode": 1131201
+      },
+      {
+        "gymId": "4Mmpt0wZU9",
+        "companyCode": 2,
+        "lineCode": 11311,
+        "stationCode": 1131101
+      },
+      {
+        "gymId": "4Mmpt0wZU9",
+        "companyCode": 2,
+        "lineCode": 11343,
+        "stationCode": 1134301
+      },
+      {
+        "gymId": "4Mmpt0wZU9",
+        "companyCode": 18,
+        "lineCode": 28002,
+        "stationCode": 2800209
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "zEY3gWhoGZ",
@@ -162,12 +457,63 @@
     "location": "日比谷公園",
     "prefectureCode": 13,
     "cityCode": 13103,
-    "lat": 35.674012,
-    "lng": 139.756264,
+    "lat": "35.674012",
+    "lng": "139.756264",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）新橋",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）新橋",
     "createdAt": "2025-02-05T07:15:07.625Z",
-    "updatedAt": "2025-02-05T07:15:07.625Z"
+    "updatedAt": "2025-02-05T07:15:07.625Z",
+    "staffs": [
+      {
+        "gymId": "zEY3gWhoGZ",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "zEY3gWhoGZ",
+        "companyCode": 2,
+        "lineCode": 11301,
+        "stationCode": 1130102
+      },
+      {
+        "gymId": "zEY3gWhoGZ",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130226
+      },
+      {
+        "gymId": "zEY3gWhoGZ",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133224
+      },
+      {
+        "gymId": "zEY3gWhoGZ",
+        "companyCode": 2,
+        "lineCode": 11308,
+        "stationCode": 1130802
+      },
+      {
+        "gymId": "zEY3gWhoGZ",
+        "companyCode": 18,
+        "lineCode": 28001,
+        "stationCode": 2800112
+      },
+      {
+        "gymId": "zEY3gWhoGZ",
+        "companyCode": 119,
+        "lineCode": 99302,
+        "stationCode": 9930210
+      },
+      {
+        "gymId": "zEY3gWhoGZ",
+        "companyCode": 125,
+        "lineCode": 99311,
+        "stationCode": 9931101
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "N86w9cjkuE",
@@ -179,12 +525,51 @@
     "location": "芝浦中央公園",
     "prefectureCode": 13,
     "cityCode": 13103,
-    "lat": 35.633887,
-    "lng": 139.742552,
+    "lat": "35.633887",
+    "lng": "139.742552",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）品川",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）品川",
     "createdAt": "2025-02-05T07:20:53.768Z",
-    "updatedAt": "2025-02-05T07:20:53.768Z"
+    "updatedAt": "2025-02-05T07:20:53.768Z",
+    "staffs": [
+      {
+        "gymId": "N86w9cjkuE",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "N86w9cjkuE",
+        "companyCode": 2,
+        "lineCode": 11301,
+        "stationCode": 1130103
+      },
+      {
+        "gymId": "N86w9cjkuE",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130229
+      },
+      {
+        "gymId": "N86w9cjkuE",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133227
+      },
+      {
+        "gymId": "N86w9cjkuE",
+        "companyCode": 2,
+        "lineCode": 11308,
+        "stationCode": 1130803
+      },
+      {
+        "gymId": "N86w9cjkuE",
+        "companyCode": 17,
+        "lineCode": 27001,
+        "stationCode": 2700102
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "vXmzwtSHyO",
@@ -196,12 +581,69 @@
     "location": "南池袋公園",
     "prefectureCode": 13,
     "cityCode": 13116,
-    "lat": 35.72756,
-    "lng": 139.714315,
+    "lat": "35.72756",
+    "lng": "139.714315",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）池袋",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）池袋",
     "createdAt": "2025-02-05T08:33:17.397Z",
-    "updatedAt": "2025-02-05T08:33:17.397Z"
+    "updatedAt": "2025-02-05T08:33:17.397Z",
+    "staffs": [
+      {
+        "gymId": "vXmzwtSHyO",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "vXmzwtSHyO",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130212
+      },
+      {
+        "gymId": "vXmzwtSHyO",
+        "companyCode": 2,
+        "lineCode": 11321,
+        "stationCode": 1132105
+      },
+      {
+        "gymId": "vXmzwtSHyO",
+        "companyCode": 2,
+        "lineCode": 11333,
+        "stationCode": 1133303
+      },
+      {
+        "gymId": "vXmzwtSHyO",
+        "companyCode": 18,
+        "lineCode": 28002,
+        "stationCode": 2800201
+      },
+      {
+        "gymId": "vXmzwtSHyO",
+        "companyCode": 18,
+        "lineCode": 28006,
+        "stationCode": 2800609
+      },
+      {
+        "gymId": "vXmzwtSHyO",
+        "companyCode": 18,
+        "lineCode": 28010,
+        "stationCode": 2801009
+      },
+      {
+        "gymId": "vXmzwtSHyO",
+        "companyCode": 12,
+        "lineCode": 22001,
+        "stationCode": 2200101
+      },
+      {
+        "gymId": "vXmzwtSHyO",
+        "companyCode": 11,
+        "lineCode": 21001,
+        "stationCode": 2100101
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "TCz8lNJqPu",
@@ -213,12 +655,39 @@
     "location": "ThinkPark",
     "prefectureCode": 13,
     "cityCode": 13109,
-    "lat": 35.618427,
-    "lng": 139.727583,
+    "lat": "35.618427",
+    "lng": "139.727583",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）大崎",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）大崎",
     "createdAt": "2025-02-05T07:29:05.016Z",
-    "updatedAt": "2025-02-05T07:29:05.016Z"
+    "updatedAt": "2025-02-05T07:29:05.016Z",
+    "staffs": [
+      {
+        "gymId": "TCz8lNJqPu",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "TCz8lNJqPu",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130201
+      },
+      {
+        "gymId": "TCz8lNJqPu",
+        "companyCode": 2,
+        "lineCode": 11321,
+        "stationCode": 1132101
+      },
+      {
+        "gymId": "TCz8lNJqPu",
+        "companyCode": 2,
+        "lineCode": 11333,
+        "stationCode": 1133307
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "pivo8s1QXb",
@@ -230,12 +699,39 @@
     "location": "五反田ふれあい水辺",
     "prefectureCode": 13,
     "cityCode": 13109,
-    "lat": 35.62424,
-    "lng": 139.726274,
+    "lat": "35.62424",
+    "lng": "139.726274",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）五反田",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）五反田",
     "createdAt": "2025-02-05T07:33:48.847Z",
-    "updatedAt": "2025-02-05T07:33:48.847Z"
+    "updatedAt": "2025-02-05T07:33:48.847Z",
+    "staffs": [
+      {
+        "gymId": "pivo8s1QXb",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "pivo8s1QXb",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130202
+      },
+      {
+        "gymId": "pivo8s1QXb",
+        "companyCode": 119,
+        "lineCode": 99302,
+        "stationCode": 9930205
+      },
+      {
+        "gymId": "pivo8s1QXb",
+        "companyCode": 16,
+        "lineCode": 26005,
+        "stationCode": 2600501
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "rF0hSLTFCC",
@@ -247,12 +743,45 @@
     "location": "目黒区民センター公園",
     "prefectureCode": 13,
     "cityCode": 13110,
-    "lat": 35.634925,
-    "lng": 139.708464,
+    "lat": "35.634925",
+    "lng": "139.708464",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）目黒",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）目黒",
     "createdAt": "2025-02-05T07:39:45.474Z",
-    "updatedAt": "2025-02-05T07:39:45.474Z"
+    "updatedAt": "2025-02-05T07:39:45.474Z",
+    "staffs": [
+      {
+        "gymId": "rF0hSLTFCC",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "rF0hSLTFCC",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130203
+      },
+      {
+        "gymId": "rF0hSLTFCC",
+        "companyCode": 18,
+        "lineCode": 28009,
+        "stationCode": 2800919
+      },
+      {
+        "gymId": "rF0hSLTFCC",
+        "companyCode": 119,
+        "lineCode": 99303,
+        "stationCode": 9930301
+      },
+      {
+        "gymId": "rF0hSLTFCC",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600201
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "HOEpTbGqkP",
@@ -264,12 +793,45 @@
     "location": "恵比寿東公園",
     "prefectureCode": 13,
     "cityCode": 13113,
-    "lat": 35.648075,
-    "lng": 139.711773,
+    "lat": "35.648075",
+    "lng": "139.711773",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）恵比寿",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）恵比寿",
-    "createdAt": "2025-02-05T07:46:04.81Z",
-    "updatedAt": "2025-02-05T07:46:04.81Z"
+    "createdAt": "2025-02-05T07:46:04.810Z",
+    "updatedAt": "2025-02-05T07:46:04.810Z",
+    "staffs": [
+      {
+        "gymId": "HOEpTbGqkP",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "HOEpTbGqkP",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130204
+      },
+      {
+        "gymId": "HOEpTbGqkP",
+        "companyCode": 2,
+        "lineCode": 11321,
+        "stationCode": 1132102
+      },
+      {
+        "gymId": "HOEpTbGqkP",
+        "companyCode": 2,
+        "lineCode": 11333,
+        "stationCode": 1133306
+      },
+      {
+        "gymId": "HOEpTbGqkP",
+        "companyCode": 18,
+        "lineCode": 28003,
+        "stationCode": 2800320
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "aAdfPMByRJ",
@@ -281,12 +843,75 @@
     "location": "代々木公園",
     "prefectureCode": 13,
     "cityCode": 13113,
-    "lat": 35.670065,
-    "lng": 139.694966,
+    "lat": "35.670065",
+    "lng": "139.694966",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）渋谷",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）渋谷",
     "createdAt": "2025-02-05T07:51:38.254Z",
-    "updatedAt": "2025-02-05T07:51:38.254Z"
+    "updatedAt": "2025-02-05T07:51:38.254Z",
+    "staffs": [
+      {
+        "gymId": "aAdfPMByRJ",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "aAdfPMByRJ",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130205
+      },
+      {
+        "gymId": "aAdfPMByRJ",
+        "companyCode": 2,
+        "lineCode": 11321,
+        "stationCode": 1132103
+      },
+      {
+        "gymId": "aAdfPMByRJ",
+        "companyCode": 2,
+        "lineCode": 11333,
+        "stationCode": 1133305
+      },
+      {
+        "gymId": "aAdfPMByRJ",
+        "companyCode": 18,
+        "lineCode": 28001,
+        "stationCode": 2800119
+      },
+      {
+        "gymId": "aAdfPMByRJ",
+        "companyCode": 18,
+        "lineCode": 28008,
+        "stationCode": 2800801
+      },
+      {
+        "gymId": "aAdfPMByRJ",
+        "companyCode": 18,
+        "lineCode": 28010,
+        "stationCode": 2801016
+      },
+      {
+        "gymId": "aAdfPMByRJ",
+        "companyCode": 14,
+        "lineCode": 24006,
+        "stationCode": 2400601
+      },
+      {
+        "gymId": "aAdfPMByRJ",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600101
+      },
+      {
+        "gymId": "aAdfPMByRJ",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600301
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "Tkca0q0saj",
@@ -298,12 +923,39 @@
     "location": "代々木公園",
     "prefectureCode": 13,
     "cityCode": 13113,
-    "lat": 35.670065,
-    "lng": 139.694966,
+    "lat": "35.670065",
+    "lng": "139.694966",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）原宿",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）原宿",
     "createdAt": "2025-02-05T07:57:02.802Z",
-    "updatedAt": "2025-02-05T07:57:02.802Z"
+    "updatedAt": "2025-02-05T07:57:02.802Z",
+    "staffs": [
+      {
+        "gymId": "Tkca0q0saj",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Tkca0q0saj",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130206
+      },
+      {
+        "gymId": "Tkca0q0saj",
+        "companyCode": 18,
+        "lineCode": 28005,
+        "stationCode": 2800518
+      },
+      {
+        "gymId": "Tkca0q0saj",
+        "companyCode": 18,
+        "lineCode": 28010,
+        "stationCode": 2801015
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "Q6vWj4QCbu",
@@ -315,12 +967,39 @@
     "location": "代々木公園",
     "prefectureCode": 13,
     "cityCode": 13113,
-    "lat": 35.670065,
-    "lng": 139.694966,
+    "lat": "35.670065",
+    "lng": "139.694966",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）代々木",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）代々木",
     "createdAt": "2025-02-05T08:06:10.065Z",
-    "updatedAt": "2025-02-05T08:06:10.065Z"
+    "updatedAt": "2025-02-05T08:06:10.065Z",
+    "staffs": [
+      {
+        "gymId": "Q6vWj4QCbu",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Q6vWj4QCbu",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131311
+      },
+      {
+        "gymId": "Q6vWj4QCbu",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130207
+      },
+      {
+        "gymId": "Q6vWj4QCbu",
+        "companyCode": 119,
+        "lineCode": 99301,
+        "stationCode": 9930127
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "DdzimrLOgJ",
@@ -332,12 +1011,69 @@
     "location": "新宿中央公園",
     "prefectureCode": 13,
     "cityCode": 13104,
-    "lat": 35.689301,
-    "lng": 139.689898,
+    "lat": "35.689301",
+    "lng": "139.689898",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）新宿",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）新宿",
-    "createdAt": "2025-02-05T08:12:12.07Z",
-    "updatedAt": "2025-02-05T08:12:12.07Z"
+    "createdAt": "2025-02-05T08:12:12.070Z",
+    "updatedAt": "2025-02-05T08:12:12.070Z",
+    "staffs": [
+      {
+        "gymId": "DdzimrLOgJ",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "DdzimrLOgJ",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130208
+      },
+      {
+        "gymId": "DdzimrLOgJ",
+        "companyCode": 2,
+        "lineCode": 11321,
+        "stationCode": 1132104
+      },
+      {
+        "gymId": "DdzimrLOgJ",
+        "companyCode": 2,
+        "lineCode": 11333,
+        "stationCode": 1133304
+      },
+      {
+        "gymId": "DdzimrLOgJ",
+        "companyCode": 2,
+        "lineCode": 11311,
+        "stationCode": 1131103
+      },
+      {
+        "gymId": "DdzimrLOgJ",
+        "companyCode": 14,
+        "lineCode": 24001,
+        "stationCode": 2400101
+      },
+      {
+        "gymId": "DdzimrLOgJ",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500101
+      },
+      {
+        "gymId": "DdzimrLOgJ",
+        "companyCode": 18,
+        "lineCode": 28002,
+        "stationCode": 2800218
+      },
+      {
+        "gymId": "DdzimrLOgJ",
+        "companyCode": 119,
+        "lineCode": 99304,
+        "stationCode": 9930401
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "Lq2YQg2NP1",
@@ -349,12 +1085,33 @@
     "location": "戸山公園",
     "prefectureCode": 13,
     "cityCode": 13104,
-    "lat": 35.707491,
-    "lng": 139.705309,
+    "lat": "35.707491",
+    "lng": "139.705309",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）高田馬場",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）高田馬場",
     "createdAt": "2025-02-05T08:18:36.425Z",
-    "updatedAt": "2025-02-05T08:18:36.425Z"
+    "updatedAt": "2025-02-05T08:18:36.425Z",
+    "staffs": [
+      {
+        "gymId": "Lq2YQg2NP1",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Lq2YQg2NP1",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130210
+      },
+      {
+        "gymId": "Lq2YQg2NP1",
+        "companyCode": 12,
+        "lineCode": 22007,
+        "stationCode": 2200702
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "hfz8vs3Pb3",
@@ -366,12 +1123,27 @@
     "location": "おとめ山公園",
     "prefectureCode": 13,
     "cityCode": 13116,
-    "lat": 35.718181,
-    "lng": 139.701907,
+    "lat": "35.718181",
+    "lng": "139.701907",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）目白",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）目白",
     "createdAt": "2025-02-05T08:27:00.139Z",
-    "updatedAt": "2025-02-05T08:27:00.139Z"
+    "updatedAt": "2025-02-05T08:27:00.139Z",
+    "staffs": [
+      {
+        "gymId": "hfz8vs3Pb3",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "hfz8vs3Pb3",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130211
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "P0ef0GFKrj",
@@ -383,12 +1155,27 @@
     "location": "大塚台公園",
     "prefectureCode": 13,
     "cityCode": 13116,
-    "lat": 35.730307,
-    "lng": 139.725663,
+    "lat": "35.730307",
+    "lng": "139.725663",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）大塚（東京）",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）大塚（東京）",
     "createdAt": "2025-02-05T08:38:25.426Z",
-    "updatedAt": "2025-02-05T08:38:25.426Z"
+    "updatedAt": "2025-02-05T08:38:25.426Z",
+    "staffs": [
+      {
+        "gymId": "P0ef0GFKrj",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "P0ef0GFKrj",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130213
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "XIrmMVQasK",
@@ -400,12 +1187,33 @@
     "location": "西ヶ原みんなの公園",
     "prefectureCode": 13,
     "cityCode": 13116,
-    "lat": 35.741786,
-    "lng": 139.736596,
+    "lat": "35.741786",
+    "lng": "139.736596",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）巣鴨",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）巣鴨",
     "createdAt": "2025-02-05T08:43:25.778Z",
-    "updatedAt": "2025-02-05T08:43:25.778Z"
+    "updatedAt": "2025-02-05T08:43:25.778Z",
+    "staffs": [
+      {
+        "gymId": "XIrmMVQasK",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "XIrmMVQasK",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130214
+      },
+      {
+        "gymId": "XIrmMVQasK",
+        "companyCode": 119,
+        "lineCode": 99303,
+        "stationCode": 9930315
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "Y2W2sGe7m8",
@@ -417,12 +1225,33 @@
     "location": "駒込東公園",
     "prefectureCode": 13,
     "cityCode": 13105,
-    "lat": 35.735676,
-    "lng": 139.749677,
+    "lat": "35.735676",
+    "lng": "139.749677",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）駒込",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）駒込",
     "createdAt": "2025-02-05T08:47:28.251Z",
-    "updatedAt": "2025-02-05T08:47:28.251Z"
+    "updatedAt": "2025-02-05T08:47:28.251Z",
+    "staffs": [
+      {
+        "gymId": "Y2W2sGe7m8",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Y2W2sGe7m8",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130215
+      },
+      {
+        "gymId": "Y2W2sGe7m8",
+        "companyCode": 18,
+        "lineCode": 28009,
+        "stationCode": 2800906
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "QOUxe96PI5",
@@ -434,12 +1263,33 @@
     "location": "田端台公園",
     "prefectureCode": 13,
     "cityCode": 13117,
-    "lat": 35.734724,
-    "lng": 139.763884,
+    "lat": "35.734724",
+    "lng": "139.763884",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）田端",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）田端",
     "createdAt": "2025-02-05T08:53:38.664Z",
-    "updatedAt": "2025-02-05T08:53:38.664Z"
+    "updatedAt": "2025-02-05T08:53:38.664Z",
+    "staffs": [
+      {
+        "gymId": "QOUxe96PI5",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "QOUxe96PI5",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130216
+      },
+      {
+        "gymId": "QOUxe96PI5",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133214
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "S0svZFdhOC",
@@ -451,12 +1301,39 @@
     "location": "西日暮里公園",
     "prefectureCode": 13,
     "cityCode": 13118,
-    "lat": 35.731596,
-    "lng": 139.766534,
+    "lat": "35.731596",
+    "lng": "139.766534",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）西日暮里",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）西日暮里",
     "createdAt": "2025-02-05T08:58:22.164Z",
-    "updatedAt": "2025-02-05T08:58:22.164Z"
+    "updatedAt": "2025-02-05T08:58:22.164Z",
+    "staffs": [
+      {
+        "gymId": "S0svZFdhOC",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "S0svZFdhOC",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130217
+      },
+      {
+        "gymId": "S0svZFdhOC",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133215
+      },
+      {
+        "gymId": "S0svZFdhOC",
+        "companyCode": 18,
+        "lineCode": 28005,
+        "stationCode": 2800505
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "8jwh4Dw6lX",
@@ -468,12 +1345,33 @@
     "location": "上野公園",
     "prefectureCode": 13,
     "cityCode": 13106,
-    "lat": 35.714756,
-    "lng": 139.773431,
+    "lat": "35.714756",
+    "lng": "139.773431",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）鶯谷",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）鶯谷",
     "createdAt": "2025-02-05T09:03:49.355Z",
-    "updatedAt": "2025-02-05T09:03:49.355Z"
+    "updatedAt": "2025-02-05T09:03:49.355Z",
+    "staffs": [
+      {
+        "gymId": "8jwh4Dw6lX",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "8jwh4Dw6lX",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130219
+      },
+      {
+        "gymId": "8jwh4Dw6lX",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133217
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "FjRCvOsHms",
@@ -485,12 +1383,27 @@
     "location": "上野公園",
     "prefectureCode": 13,
     "cityCode": 13106,
-    "lat": 35.714756,
-    "lng": 139.773431,
+    "lat": "35.714756",
+    "lng": "139.773431",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）御徒町",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）御徒町",
     "createdAt": "2025-02-05T09:09:07.382Z",
-    "updatedAt": "2025-02-05T09:09:07.382Z"
+    "updatedAt": "2025-02-05T09:09:07.382Z",
+    "staffs": [
+      {
+        "gymId": "FjRCvOsHms",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "FjRCvOsHms",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130221
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "d7tCCPz5WY",
@@ -502,12 +1415,39 @@
     "location": "秋葉原公園",
     "prefectureCode": 13,
     "cityCode": 13101,
-    "lat": 35.69779,
-    "lng": 139.774936,
+    "lat": "35.69779",
+    "lng": "139.774936",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）秋葉原",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）秋葉原",
     "createdAt": "2025-02-05T09:14:24.743Z",
-    "updatedAt": "2025-02-05T09:14:24.743Z"
+    "updatedAt": "2025-02-05T09:14:24.743Z",
+    "staffs": [
+      {
+        "gymId": "d7tCCPz5WY",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "d7tCCPz5WY",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130222
+      },
+      {
+        "gymId": "d7tCCPz5WY",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133220
+      },
+      {
+        "gymId": "d7tCCPz5WY",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131319
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "B1USIiWqsk",
@@ -519,12 +1459,45 @@
     "location": "神田児童公園周辺",
     "prefectureCode": 13,
     "cityCode": 13101,
-    "lat": 35.693069,
-    "lng": 139.768044,
+    "lat": "35.693069",
+    "lng": "139.768044",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）神田",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）神田",
     "createdAt": "2025-02-05T09:21:27.594Z",
-    "updatedAt": "2025-02-05T09:21:27.594Z"
+    "updatedAt": "2025-02-05T09:21:27.594Z",
+    "staffs": [
+      {
+        "gymId": "B1USIiWqsk",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "B1USIiWqsk",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130223
+      },
+      {
+        "gymId": "B1USIiWqsk",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133221
+      },
+      {
+        "gymId": "B1USIiWqsk",
+        "companyCode": 2,
+        "lineCode": 11312,
+        "stationCode": 1131202
+      },
+      {
+        "gymId": "B1USIiWqsk",
+        "companyCode": 18,
+        "lineCode": 28001,
+        "stationCode": 2800107
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "x8cJMcbEsD",
@@ -536,12 +1509,39 @@
     "location": "日比谷公園",
     "prefectureCode": 13,
     "cityCode": 13101,
-    "lat": 35.674012,
-    "lng": 139.756264,
+    "lat": "35.674012",
+    "lng": "139.756264",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）有楽町",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）有楽町",
     "createdAt": "2025-02-05T09:28:27.128Z",
-    "updatedAt": "2025-02-05T09:28:27.128Z"
+    "updatedAt": "2025-02-05T09:28:27.128Z",
+    "staffs": [
+      {
+        "gymId": "x8cJMcbEsD",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "x8cJMcbEsD",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130225
+      },
+      {
+        "gymId": "x8cJMcbEsD",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133223
+      },
+      {
+        "gymId": "x8cJMcbEsD",
+        "companyCode": 18,
+        "lineCode": 28006,
+        "stationCode": 2800618
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "03fN8JtT9Z",
@@ -553,12 +1553,77 @@
     "location": "芝公園",
     "prefectureCode": 13,
     "cityCode": 13103,
-    "lat": 35.657164,
-    "lng": 139.748598,
+    "lat": "35.657164",
+    "lng": "139.748598",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）浜松町",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）浜松町",
     "createdAt": "2025-02-05T09:43:15.386Z",
-    "updatedAt": "2025-02-05T09:43:15.386Z"
+    "updatedAt": "2025-02-05T09:43:15.386Z",
+    "staffs": [
+      {
+        "gymId": "03fN8JtT9Z",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "03fN8JtT9Z",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130227
+      },
+      {
+        "gymId": "03fN8JtT9Z",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133225
+      },
+      {
+        "gymId": "03fN8JtT9Z",
+        "companyCode": 148,
+        "lineCode": 99336,
+        "stationCode": 9933601
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "whwGi1FHLq",
+    "name": "MeetRun東中野",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/45db561a-197f-4b63-903b-f532e892e714",
+    "info": "桜山公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "桜山公園",
+    "prefectureCode": 13,
+    "cityCode": 13114,
+    "lat": "35.707344",
+    "lng": "139.68006",
+    "metaTitle": "MeetRun東中野",
+    "metaDescription": "MeetRun東中野",
+    "createdAt": "2025-02-07T08:29:42.360Z",
+    "updatedAt": "2025-02-07T08:33:03.754Z",
+    "staffs": [
+      {
+        "gymId": "whwGi1FHLq",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "whwGi1FHLq",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131308
+      },
+      {
+        "gymId": "whwGi1FHLq",
+        "companyCode": 119,
+        "lineCode": 99301,
+        "stationCode": 9930131
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "kZ7AnZXPlD",
@@ -570,12 +1635,33 @@
     "location": "芝浦公園",
     "prefectureCode": 13,
     "cityCode": 13103,
-    "lat": 35.645561,
-    "lng": 139.751665,
+    "lat": "35.645561",
+    "lng": "139.751665",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）　田町（東京）",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）　田町（東京）",
     "createdAt": "2025-02-05T09:47:28.721Z",
-    "updatedAt": "2025-02-05T09:47:28.721Z"
+    "updatedAt": "2025-02-05T09:47:28.721Z",
+    "staffs": [
+      {
+        "gymId": "kZ7AnZXPlD",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "kZ7AnZXPlD",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130228
+      },
+      {
+        "gymId": "kZ7AnZXPlD",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133226
+      }
+    ],
+    "recommends": []
   },
   {
     "id": "kyBh8DS3ZV",
@@ -587,11 +1673,535 @@
     "location": "芝浦中央公園",
     "prefectureCode": 13,
     "cityCode": 13103,
-    "lat": 35.633887,
-    "lng": 139.742552,
+    "lat": "35.633887",
+    "lng": "139.742552",
     "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）高輪ゲートウェイ",
     "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）高輪ゲートウェイ",
     "createdAt": "2025-02-05T10:01:08.889Z",
-    "updatedAt": "2025-02-05T10:15:15.927Z"
+    "updatedAt": "2025-02-05T10:15:15.927Z",
+    "staffs": [
+      {
+        "gymId": "kyBh8DS3ZV",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "kyBh8DS3ZV",
+        "companyCode": 2,
+        "lineCode": 11302,
+        "stationCode": 1130230
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "6K870o1rxR",
+    "name": "MeetRun水道橋",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "水道橋駅周辺はオフィス街や学生街のイメージが強いですが、意外と自然を楽しめるスポットもありますよ！\n\n緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/db9f69bd-dad1-4f51-a36a-4a8000ccb7e1",
+    "info": "水道駅徒歩５分の本郷給水所公苑中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "本郷給水所公苑周辺",
+    "prefectureCode": 13,
+    "cityCode": 13105,
+    "lat": "35.703422",
+    "lng": "139.759765",
+    "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）水道橋",
+    "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）水道橋",
+    "createdAt": "2025-02-06T07:53:56.655Z",
+    "updatedAt": "2025-02-06T08:08:25.793Z",
+    "staffs": [
+      {
+        "gymId": "6K870o1rxR",
+        "userId": "MKitamura"
+      },
+      {
+        "gymId": "6K870o1rxR",
+        "userId": "kPDCxNw33q"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "6K870o1rxR",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131317
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "iKCM5UCqkn",
+    "name": "MeetRun飯田橋",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "飯田橋エリアは、都心ながらも歴史的な庭園や公園、水辺のカフェなど、自然を楽しめる場所が豊富にあります。都会の喧騒を忘れて、心地よい緑の空間を満喫してみてはいかがでしょうか？\n\n緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/71de1ddc-410d-4943-99e5-f8fde8a311a1",
+    "info": "飯田橋駅徒歩５分の礫川公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "礫川公園周辺",
+    "prefectureCode": 13,
+    "cityCode": 13101,
+    "lat": "35.70797",
+    "lng": "139.750939",
+    "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）飯田橋",
+    "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）飯田橋",
+    "createdAt": "2025-02-06T23:44:12.996Z",
+    "updatedAt": "2025-02-06T23:44:12.996Z",
+    "staffs": [
+      {
+        "gymId": "iKCM5UCqkn",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "iKCM5UCqkn",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131316
+      },
+      {
+        "gymId": "iKCM5UCqkn",
+        "companyCode": 18,
+        "lineCode": 28004,
+        "stationCode": 2800406
+      },
+      {
+        "gymId": "iKCM5UCqkn",
+        "companyCode": 18,
+        "lineCode": 28006,
+        "stationCode": 2800613
+      },
+      {
+        "gymId": "iKCM5UCqkn",
+        "companyCode": 18,
+        "lineCode": 28009,
+        "stationCode": 2800910
+      },
+      {
+        "gymId": "iKCM5UCqkn",
+        "companyCode": 119,
+        "lineCode": 99301,
+        "stationCode": 9930107
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "Kh1yxv1zxu",
+    "name": "MeetRun北千住",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "【自然に囲まれたトレーニング体験】\n\n北千住の豊かな自然を活かした、開放的なアウトドアフィットネスジムをご紹介します。\n\n緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/70281f36-2e1b-4812-af10-4aa291e377b2",
+    "info": "北千住徒歩10分の虹の広場中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "虹の広場周辺",
+    "prefectureCode": 13,
+    "cityCode": 13121,
+    "lat": "35.757171",
+    "lng": "139.805374",
+    "metaTitle": "北千住アウトドアフィットネスジム Meet Run（ミートラン）北千住",
+    "metaDescription": "北千住アウトドアフィットネスジム Meet Run（ミートラン）北千住",
+    "createdAt": "2025-01-31T22:57:58.855Z",
+    "updatedAt": "2025-02-07T07:02:15.753Z",
+    "staffs": [
+      {
+        "gymId": "Kh1yxv1zxu",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Kh1yxv1zxu",
+        "companyCode": 2,
+        "lineCode": 11320,
+        "stationCode": 1132005
+      },
+      {
+        "gymId": "Kh1yxv1zxu",
+        "companyCode": 18,
+        "lineCode": 28003,
+        "stationCode": 2800301
+      },
+      {
+        "gymId": "Kh1yxv1zxu",
+        "companyCode": 18,
+        "lineCode": 28005,
+        "stationCode": 2800503
+      },
+      {
+        "gymId": "Kh1yxv1zxu",
+        "companyCode": 11,
+        "lineCode": 21002,
+        "stationCode": 2100209
+      },
+      {
+        "gymId": "Kh1yxv1zxu",
+        "companyCode": 123,
+        "lineCode": 99309,
+        "stationCode": 9930905
+      }
+    ],
+    "recommends": [
+      {
+        "id": 1,
+        "gymId": "Kh1yxv1zxu",
+        "title": "荒川河川敷",
+        "body": "荒川の河川敷は、開放的な景観が広がり、散策やジョギングに最適な場所です。特に、テレビドラマ『3年B組金八先生』のロケ地としても知られています。毎年7月には「足立の花火」が開催され、多くの人々が訪れます。",
+        "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/b42d15be-e136-45a7-aaa6-7e2817a58b44",
+        "createdAt": "2025-02-07T07:02:16.627Z",
+        "updatedAt": "2025-02-07T07:02:16.627Z"
+      },
+      {
+        "id": 2,
+        "gymId": "Kh1yxv1zxu",
+        "title": "隅田川テラス",
+        "body": "隅田川沿いに整備されたテラスは、水辺の散策路として親しまれています。川沿いを歩きながら、四季折々の風景を楽しむことができます。",
+        "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/dd022352-f846-410b-988c-4349c9a9099a",
+        "createdAt": "2025-02-07T07:02:16.627Z",
+        "updatedAt": "2025-02-07T07:02:16.627Z"
+      }
+    ]
+  },
+  {
+    "id": "p24caEmVUV",
+    "name": "MeetRun高尾山口",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "【自然に囲まれたトレーニング体験】\n\n高尾山口の豊かな自然を活かした、開放的なアウトドアフィットネスジムをご紹介します。\n\n緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/0cc248ad-16ba-492f-965b-018cbf3e85e9",
+    "info": "高尾山中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "高尾山周辺",
+    "prefectureCode": 13,
+    "cityCode": 13201,
+    "lat": "35.625413",
+    "lng": "139.243739",
+    "metaTitle": "アウトドアフィットネスジム Meet Run（ミートラン）高尾山口",
+    "metaDescription": "アウトドアフィットネスジム Meet Run（ミートラン）高尾山口",
+    "createdAt": "2025-02-07T07:58:25.209Z",
+    "updatedAt": "2025-02-07T07:58:25.209Z",
+    "staffs": [
+      {
+        "gymId": "p24caEmVUV",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "p24caEmVUV",
+        "companyCode": 14,
+        "lineCode": 24003,
+        "stationCode": 2400307
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "Cle3n679GG",
+    "name": "MeetRun市ヶ谷",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/622d0b9a-4d42-4753-9656-63f4fbc8b73b",
+    "info": "千鳥ヶ淵公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "千鳥ヶ淵公園周辺",
+    "prefectureCode": 13,
+    "cityCode": 13101,
+    "lat": "35.68616",
+    "lng": "139.744991",
+    "metaTitle": "MeetRun市ヶ谷",
+    "metaDescription": "MeetRun市ヶ谷",
+    "createdAt": "2025-02-07T08:13:02.485Z",
+    "updatedAt": "2025-02-07T08:13:02.485Z",
+    "staffs": [
+      {
+        "gymId": "Cle3n679GG",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Cle3n679GG",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131315
+      },
+      {
+        "gymId": "Cle3n679GG",
+        "companyCode": 18,
+        "lineCode": 28006,
+        "stationCode": 2800614
+      },
+      {
+        "gymId": "Cle3n679GG",
+        "companyCode": 18,
+        "lineCode": 28009,
+        "stationCode": 2800911
+      },
+      {
+        "gymId": "Cle3n679GG",
+        "companyCode": 119,
+        "lineCode": 99304,
+        "stationCode": 9930404
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "qpf6A2FxC3",
+    "name": "MeetRun四ツ谷",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/140008af-37ff-4ba5-ae56-a390ef4f5292",
+    "info": "外堀公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "外堀公園周辺",
+    "prefectureCode": 13,
+    "cityCode": 13104,
+    "lat": "35.688302",
+    "lng": "139.730892",
+    "metaTitle": "MeetRun四ツ谷",
+    "metaDescription": "MeetRun四ツ谷",
+    "createdAt": "2025-02-07T08:18:53.350Z",
+    "updatedAt": "2025-02-07T08:18:53.350Z",
+    "staffs": [
+      {
+        "gymId": "qpf6A2FxC3",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "qpf6A2FxC3",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131314
+      },
+      {
+        "gymId": "qpf6A2FxC3",
+        "companyCode": 18,
+        "lineCode": 28002,
+        "stationCode": 2800214
+      },
+      {
+        "gymId": "qpf6A2FxC3",
+        "companyCode": 18,
+        "lineCode": 28009,
+        "stationCode": 2800912
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "SL1Mm5Zz5c",
+    "name": "MeetRun信濃町",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/d4150f73-e66f-463a-aec6-181ecc801fd4",
+    "info": "明治神宮外苑中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "明治神宮外苑",
+    "prefectureCode": 13,
+    "cityCode": 13104,
+    "lat": "35.67544",
+    "lng": "139.718267",
+    "metaTitle": "MeetRun信濃町",
+    "metaDescription": "MeetRun信濃町",
+    "createdAt": "2025-02-07T08:21:56.701Z",
+    "updatedAt": "2025-02-07T08:21:56.701Z",
+    "staffs": [
+      {
+        "gymId": "SL1Mm5Zz5c",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "SL1Mm5Zz5c",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131313
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "RaoQJ6nkAr",
+    "name": "MeetRun千駄ヶ谷",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/7ff5aef1-b637-4ae7-a414-5487e3268b14",
+    "info": "明治神宮外苑中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "明治神宮外苑",
+    "prefectureCode": 13,
+    "cityCode": 13113,
+    "lat": "35.67544",
+    "lng": "139.718267",
+    "metaTitle": "MeetRun千駄ヶ谷",
+    "metaDescription": "MeetRun千駄ヶ谷",
+    "createdAt": "2025-02-07T08:25:44.448Z",
+    "updatedAt": "2025-02-07T08:25:44.448Z",
+    "staffs": [
+      {
+        "gymId": "RaoQJ6nkAr",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "RaoQJ6nkAr",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131312
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "l84ikfOcmg",
+    "name": "MeetRun中野",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/8b568cac-3dd7-4247-a343-189954ed3932",
+    "info": "中野四季の森公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "中野四季の森公園",
+    "prefectureCode": 13,
+    "cityCode": 13114,
+    "lat": "35.707842",
+    "lng": "139.661417",
+    "metaTitle": "MeetRun中野",
+    "metaDescription": "MeetRun中野",
+    "createdAt": "2025-02-07T08:32:27.361Z",
+    "updatedAt": "2025-02-07T08:40:53.205Z",
+    "staffs": [
+      {
+        "gymId": "l84ikfOcmg",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "l84ikfOcmg",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131307
+      },
+      {
+        "gymId": "l84ikfOcmg",
+        "companyCode": 18,
+        "lineCode": 28004,
+        "stationCode": 2800401
+      },
+      {
+        "gymId": "l84ikfOcmg",
+        "companyCode": 2,
+        "lineCode": 11312,
+        "stationCode": 1131214
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "OExCdTXffo",
+    "name": "MeetRun阿佐ヶ谷",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/166f6e6a-04a3-4565-bdbb-5a365f418006",
+    "info": "阿佐ヶ谷中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "阿佐ヶ谷中央公園",
+    "prefectureCode": 13,
+    "cityCode": 13115,
+    "lat": "35.70942",
+    "lng": "139.638127",
+    "metaTitle": "MeetRun阿佐ヶ谷",
+    "metaDescription": "MeetRun阿佐ヶ谷",
+    "createdAt": "2025-02-07T08:39:49.562Z",
+    "updatedAt": "2025-02-07T08:39:49.562Z",
+    "staffs": [
+      {
+        "gymId": "OExCdTXffo",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "OExCdTXffo",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131305
+      },
+      {
+        "gymId": "OExCdTXffo",
+        "companyCode": 2,
+        "lineCode": 11312,
+        "stationCode": 1131216
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "Ikc6VVCAPq",
+    "name": "MeetRun高円寺",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/cf471419-5676-46eb-9e0e-456193709500",
+    "info": "馬橋公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "馬橋公園",
+    "prefectureCode": 13,
+    "cityCode": 13115,
+    "lat": "35.709709",
+    "lng": "139.64393",
+    "metaTitle": "MeetRun高円寺",
+    "metaDescription": "MeetRun高円寺",
+    "createdAt": "2025-02-07T08:36:05.240Z",
+    "updatedAt": "2025-02-07T08:40:23.114Z",
+    "staffs": [
+      {
+        "gymId": "Ikc6VVCAPq",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Ikc6VVCAPq",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131306
+      },
+      {
+        "gymId": "Ikc6VVCAPq",
+        "companyCode": 2,
+        "lineCode": 11312,
+        "stationCode": 1131215
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "ycDUR3Jcxx",
+    "name": "MeetRun荻窪",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/e1e5c332-4e87-44c7-97f0-5fffe5973748",
+    "info": "大田黒公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "大田黒公園",
+    "prefectureCode": 13,
+    "cityCode": 13115,
+    "lat": "35.700586",
+    "lng": "139.624813",
+    "metaTitle": "MeetRun荻窪",
+    "metaDescription": "MeetRun荻窪",
+    "createdAt": "2025-02-07T08:44:39.610Z",
+    "updatedAt": "2025-02-07T08:44:39.610Z",
+    "staffs": [
+      {
+        "gymId": "ycDUR3Jcxx",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "ycDUR3Jcxx",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131304
+      }
+    ],
+    "recommends": []
   }
 ]

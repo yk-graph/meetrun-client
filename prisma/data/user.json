@@ -1,0 +1,1387 @@
+[
+  {
+    "id": "YkGraph",
+    "email": "yokokura.tatsuya@gmail.com",
+    "tel": "080-5069-4648",
+    "password": "$2a$10$2ueDSKgScrX43f8eNfqgxO.o0ocTJJuGqY.86r18DFz61wQJGOl4W",
+    "name": "横倉達也",
+    "role": "ADMIN",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/yokokura_tatsuya.jpg",
+    "coverImage": "image-1.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "FREELANCE",
+    "profile": "営業職、飲食業を経て、35歳からエンジニアにキャリアチェンジ。\n現在はフリーランスのエンジニアとしてフロントエンドの開発をメインにデザインやUIUX領域も得意としています。\n運動できる仲間、特に野球やアメフトのキャッチボールできる人いたら一緒に運動しましょう！",
+    "message": "",
+    "company": "MeetRun株式会社",
+    "position": "エンジニア UI/UXデザイナー",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "createdAt": "2025-01-27T16:41:10.605Z",
+    "updatedAt": "2025-02-05T06:23:51.745Z",
+    "activeAreas": [
+      {
+        "userId": "YkGraph",
+        "prefectureCode": 13,
+        "cityCode": 13104
+      },
+      {
+        "userId": "YkGraph",
+        "prefectureCode": 13,
+        "cityCode": 13110
+      },
+      {
+        "userId": "YkGraph",
+        "prefectureCode": 13,
+        "cityCode": 13113
+      },
+      {
+        "userId": "YkGraph",
+        "prefectureCode": 13,
+        "cityCode": 13114
+      },
+      {
+        "userId": "YkGraph",
+        "prefectureCode": 13,
+        "cityCode": 13115
+      }
+    ]
+  },
+  {
+    "id": "MKitamura",
+    "email": "crazypapa84@gmail.com",
+    "tel": "090-7706-9989",
+    "password": "$2a$10$Ll9bWeOrBBEixNsTD80obeARXg/6p9STcOZfV0TEBLIppwQ7hefU2",
+    "name": "北村雅史",
+    "role": "ADMIN",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/kitamura_masashi.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EXECUTIVE",
+    "profile": "ジャングルの王者ターザンになることが夢。\nアウトドアフィットネスのみで若返りと美しい体を。\n\nフォロワー10万人越えパパインフルエンサー兼起業家。\n神奈川桐蔭学園野球部で2003年甲子園出場。\n立教大大学でアメフトに競技転向。19歳以下日本代表選出。\n社会人アメフト、ノジマ相模原ライズ、IBMビッグブルーで活躍。\n\n新卒リンクアンドモチベーション、28歳で起業して事業売却。\n採用マッチングアプリ社長メシ元取締役。",
+    "message": "一期一会",
+    "company": "MeetRun株式会社",
+    "position": "代表取締役",
+    "travel": "グアム、ハワイ、デンマーク、オーストラリア、台湾、日本一周",
+    "sport": "アメフト, テニス, 野球",
+    "requireMatching": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13101
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13102
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13103
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13104
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13105
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13106
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13107
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13108
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13109
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13110
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13111
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13112
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13113
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13114
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13115
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13116
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13117
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13118
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13119
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13120
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13121
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13122
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13123
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13201
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13202
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13203
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13204
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13205
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13206
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13207
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13208
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13209
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13210
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13211
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13212
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13213
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13214
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13215
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13218
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13219
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13220
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13221
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13222
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13223
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13224
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13225
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13227
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13228
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13229
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13303
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13305
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13307
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13308
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13361
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13362
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13363
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13364
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13381
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13382
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13401
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13402
+      },
+      {
+        "userId": "MKitamura",
+        "prefectureCode": 13,
+        "cityCode": 13421
+      }
+    ]
+  },
+  {
+    "id": "StvOgIUcaC",
+    "email": "gaisegnia@gmail.com",
+    "tel": "090-7706-9988",
+    "password": "$2a$10$TfeZLyLqJaZqA1jwaKuCwO1Ip2ScY4qg3olEVIKCMC5uN.RJK7Zdu",
+    "name": "浦野遊馬",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/3c755c67-e943-42a6-8a51-afcd5ab15f27",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "EMPLOYEE",
+    "profile": "小さい頃から野球が大好きで、学生時代は⚾️プレイヤーとして汗を流していました。今でも草野球や観戦を楽しんでいます。野球から学んだチームワークや粘り強さは、仕事でも大いに活かされていると感じています。\n\n仕事でもプライベートでも、常に挑戦を続け、全力で取り組むことをモットーにしています！野球好きな方はぜひ気軽に話しかけてください！よろしくお願いします！",
+    "message": "共にアウトドアスポーツを楽しみましょう！",
+    "company": "株式会社リクルート",
+    "position": "メンバー",
+    "travel": "ハワイ",
+    "sport": "野球",
+    "requireMatching": true,
+    "createdAt": "2025-02-06T07:37:32.126Z",
+    "updatedAt": "2025-02-06T07:57:30.205Z",
+    "activeAreas": [
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13101
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13102
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13103
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13104
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13105
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13106
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13107
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13108
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13109
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13110
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13111
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13112
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13113
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13114
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13115
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13116
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13117
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13118
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13119
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13120
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13121
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13122
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13123
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13201
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13202
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13203
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13204
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13205
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13206
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13207
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13208
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13209
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13210
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13211
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13212
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13213
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13214
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13215
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13218
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13219
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13220
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13221
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13222
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13223
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13224
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13225
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13227
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13228
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13229
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13303
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13305
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13307
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13308
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13361
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13362
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13363
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13364
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13381
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13382
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13401
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13402
+      },
+      {
+        "userId": "StvOgIUcaC",
+        "prefectureCode": 13,
+        "cityCode": 13421
+      }
+    ]
+  },
+  {
+    "id": "7eqh6BnOtn",
+    "email": "dabndnaide@gmail.com",
+    "tel": "090-7706-9987",
+    "password": "$2a$10$Rtzhln440ePi.MzJnmEr..mdOLStpJQ.UAMWRVjNHd3ATEUs9a2Ry",
+    "name": "坂東泰之",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/a21467aa-591d-477b-8539-6f2b5f47bb80",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "FREELANCE",
+    "profile": "はじめまして！フリーランスでマーケティングをしている坂東です。主にSNS運用・広告運用・コンテンツマーケティングを中心に活動しています。\n\nサッカーが大好きで、観戦はもちろん、自分でもプレーしています！戦術分析やデータマーケティングの視点からサッカーを考えるのも好きです。マーケティングでもサッカーでも「データ × クリエイティブ」が大切だと思っていて、論理と感性のバランスを意識しながら仕事をしています。",
+    "message": "お会いした際はサッカーについて熱く語ります！スポーツって最高ですよね！",
+    "company": "フリーランス",
+    "position": "マーケター",
+    "travel": "タイ, フィリピン",
+    "sport": "サッカー",
+    "requireMatching": true,
+    "createdAt": "2025-02-06T07:43:51.015Z",
+    "updatedAt": "2025-02-06T08:01:17.882Z",
+    "activeAreas": [
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13101
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13102
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13103
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13104
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13105
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13106
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13107
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13108
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13109
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13110
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13111
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13112
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13113
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13114
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13115
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13116
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13117
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13118
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13119
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13120
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13121
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13122
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13123
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13201
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13202
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13203
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13204
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13205
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13206
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13207
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13208
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13209
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13210
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13211
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13212
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13213
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13214
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13215
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13218
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13219
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13220
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13221
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13222
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13223
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13224
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13225
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13227
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13228
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13229
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13303
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13305
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13307
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13308
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13361
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13362
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13363
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13364
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13381
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13382
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13401
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13402
+      },
+      {
+        "userId": "7eqh6BnOtn",
+        "prefectureCode": 13,
+        "cityCode": 13421
+      }
+    ]
+  },
+  {
+    "id": "kPDCxNw33q",
+    "email": "fbnabnaksdnbkansdk@gmail.com",
+    "tel": "090-7706-9986",
+    "password": "$2a$10$Y/WNKaTPnAgBxIb/0ho6VuJOFIMa2DnFAgWkalDVP/Few6TmPRqb2",
+    "name": "佐伯 勇造 ",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/03cbd263-7243-438d-be99-c9bf7a7ebf93",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "FREELANCE",
+    "profile": "オーストラリアでアメフトチャンピオン。\n\n日本帰国後はオリジナル英会話コンテンツクリエイターとして活動中。",
+    "message": "アウトドアフィットネスしながら英会話",
+    "company": "フリーランス",
+    "position": "代表",
+    "travel": "オーストラリア",
+    "sport": "アメフト",
+    "requireMatching": true,
+    "createdAt": "2025-02-06T08:08:06.635Z",
+    "updatedAt": "2025-02-06T08:08:06.635Z",
+    "activeAreas": [
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13101
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13102
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13103
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13104
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13105
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13106
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13107
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13108
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13109
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13110
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13111
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13112
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13113
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13114
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13115
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13116
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13117
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13118
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13119
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13120
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13121
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13122
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13123
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13201
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13202
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13203
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13204
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13205
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13206
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13207
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13208
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13209
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13210
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13211
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13212
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13213
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13214
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13215
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13218
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13219
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13220
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13221
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13222
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13223
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13224
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13225
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13227
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13228
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13229
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13303
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13305
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13307
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13308
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13361
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13362
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13363
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13364
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13381
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13382
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13401
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13402
+      },
+      {
+        "userId": "kPDCxNw33q",
+        "prefectureCode": 13,
+        "cityCode": 13421
+      }
+    ]
+  }
+]

@@ -1,17 +1,13 @@
 import { Age, Category, Gender, Job, PrismaClient, UserRole } from '@prisma/client'
 
-import activeAreaData from '../src/data/activeArea.json'
-import contentDate from '../src/data/content.json'
-import gymData from '../src/data/gym.json'
-import gymRecommendData from '../src/data/gymRecommend.json'
-import gymStationData from '../src/data/gymStation.json'
-import programData from '../src/data/program.json'
-import staffData from '../src/data/staff.json'
-import userData from '../src/data/user.json'
+import contentDate from './data/content.json'
+import gymData from './data/gym.json'
+import programData from './data/program.json'
+import userData from './data/user.json'
 
 const prisma = new PrismaClient()
 
-// ユーザー情報
+// 1. Users 2. ActiveAreas
 async function createUsers() {
   for (const data of userData) {
     await prisma.user.create({
@@ -21,79 +17,79 @@ async function createUsers() {
         gender: data.gender as Gender,
         age: data.age as Age,
         job: data.job as Job,
+        activeAreas: {
+          createMany: {
+            data: data.activeAreas.map((area) => ({
+              prefectureCode: area.prefectureCode,
+              cityCode: area.cityCode,
+            })),
+          },
+        },
       },
     })
   }
 }
 
-// ユーザーの活動エリア
-async function createActiveAreas() {
-  for (const data of activeAreaData) {
-    await prisma.activeArea.create({
-      data: {
-        ...data,
-      },
-    })
-  }
-}
-
-// ジム情報のデータ
+// 3. Gyms 4. Staffs 5. Stations 6. Recommends
 async function createGyms() {
   for (const data of gymData) {
     await prisma.gym.create({
       data: {
         ...data,
+        staffs: {
+          createMany: {
+            data: data.staffs.map((staff) => ({
+              userId: staff.userId,
+            })),
+          },
+        },
+        stations: {
+          createMany: {
+            data: data.stations.map((station) => ({
+              companyCode: station.companyCode,
+              lineCode: station.lineCode,
+              stationCode: station.stationCode,
+            })),
+          },
+        },
+        recommends: {
+          createMany: {
+            data: data.recommends.map((recommend) => ({
+              id: recommend.id,
+              title: recommend.title,
+              body: recommend.body,
+              imageUrl: recommend.imageUrl,
+            })),
+          },
+        },
       },
     })
   }
 }
 
-// ジムスタッフのデータ
-async function createStaff() {
-  for (const data of staffData) {
-    await prisma.staff.create({
-      data: {
-        ...data,
-      },
-    })
-  }
-}
-
-// ジムの補足情報
-async function createGynRecommends() {
-  for (const data of gymRecommendData) {
-    await prisma.gymRecommend.create({
-      data: {
-        ...data,
-      },
-    })
-  }
-}
-
-// ジムの駅情報
-async function createGymStations() {
-  for (const data of gymStationData) {
-    await prisma.gymStation.create({
-      data: {
-        ...data,
-      },
-    })
-  }
-}
-
-// プログラム情報
+// 7. Programs 8. Notes
 async function createPrograms() {
   for (const data of programData) {
     await prisma.program.create({
       data: {
         ...data,
         category: data.category as Category,
+        notes: {
+          createMany: {
+            data: data.notes.map((note) => ({
+              id: note.id,
+              title: note.title,
+              body: note.body,
+              imageUrl: note.imageUrl,
+            })),
+          },
+        },
       },
     })
   }
 }
 
-// ジムとプログラムの紐づけ（コンテンツ）
+// 9. Contents
 async function createContents() {
   for (const data of contentDate) {
     await prisma.content.create({
@@ -107,13 +103,9 @@ async function createContents() {
 // Tips: ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
   // await createUsers()
-  // await createActiveAreas()
   // await createGyms()
-  // await createStaff()
-  // await createGynRecommends()
-  // await createGymStations()
   // await createPrograms()
-  // await createContents()
+  await createContents()
 }
 
 main()
