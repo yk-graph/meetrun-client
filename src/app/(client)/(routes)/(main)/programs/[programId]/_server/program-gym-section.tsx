@@ -1,11 +1,9 @@
 import dynamic from 'next/dynamic'
 
-import { Heading, LoadingDot } from '@/components/common'
-import { InfoRow } from '@/components/row'
-import { ContentIndexResponse, type GymResponse, type ProgramResponse } from '@/types'
-import { convertLineCodeToName, convertStationCodeToName } from '@/utils'
-import { GridContainer } from '@/components/container'
 import { GymIndexCard } from '@/components/card'
+import { Heading, LoadingDot } from '@/components/common'
+import { GridContainer } from '@/components/container'
+import { ContentIndexResponse } from '@/types'
 
 async function fetchContents(programId: string): Promise<ContentIndexResponse[] | null> {
   const res = await fetch(`${process.env.API_URL}/contents?programId=${programId}`, {
@@ -27,9 +25,17 @@ async function ProgramGymSection({ programId }: { programId: string }) {
     <section className="relative h-fit w-full z-10 bg-stone-50 m-container py-8">
       <Heading tag="h2" text="提供ジム" subText="Check our Gym" />
       {gyms && gyms.length > 0 ? (
-        <GridContainer minmax={160} gap={4}>
+        <GridContainer minmax={240} gap={4}>
           {gyms.map((gym) => (
-            <GymIndexCard key={gym.id} href={`/gyms/${gym.id}`} src={gym.imageUrl} title={gym.name} />
+            <GymIndexCard
+              key={gym.id}
+              href={`/contents/${gym.id}${programId}`}
+              src={gym.imageUrl}
+              name={gym.name}
+              location={gym.location}
+              prefectureCode={gym.prefectureCode}
+              stationCode={gym.stations[0].stationCode}
+            />
           ))}
         </GridContainer>
       ) : (

@@ -30,7 +30,7 @@ async function NearAreaGymsSection({ lat, lng, gymId }: Props) {
       {!!gyms.length ? (
         <GridContainer minmax={160} gap={4}>
           {gyms.map((gym) => (
-            <GymIndexCard key={gym.id} href={`/gyms/${gym.id}`} src={gym.imageUrl} title={gym.name} />
+            <GymIndexCard key={gym.id} href={`/gyms/${gym.id}`} src={gym.imageUrl} name={gym.name} />
           ))}
         </GridContainer>
       ) : (
