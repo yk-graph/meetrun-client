@@ -3,18 +3,18 @@
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useMemo, useState } from 'react'
 
+import { SquareCheckButton } from '@/components/common'
 import { SelectCheckbox, SelectDropdown } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { SelectOptionType } from '@/types'
+import { generateGymIndexQuery } from '@/utils'
 
-import { SquareCheckButton } from '@/components/common'
 import CityData from '@/data/city.json'
 import CompanyData from '@/data/company.json'
 import LineData from '@/data/line.json'
 import PrefectureData from '@/data/prefecture.json'
 import StationData from '@/data/station.json'
-import { generateGymIndexQuery } from '@/utils'
 
 interface Props {
   staffItems: SelectOptionType[]

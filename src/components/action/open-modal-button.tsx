@@ -1,7 +1,7 @@
 'use client'
 
 import { Button, ButtonProps } from '@/components/ui/button'
-import { useContentSearchModal, useProgramSearchModal } from '@/stores'
+import { useContentSearchModal, useProgramSearchModal, useUserSearchModal } from '@/stores'
 
 interface Props {
   label: string
@@ -13,6 +13,7 @@ interface Props {
 export const OpenModalButton = ({ label, variant, modalKey, className }: Props) => {
   const programSearchModal = useProgramSearchModal()
   const contentSearchModal = useContentSearchModal()
+  const userSearchModal = useUserSearchModal()
 
   const handleOpenModal = () => {
     switch (modalKey) {
@@ -21,6 +22,9 @@ export const OpenModalButton = ({ label, variant, modalKey, className }: Props) 
         break
       case 'contents':
         contentSearchModal.onOpen()
+        break
+      case 'users':
+        userSearchModal.onOpen()
         break
     }
   }

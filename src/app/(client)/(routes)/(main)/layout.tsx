@@ -1,5 +1,5 @@
 import { getCurrentUser } from '@/actions'
-import { ContentSearchModal, ProgramSearchModal } from '@/components/modal'
+import { ContentSearchModal, ProgramSearchModal, UserSearchModal } from '@/components/modal'
 import { Footer, Header } from '@/components/template'
 
 export default async function ClientMainLayout({ children }: { children: React.ReactNode }) {
@@ -10,6 +10,7 @@ export default async function ClientMainLayout({ children }: { children: React.R
       {/* modal */}
       <ProgramSearchModal />
       <ContentSearchModal />
+      <UserSearchModal />
 
       {/* contents */}
       <div className="min-h-full flex flex-col">
