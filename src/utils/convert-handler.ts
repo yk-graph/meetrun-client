@@ -44,7 +44,7 @@ export const convertActiveAreaToDisplayText = (activeAreas: ActiveArea[]): strin
       const prefectureName = convertPrefectureCodeToName(prefectureCode)
       const cityNames = cityCodes.map((cityCode) => convertCityCodeToName(cityCode)).join(', ')
 
-      return `${prefectureName} | ${cityNames}`
+      return `${prefectureName}\n${cityNames}`
     })
     .join('\n')
 

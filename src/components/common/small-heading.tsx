@@ -15,7 +15,7 @@ export const SmallHeading = ({ title, subTitle, color = 'black', fullWidth, alig
       <div
         className={cn(
           'h-[1px]',
-          color === 'white' && 'bg-white',
+          color === 'white' ? 'bg-white' : 'bg-stone-200',
           fullWidth ? 'w-full' : 'w-20',
           alignCenter && 'm-auto',
         )}
