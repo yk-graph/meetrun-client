@@ -6,7 +6,7 @@ import { useContentSearchModal, useProgramSearchModal } from '@/stores'
 interface Props {
   label: string
   variant: ButtonProps['variant']
-  modalKey: 'gyms' | 'programs' | 'contents'
+  modalKey: 'gyms' | 'programs' | 'contents' | 'users'
   className?: string
 }
 
