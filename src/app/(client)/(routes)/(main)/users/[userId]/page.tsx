@@ -1,11 +1,12 @@
 import { notFound } from 'next/navigation'
 
-import { LoadingDot } from '@/components/common'
+import { RunningMatchButton } from '@/components/action'
 import { PageContainer } from '@/components/container'
 import { UserTopContent } from '@/components/template'
 import { type UserResponse } from '@/types'
 
 import UserInfoSection from './_server/user-info-section'
+import { auth } from '@/lib/auth'
 
 interface Props {
   params: { userId: string }
@@ -20,12 +21,23 @@ async function fetchUser(userId: string): Promise<UserResponse | null> {
 
 export default async function UserDetailPage({ params }: Props) {
   const user = await fetchUser(params.userId)
+  const session = await auth()
+  const isLogin = !!session?.user
 
   if (!user) notFound()
 
   return (
     <PageContainer containerSize="sm" topContent={<UserTopContent user={user} />}>
       <UserInfoSection user={user} />
+
+      {/* エントリーボタン */}
+      {user.requireMatching && (
+        <RunningMatchButton
+          text="この人と一緒に走る"
+          isLogin={isLogin}
+          className="fixed z-30 inset-x-0 mx-auto h-fit w-fit bottom-8"
+        />
+      )}
     </PageContainer>
   )
 }
