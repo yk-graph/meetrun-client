@@ -21,7 +21,7 @@ export const LoginFooter = ({ isDisabled, isPending }: Props) => {
 
   const handleRedirectPasswordForget = () => {
     router.push('/password-forget')
-    onClose
+    onClose()
   }
 
   return (
