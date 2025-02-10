@@ -9,9 +9,10 @@ import { convertActiveAreaToDisplayText } from '@/utils'
 
 interface Props {
   user: UserResponse
+  actionButton?: React.ReactNode
 }
 
-export const UserTopContent = ({ user }: Props) => {
+export const UserTopContent = ({ user, actionButton }: Props) => {
   const areaText = convertActiveAreaToDisplayText(user.activeAreas)
 
   return (
@@ -31,7 +32,10 @@ export const UserTopContent = ({ user }: Props) => {
             <Avatar size="2xl" src={user.avatarUrl} alt={user.name} />
           </div>
           <div className="flex flex-col gap-y-1">
-            <h2 className="text-white text-xl font-bold">{user.name}</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="text-white text-xl font-bold">{user.name}</h2>
+              {actionButton}
+            </div>
             <div className="h-[1px] w-40 bg-white" />
             <div className="flex items-center gap-x-2">
               <UserRound className="h-4 w-4 stroke-white" />

@@ -1,3 +1,5 @@
+export { AccountForm } from './account/account-form'
+export { UpdateAccountProvider } from './account/update-account-provider'
 export { CreateGymProvider } from './gym/create-gym-provider'
 export { GymForm } from './gym/gym-form'
 export { UpdateGymProvider } from './gym/update-gym-provider'
