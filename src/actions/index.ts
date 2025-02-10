@@ -1,4 +1,5 @@
 // auth
+export { createPasswordResetToken } from './auth/create-password-reset-token'
 export { getCurrentUser } from './auth/get-current-user'
 export { getUserByEmail } from './auth/get-user-by-email'
 export { getUserById } from './auth/get-user-by-id'

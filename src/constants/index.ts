@@ -51,6 +51,12 @@ export const RESPONSE_MESSAGE = {
   IMAGE_UPLOAD_FAILED: '画像のアップロードに失敗しました',
   // INVALID_REQUEST: '入力された値が正しくありません',
 
+  SEND_MAIL_ERROR: 'メールの送信に失敗しました',
+  SEND_MAIL_SUCCESS: 'メールを送信しました',
+  PASSWORD_FORGET_SUCCESS:
+    'パスワード再設定用のメールを送信しました。メールをご確認いただき、24時間以内に再設定を行ってください',
+  PASSWORD_RESET_SUCCESS: 'パスワードを再設定しました',
+
   UNAUTHORIZED: '認証に失敗しました',
   BAD_REQUEST: 'リクエストが正しくありません',
   INTERNAL_SERVER_ERROR: 'サーバーエラーが発生しました。しばらく時間をおいて再度お試しください',
