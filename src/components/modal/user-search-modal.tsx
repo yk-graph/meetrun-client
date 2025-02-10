@@ -4,16 +4,15 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
 import { ModalBaseContainer, ModalContentContainer } from '@/components/container'
-import { SelectCheckbox, SelectDropdown } from '@/components/input'
+import { SelectDropdown } from '@/components/input'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { useAreaList, useSelectList } from '@/hooks'
 import { useUserSearchModal } from '@/stores'
 import { generateUserIndexQuery } from '@/utils'
 
-import PrefectureData from '@/data/prefecture.json'
 import CityData from '@/data/city.json'
+import PrefectureData from '@/data/prefecture.json'
 
 const Buttons = ({ handleSearch, handleReset }: { handleSearch: () => void; handleReset: () => void }) => {
   return (

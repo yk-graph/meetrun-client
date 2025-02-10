@@ -8,6 +8,8 @@ export { register } from './auth/register'
 // contents
 export { createContent } from './contents/create-content'
 export { deleteContent } from './contents/delete-content'
+// entries
+export { entryContent } from './entries/entry-content'
 // gyms
 export { createGym } from './gyms/create-gym'
 export { updateGym } from './gyms/update-gym'
