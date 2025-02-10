@@ -14,8 +14,13 @@ export const LoginFooter = ({ isDisabled, isPending }: Props) => {
   const router = useRouter()
   const { onClose } = useLoginModal()
 
-  const handleSwitchAuthModal = () => {
+  const handleRedirectRegister = () => {
     router.push('/register')
+    onClose()
+  }
+
+  const handleRedirectPasswordForget = () => {
+    router.push('/password-forget')
     onClose()
   }
 
@@ -33,10 +38,10 @@ export const LoginFooter = ({ isDisabled, isPending }: Props) => {
         ログイン
       </LoadingButton>
       <div className="flex items-center justify-between">
-        <button className="text-sm underline cursor-pointer" onClick={handleSwitchAuthModal}>
+        <button className="text-sm underline cursor-pointer" onClick={handleRedirectRegister}>
           会員登録
         </button>
-        <button className="text-sm underline cursor-pointer" onClick={() => router.push('/password-forget')}>
+        <button className="text-sm underline cursor-pointer" onClick={handleRedirectPasswordForget}>
           パスワードを忘れた方
         </button>
       </div>

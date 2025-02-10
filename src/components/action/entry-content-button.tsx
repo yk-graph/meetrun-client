@@ -4,19 +4,25 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useOffsetTop } from '@/hooks'
 import { cn } from '@/lib/utils'
+import { useEntryContentModal, useLoginModal } from '@/stores'
+import { ContentResponse } from '@/types'
 
 interface Props {
   text: string
+  userId?: string // userIdがある場合はログインしていると判定する
+  content: ContentResponse
   className?: string
 }
 
-export const EntryContentButton = ({ text, className }: Props) => {
+export const EntryContentButton = ({ text, userId, content, className }: Props) => {
   // ref
   const buttonRef = useRef(null)
   // state
   const [isOverFV, setIsOverFv] = useState(false)
   // hooks
   const { pageOffsetTop } = useOffsetTop(buttonRef)
+  const entryModal = useEntryContentModal()
+  const loginModal = useLoginModal()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,6 +38,17 @@ export const EntryContentButton = ({ text, className }: Props) => {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [pageOffsetTop])
 
+  const handleOpenEntryModal = () => {
+    if (!userId) {
+      alert('エントリーにはログインが必要です')
+      loginModal.onOpen()
+    } else {
+      entryModal.onOpen()
+      entryModal.setUserId(userId)
+      entryModal.setContent(content)
+    }
+  }
+
   return (
     <button
       className={cn(
@@ -39,7 +56,7 @@ export const EntryContentButton = ({ text, className }: Props) => {
         className && className,
       )}
       ref={buttonRef}
-      onClick={() => alert('実装中')}
+      onClick={handleOpenEntryModal}
     >
       <div
         className={cn(

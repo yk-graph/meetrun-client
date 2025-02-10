@@ -2,6 +2,7 @@ import type { Metadata, ResolvingMetadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
+import { getCurrentUser } from '@/actions'
 import { EntryContentButton } from '@/components/action'
 import { LoadingDot } from '@/components/common'
 import { ParallaxContainer, ParallaxContentsContainer } from '@/components/container'
@@ -44,6 +45,7 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
 
 export default async function ContentDetailPage({ params }: Props) {
   const content = await fetchContent(params.contentId)
+  const currentUser = await getCurrentUser().then((res) => (res.success ? res.data : null))
 
   if (!content) notFound()
 
@@ -63,6 +65,8 @@ export default async function ContentDetailPage({ params }: Props) {
       {/* エントリーボタン */}
       <EntryContentButton
         text={`参加費 ${content.program.fee}`}
+        userId={currentUser?.id}
+        content={content}
         className="fixed z-30 inset-x-0 mx-auto h-fit w-fit bottom-4"
       />
 
