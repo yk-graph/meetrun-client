@@ -34,7 +34,7 @@ export default async function TopPage() {
           </div>
           <Image src="/logo/main-logo-white.svg" alt="MeetRun" height={80} width={320} priority />
         </div>
-        <TopSearchContentButton className="fixed z-30 inset-x-0 mx-auto h-fit w-fit bottom-4" />
+        <TopSearchContentButton className="fixed z-30 inset-x-0 mx-auto h-fit w-fit bottom-8" />
       </section>
 
       {/* program */}
