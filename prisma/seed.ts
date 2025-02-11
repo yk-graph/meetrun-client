@@ -105,7 +105,7 @@ async function main() {
   // await createUsers()
   // await createGyms()
   // await createPrograms()
-  await createContents()
+  // await createContents()
 }
 
 main()
