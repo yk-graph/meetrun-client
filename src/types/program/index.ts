@@ -1,4 +1,4 @@
-import { Content, Program, ProgramNote } from '@prisma/client'
+import { Category, Content, Program, ProgramNote } from '@prisma/client'
 
 import { UserType } from '@/types'
 
@@ -19,3 +19,12 @@ export type ProgramResponse = Program & {
   creator: UserType
   notes: ProgramNote[]
 }
+
+export type AdminProgramCategoryPanelType = Record<
+  Category,
+  {
+    category: Category
+    total: number
+    programs: ProgramIndexResponse[]
+  }
+>

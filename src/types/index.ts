@@ -6,6 +6,7 @@ export { type CityCodeType, type PrefectureCodeType, type SelectOptionType } fro
 export { type ContentIndexResponse, type ContentIndexSearchParams, type ContentResponse } from './content'
 // gym
 export {
+  type AdminGymAreaPanelType,
   type GetGymLocationsResult,
   type GymIndexResponse,
   type GymIndexSearchParams,
@@ -13,7 +14,12 @@ export {
   type GymResponse,
 } from './gym'
 // program
-export { type ProgramIndexResponse, type ProgramIndexSearchParams, type ProgramResponse } from './program'
+export {
+  type AdminProgramCategoryPanelType,
+  type ProgramIndexResponse,
+  type ProgramIndexSearchParams,
+  type ProgramResponse,
+} from './program'
 // staff
 export { type StaffIndexResponse } from './staff'
 // user

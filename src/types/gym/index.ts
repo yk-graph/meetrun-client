@@ -46,3 +46,12 @@ export type GetGymLocationsResult = {
   data: GymLocation[] | []
   success: boolean
 }
+
+export type AdminGymAreaPanelType = Record<
+  number,
+  {
+    prefectureCode: number
+    total: number
+    gyms: GymIndexResponse[]
+  }
+>

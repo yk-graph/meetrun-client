@@ -1,3 +1,37 @@
+import { Suspense } from 'react'
+
+import { LoadingDot } from '@/components/common'
+
+import GymAreaPanel from './_server/gym-area-panel'
+import ProgramCategoryPanel from './_server/program-category-panel'
+import UserNewArrivalPanel from './_server/user-new-arrival-panel'
+
 export default async function AdminPage() {
-  return <>Admin</>
+  return (
+    <div className="flex flex-wrap gap-8">
+      <div className="flex flex-col gap-y-8 w-[calc(50%-16px)]">
+        {/* 登録ジム */}
+        <Suspense fallback={<LoadingDot />}>
+          <GymAreaPanel />
+        </Suspense>
+
+        {/* 登録プログラム */}
+        <Suspense fallback={<LoadingDot />}>
+          <ProgramCategoryPanel />
+        </Suspense>
+
+        {/* 登録ユーザー */}
+        <Suspense fallback={<LoadingDot />}>
+          <UserNewArrivalPanel />
+        </Suspense>
+      </div>
+
+      {/* 新着登録ユーザー */}
+      <div className="w-[calc(50%-16px)]">
+        <Suspense fallback={<LoadingDot />}>
+          <ProgramCategoryPanel />
+        </Suspense>
+      </div>
+    </div>
+  )
 }
