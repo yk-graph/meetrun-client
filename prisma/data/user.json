@@ -1,54 +1,5 @@
 [
   {
-    "id": "YkGraph",
-    "email": "yokokura.tatsuya@gmail.com",
-    "tel": "080-5069-4648",
-    "password": "$2a$10$2ueDSKgScrX43f8eNfqgxO.o0ocTJJuGqY.86r18DFz61wQJGOl4W",
-    "name": "横倉達也",
-    "role": "ADMIN",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/yokokura_tatsuya.jpg",
-    "coverImage": "image-1.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "FREELANCE",
-    "profile": "営業職、飲食業を経て、35歳からエンジニアにキャリアチェンジ。\n現在はフリーランスのエンジニアとしてフロントエンドの開発をメインにデザインやUIUX領域も得意としています。\n運動できる仲間、特に野球やアメフトのキャッチボールできる人いたら一緒に運動しましょう！",
-    "message": "",
-    "company": "MeetRun株式会社",
-    "position": "エンジニア UI/UXデザイナー",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "createdAt": "2025-01-27T16:41:10.605Z",
-    "updatedAt": "2025-02-05T06:23:51.745Z",
-    "activeAreas": [
-      {
-        "userId": "YkGraph",
-        "prefectureCode": 13,
-        "cityCode": 13104
-      },
-      {
-        "userId": "YkGraph",
-        "prefectureCode": 13,
-        "cityCode": 13110
-      },
-      {
-        "userId": "YkGraph",
-        "prefectureCode": 13,
-        "cityCode": 13113
-      },
-      {
-        "userId": "YkGraph",
-        "prefectureCode": 13,
-        "cityCode": 13114
-      },
-      {
-        "userId": "YkGraph",
-        "prefectureCode": 13,
-        "cityCode": 13115
-      }
-    ]
-  },
-  {
     "id": "MKitamura",
     "email": "crazypapa84@gmail.com",
     "tel": "090-7706-9989",
@@ -379,6 +330,55 @@
         "userId": "MKitamura",
         "prefectureCode": 13,
         "cityCode": 13421
+      }
+    ]
+  },
+  {
+    "id": "YkGraph",
+    "email": "yokokura.tatsuya@gmail.com",
+    "tel": "080-5069-4648",
+    "password": "$2a$10$2ueDSKgScrX43f8eNfqgxO.o0ocTJJuGqY.86r18DFz61wQJGOl4W",
+    "name": "横倉達也",
+    "role": "ADMIN",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/yokokura_tatsuya.jpg",
+    "coverImage": "image-10.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "FREELANCE",
+    "profile": "営業職、飲食業を経て、35歳からエンジニアにキャリアチェンジ。\n現在はフリーランスのエンジニアとしてフロントエンドの開発をメインにデザインやUIUX領域も得意としています。\n運動できる仲間、特に野球やアメフトのキャッチボールできる人いたら一緒に運動しましょう！",
+    "message": "",
+    "company": "MeetRun株式会社",
+    "position": "エンジニア UI/UXデザイナー",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "createdAt": "2025-01-27T16:41:10.605Z",
+    "updatedAt": "2025-02-10T17:06:00.722Z",
+    "activeAreas": [
+      {
+        "userId": "YkGraph",
+        "prefectureCode": 13,
+        "cityCode": 13104
+      },
+      {
+        "userId": "YkGraph",
+        "prefectureCode": 13,
+        "cityCode": 13110
+      },
+      {
+        "userId": "YkGraph",
+        "prefectureCode": 13,
+        "cityCode": 13113
+      },
+      {
+        "userId": "YkGraph",
+        "prefectureCode": 13,
+        "cityCode": 13114
+      },
+      {
+        "userId": "YkGraph",
+        "prefectureCode": 13,
+        "cityCode": 13115
       }
     ]
   },

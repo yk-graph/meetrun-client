@@ -85,6 +85,7 @@ model User {
   travel              String? // 今まで行った旅行先
   sport               String? // スポーツ歴
   requireMatching     Boolean              @default(true) @map("require_matching") // マッチングリクエストを受け取るかどうか
+  isDummy             Boolean              @default(false) @map("is_dummy") // ダミーデータかどうか
   // timestamps
   createdAt           DateTime             @default(now()) @map("created_at")
   updatedAt           DateTime             @updatedAt @map("updated_at")
@@ -95,6 +96,7 @@ model User {
   staffs              Staff[] // ジムのスタッフ
   createdPrograms     Program[] // 作成したプログラム
   entries             Entry[] // エントリー
+  Match               Match[] // マッチング
 
   @@index([age, gender, job]) // よく組み合わせる検索条件にインデックスを設定
   @@map("users")
@@ -220,6 +222,7 @@ model Program {
   info            String        @db.Text // プログラムを受講する際の案内や注意事項や持ち物、集合場所など
   metaTitle       String        @map("meta_title") @db.VarChar(120) // メタタイトル | 日本語で40文字以内に制限
   metaDescription String        @map("meta_description") @db.VarChar(240) // メタディスクリプション | 日本語で80文字以内に制限
+  isRecommend     Boolean       @default(false) @map("is_recommend") // おすすめプログラムかどうか
   // timestamps
   createdAt       DateTime      @default(now()) @map("created_at")
   updatedAt       DateTime      @updatedAt @map("updated_at")
@@ -279,4 +282,22 @@ model Entry {
   @@index([userId])
   @@index([contentId])
   @@map("entries")
+}
+
+model Match {
+  id        String    @id @db.VarChar(20) // userId + targetId の組み合わせでユニーク
+  userId    String    @map("user_id") @db.VarChar(10) // リクエストを送ったユーザーID
+  targetId  String    @map("target_id") @db.VarChar(10) // リクエストを受け取ったユーザーID
+  status    Boolean   @default(false) // マッチングのステータス
+  // timestamps
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  matchedAt DateTime? @map("matched_at") // マッチングが成立した日時
+  blockedAt DateTime? @map("blocked_at") // ブロックされた日時
+  // belongs_to
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([targetId])
+  @@map("matches")
 }

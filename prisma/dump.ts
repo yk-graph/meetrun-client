@@ -61,7 +61,7 @@ async function main() {
   // await fetchUsersData()
   // await fetchGymsData()
   // await fetchProgramsData()
-  // await fetchContentsData()
+  await fetchContentsData()
 }
 
 main()
