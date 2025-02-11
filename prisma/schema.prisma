@@ -62,8 +62,9 @@ enum Category {
 enum EntryStatus {
   PENDING // 未対応
   IN_PROGRESS // 調整中
+  FIXED // 確定済
   COMPLETED // 実施済
-  CANCELLED // 取り下げ・キャンセル
+  CANCELED // 取り下げ・キャンセル
 }
 
 model User {
