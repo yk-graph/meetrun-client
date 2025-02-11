@@ -10,6 +10,7 @@ export { LoginFooter } from './login/login-footer'
 export { LoginProvider } from './login/login-provider'
 // password
 export { PasswordForgetForm } from './password/password-forget-form'
+export { PasswordResetForm } from './password/password-reset-form'
 // program
 export { CreateProgramProvider } from './program/create-program-provider'
 export { ProgramForm } from './program/program-form'

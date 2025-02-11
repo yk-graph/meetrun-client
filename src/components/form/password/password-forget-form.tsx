@@ -69,7 +69,7 @@ export const PasswordForgetForm = () => {
         />
         <div className="text-center">
           <LoadingButton type={'submit'} disabled={!form.formState.isValid} loading={isPending} size={'sm'}>
-            メンバー登録
+            メール送信
           </LoadingButton>
         </div>
       </form>

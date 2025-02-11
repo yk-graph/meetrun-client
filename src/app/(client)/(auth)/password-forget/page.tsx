@@ -2,7 +2,7 @@ import { PageContainer } from '@/components/container'
 import { PasswordForgetForm } from '@/components/form'
 import { MainTopContent } from '@/components/template'
 
-export default async function PasswordForgetPage() {
+export default function PasswordForgetPage() {
   return (
     <PageContainer
       containerSize="sm"

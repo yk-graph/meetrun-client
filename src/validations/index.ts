@@ -3,6 +3,7 @@ export { GymRecommendSchema, type GymRecommendSchemaType } from './gym-recommend
 export { GymStationSchema, type GymStationSchemaType } from './gym-station'
 export { LoginSchema, type LoginSchemaType } from './login'
 export { PasswordForgetSchema, type PasswordForgetSchemaType } from './password-forget'
+export { PasswordResetSchema, type PasswordResetSchemaType } from './password-reset'
 export { ProgramNoteSchema, type ProgramNoteSchemaType } from './progaram-note'
 export { ProgramSchema, type ProgramSchemaType } from './program'
 export { RegisterSchema, type RegisterSchemaType } from './register'

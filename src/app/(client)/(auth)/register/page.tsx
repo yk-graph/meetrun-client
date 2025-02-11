@@ -2,7 +2,7 @@ import { PageContainer } from '@/components/container'
 import { RegisterForm, RegisterProvider } from '@/components/form'
 import { MainTopContent } from '@/components/template'
 
-export default async function RegisterPage() {
+export default function RegisterPage() {
   return (
     <PageContainer
       containerSize="sm"

@@ -16,11 +16,7 @@ export const RESPONSE_MESSAGE = {
   USER_UPDATE_SUCCESS: 'ユーザー情報を更新しました',
   USER_UPDATE_FAILED: 'ユーザー情報の更新に失敗しました',
 
-  // ACTIVATE_SUCCESS: 'アクティベートしました',
-  // ACTIVATE_FAILED: 'アクティベートに失敗しました',
   REGISTRATION_SUCCESS: '登録完了しました！MeetRunをお楽しみください！',
-  // REGISTRATION_FAILED: 'ユーザーの登録に失敗しました',
-  // PASSWORD_CONFIRM_FAILED: 'パスワードが一致しません',
   LOGIN_SUCCESS: 'ログインしました！',
   LOGIN_FAILED: 'メールアドレスかパスワードが間違っています',
 
@@ -32,9 +28,7 @@ export const RESPONSE_MESSAGE = {
 
   PROGRAM_NOT_FOUND: 'プログラムが見つかりません',
   PROGRAM_CREATE_SUCCESS: 'プログラムを作成しました',
-  // PROGRAM_CREATE_FAILED: 'プログラムの作成に失敗しました',
   PROGRAM_UPDATE_SUCCESS: 'プログラムを更新しました',
-  // PROGRAM_UPDATE_FAILED: 'プログラムの更新に失敗しました',
   PROGRAM_ID_REQUIRED: 'プログラムIDが必要です',
 
   NOTE_BAD_REQUEST: 'プログラムの補足情報が正しく登録されていません',
@@ -56,6 +50,8 @@ export const RESPONSE_MESSAGE = {
   PASSWORD_FORGET_SUCCESS:
     'パスワード再設定用のメールを送信しました。メールをご確認いただき、24時間以内に再設定を行ってください',
   PASSWORD_RESET_SUCCESS: 'パスワードを再設定しました',
+  VALID_PASSWORD_RESET_TOKEN: 'パスワード再設定用のトークンが有効です',
+  INVALID_PASSWORD_RESET_TOKEN: '有効期間を過ぎているため、再度パスワード再設定を行ってください',
 
   UNAUTHORIZED: '認証に失敗しました',
   BAD_REQUEST: 'リクエストが正しくありません',
