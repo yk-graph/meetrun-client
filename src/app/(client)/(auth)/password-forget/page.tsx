@@ -1,8 +1,8 @@
 import { PageContainer } from '@/components/container'
-import { RegisterForm, RegisterProvider } from '@/components/form'
+import { PasswordForgetForm } from '@/components/form'
 import { MainTopContent } from '@/components/template'
 
-export default async function PasswordForgetPage() {
+export default function PasswordForgetPage() {
   return (
     <PageContainer
       containerSize="sm"
@@ -14,9 +14,7 @@ export default async function PasswordForgetPage() {
         />
       }
     >
-      <RegisterProvider>
-        <RegisterForm />
-      </RegisterProvider>
+      <PasswordForgetForm />
     </PageContainer>
   )
 }

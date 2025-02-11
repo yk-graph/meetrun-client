@@ -1,10 +1,13 @@
 // auth
+export { createPasswordResetToken } from './auth/create-password-reset-token'
 export { getCurrentUser } from './auth/get-current-user'
 export { getUserByEmail } from './auth/get-user-by-email'
 export { getUserById } from './auth/get-user-by-id'
+export { getUserByPasswordToken } from './auth/get-user-by-password-token'
 export { login } from './auth/login'
 export { logout } from './auth/logout'
 export { register } from './auth/register'
+export { updatePassword } from './auth/update-password'
 // contents
 export { createContent } from './contents/create-content'
 export { deleteContent } from './contents/delete-content'
