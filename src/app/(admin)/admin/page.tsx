@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 
 import { LoadingDot } from '@/components/common'
 
+import EntryNewArrivalPanel from './_server/entry-new-arrival-panel'
 import GymAreaPanel from './_server/gym-area-panel'
 import ProgramCategoryPanel from './_server/program-category-panel'
 import UserNewArrivalPanel from './_server/user-new-arrival-panel'
@@ -9,6 +10,13 @@ import UserNewArrivalPanel from './_server/user-new-arrival-panel'
 export default async function AdminPage() {
   return (
     <div className="flex flex-wrap gap-8">
+      {/* 新着エントリー */}
+      <div className="w-full">
+        <Suspense fallback={<LoadingDot />}>
+          <EntryNewArrivalPanel />
+        </Suspense>
+      </div>
+
       <div className="flex flex-col gap-y-8 w-[calc(50%-16px)]">
         {/* 登録ジム */}
         <Suspense fallback={<LoadingDot />}>

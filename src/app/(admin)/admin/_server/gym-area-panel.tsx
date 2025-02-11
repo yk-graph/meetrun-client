@@ -34,7 +34,7 @@ async function GymAreaPanel() {
   const sortedGyms = Object.values(filteredGyms).sort((a, b) => b.total - a.total)
 
   // ジムの総数
-  const totalGyms = gyms.length
+  const totalGyms = gyms.length || 0
 
   return (
     <AdminPanelContainer title={`現在の登録ジム ${totalGyms}ヶ所`}>

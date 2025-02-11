@@ -20,7 +20,7 @@ async function UserNewArrivalPanel() {
   )
 
   // プログラムの総数
-  const totalUsers = users.length
+  const totalUsers = users.length || 0
 
   return (
     <AdminPanelContainer title={`現在の登録ユーザー ${totalUsers}名`}>

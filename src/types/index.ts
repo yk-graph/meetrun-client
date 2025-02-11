@@ -4,6 +4,8 @@ export { type ActionResponse } from './action'
 export { type CityCodeType, type PrefectureCodeType, type SelectOptionType } from './common'
 // content
 export { type ContentIndexResponse, type ContentIndexSearchParams, type ContentResponse } from './content'
+// entry
+export { type EntryAdminIndexResponse } from './entry'
 // gym
 export {
   type AdminGymAreaPanelType,

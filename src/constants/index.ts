@@ -4,6 +4,7 @@ export const FETCH_USER_LIMIT = 40 // ユーザー一覧の取得件数
 export const FETCH_GYM_LIMIT = 40 // ジム一覧の取得件数
 export const FETCH_PROGRAM_LIMIT = 40 // プログラム一覧の取得件数
 export const FETCH_CONTENT_LIMIT = 40 // コンテンツ一覧の取得件数
+export const FETCH_ENTRY_LIMIT = 40 // エントリー一覧の取得件数
 
 export const LINE_ACCOUNT_URL = 'https://lin.ee/0bg9YWn' // LINE公式アカウントのURL
 
@@ -38,7 +39,8 @@ export const RESPONSE_MESSAGE = {
   CONTENT_ALREADY_EXISTS: '既にコンテンツが存在します',
   CONTENT_NOT_FOUND: 'コンテンツが見つかりません',
 
-  ENTRY_SUCCESS: 'エントリーしました',
+  ENTRY_CREATE_SUCCESS: 'エントリーしました',
+  ENTRY_UPDATE_SUCCESS: 'エントリー情報を更新しました',
 
   IMAGE_BAD_REQUEST: '画像が正しく登録されていません',
   IMAGE_UPLOAD_SUCCESS: '画像をアップロードしました',
@@ -112,4 +114,12 @@ export const WEEKDAY = {
   4: '木',
   5: '金',
   6: '土',
+} as const
+
+export const ENTRY_STATUS = {
+  PENDING: '未対応',
+  IN_PROGRESS: '調整中',
+  FIXED: '確定済',
+  COMPLETED: '実施済',
+  CANCELED: 'キャンセル',
 } as const

@@ -14,7 +14,7 @@ export const entryContent = async (userId: string, contentId: string): Promise<A
       },
     })
 
-    return createSuccessResponse(RESPONSE_MESSAGE.ENTRY_SUCCESS, 201)
+    return createSuccessResponse(RESPONSE_MESSAGE.ENTRY_CREATE_SUCCESS, 201)
   } catch (error) {
     console.error('[ERROR] entryContent >>>', error)
     return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)

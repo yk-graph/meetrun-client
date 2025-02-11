@@ -34,7 +34,7 @@ async function ProgramCategoryPanel() {
   const sortedPrograms = Object.values(filteredPrograms).sort((a, b) => b.total - a.total)
 
   // プログラムの総数
-  const totalPrograms = programs.length
+  const totalPrograms = programs.length || 0
 
   return (
     <AdminPanelContainer title={`現在の登録プログラム ${totalPrograms}件`}>

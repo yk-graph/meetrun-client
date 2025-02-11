@@ -13,6 +13,7 @@ export { createContent } from './contents/create-content'
 export { deleteContent } from './contents/delete-content'
 // entries
 export { entryContent } from './entries/entry-content'
+export { updateEntryStatus } from './entries/update-entry-status'
 // gyms
 export { createGym } from './gyms/create-gym'
 export { updateGym } from './gyms/update-gym'
