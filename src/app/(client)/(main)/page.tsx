@@ -1,14 +1,12 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 import { Suspense } from 'react'
-
-import { MapPinned } from 'lucide-react'
 
 import { TopSearchContentButton } from '@/components/action'
 import { Heading, LoadingDot } from '@/components/common'
 import { ParallaxContainer, ParallaxContentsContainer } from '@/components/container'
 
+import TopGymSection from './_server/top-gym-section'
 import TopProgramSection from './_server/top-program-section'
 import TopUserSection from './_server/top-user-section'
 
@@ -46,19 +44,10 @@ export default async function TopPage() {
       </section>
 
       {/* gym */}
-      <ParallaxContentsContainer title="MeetRun Gym" height={320}>
-        <div className="flex flex-col items-center gap-y-4">
-          <p className="text-sm text-white text-center leading-6">
-            MeetRunでは全国の公園や広場を<span className="font-hPro6">&quot;アウトドアフィットネスジム&quot;</span>
-            として活用して様々なプログラムを提供しています。
-            <br />
-            自宅や職場の近くのジムを探して気になる運動プログラムに参加してみましょう！
-          </p>
-          <Link href="/gyms" prefetch className="flex items-center gap-x-4 text-white">
-            <MapPinned size={20} />
-            ジムを探す
-          </Link>
-        </div>
+      <ParallaxContentsContainer title="MeetRun Gym" height={640}>
+        <Suspense fallback={<LoadingDot />}>
+          <TopGymSection />
+        </Suspense>
       </ParallaxContentsContainer>
 
       {/* member */}
