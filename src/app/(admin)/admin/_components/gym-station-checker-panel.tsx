@@ -1,19 +1,20 @@
 'use client'
 
-import { AdminPanelContainer } from '@/components/container'
-import { AdminPanelRow } from '@/components/row'
-import { useFetcher } from '@/hooks'
-import { convertStationCodeToName } from '@/utils'
+import { useState } from 'react'
 
 import { Check } from 'lucide-react'
 
+import { LoadingDot } from '@/components/common'
+import { AdminPanelContainer } from '@/components/container'
+import { AdminPanelRow } from '@/components/row'
 import { Button } from '@/components/ui/button'
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { useFetcher } from '@/hooks'
 import { cn } from '@/lib/utils'
+import { convertStationCodeToName } from '@/utils'
 
 import LineData from '@/data/line.json'
-import { useState } from 'react'
 
 const GymStationCheckerPanel = () => {
   const { fetchGymStationsByLine } = useFetcher()
@@ -75,15 +76,17 @@ const GymStationCheckerPanel = () => {
         </Popover>
 
         {/* ジム一覧 */}
-        {gymStations &&
-          !isLoading &&
+        {gymStations && !isLoading ? (
           gymStations.map((station) => (
             <AdminPanelRow
               key={station.stationCode}
               title={convertStationCodeToName(station.stationCode) as string}
               result={station.gym ? '登録済み' : '未登録'}
             />
-          ))}
+          ))
+        ) : (
+          <LoadingDot height={'xs'} />
+        )}
       </div>
     </AdminPanelContainer>
   )
