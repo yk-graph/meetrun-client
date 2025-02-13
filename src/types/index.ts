@@ -10,6 +10,7 @@ export { type EntryAdminIndexResponse } from './entry'
 export {
   type AdminGymAreaPanelType,
   type GetGymLocationsResult,
+  type GetRegisteredStationGym,
   type GymIndexResponse,
   type GymIndexSearchParams,
   type GymLocation,

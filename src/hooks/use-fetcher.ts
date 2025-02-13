@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import useSWR from 'swr'
 
-import { GymLocation, SelectOptionType, UserType } from '@/types'
+import { GetRegisteredStationGym, GymLocation, SelectOptionType, UserType } from '@/types'
 
 // keyはuseSWR()の第１引数で渡されたURL
 async function fetcher(key: string) {
@@ -21,6 +21,15 @@ export function useFetcher() {
     return { gymLocations: data, error, isLoading }
   }
 
+  // 路線名からジムの情報を取得する
+  const fetchGymStationsByLine = (lineCode: number | undefined) => {
+    const { data, error, isLoading } = useSWR<GetRegisteredStationGym[]>(
+      lineCode ? `/api/gyms/check/${lineCode}` : null,
+      fetcher,
+    )
+    return { gymStations: data, error, isLoading }
+  }
+
   // プログラム提供者の情報をセレクトボックスで表示する形式で取得する
   const fetchCreatorItems = () => {
     const { data, error, isLoading } = useSWR<UserType[]>('/api/creators', fetcher)
@@ -30,5 +39,5 @@ export function useFetcher() {
     return { creatorItems, error, isLoading }
   }
 
-  return { fetchUserByName, fetchGymLocations, fetchCreatorItems }
+  return { fetchUserByName, fetchGymLocations, fetchGymStationsByLine, fetchCreatorItems }
 }

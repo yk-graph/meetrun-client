@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 
 import { LoadingDot } from '@/components/common'
 
+import GymStationCheckerPanel from './_components/gym-station-checker-panel'
 import EntryNewArrivalPanel from './_server/entry-new-arrival-panel'
 import GymAreaPanel from './_server/gym-area-panel'
 import ProgramCategoryPanel from './_server/program-category-panel'
@@ -23,6 +24,13 @@ export default async function AdminPage() {
           <GymAreaPanel />
         </Suspense>
 
+        {/* 登録ジムチェッカー */}
+        <Suspense fallback={<LoadingDot />}>
+          <GymStationCheckerPanel />
+        </Suspense>
+      </div>
+
+      <div className="flex flex-col gap-y-8 w-[calc(50%-16px)]">
         {/* 登録プログラム */}
         <Suspense fallback={<LoadingDot />}>
           <ProgramCategoryPanel />
@@ -31,13 +39,6 @@ export default async function AdminPage() {
         {/* 登録ユーザー */}
         <Suspense fallback={<LoadingDot />}>
           <UserNewArrivalPanel />
-        </Suspense>
-      </div>
-
-      {/* 新着登録ユーザー */}
-      <div className="w-[calc(50%-16px)]">
-        <Suspense fallback={<LoadingDot />}>
-          <ProgramCategoryPanel />
         </Suspense>
       </div>
     </div>

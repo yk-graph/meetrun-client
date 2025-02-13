@@ -47,6 +47,9 @@ export type GetGymLocationsResult = {
   success: boolean
 }
 
+// この型は GET /api/gym/line-check/:lineCode のレスポンスの型
+export type GetRegisteredStationGym = { stationCode: number; gym: Gym | null }
+
 export type AdminGymAreaPanelType = Record<
   number,
   {
