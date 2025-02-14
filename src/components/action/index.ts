@@ -1,3 +1,4 @@
+export { AdminIndexMenuButton } from './admin-index-menu-button'
 export { ConnectContentButton } from './connect-content-button'
 export { DisconnectContentButton } from './disconnect-content-button'
 export { EntryContentButton } from './entry-content-button'

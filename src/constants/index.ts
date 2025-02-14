@@ -24,6 +24,7 @@ export const RESPONSE_MESSAGE = {
   GYM_CREATE_SUCCESS: 'ジムを作成しました',
   GYM_UPDATE_SUCCESS: 'ジムを更新しました',
   GYM_CREATE_FAILED: 'ジムの作成に失敗しました',
+  GYM_DUPLICATE_SUCCESS: `ジムを複製しました\n必ず編集画面からジム情報を更新してください`,
   GYM_NOT_FOUND: 'ジムが見つかりませんでした',
   GYM_ID_REQUIRED: 'ジムIDが必要です',
 

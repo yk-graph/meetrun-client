@@ -14,6 +14,7 @@ import {
   convertStationCodeToName,
   generateGymIndexQuery,
 } from '@/utils'
+import { AdminIndexMenuButton } from '@/components/action'
 
 async function fetchGyms(searchParams: GymIndexSearchParams): Promise<GymIndexResponse[]> {
   const query = generateGymIndexQuery(searchParams)
@@ -105,18 +106,23 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
               </div>
             </TableCell>
             <TableCell>
-              <div className="flex gap-x-2 w-28">
-                <Button size={'sm'} variant={'outline'}>
-                  <Link prefetch href={`/gyms/${gym.id}`}>
-                    詳細
-                  </Link>
-                </Button>
-                <Button size={'sm'}>
-                  <Link prefetch href={`/admin/gyms/${gym.id}/edit`}>
-                    編集
-                  </Link>
-                </Button>
-              </div>
+              <AdminIndexMenuButton
+                items={[
+                  {
+                    label: '詳細',
+                    href: `/gyms/${gym.id}`,
+                  },
+                  {
+                    label: '編集',
+                    href: `/admin/gyms/${gym.id}/edit`,
+                  },
+                  {
+                    label: 'コピー',
+                    actionCopyType: 'gym',
+                    actionCopyId: gym.id,
+                  },
+                ]}
+              />
             </TableCell>
           </TableRow>
         ))}

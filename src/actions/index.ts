@@ -16,6 +16,7 @@ export { entryContent } from './entries/entry-content'
 export { updateEntryStatus } from './entries/update-entry-status'
 // gyms
 export { createGym } from './gyms/create-gym'
+export { duplicateGym } from './gyms/duplicate-gym'
 export { updateGym } from './gyms/update-gym'
 // images
 export { uploadGoogleStorage } from './images/upload-google-storage'
