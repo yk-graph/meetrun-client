@@ -26,7 +26,7 @@ const GymStationCheckerPanel = () => {
   const { gymStations, isLoading } = fetchGymStationsByLine(stationId)
 
   return (
-    <AdminPanelContainer title={'登録ジムチェッカー'}>
+    <AdminPanelContainer title={'登録ジムチェッカー'} className="max-h-[600px]">
       <div className="space-y-2">
         {/* 検索UI */}
         <Popover open={open} onOpenChange={setOpen}>
@@ -76,7 +76,8 @@ const GymStationCheckerPanel = () => {
         </Popover>
 
         {/* ジム一覧 */}
-        {gymStations && !isLoading ? (
+        {!isLoading ? (
+          gymStations &&
           gymStations.map((station) => (
             <AdminPanelRow
               key={station.stationCode}

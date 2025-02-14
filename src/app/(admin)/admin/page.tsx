@@ -24,13 +24,6 @@ export default async function AdminPage() {
           <GymAreaPanel />
         </Suspense>
 
-        {/* 登録ジムチェッカー */}
-        <Suspense fallback={<LoadingDot />}>
-          <GymStationCheckerPanel />
-        </Suspense>
-      </div>
-
-      <div className="flex flex-col gap-y-8 w-[calc(50%-16px)]">
         {/* 登録プログラム */}
         <Suspense fallback={<LoadingDot />}>
           <ProgramCategoryPanel />
@@ -39,6 +32,13 @@ export default async function AdminPage() {
         {/* 登録ユーザー */}
         <Suspense fallback={<LoadingDot />}>
           <UserNewArrivalPanel />
+        </Suspense>
+      </div>
+
+      <div className="flex flex-col gap-y-8 w-[calc(50%-16px)]">
+        {/* 登録ジムチェッカー */}
+        <Suspense fallback={<LoadingDot />}>
+          <GymStationCheckerPanel />
         </Suspense>
       </div>
     </div>
