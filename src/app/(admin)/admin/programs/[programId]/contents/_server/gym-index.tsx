@@ -2,9 +2,9 @@ import { AdminClearAllGymsButton, AdminSelectAllGymsButton } from '@/components/
 import { AdminH2Heading } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { ContentIndexResponse, GymIndexResponse, GymIndexSearchParams } from '@/types'
+import { generateGymIndexQuery } from '@/utils'
 
 import GymIndexContents from '../_components/gym-index-contents'
-import { generateGymIndexQuery } from '@/utils'
 
 interface Props {
   programId: string

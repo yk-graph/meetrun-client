@@ -11,8 +11,8 @@ import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 interface Props {
   gym: GymIndexResponse
   programId: string
-  checked: boolean
-  handleCheck: (gymId: string) => void
+  checked?: boolean
+  handleCheck?: (gymId: string) => void
   actionType: 'connect' | 'disconnect'
 }
 
@@ -20,7 +20,9 @@ export const GymContentRow = ({ gym, programId, checked, handleCheck, actionType
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-x-4">
-        <Checkbox value={gym.id} checked={checked} onCheckedChange={() => handleCheck(gym.id)} />
+        {checked && handleCheck && (
+          <Checkbox value={gym.id} checked={checked} onCheckedChange={() => handleCheck(gym.id)} />
+        )}
         <Link href={`/admin/gyms/${gym.id}/edit`} className="flex items-center gap-x-4">
           <div className="relative h-12 w-24 rounded-md overflow-hidden">
             <Image

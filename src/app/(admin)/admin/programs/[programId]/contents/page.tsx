@@ -3,7 +3,7 @@ import { Suspense } from 'react'
 import { LoadingDot } from '@/components/common'
 import { GymIndexSearchParams } from '@/types'
 
-import CurrentProgramContents from './_server/current-program-contents'
+import ConnectedGymIndex from './_server/connected-gym-index'
 import GymIndex from './_server/gym-index'
 import GymSearch from './_server/gym-search'
 
@@ -20,7 +20,7 @@ export default async function AdminProgramContentsPage({
       <div className="space-y-8">
         {/* 連携済みのジム */}
         <Suspense fallback={<LoadingDot />}>
-          <CurrentProgramContents programId={params.programId} />
+          <ConnectedGymIndex programId={params.programId} />
         </Suspense>
         {/* ジム絞り込み */}
         <Suspense fallback={<LoadingDot />}>
