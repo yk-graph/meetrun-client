@@ -2,7 +2,7 @@
 
 import { useCallback } from 'react'
 
-import { GymContentRow } from '@/components/row'
+import { GymContentCheckboxRow } from '@/components/row'
 import { useSelectedGymStore } from '@/stores'
 import { GymIndexResponse } from '@/types'
 
@@ -22,7 +22,7 @@ const GymIndexContents = ({ gyms, programId }: Props) => {
   )
 
   return gyms.map((gym) => (
-    <GymContentRow
+    <GymContentCheckboxRow
       key={gym.id}
       gym={gym}
       programId={programId}

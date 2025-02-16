@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { useSelectedGymStore } from '@/stores'
 
-export const AdminClearAllGymsButton = () => {
+export const ClearAllGymsButton = () => {
   const { clearAllGyms } = useSelectedGymStore()
 
   const handleClickClearAll = () => {

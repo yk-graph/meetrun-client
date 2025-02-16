@@ -10,6 +10,7 @@ export { register } from './auth/register'
 export { updatePassword } from './auth/update-password'
 // contents
 export { createContent } from './contents/create-content'
+export { createContents } from './contents/create-contents'
 export { deleteContent } from './contents/delete-content'
 // entries
 export { entryContent } from './entries/entry-content'

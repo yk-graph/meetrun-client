@@ -1,28 +1,20 @@
-'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
 
 import { ConnectContentButton, DisconnectContentButton } from '@/components/action'
-import { Checkbox } from '@/components/ui/checkbox'
 import { GymIndexResponse } from '@/types'
 import { convertCityCodeToName, convertPrefectureCodeToName } from '@/utils'
 
 interface Props {
   gym: GymIndexResponse
   programId: string
-  checked?: boolean
-  handleCheck?: (gymId: string) => void
   actionType: 'connect' | 'disconnect'
 }
 
-export const GymContentRow = ({ gym, programId, checked, handleCheck, actionType }: Props) => {
+export const GymContentRow = ({ gym, programId, actionType }: Props) => {
   return (
     <div className="flex items-center justify-between">
-      <div className="flex items-center gap-x-4">
-        {checked && handleCheck && (
-          <Checkbox value={gym.id} checked={checked} onCheckedChange={() => handleCheck(gym.id)} />
-        )}
+      <div className="flex items-center gap-x-8">
         <Link href={`/admin/gyms/${gym.id}/edit`} className="flex items-center gap-x-4">
           <div className="relative h-12 w-24 rounded-md overflow-hidden">
             <Image

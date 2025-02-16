@@ -1,4 +1,5 @@
 export { AdminPanelRow } from './admin-panel-row'
+export { GymContentCheckboxRow } from './gym-content-checkbox-row'
 export { GymContentRow } from './gym-content-row'
 export { InfoRow } from './info-row'
 export { ProgramContentRow } from './program-content-row'

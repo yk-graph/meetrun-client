@@ -7,7 +7,7 @@ interface Props {
   gymIds: string[]
 }
 
-export const AdminSelectAllGymsButton = ({ gymIds }: Props) => {
+export const SelectAllGymsButton = ({ gymIds }: Props) => {
   const { selectAllGyms } = useSelectedGymStore()
 
   const handleClickSelectAll = () => {

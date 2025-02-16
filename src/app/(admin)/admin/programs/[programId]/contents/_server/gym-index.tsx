@@ -1,6 +1,5 @@
-import { AdminClearAllGymsButton, AdminSelectAllGymsButton } from '@/components/action'
+import { ClearAllGymsButton, ConnectAllContentButton, SelectAllGymsButton } from '@/components/action'
 import { AdminH2Heading } from '@/components/common'
-import { Button } from '@/components/ui/button'
 import { ContentIndexResponse, GymIndexResponse, GymIndexSearchParams } from '@/types'
 import { generateGymIndexQuery } from '@/utils'
 
@@ -37,9 +36,9 @@ async function GymIndex({ programId, searchParams }: Props) {
         title="ジム一覧"
         subContents={
           <div className="flex gap-x-4">
-            <AdminSelectAllGymsButton gymIds={gymIds} />
-            <AdminClearAllGymsButton />
-            <Button size={'sm'}>一括連携</Button>
+            <SelectAllGymsButton gymIds={gymIds} />
+            <ClearAllGymsButton />
+            <ConnectAllContentButton programId={programId} />
           </div>
         }
       />
