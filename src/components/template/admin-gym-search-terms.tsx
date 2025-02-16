@@ -1,6 +1,6 @@
 'use client'
 
-import { useRouter, useSearchParams } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useMemo, useState } from 'react'
 
 import { SquareCheckButton } from '@/components/common'
@@ -20,8 +20,9 @@ interface Props {
   staffItems: SelectOptionType[]
 }
 
-const GymSearchTerms = ({ staffItems }: Props) => {
+export const AdminGymSearchTerms = ({ staffItems }: Props) => {
   const searchParams = useSearchParams()
+  const pathname = usePathname()
   const router = useRouter()
 
   const prefectureCode = searchParams.get('prefectureCode')
@@ -181,7 +182,7 @@ const GymSearchTerms = ({ staffItems }: Props) => {
       order: order || undefined,
     })
 
-    router.push(`/admin/gyms?${query}`)
+    router.push(`${pathname}?${query}`)
   }
 
   const hancleReset = () => {
@@ -197,7 +198,7 @@ const GymSearchTerms = ({ staffItems }: Props) => {
     setSelectedKeyword('')
     setSelectedPage('')
 
-    router.push('/admin/gyms')
+    router.push(pathname)
   }
 
   return (
@@ -291,5 +292,3 @@ const GymSearchTerms = ({ staffItems }: Props) => {
     </div>
   )
 }
-
-export default GymSearchTerms

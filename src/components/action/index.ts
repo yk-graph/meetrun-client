@@ -1,4 +1,6 @@
+export { AdminClearAllGymsButton } from './admin-clear-all-gyms-button'
 export { AdminIndexMenuButton } from './admin-index-menu-button'
+export { AdminSelectAllGymsButton } from './admin-select-all-gyms-button'
 export { ConnectContentButton } from './connect-content-button'
 export { DisconnectContentButton } from './disconnect-content-button'
 export { EntryContentButton } from './entry-content-button'

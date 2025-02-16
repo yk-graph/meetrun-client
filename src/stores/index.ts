@@ -1,3 +1,6 @@
+// admin
+export { useSelectedGymStore } from './admin/use-selected-gym-store'
+// modal
 export { useContentSearchModal } from './modal/use-content-search-modal'
 export { useEntryContentModal } from './modal/use-entry-content-modal'
 export { useLoginModal } from './modal/use-login-modal'

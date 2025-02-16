@@ -2,8 +2,8 @@ import Link from 'next/link'
 
 import { Link as LinkIcon } from 'lucide-react'
 
+import { AdminIndexMenuButton } from '@/components/action'
 import { Avatar } from '@/components/common'
-import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { GymIndexResponse, GymIndexSearchParams } from '@/types'
@@ -14,7 +14,6 @@ import {
   convertStationCodeToName,
   generateGymIndexQuery,
 } from '@/utils'
-import { AdminIndexMenuButton } from '@/components/action'
 
 async function fetchGyms(searchParams: GymIndexSearchParams): Promise<GymIndexResponse[]> {
   const query = generateGymIndexQuery(searchParams)

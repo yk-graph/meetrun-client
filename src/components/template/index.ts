@@ -1,3 +1,4 @@
+export { AdminGymSearchTerms } from './admin-gym-search-terms'
 export { AdminHeader } from './admin-header'
 export { AdminSidebar } from './admin-sidebar'
 export { Footer } from './footer'
