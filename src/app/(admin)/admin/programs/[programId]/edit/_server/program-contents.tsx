@@ -4,8 +4,8 @@ import { GymContentRow } from '@/components/row'
 import { Button } from '@/components/ui/button'
 import { ContentIndexResponse } from '@/types'
 
-async function fetchContents(gymId: string): Promise<ContentIndexResponse[]> {
-  const res = await fetch(`${process.env.API_URL}/contents?gymId=${gymId}`, {
+async function fetchContents(programId: string): Promise<ContentIndexResponse[]> {
+  const res = await fetch(`${process.env.API_URL}/contents?programId=${programId}`, {
     cache: 'no-store',
   })
 
@@ -24,9 +24,11 @@ async function ProgramContents({ programId }: { programId: string }) {
         </Button>
       </div>
       {!!contents.length ? (
-        contents.map((content) => (
-          <GymContentRow key={content.id} gym={content.gym} programId={programId} actionType="disconnect" />
-        ))
+        <div className="max-h-80 overflow-y-auto space-y-4">
+          {contents.map((content) => (
+            <GymContentRow key={content.id} gym={content.gym} programId={programId} actionType="disconnect" />
+          ))}
+        </div>
       ) : (
         <p className="text-sm text-stone-500">連携済みのジムはありません</p>
       )}

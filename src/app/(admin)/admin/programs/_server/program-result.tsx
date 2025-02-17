@@ -2,8 +2,8 @@ import Link from 'next/link'
 
 import { Link as LinkIcon } from 'lucide-react'
 
+import { AdminIndexMenuButton } from '@/components/action'
 import { Avatar } from '@/components/common'
-import { Button } from '@/components/ui/button'
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { PROGRAM_CATEGORY } from '@/constants'
@@ -84,18 +84,22 @@ async function ProgramResult({ ...props }: ProgramIndexSearchParams) {
               </div>
             </TableCell>
             <TableCell>
-              <div className="flex gap-x-2 w-28">
-                <Button size={'sm'} variant={'outline'}>
-                  <Link prefetch href={`/programs/${program.id}`}>
-                    詳細
-                  </Link>
-                </Button>
-                <Button size={'sm'}>
-                  <Link prefetch href={`/admin/programs/${program.id}/edit`}>
-                    編集
-                  </Link>
-                </Button>
-              </div>
+              <AdminIndexMenuButton
+                items={[
+                  {
+                    label: '詳細',
+                    href: `/programs/${program.id}`,
+                  },
+                  {
+                    label: '編集',
+                    href: `/admin/programs/${program.id}/edit`,
+                  },
+                  {
+                    label: 'ジム連携',
+                    href: `/admin/programs/${program.id}/contents`,
+                  },
+                ]}
+              />
             </TableCell>
           </TableRow>
         ))}

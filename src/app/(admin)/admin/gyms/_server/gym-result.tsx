@@ -116,6 +116,10 @@ async function GymResult({ ...props }: GymIndexSearchParams) {
                     href: `/admin/gyms/${gym.id}/edit`,
                   },
                   {
+                    label: 'プログラム連携',
+                    href: `/admin/gyms/${gym.id}/contents`,
+                  },
+                  {
                     label: 'コピー',
                     actionCopyType: 'gym',
                     actionCopyId: gym.id,
