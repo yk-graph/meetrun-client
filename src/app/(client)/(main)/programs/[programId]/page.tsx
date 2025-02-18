@@ -55,9 +55,9 @@ export default async function ProgramDetailPage({ params }: Props) {
         <div className="absolute z-10 inset-0 bg-black/25" />
         <div className="absolute z-10 inset-0 my-auto h-fit w-fit flex flex-col gap-y-2 m-container">
           <p className="text-white/75 font-hPro6">{PROGRAM_CATEGORY[program.category]}</p>
-          <h2 className="sm:leading-10 text-xl sm:text-2xl text-white font-hPro6 whitespace-pre-wrap">
+          <h1 className="sm:leading-10 text-xl sm:text-2xl text-white font-hPro6 whitespace-pre-wrap">
             {program.title}
-          </h2>
+          </h1>
           <div className="h-[1px] w-20 bg-white" />
           <p className="text-white font-hPro6">{program.fee}</p>
         </div>

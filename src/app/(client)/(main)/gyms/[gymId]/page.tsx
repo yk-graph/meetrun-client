@@ -56,8 +56,8 @@ export default async function GymDetailPage({ params }: Props) {
       <section className="relative h-svh w-full">
         <div className="absolute z-10 inset-0 bg-black/25" />
         <div className="absolute z-10 inset-0 my-auto h-fit w-fit flex flex-col gap-y-2 m-container">
-          <h2 className="text-lg text-white/75 font-bold">{gym.name}</h2>
-          <p className="sm:leading-10 text-xl sm:text-2xl text-white font-hPro6 whitespace-pre-wrap">{gym.subName}</p>
+          <p className="text-lg text-white/75 font-bold">{gym.name}</p>
+          <h1 className="sm:leading-10 text-xl sm:text-2xl text-white font-hPro6 whitespace-pre-wrap">{gym.subName}</h1>
           <p className="text-lg text-white font-hPro6">in {gym.location}</p>
         </div>
       </section>
