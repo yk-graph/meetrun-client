@@ -10,8 +10,10 @@ import { type UserSchemaType } from '@/validations'
 
 export const createUser = async (values: UserSchemaType): Promise<ActionResponse<string>> => {
   try {
-    const existingUser = await prisma.user.findUnique({
-      where: { email: values.email },
+    const existingUser = await prisma.user.findFirst({
+      where: {
+        OR: [{ email: values.email }, { tel: values.tel }],
+      },
     })
 
     // すでに登録されているユーザーが存在する場合
