@@ -12,18 +12,22 @@ export { updatePassword } from './auth/update-password'
 export { createContent } from './contents/create-content'
 export { createContents } from './contents/create-contents'
 export { deleteContent } from './contents/delete-content'
+export { getContentIds } from './contents/get-content-ids'
 // entries
 export { entryContent } from './entries/entry-content'
 export { updateEntryStatus } from './entries/update-entry-status'
 // gyms
 export { createGym } from './gyms/create-gym'
 export { duplicateGym } from './gyms/duplicate-gym'
+export { getGymIds } from './gyms/get-gym-ids'
 export { updateGym } from './gyms/update-gym'
 // images
 export { uploadGoogleStorage } from './images/upload-google-storage'
 // programs
 export { createProgram } from './programs/create-program'
+export { getProgramIds } from './programs/get-program-ids'
 export { updateProgram } from './programs/update-program'
 // users
 export { createUser } from './users/create-user'
+export { getUsertIds } from './users/get-user-ids'
 export { updateUser } from './users/update-user'
