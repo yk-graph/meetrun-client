@@ -15,6 +15,7 @@ import { GymMapInputForm } from './gym-map-input-form'
 import { GymRecommendInputForm } from './gym-recommend-input-form'
 import { GymStaffInputForm } from './gym-staff-input-form'
 import { GymStationInputForm } from './gym-station-input-form'
+import { GridContainer } from '@/components/container'
 
 export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
   const form = useFormContext<GymSchemaType>()
@@ -149,6 +150,17 @@ export const GymForm = ({ type }: { type: 'create' | 'update' }) => {
           placeholder="ジムまでのアクセス, 近隣の施設情報, ジムの特徴など"
           description="改行はそのまま反映されます"
         />
+
+        <GridContainer minmax={320} gap={4}>
+          {/* 公園の情報 *リンク */}
+          <TextInput name="locatinLink" label="公園の情報" description="公園情報のリンクURL *任意" />
+
+          {/* SNSリンク *リンク */}
+          <TextInput name="snsLink" label="SNSリンク" description="SNSのリンクURL *任意" />
+
+          {/* 外部リンク *リンク */}
+          <TextInput name="externalLink" label="外部リンク" description="その他リンクURL（SNSでも可） *任意" />
+        </GridContainer>
 
         {/* ロケーション情報 */}
         <GymMapInputForm defaultLat={form.getValues('lat')} defaultLng={form.getValues('lng')} />

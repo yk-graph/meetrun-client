@@ -33,6 +33,9 @@ export const CreateGymProvider: FC<PropsWithChildren> = ({ children }) => {
       location: '',
       lat: 35.681236, // Tokyo Station
       lng: 139.7673068, // Tokyo Station
+      locatinLink: undefined,
+      snsLink: undefined,
+      externalLink: undefined,
       staffs: [],
       stations: [],
       recommends: [],

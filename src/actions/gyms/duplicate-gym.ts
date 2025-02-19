@@ -35,6 +35,9 @@ export const duplicateGym = async (id: string): Promise<ActionResponse<string>> 
         cityCode: existingGym.cityCode,
         lat: existingGym.lat,
         lng: existingGym.lng,
+        locatinLink: existingGym.locatinLink,
+        snsLink: existingGym.snsLink,
+        externalLink: existingGym.externalLink,
         metaTitle: existingGym.metaTitle,
         metaDescription: existingGym.metaDescription,
         staffs: {

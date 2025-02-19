@@ -39,6 +39,9 @@ export const UpdateGymProvider = ({ gym, children }: Props) => {
       location: gym.location,
       lat: Number(gym.lat),
       lng: Number(gym.lng),
+      locatinLink: gym.locatinLink,
+      snsLink: gym.snsLink,
+      externalLink: gym.externalLink,
       staffs: gym.staffs.map(({ user }) => user.id),
       stations: gym.stations.map(({ companyCode, lineCode, stationCode }) => ({
         companyCode: companyCode.toString(),

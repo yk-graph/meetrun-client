@@ -30,6 +30,9 @@ export const GymSchema = z.object({
     .refine((val) => !isNaN(val), {
       message: '有効な数値である必要があります',
     }),
+  locatinLink: z.string().nullable().optional(), // 公園の情報 *リンク
+  snsLink: z.string().nullable().optional(), // sns情報 *リンク
+  externalLink: z.string().nullable().optional(), // その他 *リンク
   metaTitle: z.string().min(1, 'SEOのタイトルの入力は必須です').max(40, '40文字以内で入力してください'),
   metaDescription: z.string().min(1, 'SEOのディスクリプションの入力は必須です').max(80, '80文字以内で入力してください'),
   staffs: z.array(z.string()).min(1, 'ジムスタッフの登録は必須です'),
