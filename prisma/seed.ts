@@ -4,10 +4,12 @@ import contentDate from './data/content.json'
 import gymData from './data/gym.json'
 import programData from './data/program.json'
 import userData from './data/user.json'
+import entryData from './data/entry.json'
+import matchData from './data/match.json'
 
 const prisma = new PrismaClient()
 
-// 1. Users 2. ActiveAreas
+// 1. Users 2. ActiveAreas 3. Stories
 async function createUsers() {
   for (const data of userData) {
     await prisma.user.create({
@@ -30,7 +32,7 @@ async function createUsers() {
   }
 }
 
-// 3. Gyms 4. Staffs 5. Stations 6. Recommends
+// 4. Gyms 5. Staffs 6. Stations 7. Recommends
 async function createGyms() {
   for (const data of gymData) {
     await prisma.gym.create({
@@ -67,7 +69,7 @@ async function createGyms() {
   }
 }
 
-// 7. Programs 8. Notes
+// 8. Programs 9. Notes
 async function createPrograms() {
   for (const data of programData) {
     await prisma.program.create({
@@ -89,7 +91,7 @@ async function createPrograms() {
   }
 }
 
-// 9. Contents
+// 10. Contents
 async function createContents() {
   for (const data of contentDate) {
     await prisma.content.create({
@@ -100,12 +102,36 @@ async function createContents() {
   }
 }
 
+// 11. Entries
+// async function createEntries() {
+//   for (const data of entryData) {
+//     await prisma.entry.create({
+//       data: {
+//         ...data,
+//       },
+//     })
+//   }
+// }
+
+// 12. Mathes
+// async function createMatches() {
+//   for (const data of matchData) {
+//     await prisma.match.create({
+//       data: {
+//         ...data,
+//       },
+//     })
+//   }
+// }
+
 // Tips: ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
-  // await createUsers()
-  // await createGyms()
-  // await createPrograms()
-  // await createContents()
+  await createUsers()
+  await createGyms()
+  await createPrograms()
+  await createContents()
+  // await createEntries()
+  // await createMatches()
 }
 
 main()

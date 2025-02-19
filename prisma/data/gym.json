@@ -42,8 +42,8 @@
         "title": "東綾瀬公園",
         "body": "広い敷地：ジョギングコースや遊歩道が整備され、四季折々の木々や草花を楽しめます。\n\n池や芝生エリア：ピクニックやのんびりとした散策に最適です。",
         "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/cc78ac1b-9c76-49bb-856f-aa226c5d036c",
-        "createdAt": "2025-02-11T02:22:15.838Z",
-        "updatedAt": "2025-02-11T02:22:15.838Z"
+        "createdAt": "2025-02-16T07:49:54.561Z",
+        "updatedAt": "2025-02-16T07:49:54.561Z"
       },
       {
         "id": 7,
@@ -51,8 +51,8 @@
         "title": "綾瀬川の自然",
         "body": "綾瀬川沿いには緑豊かな遊歩道が整備されており、春には桜が咲き誇ります。\n\nウォーキングやサイクリングに最適\n川沿いのベンチでのんびりできる\n水鳥や魚などの生き物を観察できる",
         "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/4e6b43c2-6a0d-4b56-9999-c9d88bd4c564",
-        "createdAt": "2025-02-11T02:22:15.838Z",
-        "updatedAt": "2025-02-11T02:22:15.838Z"
+        "createdAt": "2025-02-16T07:49:54.561Z",
+        "updatedAt": "2025-02-16T07:49:54.561Z"
       }
     ]
   },
@@ -105,8 +105,8 @@
         "title": "隅田川沿いの景観と散策",
         "body": "南千住は隅田川に面しており、川沿いの遊歩道が整備されています。\n朝や夕方の散歩、ジョギング、自転車での移動に最適です。\n春には桜が咲き、花見を楽しむことができます。",
         "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/09269e56-ea54-41ba-a308-9345810c27de",
-        "createdAt": "2025-02-11T02:22:17.467Z",
-        "updatedAt": "2025-02-11T02:22:17.467Z"
+        "createdAt": "2025-02-16T07:49:55.733Z",
+        "updatedAt": "2025-02-16T07:49:55.733Z"
       },
       {
         "id": 4,
@@ -114,8 +114,8 @@
         "title": "汐入公園",
         "body": "隅田川沿いに広がる大規模な公園で、緑が豊かです。\n芝生広場、遊具、スポーツ施設があり、家族連れやピクニックにも最適。\n川辺に面しており、夕日を眺めるのにもぴったり。",
         "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/33a0dd98-9d83-47c1-b350-59fc4ae1129f",
-        "createdAt": "2025-02-11T02:22:17.467Z",
-        "updatedAt": "2025-02-11T02:22:17.467Z"
+        "createdAt": "2025-02-16T07:49:55.733Z",
+        "updatedAt": "2025-02-16T07:49:55.733Z"
       }
     ]
   },
@@ -194,8 +194,8 @@
         "title": "中川沿いの自然",
         "body": "亀有エリアには中川が流れており、川沿いには遊歩道が整備されています。春には桜が咲き誇り、秋には紅葉が楽しめる自然スポットです。ジョギングやサイクリングをする人も多く、四季折々の風景を楽しめます。",
         "imageUrl": "https://storage.googleapis.com/meetrun-test/gym-recommends/f8516ca5-39cd-4239-a6fb-7de78f99dc5b",
-        "createdAt": "2025-02-11T02:22:21.711Z",
-        "updatedAt": "2025-02-11T02:22:21.711Z"
+        "createdAt": "2025-02-16T07:49:57.386Z",
+        "updatedAt": "2025-02-16T07:49:57.386Z"
       }
     ]
   },
@@ -1142,6 +1142,44 @@
     "recommends": []
   },
   {
+    "id": "OExCdTXffo",
+    "name": "MeetRun阿佐ヶ谷",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "阿佐ヶ谷中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "阿佐ヶ谷中央公園",
+    "prefectureCode": 13,
+    "cityCode": 13115,
+    "lat": "35.70942",
+    "lng": "139.638127",
+    "metaTitle": "MeetRun阿佐ヶ谷",
+    "metaDescription": "MeetRun阿佐ヶ谷",
+    "createdAt": "2025-02-07T08:39:49.562Z",
+    "updatedAt": "2025-02-07T08:39:49.562Z",
+    "staffs": [
+      {
+        "gymId": "OExCdTXffo",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "OExCdTXffo",
+        "companyCode": 2,
+        "lineCode": 11313,
+        "stationCode": 1131305
+      },
+      {
+        "gymId": "OExCdTXffo",
+        "companyCode": 2,
+        "lineCode": 11312,
+        "stationCode": 1131216
+      }
+    ],
+    "recommends": []
+  },
+  {
     "id": "FjRCvOsHms",
     "name": "MeetRun御徒町",
     "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
@@ -1462,8 +1500,8 @@
         "title": "荒川河川敷",
         "body": "荒川の河川敷は、開放的な景観が広がり、散策やジョギングに最適な場所です。特に、テレビドラマ『3年B組金八先生』のロケ地としても知られています。毎年7月には「足立の花火」が開催され、多くの人々が訪れます。",
         "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
-        "createdAt": "2025-02-12T08:33:20.069Z",
-        "updatedAt": "2025-02-12T08:33:20.069Z"
+        "createdAt": "2025-02-16T07:50:15.290Z",
+        "updatedAt": "2025-02-16T07:50:15.290Z"
       },
       {
         "id": 2,
@@ -1471,8 +1509,8 @@
         "title": "隅田川テラス",
         "body": "隅田川沿いに整備されたテラスは、水辺の散策路として親しまれています。川沿いを歩きながら、四季折々の風景を楽しむことができます。",
         "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
-        "createdAt": "2025-02-12T08:33:20.069Z",
-        "updatedAt": "2025-02-12T08:33:20.069Z"
+        "createdAt": "2025-02-16T07:50:15.290Z",
+        "updatedAt": "2025-02-16T07:50:15.290Z"
       }
     ]
   },
@@ -1674,44 +1712,6 @@
         "companyCode": 2,
         "lineCode": 11312,
         "stationCode": 1131214
-      }
-    ],
-    "recommends": []
-  },
-  {
-    "id": "OExCdTXffo",
-    "name": "MeetRun阿佐ヶ谷",
-    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
-    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
-    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
-    "info": "阿佐ヶ谷中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
-    "location": "阿佐ヶ谷中央公園",
-    "prefectureCode": 13,
-    "cityCode": 13115,
-    "lat": "35.70942",
-    "lng": "139.638127",
-    "metaTitle": "MeetRun阿佐ヶ谷",
-    "metaDescription": "MeetRun阿佐ヶ谷",
-    "createdAt": "2025-02-07T08:39:49.562Z",
-    "updatedAt": "2025-02-07T08:39:49.562Z",
-    "staffs": [
-      {
-        "gymId": "OExCdTXffo",
-        "userId": "MKitamura"
-      }
-    ],
-    "stations": [
-      {
-        "gymId": "OExCdTXffo",
-        "companyCode": 2,
-        "lineCode": 11313,
-        "stationCode": 1131305
-      },
-      {
-        "gymId": "OExCdTXffo",
-        "companyCode": 2,
-        "lineCode": 11312,
-        "stationCode": 1131216
       }
     ],
     "recommends": []
@@ -2165,6 +2165,38 @@
     "recommends": []
   },
   {
+    "id": "LRdAbPYWkk",
+    "name": "MeetRun武蔵小金井",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "小金井公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "小金井公園周辺",
+    "prefectureCode": 13,
+    "cityCode": 13210,
+    "lat": "35.71656",
+    "lng": "139.517711",
+    "metaTitle": "MeetRun武蔵小金井",
+    "metaDescription": "MeetRun武蔵小金井",
+    "createdAt": "2025-02-12T08:48:30.984Z",
+    "updatedAt": "2025-02-12T08:48:30.984Z",
+    "staffs": [
+      {
+        "gymId": "LRdAbPYWkk",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "LRdAbPYWkk",
+        "companyCode": 2,
+        "lineCode": 11312,
+        "stationCode": 1131223
+      }
+    ],
+    "recommends": []
+  },
+  {
     "id": "x8cJMcbEsD",
     "name": "MeetRun有楽町",
     "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
@@ -2426,38 +2458,6 @@
         "companyCode": 2,
         "lineCode": 11311,
         "stationCode": 1131120
-      }
-    ],
-    "recommends": []
-  },
-  {
-    "id": "LRdAbPYWkk",
-    "name": "MeetRun武蔵小金井",
-    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
-    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。\n\n都会の喧騒を離れ、鳥のさえずりや風の音に包まれながら、自分自身と向き合い、集中力を高めることができます。心身ともに健やかな状態を目指せる、理想的なトレーニング環境です。",
-    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
-    "info": "小金井公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
-    "location": "小金井公園周辺",
-    "prefectureCode": 13,
-    "cityCode": 13210,
-    "lat": "35.71656",
-    "lng": "139.517711",
-    "metaTitle": "MeetRun武蔵小金井",
-    "metaDescription": "MeetRun武蔵小金井",
-    "createdAt": "2025-02-12T08:48:30.984Z",
-    "updatedAt": "2025-02-12T08:48:30.984Z",
-    "staffs": [
-      {
-        "gymId": "LRdAbPYWkk",
-        "userId": "MKitamura"
-      }
-    ],
-    "stations": [
-      {
-        "gymId": "LRdAbPYWkk",
-        "companyCode": 2,
-        "lineCode": 11312,
-        "stationCode": 1131223
       }
     ],
     "recommends": []
@@ -5834,6 +5834,5302 @@
         "companyCode": 2,
         "lineCode": 11303,
         "stationCode": 1130305
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "9TC13PI7YM",
+    "name": "MeetRun平間",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "平間公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "平間公園",
+    "prefectureCode": 14,
+    "cityCode": 14133,
+    "lat": "35.55776",
+    "lng": "139.677392",
+    "metaTitle": "MeetRun平間",
+    "metaDescription": "MeetRun平間",
+    "createdAt": "2025-02-17T04:28:27.107Z",
+    "updatedAt": "2025-02-17T04:30:44.448Z",
+    "staffs": [
+      {
+        "gymId": "9TC13PI7YM",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "9TC13PI7YM",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130305
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "NaYJok7a0t",
+    "name": "MeetRun向河原",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "多摩川緑地（下沼部地区）中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "多摩川緑地下沼部地区",
+    "prefectureCode": 14,
+    "cityCode": 14133,
+    "lat": "35.575998",
+    "lng": "139.670952",
+    "metaTitle": "MeetRun向河原",
+    "metaDescription": "MeetRun向河原",
+    "createdAt": "2025-02-17T10:13:36.733Z",
+    "updatedAt": "2025-02-17T10:15:29.770Z",
+    "staffs": [
+      {
+        "gymId": "NaYJok7a0t",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "NaYJok7a0t",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130306
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "Uh1r73hCNK",
+    "name": "MeetRun菊名",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "菊名池公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "菊名池公園",
+    "prefectureCode": 14,
+    "cityCode": 14109,
+    "lat": "35.500526",
+    "lng": "139.632833",
+    "metaTitle": "MeetRun菊名",
+    "metaDescription": "MeetRun菊名",
+    "createdAt": "2025-02-18T10:50:28.885Z",
+    "updatedAt": "2025-02-18T10:52:51.677Z",
+    "staffs": [
+      {
+        "gymId": "Uh1r73hCNK",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Uh1r73hCNK",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600116
+      },
+      {
+        "gymId": "Uh1r73hCNK",
+        "companyCode": 2,
+        "lineCode": 11306,
+        "stationCode": 1130603
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "U3TKEXurcI",
+    "name": "MeetRun宿河原",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "川崎市緑化センター中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "川崎市緑化センター",
+    "prefectureCode": 14,
+    "cityCode": 14135,
+    "lat": "35.612986",
+    "lng": "139.584392",
+    "metaTitle": "MeetRun宿河原",
+    "metaDescription": "MeetRun宿河原",
+    "createdAt": "2025-02-17T10:27:52.517Z",
+    "updatedAt": "2025-02-17T10:29:21.817Z",
+    "staffs": [
+      {
+        "gymId": "U3TKEXurcI",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "U3TKEXurcI",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130313
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "oUVaBau4x8",
+    "name": "MeetRun津田山",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "県立東高根森林公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "県立東高根森林公園",
+    "prefectureCode": 14,
+    "cityCode": 14134,
+    "lat": "35.604415",
+    "lng": "139.586815",
+    "metaTitle": "MeetRun津田山",
+    "metaDescription": "MeetRun津田山",
+    "createdAt": "2025-02-17T10:25:21.682Z",
+    "updatedAt": "2025-02-17T10:26:14.458Z",
+    "staffs": [
+      {
+        "gymId": "oUVaBau4x8",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "oUVaBau4x8",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130311
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "UFDmcOt7Q2",
+    "name": "MeetRun武蔵中原",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "等々力緑地ふるさとの森中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "等々力緑地",
+    "prefectureCode": 14,
+    "cityCode": 14133,
+    "lat": "35.588894",
+    "lng": "139.649394",
+    "metaTitle": "MeetRun武蔵中原",
+    "metaDescription": "MeetRun武蔵中原",
+    "createdAt": "2025-02-17T10:18:36.945Z",
+    "updatedAt": "2025-02-17T10:21:10.136Z",
+    "staffs": [
+      {
+        "gymId": "UFDmcOt7Q2",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "UFDmcOt7Q2",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130308
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "oNej5eKiOd",
+    "name": "MeetRun武蔵新城",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "等々力緑地ふるさとの森中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "等々力緑地",
+    "prefectureCode": 14,
+    "cityCode": 14133,
+    "lat": "35.588894",
+    "lng": "139.649394",
+    "metaTitle": "MeetRun武蔵新城",
+    "metaDescription": "MeetRun武蔵新城",
+    "createdAt": "2025-02-17T10:21:19.024Z",
+    "updatedAt": "2025-02-17T10:22:26.900Z",
+    "staffs": [
+      {
+        "gymId": "oNej5eKiOd",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "oNej5eKiOd",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130309
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "klC9tIfZx1",
+    "name": "MeetRun溝ノ口",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "県立東高根森林公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "県立東高根森林公園",
+    "prefectureCode": 14,
+    "cityCode": 14134,
+    "lat": "35.604415",
+    "lng": "139.586815",
+    "metaTitle": "MeetRun武蔵溝ノ口",
+    "metaDescription": "MeetRun武蔵溝ノ口",
+    "createdAt": "2025-02-17T10:22:33.751Z",
+    "updatedAt": "2025-02-17T10:25:15.617Z",
+    "staffs": [
+      {
+        "gymId": "klC9tIfZx1",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "klC9tIfZx1",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130310
+      },
+      {
+        "gymId": "klC9tIfZx1",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600418
+      },
+      {
+        "gymId": "klC9tIfZx1",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600310
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "UyxxOV35Uw",
+    "name": "MeetRun久地",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "県立東高根森林公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "県立東高根森林公園",
+    "prefectureCode": 14,
+    "cityCode": 14134,
+    "lat": "35.604415",
+    "lng": "139.586815",
+    "metaTitle": "MeetRun久地",
+    "metaDescription": "MeetRun久地",
+    "createdAt": "2025-02-17T10:26:20.031Z",
+    "updatedAt": "2025-02-17T10:27:45.045Z",
+    "staffs": [
+      {
+        "gymId": "UyxxOV35Uw",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "UyxxOV35Uw",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130312
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "ZtBoP0i50s",
+    "name": "MeetRun登戸",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "稲田多摩川公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "稲田多摩川公園",
+    "prefectureCode": 14,
+    "cityCode": 14135,
+    "lat": "35.623159",
+    "lng": "139.568922",
+    "metaTitle": "MeetRun登戸",
+    "metaDescription": "MeetRun登戸",
+    "createdAt": "2025-02-17T10:29:45.887Z",
+    "updatedAt": "2025-02-17T10:31:03.116Z",
+    "staffs": [
+      {
+        "gymId": "ZtBoP0i50s",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "ZtBoP0i50s",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130314
+      },
+      {
+        "gymId": "ZtBoP0i50s",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500118
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "z9JVFCFYcS",
+    "name": "MeetRun中野島",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "中野島中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "中野島中央公園",
+    "prefectureCode": 14,
+    "cityCode": 14135,
+    "lat": "35.631177",
+    "lng": "139.561267",
+    "metaTitle": "MeetRun中野島",
+    "metaDescription": "MeetRun中野島",
+    "createdAt": "2025-02-17T10:31:10.561Z",
+    "updatedAt": "2025-02-17T10:32:06.568Z",
+    "staffs": [
+      {
+        "gymId": "z9JVFCFYcS",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "z9JVFCFYcS",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130315
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "W6yZ2jTYqo",
+    "name": "MeetRun武蔵小杉",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "多摩川緑地（下沼部地区）中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "多摩川緑地下沼部地区",
+    "prefectureCode": 14,
+    "cityCode": 14133,
+    "lat": "35.575998",
+    "lng": "139.670952",
+    "metaTitle": "MeetRun武蔵小杉",
+    "metaDescription": "MeetRun武蔵小杉",
+    "createdAt": "2025-02-17T10:15:41.832Z",
+    "updatedAt": "2025-02-18T10:43:50.372Z",
+    "staffs": [
+      {
+        "gymId": "W6yZ2jTYqo",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "W6yZ2jTYqo",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130307
+      },
+      {
+        "gymId": "W6yZ2jTYqo",
+        "companyCode": 2,
+        "lineCode": 11308,
+        "stationCode": 1130819
+      },
+      {
+        "gymId": "W6yZ2jTYqo",
+        "companyCode": 2,
+        "lineCode": 11333,
+        "stationCode": 1133315
+      },
+      {
+        "gymId": "W6yZ2jTYqo",
+        "companyCode": 19,
+        "lineCode": 29003,
+        "stationCode": 2900308
+      },
+      {
+        "gymId": "W6yZ2jTYqo",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600211
+      },
+      {
+        "gymId": "W6yZ2jTYqo",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600111
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "qla7gWyauL",
+    "name": "MeetRun稲田堤",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "川崎市営稲田公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "川崎市営稲田公園",
+    "prefectureCode": 14,
+    "cityCode": 14135,
+    "lat": "35.637278",
+    "lng": "139.537738",
+    "metaTitle": "MeetRun稲田堤",
+    "metaDescription": "MeetRun稲田堤",
+    "createdAt": "2025-02-17T10:32:12.631Z",
+    "updatedAt": "2025-02-17T10:33:33.181Z",
+    "staffs": [
+      {
+        "gymId": "qla7gWyauL",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "qla7gWyauL",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130316
+      },
+      {
+        "gymId": "qla7gWyauL",
+        "companyCode": 14,
+        "lineCode": 24002,
+        "stationCode": 2400203
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "x0r7rbtM16",
+    "name": "MeetRun矢野口",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "多摩川緑地（菅地区）中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "多摩川緑地（菅地区）",
+    "prefectureCode": 14,
+    "cityCode": 14135,
+    "lat": "35.641632",
+    "lng": "139.526517",
+    "metaTitle": "MeetRun矢野口",
+    "metaDescription": "MeetRun矢野口",
+    "createdAt": "2025-02-17T10:33:39.810Z",
+    "updatedAt": "2025-02-17T10:35:06.846Z",
+    "staffs": [
+      {
+        "gymId": "x0r7rbtM16",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "x0r7rbtM16",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130317
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "6jHAimJFzP",
+    "name": "MeetRun稲城長沼",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "稲城北緑地公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "稲城北緑地公園",
+    "prefectureCode": 13,
+    "cityCode": 13225,
+    "lat": "35.649552",
+    "lng": "139.503704",
+    "metaTitle": "MeetRun稲城長沼",
+    "metaDescription": "MeetRun稲城長沼",
+    "createdAt": "2025-02-17T10:35:15.654Z",
+    "updatedAt": "2025-02-17T10:36:43.342Z",
+    "staffs": [
+      {
+        "gymId": "6jHAimJFzP",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "6jHAimJFzP",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130318
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "eiOOIgRMRm",
+    "name": "MeetRun南多摩",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "大丸公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "大丸公園",
+    "prefectureCode": 13,
+    "cityCode": 13225,
+    "lat": "35.647154",
+    "lng": "139.487093",
+    "metaTitle": "MeetRun南多摩",
+    "metaDescription": "MeetRun南多摩",
+    "createdAt": "2025-02-17T10:36:50.123Z",
+    "updatedAt": "2025-02-17T10:38:07.265Z",
+    "staffs": [
+      {
+        "gymId": "eiOOIgRMRm",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "eiOOIgRMRm",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130319
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "JwZKiLj8ll",
+    "name": "MeetRun府中本町",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "矢崎町防災公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "矢崎町防災公園",
+    "prefectureCode": 13,
+    "cityCode": 13206,
+    "lat": "35.663483",
+    "lng": "139.477267",
+    "metaTitle": "MeetRun府中本町",
+    "metaDescription": "MeetRun府中本町",
+    "createdAt": "2025-02-17T10:38:14.393Z",
+    "updatedAt": "2025-02-17T10:40:07.694Z",
+    "staffs": [
+      {
+        "gymId": "JwZKiLj8ll",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "JwZKiLj8ll",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130320
+      },
+      {
+        "gymId": "JwZKiLj8ll",
+        "companyCode": 2,
+        "lineCode": 11305,
+        "stationCode": 1130501
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "6XTS4dcYB9",
+    "name": "MeetRun分倍河原",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "寿中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "寿中央公園",
+    "prefectureCode": 13,
+    "cityCode": 13206,
+    "lat": "35.674983",
+    "lng": "139.476564",
+    "metaTitle": "MeetRun分倍河原",
+    "metaDescription": "MeetRun分倍河原",
+    "createdAt": "2025-02-17T10:40:13.422Z",
+    "updatedAt": "2025-02-17T10:42:03.434Z",
+    "staffs": [
+      {
+        "gymId": "6XTS4dcYB9",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "6XTS4dcYB9",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130321
+      },
+      {
+        "gymId": "6XTS4dcYB9",
+        "companyCode": 14,
+        "lineCode": 24001,
+        "stationCode": 2400125
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "vZ9IcehQsn",
+    "name": "MeetRun西府",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "懸垂公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "懸垂公園",
+    "prefectureCode": 13,
+    "cityCode": 13206,
+    "lat": "35.674983",
+    "lng": "139.476564",
+    "metaTitle": "MeetRun西府",
+    "metaDescription": "MeetRun西府",
+    "createdAt": "2025-02-17T10:42:08.658Z",
+    "updatedAt": "2025-02-17T10:43:52.423Z",
+    "staffs": [
+      {
+        "gymId": "vZ9IcehQsn",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "vZ9IcehQsn",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130329
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "9IyvIVkpw6",
+    "name": "MeetRun谷保",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "国立市立城山公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "国立市立城山公園",
+    "prefectureCode": 13,
+    "cityCode": 13215,
+    "lat": "35.678615",
+    "lng": "139.436527",
+    "metaTitle": "MeetRun谷保",
+    "metaDescription": "MeetRun谷保",
+    "createdAt": "2025-02-17T10:43:58.142Z",
+    "updatedAt": "2025-02-17T10:45:15.029Z",
+    "staffs": [
+      {
+        "gymId": "9IyvIVkpw6",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "9IyvIVkpw6",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130322
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "qo2CMOXlZQ",
+    "name": "MeetRun川崎新町",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "渡田新町公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "渡田新町公園",
+    "prefectureCode": 14,
+    "cityCode": 14131,
+    "lat": "35.522665",
+    "lng": "139.699062",
+    "metaTitle": "MeetRun川崎新町",
+    "metaDescription": "MeetRun川崎新町",
+    "createdAt": "2025-02-17T10:51:05.048Z",
+    "updatedAt": "2025-02-17T10:56:24.724Z",
+    "staffs": [
+      {
+        "gymId": "qo2CMOXlZQ",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "qo2CMOXlZQ",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130327
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "0hBK2hMfoM",
+    "name": "MeetRun矢川",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "矢川上公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "矢川上公園",
+    "prefectureCode": 13,
+    "cityCode": 13215,
+    "lat": "35.687844",
+    "lng": "139.432356",
+    "metaTitle": "MeetRun矢川",
+    "metaDescription": "MeetRun矢川",
+    "createdAt": "2025-02-17T10:46:07.747Z",
+    "updatedAt": "2025-02-17T10:47:09.481Z",
+    "staffs": [
+      {
+        "gymId": "0hBK2hMfoM",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "0hBK2hMfoM",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130323
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "qrJGp7roAz",
+    "name": "MeetRun妙蓮寺",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "菊名池公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "菊名池公園",
+    "prefectureCode": 14,
+    "cityCode": 14109,
+    "lat": "35.500526",
+    "lng": "139.632833",
+    "metaTitle": "MeetRun妙蓮寺",
+    "metaDescription": "MeetRun妙蓮寺",
+    "createdAt": "2025-02-18T10:52:57.832Z",
+    "updatedAt": "2025-02-18T10:54:01.313Z",
+    "staffs": [
+      {
+        "gymId": "qrJGp7roAz",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "qrJGp7roAz",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600117
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "EB4cWOnGKr",
+    "name": "MeetRun西国立",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "矢川緑地保全地域中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "矢川緑地保全地域",
+    "prefectureCode": 13,
+    "cityCode": 13202,
+    "lat": "35.687993",
+    "lng": "139.42482",
+    "metaTitle": "MeetRun西国立",
+    "metaDescription": "MeetRun西国立",
+    "createdAt": "2025-02-17T10:47:19.444Z",
+    "updatedAt": "2025-02-17T10:49:38.747Z",
+    "staffs": [
+      {
+        "gymId": "EB4cWOnGKr",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "EB4cWOnGKr",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130324
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "SyhKt9PmXm",
+    "name": "MeetRun八丁畷",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "渡田新町公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "渡田新町公園",
+    "prefectureCode": 14,
+    "cityCode": 14131,
+    "lat": "35.522665",
+    "lng": "139.699062",
+    "metaTitle": "MeetRun八丁畷",
+    "metaDescription": "MeetRun八丁畷",
+    "createdAt": "2025-02-17T10:49:43.741Z",
+    "updatedAt": "2025-02-17T10:54:38.241Z",
+    "staffs": [
+      {
+        "gymId": "SyhKt9PmXm",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "SyhKt9PmXm",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130326
+      },
+      {
+        "gymId": "SyhKt9PmXm",
+        "companyCode": 17,
+        "lineCode": 27001,
+        "stationCode": 2700116
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "Kt7Vlw1C7u",
+    "name": "MeetRun白楽",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "白幡池公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "白幡池公園",
+    "prefectureCode": 14,
+    "cityCode": 14102,
+    "lat": "35.491851",
+    "lng": "139.627785",
+    "metaTitle": "MeetRun白楽",
+    "metaDescription": "MeetRun白楽",
+    "createdAt": "2025-02-18T10:54:06.889Z",
+    "updatedAt": "2025-02-18T10:55:03.025Z",
+    "staffs": [
+      {
+        "gymId": "Kt7Vlw1C7u",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Kt7Vlw1C7u",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600118
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "ntgbsHDN50",
+    "name": "MeetRun東白楽",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "白楽公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "白楽公園",
+    "prefectureCode": 14,
+    "cityCode": 14102,
+    "lat": "35.485313",
+    "lng": "139.629134",
+    "metaTitle": "MeetRun東白楽",
+    "metaDescription": "MeetRun東白楽",
+    "createdAt": "2025-02-18T10:55:08.894Z",
+    "updatedAt": "2025-02-18T10:56:38.546Z",
+    "staffs": [
+      {
+        "gymId": "ntgbsHDN50",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "ntgbsHDN50",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600119
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "XRcyNvTq2j",
+    "name": "MeetRun反町",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "反町公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "反町公園",
+    "prefectureCode": 14,
+    "cityCode": 14102,
+    "lat": "35.475731",
+    "lng": "139.628813",
+    "metaTitle": "MeetRun反町",
+    "metaDescription": "MeetRun反町",
+    "createdAt": "2025-02-18T10:56:45.529Z",
+    "updatedAt": "2025-02-18T10:57:27.839Z",
+    "staffs": [
+      {
+        "gymId": "XRcyNvTq2j",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "XRcyNvTq2j",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600120
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "quqMsa8hZN",
+    "name": "MeetRun奥沢",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "洗足池公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "洗足池公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.602904",
+    "lng": "139.690383",
+    "metaTitle": "MeetRun奥沢",
+    "metaDescription": "MeetRun奥沢",
+    "createdAt": "2025-02-18T23:44:28.041Z",
+    "updatedAt": "2025-02-18T23:46:20.163Z",
+    "staffs": [
+      {
+        "gymId": "quqMsa8hZN",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "quqMsa8hZN",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600207
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "NV3tTznJkF",
+    "name": "MeetRun大井町",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "しながわ中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "しながわ中央公園",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.609636",
+    "lng": "139.728152",
+    "metaTitle": "MeetRun大井町",
+    "metaDescription": "MeetRun大井町",
+    "createdAt": "2025-02-18T23:46:25.018Z",
+    "updatedAt": "2025-02-18T23:50:00.723Z",
+    "staffs": [
+      {
+        "gymId": "NV3tTznJkF",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "NV3tTznJkF",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600401
+      },
+      {
+        "gymId": "NV3tTznJkF",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133228
+      },
+      {
+        "gymId": "NV3tTznJkF",
+        "companyCode": 149,
+        "lineCode": 99337,
+        "stationCode": 9933707
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "wn6vsUMmgL",
+    "name": "MeetRun小田栄",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "小田公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "小田公園",
+    "prefectureCode": 14,
+    "cityCode": 14131,
+    "lat": "35.509922",
+    "lng": "139.698837",
+    "metaTitle": "MeetRun小田栄",
+    "metaDescription": "MeetRun小田栄",
+    "createdAt": "2025-02-17T10:56:35.748Z",
+    "updatedAt": "2025-02-17T10:57:31.299Z",
+    "staffs": [
+      {
+        "gymId": "wn6vsUMmgL",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "wn6vsUMmgL",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130330
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "iAppKzPnal",
+    "name": "MeetRun浜川崎",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "小田公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "小田公園",
+    "prefectureCode": 14,
+    "cityCode": 14131,
+    "lat": "35.509922",
+    "lng": "139.698837",
+    "metaTitle": "MeetRun浜川崎",
+    "metaDescription": "MeetRun浜川崎",
+    "createdAt": "2025-02-17T10:57:39.796Z",
+    "updatedAt": "2025-02-17T10:59:07.104Z",
+    "staffs": [
+      {
+        "gymId": "iAppKzPnal",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "iAppKzPnal",
+        "companyCode": 2,
+        "lineCode": 11303,
+        "stationCode": 1130328
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "7raUyZHuFL",
+    "name": "MeetRun南新宿",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "新宿中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "新宿中央公園",
+    "prefectureCode": 13,
+    "cityCode": 13113,
+    "lat": "35.689301",
+    "lng": "139.689898",
+    "metaTitle": "MeetRun南新宿",
+    "metaDescription": "MeetRun南新宿",
+    "createdAt": "2025-02-17T21:32:25.866Z",
+    "updatedAt": "2025-02-17T21:33:52.902Z",
+    "staffs": [
+      {
+        "gymId": "7raUyZHuFL",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "7raUyZHuFL",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500102
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "tfd5H8a4Sf",
+    "name": "MeetRun代々木八幡",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "代々木公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "代々木公園",
+    "prefectureCode": 13,
+    "cityCode": 13113,
+    "lat": "35.670065",
+    "lng": "139.694966",
+    "metaTitle": "MeetRun代々木八幡",
+    "metaDescription": "MeetRun代々木八幡",
+    "createdAt": "2025-02-17T21:35:08.211Z",
+    "updatedAt": "2025-02-17T21:35:53.006Z",
+    "staffs": [
+      {
+        "gymId": "tfd5H8a4Sf",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "tfd5H8a4Sf",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500104
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "H4fPqpdbei",
+    "name": "MeetRun参宮橋",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "代々木公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "代々木公園",
+    "prefectureCode": 13,
+    "cityCode": 13113,
+    "lat": "35.670065",
+    "lng": "139.694966",
+    "metaTitle": "MeetRun参宮橋",
+    "metaDescription": "MeetRun参宮橋",
+    "createdAt": "2025-02-17T21:34:01.224Z",
+    "updatedAt": "2025-02-17T21:36:18.248Z",
+    "staffs": [
+      {
+        "gymId": "H4fPqpdbei",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "H4fPqpdbei",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500103
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "ZjZyq2jAAi",
+    "name": "MeetRun代々木上原",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "代々木公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "代々木公園",
+    "prefectureCode": 13,
+    "cityCode": 13113,
+    "lat": "35.670065",
+    "lng": "139.694966",
+    "metaTitle": "MeetRun代々木上原",
+    "metaDescription": "MeetRun代々木上原",
+    "createdAt": "2025-02-17T21:36:49.603Z",
+    "updatedAt": "2025-02-17T21:38:00.779Z",
+    "staffs": [
+      {
+        "gymId": "ZjZyq2jAAi",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "ZjZyq2jAAi",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500105
+      },
+      {
+        "gymId": "ZjZyq2jAAi",
+        "companyCode": 18,
+        "lineCode": 28005,
+        "stationCode": 2800520
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "iRCModDTgV",
+    "name": "MeetRun東北沢",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "駒場公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "駒場公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.66188",
+    "lng": "139.680247",
+    "metaTitle": "MeetRun東北沢",
+    "metaDescription": "MeetRun東北沢",
+    "createdAt": "2025-02-17T21:38:26.488Z",
+    "updatedAt": "2025-02-17T21:39:32.196Z",
+    "staffs": [
+      {
+        "gymId": "iRCModDTgV",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "iRCModDTgV",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500106
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "GTGoQRllMN",
+    "name": "MeetRun下北沢",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "羽根木公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "羽根木公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.658809",
+    "lng": "139.654834",
+    "metaTitle": "MeetRun下北沢",
+    "metaDescription": "MeetRun下北沢",
+    "createdAt": "2025-02-17T22:09:56.521Z",
+    "updatedAt": "2025-02-17T22:11:20.252Z",
+    "staffs": [
+      {
+        "gymId": "GTGoQRllMN",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "GTGoQRllMN",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500107
+      },
+      {
+        "gymId": "GTGoQRllMN",
+        "companyCode": 14,
+        "lineCode": 24006,
+        "stationCode": 2400605
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "G9pvhY742u",
+    "name": "MeetRun世田谷代田",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "羽根木公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "羽根木公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.658809",
+    "lng": "139.654834",
+    "metaTitle": "MeetRun世田谷代田",
+    "metaDescription": "MeetRun世田谷代田",
+    "createdAt": "2025-02-17T22:11:25.584Z",
+    "updatedAt": "2025-02-17T22:12:17.748Z",
+    "staffs": [
+      {
+        "gymId": "G9pvhY742u",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "G9pvhY742u",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500108
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "3uNL93bDMv",
+    "name": "MeetRun梅ヶ丘",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "羽根木公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "羽根木公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.658809",
+    "lng": "139.654834",
+    "metaTitle": "MeetRun梅ヶ丘",
+    "metaDescription": "MeetRun梅ヶ丘",
+    "createdAt": "2025-02-17T22:12:23.585Z",
+    "updatedAt": "2025-02-17T22:12:58.380Z",
+    "staffs": [
+      {
+        "gymId": "3uNL93bDMv",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "3uNL93bDMv",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500109
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "B5dNobavUY",
+    "name": "MeetRun横浜",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "高島中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "高島中央公園",
+    "prefectureCode": 14,
+    "cityCode": 14103,
+    "lat": "35.461998",
+    "lng": "139.630501",
+    "metaTitle": "MeetRun横浜",
+    "metaDescription": "MeetRun横浜",
+    "createdAt": "2025-02-18T10:57:35.097Z",
+    "updatedAt": "2025-02-18T11:01:41.448Z",
+    "staffs": [
+      {
+        "gymId": "B5dNobavUY",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "B5dNobavUY",
+        "companyCode": 2,
+        "lineCode": 11301,
+        "stationCode": 1130105
+      },
+      {
+        "gymId": "B5dNobavUY",
+        "companyCode": 2,
+        "lineCode": 11332,
+        "stationCode": 1133235
+      },
+      {
+        "gymId": "B5dNobavUY",
+        "companyCode": 2,
+        "lineCode": 11307,
+        "stationCode": 1130701
+      },
+      {
+        "gymId": "B5dNobavUY",
+        "companyCode": 2,
+        "lineCode": 11308,
+        "stationCode": 1130806
+      },
+      {
+        "gymId": "B5dNobavUY",
+        "companyCode": 2,
+        "lineCode": 11333,
+        "stationCode": 1133310
+      },
+      {
+        "gymId": "B5dNobavUY",
+        "companyCode": 130,
+        "lineCode": 99316,
+        "stationCode": 9931613
+      },
+      {
+        "gymId": "B5dNobavUY",
+        "companyCode": 124,
+        "lineCode": 99310,
+        "stationCode": 9931001
+      },
+      {
+        "gymId": "B5dNobavUY",
+        "companyCode": 17,
+        "lineCode": 27001,
+        "stationCode": 2700126
+      },
+      {
+        "gymId": "B5dNobavUY",
+        "companyCode": 19,
+        "lineCode": 29001,
+        "stationCode": 2900101
+      },
+      {
+        "gymId": "B5dNobavUY",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600121
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "WpDp03cODS",
+    "name": "MeetRun経堂",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "希望丘公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "希望丘公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.658777",
+    "lng": "139.617766",
+    "metaTitle": "MeetRun経堂",
+    "metaDescription": "MeetRun経堂",
+    "createdAt": "2025-02-17T22:13:56.862Z",
+    "updatedAt": "2025-02-17T22:15:53.512Z",
+    "staffs": [
+      {
+        "gymId": "WpDp03cODS",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "WpDp03cODS",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500111
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "B9qHrkmFVA",
+    "name": "MeetRun豪徳寺",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "羽根木公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "羽根木公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.658809",
+    "lng": "139.654834",
+    "metaTitle": "MeetRun豪徳寺",
+    "metaDescription": "MeetRun豪徳寺",
+    "createdAt": "2025-02-17T22:13:05.650Z",
+    "updatedAt": "2025-02-17T22:17:16.747Z",
+    "staffs": [
+      {
+        "gymId": "B9qHrkmFVA",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "B9qHrkmFVA",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500110
+      },
+      {
+        "gymId": "B9qHrkmFVA",
+        "companyCode": 16,
+        "lineCode": 26007,
+        "stationCode": 2600708
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "CxKCRK9V43",
+    "name": "MeetRun千歳船橋",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "砧公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "砧公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.630101",
+    "lng": "139.618434",
+    "metaTitle": "MeetRun千歳船橋",
+    "metaDescription": "MeetRun千歳船橋",
+    "createdAt": "2025-02-17T22:17:21.539Z",
+    "updatedAt": "2025-02-17T22:18:37.345Z",
+    "staffs": [
+      {
+        "gymId": "CxKCRK9V43",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "CxKCRK9V43",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500112
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "73nHYiQaDm",
+    "name": "MeetRun成城学園前",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "世田谷区立きたみふれあい広場中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "きたみふれあい広場",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.6422",
+    "lng": "139.587595",
+    "metaTitle": "MeetRun成城学園前",
+    "metaDescription": "MeetRun成城学園前",
+    "createdAt": "2025-02-17T22:19:47.560Z",
+    "updatedAt": "2025-02-17T22:21:13.843Z",
+    "staffs": [
+      {
+        "gymId": "73nHYiQaDm",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "73nHYiQaDm",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500114
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "tYseg1MBuw",
+    "name": "MeetRun祖師ヶ谷大蔵",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "砧公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "砧公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.630101",
+    "lng": "139.618434",
+    "metaTitle": "MeetRun祖師ヶ谷大蔵",
+    "metaDescription": "MeetRun祖師ヶ谷大蔵",
+    "createdAt": "2025-02-17T22:18:52.859Z",
+    "updatedAt": "2025-02-17T22:21:48.383Z",
+    "staffs": [
+      {
+        "gymId": "tYseg1MBuw",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "tYseg1MBuw",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500113
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "aJfKlozPiW",
+    "name": "MeetRun狛江",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "狛江市立西河原公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "狛江市立西河原公園",
+    "prefectureCode": 13,
+    "cityCode": 13219,
+    "lat": "35.632677",
+    "lng": "139.566974",
+    "metaTitle": "MeetRun狛江",
+    "metaDescription": "MeetRun狛江",
+    "createdAt": "2025-02-17T22:23:29.900Z",
+    "updatedAt": "2025-02-17T22:24:43.209Z",
+    "staffs": [
+      {
+        "gymId": "aJfKlozPiW",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "aJfKlozPiW",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500116
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "71KXhvg4wS",
+    "name": "MeetRun喜多見",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "世田谷区立きたみふれあい広場中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "きたみふれあい広場",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.6422",
+    "lng": "139.587595",
+    "metaTitle": "MeetRun喜多見",
+    "metaDescription": "MeetRun喜多見",
+    "createdAt": "2025-02-17T22:21:52.913Z",
+    "updatedAt": "2025-02-17T22:25:08.347Z",
+    "staffs": [
+      {
+        "gymId": "71KXhvg4wS",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "71KXhvg4wS",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500115
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "YXXInmtZbf",
+    "name": "MeetRun和泉多摩川",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "和泉多摩川河川敷中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "和泉多摩川河川敷",
+    "prefectureCode": 13,
+    "cityCode": 13219,
+    "lat": "35.623388",
+    "lng": "139.57483",
+    "metaTitle": "MeetRun和泉多摩川",
+    "metaDescription": "MeetRun和泉多摩川",
+    "createdAt": "2025-02-17T22:25:13.499Z",
+    "updatedAt": "2025-02-17T22:26:40.315Z",
+    "staffs": [
+      {
+        "gymId": "YXXInmtZbf",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "YXXInmtZbf",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500117
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "7mxNqBq45J",
+    "name": "MeetRun向ヶ丘遊園",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "生田緑地中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "生田緑地",
+    "prefectureCode": 14,
+    "cityCode": 14135,
+    "lat": "35.609176",
+    "lng": "139.559601",
+    "metaTitle": "MeetRun向ヶ丘遊園",
+    "metaDescription": "MeetRun向ヶ丘遊園",
+    "createdAt": "2025-02-17T22:27:27.213Z",
+    "updatedAt": "2025-02-17T22:28:41.381Z",
+    "staffs": [
+      {
+        "gymId": "7mxNqBq45J",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "7mxNqBq45J",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500119
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "cgLLY34bKG",
+    "name": "MeetRun生田",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "生田緑地中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "生田緑地",
+    "prefectureCode": 14,
+    "cityCode": 14135,
+    "lat": "35.609176",
+    "lng": "139.559601",
+    "metaTitle": "MeetRun生田",
+    "metaDescription": "MeetRun生田",
+    "createdAt": "2025-02-17T22:28:46.680Z",
+    "updatedAt": "2025-02-17T22:29:28.204Z",
+    "staffs": [
+      {
+        "gymId": "cgLLY34bKG",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "cgLLY34bKG",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500120
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "aTTg2nlk1k",
+    "name": "MeetRun柿生",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "みんなの丘公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "みんなの丘公園",
+    "prefectureCode": 14,
+    "cityCode": 14137,
+    "lat": "35.584386",
+    "lng": "139.494419",
+    "metaTitle": "MeetRun柿生",
+    "metaDescription": "MeetRun柿生",
+    "createdAt": "2025-02-17T22:38:17.133Z",
+    "updatedAt": "2025-02-17T22:39:29.019Z",
+    "staffs": [
+      {
+        "gymId": "aTTg2nlk1k",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "aTTg2nlk1k",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500124
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "D9QaPNmWtK",
+    "name": "MeetRun新百合ヶ丘",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "万福寺さとやま公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "万福寺さとやま公園",
+    "prefectureCode": 14,
+    "cityCode": 14137,
+    "lat": "35.60833",
+    "lng": "139.504226",
+    "metaTitle": "MeetRun新百合ヶ丘",
+    "metaDescription": "MeetRun新百合ヶ丘",
+    "createdAt": "2025-02-17T22:37:02.085Z",
+    "updatedAt": "2025-02-17T22:39:49.412Z",
+    "staffs": [
+      {
+        "gymId": "D9QaPNmWtK",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "D9QaPNmWtK",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500123
+      },
+      {
+        "gymId": "D9QaPNmWtK",
+        "companyCode": 15,
+        "lineCode": 25003,
+        "stationCode": 2500301
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "8ZHdMFKkoq",
+    "name": "MeetRun百合ヶ丘",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "万福寺さとやま公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "万福寺さとやま公園",
+    "prefectureCode": 14,
+    "cityCode": 14137,
+    "lat": "35.60833",
+    "lng": "139.504226",
+    "metaTitle": "MeetRun百合ヶ丘",
+    "metaDescription": "MeetRun百合ヶ丘",
+    "createdAt": "2025-02-17T22:35:31.141Z",
+    "updatedAt": "2025-02-17T22:40:00.797Z",
+    "staffs": [
+      {
+        "gymId": "8ZHdMFKkoq",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "8ZHdMFKkoq",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500122
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "XuKsRiLOYk",
+    "name": "MeetRun読売ランド前",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "南生田公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "南生田公園",
+    "prefectureCode": 14,
+    "cityCode": 14135,
+    "lat": "35.608152",
+    "lng": "139.530805",
+    "metaTitle": "MeetRun読売ランド前",
+    "metaDescription": "MeetRun読売ランド前",
+    "createdAt": "2025-02-17T22:34:11.995Z",
+    "updatedAt": "2025-02-17T22:40:16.577Z",
+    "staffs": [
+      {
+        "gymId": "XuKsRiLOYk",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "XuKsRiLOYk",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500121
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "NDWnLWmozg",
+    "name": "MeetRun鶴川",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "沢谷戸自然公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "沢谷戸自然公園",
+    "prefectureCode": 13,
+    "cityCode": 13209,
+    "lat": "35.577786",
+    "lng": "139.491015",
+    "metaTitle": "MeetRun鶴川",
+    "metaDescription": "MeetRun鶴川",
+    "createdAt": "2025-02-17T22:40:45.693Z",
+    "updatedAt": "2025-02-17T22:42:13.299Z",
+    "staffs": [
+      {
+        "gymId": "NDWnLWmozg",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "NDWnLWmozg",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500125
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "wSjZOWQLge",
+    "name": "MeetRun玉川学園前",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "本町田遺跡公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "本町田遺跡公園",
+    "prefectureCode": 13,
+    "cityCode": 13209,
+    "lat": "35.567332",
+    "lng": "139.449659",
+    "metaTitle": "MeetRun玉川学園前",
+    "metaDescription": "MeetRun玉川学園前",
+    "createdAt": "2025-02-17T22:42:18.416Z",
+    "updatedAt": "2025-02-17T22:43:11.227Z",
+    "staffs": [
+      {
+        "gymId": "wSjZOWQLge",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "wSjZOWQLge",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500126
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "MKEQVgrpin",
+    "name": "MeetRun愛甲石田",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "緑ヶ丘公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "緑ヶ丘公園",
+    "prefectureCode": 14,
+    "cityCode": 14212,
+    "lat": "42.655657",
+    "lng": "141.599013",
+    "metaTitle": "MeetRun愛甲石田",
+    "metaDescription": "MeetRun愛甲石田",
+    "createdAt": "2025-02-17T22:56:02.780Z",
+    "updatedAt": "2025-02-17T22:57:39.321Z",
+    "staffs": [
+      {
+        "gymId": "MKEQVgrpin",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "MKEQVgrpin",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500135
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "COED00WnY0",
+    "name": "MeetRun町田",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "芹ヶ谷公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "芹ヶ谷公園",
+    "prefectureCode": 13,
+    "cityCode": 13209,
+    "lat": "35.547428",
+    "lng": "139.451681",
+    "metaTitle": "MeetRun町田",
+    "metaDescription": "MeetRun町田",
+    "createdAt": "2025-02-17T22:43:54.954Z",
+    "updatedAt": "2025-02-17T22:45:49.695Z",
+    "staffs": [
+      {
+        "gymId": "COED00WnY0",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "COED00WnY0",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500127
+      },
+      {
+        "gymId": "COED00WnY0",
+        "companyCode": 2,
+        "lineCode": 11306,
+        "stationCode": 1130611
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "BgESoGvgX6",
+    "name": "MeetRun不動前",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "林試の森公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "林試の森公園",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.625032",
+    "lng": "139.703267",
+    "metaTitle": "MeetRun不動前",
+    "metaDescription": "MeetRun不動前",
+    "createdAt": "2025-02-18T23:32:23.518Z",
+    "updatedAt": "2025-02-18T23:35:34.986Z",
+    "staffs": [
+      {
+        "gymId": "BgESoGvgX6",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "BgESoGvgX6",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600202
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "71dCncgAvm",
+    "name": "MeetRun相模大野",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "相模大野中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "相模大野中央公園",
+    "prefectureCode": 14,
+    "cityCode": 14153,
+    "lat": "35.534907",
+    "lng": "139.433681",
+    "metaTitle": "MeetRun相模大野",
+    "metaDescription": "MeetRun相模大野",
+    "createdAt": "2025-02-17T22:45:55.765Z",
+    "updatedAt": "2025-02-17T22:47:27.618Z",
+    "staffs": [
+      {
+        "gymId": "71dCncgAvm",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "71dCncgAvm",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500128
+      },
+      {
+        "gymId": "71dCncgAvm",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500201
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "MsZSBviqOX",
+    "name": "MeetRun小田急相模原",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "相模大野中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "相模原麻溝公園",
+    "prefectureCode": 14,
+    "cityCode": 14153,
+    "lat": "35.527028",
+    "lng": "139.39177",
+    "metaTitle": "MeetRun小田急相模原",
+    "metaDescription": "MeetRun小田急相模原",
+    "createdAt": "2025-02-17T22:47:36.664Z",
+    "updatedAt": "2025-02-17T22:49:07.364Z",
+    "staffs": [
+      {
+        "gymId": "MsZSBviqOX",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "MsZSBviqOX",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500129
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "cQHMYSH8rM",
+    "name": "MeetRun相武台前",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "かにが沢公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "かにが沢公園",
+    "prefectureCode": 14,
+    "cityCode": 14216,
+    "lat": "35.495408",
+    "lng": "139.40879",
+    "metaTitle": "MeetRun相武台前",
+    "metaDescription": "MeetRun相武台前",
+    "createdAt": "2025-02-17T22:49:13.440Z",
+    "updatedAt": "2025-02-17T22:50:26.116Z",
+    "staffs": [
+      {
+        "gymId": "cQHMYSH8rM",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "cQHMYSH8rM",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500130
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "uvq0gqcHh8",
+    "name": "MeetRun座間",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "座間谷戸山公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "座間谷戸山公園",
+    "prefectureCode": 14,
+    "cityCode": 14216,
+    "lat": "35.487157",
+    "lng": "139.404094",
+    "metaTitle": "MeetRun座間",
+    "metaDescription": "MeetRun座間",
+    "createdAt": "2025-02-17T22:50:30.815Z",
+    "updatedAt": "2025-02-17T22:51:19.014Z",
+    "staffs": [
+      {
+        "gymId": "uvq0gqcHh8",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "uvq0gqcHh8",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500131
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "iwpQgMELbL",
+    "name": "MeetRun海老名",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "海老名中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "海老名中央公園",
+    "prefectureCode": 14,
+    "cityCode": 14215,
+    "lat": "35.452326",
+    "lng": "139.393749",
+    "metaTitle": "MeetRun海老名",
+    "metaDescription": "MeetRun海老名",
+    "createdAt": "2025-02-17T22:51:59.361Z",
+    "updatedAt": "2025-02-17T22:53:17.057Z",
+    "staffs": [
+      {
+        "gymId": "iwpQgMELbL",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "iwpQgMELbL",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500132
+      },
+      {
+        "gymId": "iwpQgMELbL",
+        "companyCode": 2,
+        "lineCode": 11309,
+        "stationCode": 1130910
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "ubvDt9vkyU",
+    "name": "MeetRun厚木",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "海老名運動公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "海老名運動公園",
+    "prefectureCode": 14,
+    "cityCode": 14215,
+    "lat": "35.429134",
+    "lng": "139.378284",
+    "metaTitle": "MeetRun厚木",
+    "metaDescription": "MeetRun厚木",
+    "createdAt": "2025-02-17T22:53:33.185Z",
+    "updatedAt": "2025-02-17T22:54:39.709Z",
+    "staffs": [
+      {
+        "gymId": "ubvDt9vkyU",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "ubvDt9vkyU",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500133
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "e3S7MmRcVA",
+    "name": "MeetRun本厚木",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "厚木公園(はとぽっぽ公園)中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "厚木公園",
+    "prefectureCode": 14,
+    "cityCode": 14212,
+    "lat": "35.440686",
+    "lng": "139.362251",
+    "metaTitle": "MeetRun本厚木",
+    "metaDescription": "MeetRun本厚木",
+    "createdAt": "2025-02-17T22:54:45.149Z",
+    "updatedAt": "2025-02-17T22:55:55.860Z",
+    "staffs": [
+      {
+        "gymId": "e3S7MmRcVA",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "e3S7MmRcVA",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500134
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "yRrCIdauGe",
+    "name": "MeetRun伊勢原",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "千津ふれあい公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "千津ふれあい公園",
+    "prefectureCode": 14,
+    "cityCode": 14214,
+    "lat": "35.394427",
+    "lng": "139.308444",
+    "metaTitle": "MeetRun伊勢原",
+    "metaDescription": "MeetRun伊勢原",
+    "createdAt": "2025-02-17T22:57:43.937Z",
+    "updatedAt": "2025-02-17T22:58:35.071Z",
+    "staffs": [
+      {
+        "gymId": "yRrCIdauGe",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "yRrCIdauGe",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500136
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "wkklk2vK6S",
+    "name": "MeetRun鶴巻温泉",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "NITTANパークおおね中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "NITTANパーク",
+    "prefectureCode": 14,
+    "cityCode": 14211,
+    "lat": "35.374341",
+    "lng": "139.281329",
+    "metaTitle": "MeetRun鶴巻温泉",
+    "metaDescription": "MeetRun鶴巻温泉",
+    "createdAt": "2025-02-17T22:58:40.454Z",
+    "updatedAt": "2025-02-17T22:59:48.283Z",
+    "staffs": [
+      {
+        "gymId": "wkklk2vK6S",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "wkklk2vK6S",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500137
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "f1AhRTQXhF",
+    "name": "MeetRun東海大学前",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "NITTANパークおおね中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "NITTANパーク",
+    "prefectureCode": 14,
+    "cityCode": 14211,
+    "lat": "35.374341",
+    "lng": "139.281329",
+    "metaTitle": "MeetRun東海大学前",
+    "metaDescription": "MeetRun東海大学前",
+    "createdAt": "2025-02-17T22:59:54.117Z",
+    "updatedAt": "2025-02-17T23:00:46.257Z",
+    "staffs": [
+      {
+        "gymId": "f1AhRTQXhF",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "f1AhRTQXhF",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500138
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "euzLuAkVMk",
+    "name": "MeetRun秦野",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "今泉名水桜公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "今泉名水桜公園",
+    "prefectureCode": 14,
+    "cityCode": 14211,
+    "lat": "35.367471",
+    "lng": "139.222849",
+    "metaTitle": "MeetRun秦野",
+    "metaDescription": "MeetRun秦野",
+    "createdAt": "2025-02-17T23:00:50.920Z",
+    "updatedAt": "2025-02-17T23:01:39.658Z",
+    "staffs": [
+      {
+        "gymId": "euzLuAkVMk",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "euzLuAkVMk",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500139
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "wdBkVdJyZF",
+    "name": "MeetRun渋沢",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "秦野市カルチャーパーク中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "カルチャーパーク",
+    "prefectureCode": 14,
+    "cityCode": 14211,
+    "lat": "35.380616",
+    "lng": "139.201806",
+    "metaTitle": "MeetRun渋沢",
+    "metaDescription": "MeetRun渋沢",
+    "createdAt": "2025-02-17T23:01:48.286Z",
+    "updatedAt": "2025-02-17T23:03:06.374Z",
+    "staffs": [
+      {
+        "gymId": "wdBkVdJyZF",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "wdBkVdJyZF",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500140
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "DWr496efkK",
+    "name": "MeetRun新松田",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "川音川親水公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "川音川親水公園",
+    "prefectureCode": 14,
+    "cityCode": 14363,
+    "lat": "35.344024",
+    "lng": "139.144542",
+    "metaTitle": "MeetRun松田",
+    "metaDescription": "MeetRun松田",
+    "createdAt": "2025-02-17T23:03:11.597Z",
+    "updatedAt": "2025-02-17T23:06:01.751Z",
+    "staffs": [
+      {
+        "gymId": "DWr496efkK",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "DWr496efkK",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500141
+      },
+      {
+        "gymId": "DWr496efkK",
+        "companyCode": 3,
+        "lineCode": 11505,
+        "stationCode": 1150505
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "cvESYgC8Hn",
+    "name": "MeetRun開成",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "開成水辺スポーツ公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "開成水辺スポーツ公園",
+    "prefectureCode": 14,
+    "cityCode": 14366,
+    "lat": "35.33814",
+    "lng": "139.132474",
+    "metaTitle": "MeetRun開成",
+    "metaDescription": "MeetRun開成",
+    "createdAt": "2025-02-17T23:06:13.675Z",
+    "updatedAt": "2025-02-17T23:07:31.037Z",
+    "staffs": [
+      {
+        "gymId": "cvESYgC8Hn",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "cvESYgC8Hn",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500142
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "DXacIvmi2B",
+    "name": "MeetRun栢山",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "上府中公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "上府中公園",
+    "prefectureCode": 14,
+    "cityCode": 14206,
+    "lat": "35.30403",
+    "lng": "139.172119",
+    "metaTitle": "MeetRun栢山",
+    "metaDescription": "MeetRun栢山",
+    "createdAt": "2025-02-17T23:07:36.528Z",
+    "updatedAt": "2025-02-17T23:09:07.486Z",
+    "staffs": [
+      {
+        "gymId": "DXacIvmi2B",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "DXacIvmi2B",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500143
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "gcWh10It7k",
+    "name": "MeetRun富水",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "小田原アリーナ中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "小田原アリーナ",
+    "prefectureCode": 14,
+    "cityCode": 14206,
+    "lat": "35.293313",
+    "lng": "139.154796",
+    "metaTitle": "MeetRun富水",
+    "metaDescription": "MeetRun富水",
+    "createdAt": "2025-02-17T23:09:45.126Z",
+    "updatedAt": "2025-02-17T23:11:17.925Z",
+    "staffs": [
+      {
+        "gymId": "gcWh10It7k",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "gcWh10It7k",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500144
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "TbsAoZWqXl",
+    "name": "MeetRun螢田",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "扇町しらさぎ広場中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "扇町しらさぎ広場",
+    "prefectureCode": 14,
+    "cityCode": 14206,
+    "lat": "35.277887",
+    "lng": "139.156762",
+    "metaTitle": "MeetRun螢田",
+    "metaDescription": "MeetRun螢田",
+    "createdAt": "2025-02-17T23:11:22.975Z",
+    "updatedAt": "2025-02-17T23:12:35.986Z",
+    "staffs": [
+      {
+        "gymId": "TbsAoZWqXl",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "TbsAoZWqXl",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500145
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "hWbsKGtWmc",
+    "name": "MeetRun足柄",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "扇町しらさぎ広場中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "扇町しらさぎ広場",
+    "prefectureCode": 14,
+    "cityCode": 14206,
+    "lat": "35.277887",
+    "lng": "139.156762",
+    "metaTitle": "MeetRun足柄",
+    "metaDescription": "MeetRun足柄",
+    "createdAt": "2025-02-17T23:12:42.778Z",
+    "updatedAt": "2025-02-17T23:14:06.438Z",
+    "staffs": [
+      {
+        "gymId": "hWbsKGtWmc",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "hWbsKGtWmc",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500146
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "bZkJeEDzFK",
+    "name": "MeetRun武蔵小山",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "林試の森公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "林試の森公園",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.625032",
+    "lng": "139.703267",
+    "metaTitle": "MeetRun武蔵小山",
+    "metaDescription": "MeetRun武蔵小山",
+    "createdAt": "2025-02-18T23:36:27.762Z",
+    "updatedAt": "2025-02-18T23:37:57.879Z",
+    "staffs": [
+      {
+        "gymId": "bZkJeEDzFK",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "bZkJeEDzFK",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600203
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "3gVO1fQ3qr",
+    "name": "MeetRun小田原",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "小田原城址公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "小田原城址公園",
+    "prefectureCode": 14,
+    "cityCode": 14206,
+    "lat": "35.250755",
+    "lng": "139.154811",
+    "metaTitle": "MeetRun小田原",
+    "metaDescription": "MeetRun小田原",
+    "createdAt": "2025-02-17T23:14:11.352Z",
+    "updatedAt": "2025-02-17T23:15:46.057Z",
+    "staffs": [
+      {
+        "gymId": "3gVO1fQ3qr",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "3gVO1fQ3qr",
+        "companyCode": 15,
+        "lineCode": 25001,
+        "stationCode": 2500147
+      },
+      {
+        "gymId": "3gVO1fQ3qr",
+        "companyCode": 2,
+        "lineCode": 11301,
+        "stationCode": 1130116
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "lOLPuqzEm4",
+    "name": "MeetRun東林間",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "相模大野中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "深堀中央公園",
+    "prefectureCode": 14,
+    "cityCode": 14153,
+    "lat": "35.518724",
+    "lng": "139.449846",
+    "metaTitle": "MeetRun東林間",
+    "metaDescription": "MeetRun東林間",
+    "createdAt": "2025-02-17T23:17:05.151Z",
+    "updatedAt": "2025-02-17T23:18:22.116Z",
+    "staffs": [
+      {
+        "gymId": "lOLPuqzEm4",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "lOLPuqzEm4",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500202
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "xfMalFl3ju",
+    "name": "MeetRun中央林間",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "つきみ野１号公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "つきみ野１号公園",
+    "prefectureCode": 14,
+    "cityCode": 14213,
+    "lat": "35.510541",
+    "lng": "139.455635",
+    "metaTitle": "MeetRun中央林間",
+    "metaDescription": "MeetRun中央林間",
+    "createdAt": "2025-02-17T23:18:32.182Z",
+    "updatedAt": "2025-02-17T23:20:07.326Z",
+    "staffs": [
+      {
+        "gymId": "xfMalFl3ju",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "xfMalFl3ju",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500203
+      },
+      {
+        "gymId": "xfMalFl3ju",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600327
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "NzWfa7CZ5S",
+    "name": "MeetRun南林間",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "南林間中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "南林間中央公園",
+    "prefectureCode": 14,
+    "cityCode": 14213,
+    "lat": "35.495248",
+    "lng": "139.444314",
+    "metaTitle": "MeetRun南林間",
+    "metaDescription": "MeetRun南林間",
+    "createdAt": "2025-02-17T23:20:11.714Z",
+    "updatedAt": "2025-02-17T23:21:20.822Z",
+    "staffs": [
+      {
+        "gymId": "NzWfa7CZ5S",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "NzWfa7CZ5S",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500204
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "8bEe1a4AnT",
+    "name": "MeetRun鶴間",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "泉の森中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "泉の森",
+    "prefectureCode": 14,
+    "cityCode": 14213,
+    "lat": "35.478106",
+    "lng": "139.444103",
+    "metaTitle": "MeetRun鶴間",
+    "metaDescription": "MeetRun鶴間",
+    "createdAt": "2025-02-17T23:21:26.138Z",
+    "updatedAt": "2025-02-17T23:22:33.863Z",
+    "staffs": [
+      {
+        "gymId": "8bEe1a4AnT",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "8bEe1a4AnT",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500205
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "l9jnAlaufB",
+    "name": "MeetRun大和",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "瀬谷本郷公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "瀬谷本郷公園",
+    "prefectureCode": 14,
+    "cityCode": 14213,
+    "lat": "35.474819",
+    "lng": "139.471869",
+    "metaTitle": "MeetRun大和",
+    "metaDescription": "MeetRun大和",
+    "createdAt": "2025-02-17T23:22:39.802Z",
+    "updatedAt": "2025-02-17T23:24:51.288Z",
+    "staffs": [
+      {
+        "gymId": "l9jnAlaufB",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "l9jnAlaufB",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500206
+      },
+      {
+        "gymId": "l9jnAlaufB",
+        "companyCode": 19,
+        "lineCode": 29001,
+        "stationCode": 2900114
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "NgPv9ekKTL",
+    "name": "MeetRun桜ヶ丘",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "引地台公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "引地台公園",
+    "prefectureCode": 14,
+    "cityCode": 14213,
+    "lat": "35.455575",
+    "lng": "139.460116",
+    "metaTitle": "MeetRun桜ヶ丘",
+    "metaDescription": "MeetRun桜ヶ丘",
+    "createdAt": "2025-02-17T23:24:59.268Z",
+    "updatedAt": "2025-02-17T23:26:00.075Z",
+    "staffs": [
+      {
+        "gymId": "NgPv9ekKTL",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "NgPv9ekKTL",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500207
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "NgpHYRsgJe",
+    "name": "MeetRun高座渋谷",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "大和ゆとりの森中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "大和ゆとりの森",
+    "prefectureCode": 14,
+    "cityCode": 14213,
+    "lat": "35.437113",
+    "lng": "139.451142",
+    "metaTitle": "MeetRun高座渋谷",
+    "metaDescription": "MeetRun高座渋谷",
+    "createdAt": "2025-02-17T23:26:05.226Z",
+    "updatedAt": "2025-02-17T23:27:08.311Z",
+    "staffs": [
+      {
+        "gymId": "NgpHYRsgJe",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "NgpHYRsgJe",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500208
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "VJvsRCU3cL",
+    "name": "MeetRun長後",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "長後公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "長後公園",
+    "prefectureCode": 14,
+    "cityCode": 14205,
+    "lat": "35.413959",
+    "lng": "139.464984",
+    "metaTitle": "MeetRun長後",
+    "metaDescription": "MeetRun長後",
+    "createdAt": "2025-02-17T23:27:13.844Z",
+    "updatedAt": "2025-02-17T23:28:35.745Z",
+    "staffs": [
+      {
+        "gymId": "VJvsRCU3cL",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "VJvsRCU3cL",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500209
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "GzkArzXXx1",
+    "name": "MeetRun湘南台",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "湘南台公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "湘南台公園",
+    "prefectureCode": 14,
+    "cityCode": 14205,
+    "lat": "35.397257",
+    "lng": "139.471178",
+    "metaTitle": "MeetRun湘南台",
+    "metaDescription": "MeetRun湘南台",
+    "createdAt": "2025-02-17T23:28:40.527Z",
+    "updatedAt": "2025-02-17T23:31:01.065Z",
+    "staffs": [
+      {
+        "gymId": "GzkArzXXx1",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "GzkArzXXx1",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500210
+      },
+      {
+        "gymId": "GzkArzXXx1",
+        "companyCode": 19,
+        "lineCode": 29002,
+        "stationCode": 2900208
+      },
+      {
+        "gymId": "GzkArzXXx1",
+        "companyCode": 130,
+        "lineCode": 99316,
+        "stationCode": 9931632
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "hpA1GvF3Au",
+    "name": "MeetRun六会日大前",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "境川遊水地公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "境川遊水地公園",
+    "prefectureCode": 14,
+    "cityCode": 14205,
+    "lat": "35.390803",
+    "lng": "139.481938",
+    "metaTitle": "MeetRun六会日大前",
+    "metaDescription": "MeetRun六会日大前",
+    "createdAt": "2025-02-17T23:31:06.088Z",
+    "updatedAt": "2025-02-17T23:32:04.543Z",
+    "staffs": [
+      {
+        "gymId": "hpA1GvF3Au",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "hpA1GvF3Au",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500211
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "JRVsfJ99Bj",
+    "name": "MeetRun善行",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "善行公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "善行公園",
+    "prefectureCode": 14,
+    "cityCode": 14205,
+    "lat": "35.360845",
+    "lng": "139.472406",
+    "metaTitle": "MeetRun善行",
+    "metaDescription": "MeetRun善行",
+    "createdAt": "2025-02-17T23:32:27.634Z",
+    "updatedAt": "2025-02-17T23:33:48.765Z",
+    "staffs": [
+      {
+        "gymId": "JRVsfJ99Bj",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "JRVsfJ99Bj",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500212
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "TZY4G3aYqR",
+    "name": "MeetRun藤沢本町",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "伊勢山緑地中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "伊勢山緑地",
+    "prefectureCode": 14,
+    "cityCode": 14205,
+    "lat": "35.348546",
+    "lng": "139.474325",
+    "metaTitle": "MeetRun藤沢本町",
+    "metaDescription": "MeetRun藤沢本町",
+    "createdAt": "2025-02-17T23:33:53.344Z",
+    "updatedAt": "2025-02-17T23:35:00.146Z",
+    "staffs": [
+      {
+        "gymId": "TZY4G3aYqR",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "TZY4G3aYqR",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500213
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "5GBQTb6nPv",
+    "name": "MeetRun藤沢",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "新林公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "新林公園",
+    "prefectureCode": 14,
+    "cityCode": 14205,
+    "lat": "35.329101",
+    "lng": "139.493183",
+    "metaTitle": "MeetRun藤沢",
+    "metaDescription": "MeetRun藤沢",
+    "createdAt": "2025-02-17T23:35:05.029Z",
+    "updatedAt": "2025-02-17T23:38:25.976Z",
+    "staffs": [
+      {
+        "gymId": "5GBQTb6nPv",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "5GBQTb6nPv",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500214
+      },
+      {
+        "gymId": "5GBQTb6nPv",
+        "companyCode": 2,
+        "lineCode": 11301,
+        "stationCode": 1130108
+      },
+      {
+        "gymId": "5GBQTb6nPv",
+        "companyCode": 133,
+        "lineCode": 99320,
+        "stationCode": 9932001
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "swKs9KBRjV",
+    "name": "MeetRun鵠沼海岸",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "湘南海岸公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "湘南海岸公園",
+    "prefectureCode": 14,
+    "cityCode": 14205,
+    "lat": "35.313733",
+    "lng": "139.475279",
+    "metaTitle": "MeetRun鵠沼海岸",
+    "metaDescription": "MeetRun鵠沼海岸",
+    "createdAt": "2025-02-17T23:39:49.312Z",
+    "updatedAt": "2025-02-17T23:40:55.634Z",
+    "staffs": [
+      {
+        "gymId": "swKs9KBRjV",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "swKs9KBRjV",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500216
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "97oVTFgj0t",
+    "name": "MeetRun本鵠沼",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "長久保公園 都市緑化植物園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "長久保公園",
+    "prefectureCode": 14,
+    "cityCode": 14205,
+    "lat": "35.333049",
+    "lng": "139.46694",
+    "metaTitle": "MeetRun本鵠沼",
+    "metaDescription": "MeetRun本鵠沼",
+    "createdAt": "2025-02-17T23:38:30.578Z",
+    "updatedAt": "2025-02-17T23:39:43.993Z",
+    "staffs": [
+      {
+        "gymId": "97oVTFgj0t",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "97oVTFgj0t",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500215
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "lAscR0bGOc",
+    "name": "MeetRun片瀬江ノ島",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "湘南海岸公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "湘南海岸公園",
+    "prefectureCode": 14,
+    "cityCode": 14205,
+    "lat": "35.313733",
+    "lng": "139.475279",
+    "metaTitle": "MeetRun片瀬江ノ島",
+    "metaDescription": "MeetRun片瀬江ノ島",
+    "createdAt": "2025-02-17T23:41:08.052Z",
+    "updatedAt": "2025-02-17T23:42:16.624Z",
+    "staffs": [
+      {
+        "gymId": "lAscR0bGOc",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "lAscR0bGOc",
+        "companyCode": 15,
+        "lineCode": 25002,
+        "stationCode": 2500217
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "02yidoiJxR",
+    "name": "MeetRun五月台",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "葉積緑地中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "葉積緑地",
+    "prefectureCode": 14,
+    "cityCode": 14137,
+    "lat": "35.597972",
+    "lng": "139.497955",
+    "metaTitle": "MeetRun五月台",
+    "metaDescription": "MeetRun五月台",
+    "createdAt": "2025-02-17T23:42:59.256Z",
+    "updatedAt": "2025-02-17T23:44:44.820Z",
+    "staffs": [
+      {
+        "gymId": "02yidoiJxR",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "02yidoiJxR",
+        "companyCode": 15,
+        "lineCode": 25003,
+        "stationCode": 2500302
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "zQzCpYVlrO",
+    "name": "MeetRun西小山",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "西小山緑道中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "西小山緑道",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.614154",
+    "lng": "139.697586",
+    "metaTitle": "MeetRun西小山",
+    "metaDescription": "MeetRun西小山",
+    "createdAt": "2025-02-18T23:38:04.292Z",
+    "updatedAt": "2025-02-18T23:39:52.214Z",
+    "staffs": [
+      {
+        "gymId": "zQzCpYVlrO",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "zQzCpYVlrO",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600204
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "FarDzElYBj",
+    "name": "MeetRun栗平",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "とんびいけ公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "とんびいけ公園",
+    "prefectureCode": 14,
+    "cityCode": 14137,
+    "lat": "35.61042",
+    "lng": "139.476195",
+    "metaTitle": "MeetRun栗平",
+    "metaDescription": "MeetRun栗平",
+    "createdAt": "2025-02-17T23:44:56.396Z",
+    "updatedAt": "2025-02-17T23:46:00.367Z",
+    "staffs": [
+      {
+        "gymId": "FarDzElYBj",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "FarDzElYBj",
+        "companyCode": 15,
+        "lineCode": 25003,
+        "stationCode": 2500303
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "ST8S3p2pyf",
+    "name": "MeetRun黒川",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "黒川よこみね緑地中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "黒川よこみね緑地",
+    "prefectureCode": 14,
+    "cityCode": 14137,
+    "lat": "35.61042",
+    "lng": "139.476195",
+    "metaTitle": "MeetRun黒川",
+    "metaDescription": "MeetRun黒川",
+    "createdAt": "2025-02-17T23:46:05.783Z",
+    "updatedAt": "2025-02-17T23:47:07.229Z",
+    "staffs": [
+      {
+        "gymId": "ST8S3p2pyf",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "ST8S3p2pyf",
+        "companyCode": 15,
+        "lineCode": 25003,
+        "stationCode": 2500304
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "FwSUyUGNkg",
+    "name": "MeetRunはるひ野",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "黒川よこみね緑地中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "黒川よこみね緑地",
+    "prefectureCode": 14,
+    "cityCode": 14137,
+    "lat": "35.61042",
+    "lng": "139.476195",
+    "metaTitle": "MeetRunはるひ野",
+    "metaDescription": "MeetRunはるひ野",
+    "createdAt": "2025-02-17T23:47:16.028Z",
+    "updatedAt": "2025-02-17T23:48:54.291Z",
+    "staffs": [
+      {
+        "gymId": "FwSUyUGNkg",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "FwSUyUGNkg",
+        "companyCode": 15,
+        "lineCode": 25003,
+        "stationCode": 2500305
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "wl0ioq6qr5",
+    "name": "MeetRun永山",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "多摩市立永山北公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "多摩市立永山北公園",
+    "prefectureCode": 13,
+    "cityCode": 13224,
+    "lat": "35.627304",
+    "lng": "139.448113",
+    "metaTitle": "MeetRun永山",
+    "metaDescription": "MeetRun永山",
+    "createdAt": "2025-02-17T23:49:14.945Z",
+    "updatedAt": "2025-02-17T23:50:58.926Z",
+    "staffs": [
+      {
+        "gymId": "wl0ioq6qr5",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "wl0ioq6qr5",
+        "companyCode": 15,
+        "lineCode": 25003,
+        "stationCode": 2500306
+      },
+      {
+        "gymId": "wl0ioq6qr5",
+        "companyCode": 14,
+        "lineCode": 24002,
+        "stationCode": 2400207
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "43uosof6xN",
+    "name": "MeetRun唐木田",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "鶴牧西公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "鶴牧西公園",
+    "prefectureCode": 13,
+    "cityCode": 13224,
+    "lat": "35.617597",
+    "lng": "139.416805",
+    "metaTitle": "MeetRun唐木田",
+    "metaDescription": "MeetRun唐木田",
+    "createdAt": "2025-02-17T23:52:11.525Z",
+    "updatedAt": "2025-02-17T23:53:12.896Z",
+    "staffs": [
+      {
+        "gymId": "43uosof6xN",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "43uosof6xN",
+        "companyCode": 15,
+        "lineCode": 25003,
+        "stationCode": 2500308
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "h57lBZr3TY",
+    "name": "MeetRun多摩センター",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "多摩中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "多摩中央公園",
+    "prefectureCode": 13,
+    "cityCode": 13224,
+    "lat": "35.621053",
+    "lng": "139.42688",
+    "metaTitle": "MeetRun多摩センター駅",
+    "metaDescription": "MeetRun多摩センター駅",
+    "createdAt": "2025-02-17T23:51:04.360Z",
+    "updatedAt": "2025-02-17T23:53:22.130Z",
+    "staffs": [
+      {
+        "gymId": "h57lBZr3TY",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "h57lBZr3TY",
+        "companyCode": 15,
+        "lineCode": 25003,
+        "stationCode": 2500307
+      },
+      {
+        "gymId": "h57lBZr3TY",
+        "companyCode": 14,
+        "lineCode": 24002,
+        "stationCode": 2400208
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "0Wo9leV8sz",
+    "name": "MeetRun池尻大橋",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "東山公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "東山公園",
+    "prefectureCode": 13,
+    "cityCode": 13110,
+    "lat": "34.657199",
+    "lng": "133.943617",
+    "metaTitle": "MeetRun池尻大橋",
+    "metaDescription": "MeetRun池尻大橋",
+    "createdAt": "2025-02-18T09:47:59.394Z",
+    "updatedAt": "2025-02-18T09:49:56.719Z",
+    "staffs": [
+      {
+        "gymId": "0Wo9leV8sz",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "0Wo9leV8sz",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600302
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "l9ePDBIlH8",
+    "name": "MeetRun三軒茶屋",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "世田谷公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "世田谷公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.643736",
+    "lng": "139.681553",
+    "metaTitle": "MeetRun三軒茶屋",
+    "metaDescription": "MeetRun三軒茶屋",
+    "createdAt": "2025-02-18T09:50:34.104Z",
+    "updatedAt": "2025-02-18T09:52:09.239Z",
+    "staffs": [
+      {
+        "gymId": "l9ePDBIlH8",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "l9ePDBIlH8",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600303
+      },
+      {
+        "gymId": "l9ePDBIlH8",
+        "companyCode": 16,
+        "lineCode": 26007,
+        "stationCode": 2600701
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "OjWBC7s6nA",
+    "name": "MeetRun駒沢大学",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "駒沢オリンピック公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "駒沢オリンピック公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.625144",
+    "lng": "139.661719",
+    "metaTitle": "MeetRun駒沢大学",
+    "metaDescription": "MeetRun駒沢大学",
+    "createdAt": "2025-02-18T09:52:17.259Z",
+    "updatedAt": "2025-02-18T09:53:14.219Z",
+    "staffs": [
+      {
+        "gymId": "OjWBC7s6nA",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "OjWBC7s6nA",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600304
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "ZPMizkBJXi",
+    "name": "MeetRun桜新町",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "駒沢緑泉公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "駒沢緑泉公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.632102",
+    "lng": "139.653294",
+    "metaTitle": "MeetRun桜新町",
+    "metaDescription": "MeetRun桜新町",
+    "createdAt": "2025-02-18T09:53:21.102Z",
+    "updatedAt": "2025-02-18T09:54:12.325Z",
+    "staffs": [
+      {
+        "gymId": "ZPMizkBJXi",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "ZPMizkBJXi",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600305
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "Pea1W2OMep",
+    "name": "MeetRun用賀",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "砧公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "砧公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.632102",
+    "lng": "139.653294",
+    "metaTitle": "MeetRun用賀",
+    "metaDescription": "MeetRun用賀",
+    "createdAt": "2025-02-18T09:54:23.521Z",
+    "updatedAt": "2025-02-18T09:55:25.139Z",
+    "staffs": [
+      {
+        "gymId": "Pea1W2OMep",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Pea1W2OMep",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600306
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "rgkFOtFRcl",
+    "name": "MeetRun二子玉川",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "兵庫島公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "兵庫島公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.611634",
+    "lng": "139.624648",
+    "metaTitle": "MeetRun二子玉川",
+    "metaDescription": "MeetRun二子玉川",
+    "createdAt": "2025-02-18T09:55:32.923Z",
+    "updatedAt": "2025-02-18T09:57:01.521Z",
+    "staffs": [
+      {
+        "gymId": "rgkFOtFRcl",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "rgkFOtFRcl",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600307
+      },
+      {
+        "gymId": "rgkFOtFRcl",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600415
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "63u1oZPt8h",
+    "name": "MeetRun二子新地",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "諏訪いこいの広場中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "諏訪いこいの広場",
+    "prefectureCode": 14,
+    "cityCode": 14134,
+    "lat": "35.605187",
+    "lng": "139.629597",
+    "metaTitle": "MeetRun二子新地",
+    "metaDescription": "MeetRun二子新地",
+    "createdAt": "2025-02-18T09:57:47.279Z",
+    "updatedAt": "2025-02-18T09:59:24.716Z",
+    "staffs": [
+      {
+        "gymId": "63u1oZPt8h",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "63u1oZPt8h",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600308
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "7CrpOD8TAz",
+    "name": "MeetRun高津",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "溝口緑地中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "溝口緑地",
+    "prefectureCode": 14,
+    "cityCode": 14134,
+    "lat": "35.605184",
+    "lng": "139.615487",
+    "metaTitle": "MeetRun高津",
+    "metaDescription": "MeetRun高津",
+    "createdAt": "2025-02-18T09:59:31.445Z",
+    "updatedAt": "2025-02-18T10:00:41.060Z",
+    "staffs": [
+      {
+        "gymId": "7CrpOD8TAz",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "7CrpOD8TAz",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600309
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "W42zOTjUPi",
+    "name": "MeetRun梶が谷",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "梶ヶ谷第1公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "梶ヶ谷第1公園",
+    "prefectureCode": 14,
+    "cityCode": 14134,
+    "lat": "35.588796",
+    "lng": "139.603076",
+    "metaTitle": "MeetRun梶が谷",
+    "metaDescription": "MeetRun梶が谷",
+    "createdAt": "2025-02-18T10:00:47.655Z",
+    "updatedAt": "2025-02-18T10:02:15.529Z",
+    "staffs": [
+      {
+        "gymId": "W42zOTjUPi",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "W42zOTjUPi",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600311
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "5RjtsRciq2",
+    "name": "MeetRun宮崎台",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "第一公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "第一公園",
+    "prefectureCode": 14,
+    "cityCode": 14136,
+    "lat": "35.588796",
+    "lng": "139.603076",
+    "metaTitle": "MeetRun宮崎台",
+    "metaDescription": "MeetRun宮崎台",
+    "createdAt": "2025-02-18T10:02:36.041Z",
+    "updatedAt": "2025-02-18T10:03:36.220Z",
+    "staffs": [
+      {
+        "gymId": "5RjtsRciq2",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "5RjtsRciq2",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600312
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "K7RGAODIGg",
+    "name": "MeetRun代官山",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "代官山公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "代官山公園",
+    "prefectureCode": 13,
+    "cityCode": 13113,
+    "lat": "35.648656",
+    "lng": "139.703585",
+    "metaTitle": "MeetRun代官山",
+    "metaDescription": "MeetRun代官山",
+    "createdAt": "2025-02-18T10:27:09.864Z",
+    "updatedAt": "2025-02-18T10:28:03.644Z",
+    "staffs": [
+      {
+        "gymId": "K7RGAODIGg",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "K7RGAODIGg",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600102
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "xLSLMZJbD4",
+    "name": "MeetRun宮前平",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "宮前平公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "宮前平公園",
+    "prefectureCode": 14,
+    "cityCode": 14136,
+    "lat": "35.587791",
+    "lng": "139.580837",
+    "metaTitle": "MeetRun宮前平",
+    "metaDescription": "MeetRun宮前平",
+    "createdAt": "2025-02-18T10:03:41.570Z",
+    "updatedAt": "2025-02-18T10:04:50.537Z",
+    "staffs": [
+      {
+        "gymId": "xLSLMZJbD4",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "xLSLMZJbD4",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600313
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "pfjpdhuZLM",
+    "name": "MeetRun鷺沼",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "鷺沼ふれあい広場中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "鷺沼ふれあい広場",
+    "prefectureCode": 14,
+    "cityCode": 14136,
+    "lat": "35.582037",
+    "lng": "139.574428",
+    "metaTitle": "MeetRun鷺沼",
+    "metaDescription": "MeetRun鷺沼",
+    "createdAt": "2025-02-18T10:04:56.769Z",
+    "updatedAt": "2025-02-18T10:05:45.525Z",
+    "staffs": [
+      {
+        "gymId": "pfjpdhuZLM",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "pfjpdhuZLM",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600314
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "QjV1aWjOfk",
+    "name": "MeetRunたまプラーザ",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "美しが丘公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "美しが丘公園",
+    "prefectureCode": 14,
+    "cityCode": 14117,
+    "lat": "35.581857",
+    "lng": "139.558149",
+    "metaTitle": "MeetRunたまプラーザ",
+    "metaDescription": "MeetRunたまプラーザ",
+    "createdAt": "2025-02-18T10:05:51.819Z",
+    "updatedAt": "2025-02-18T10:07:19.386Z",
+    "staffs": [
+      {
+        "gymId": "QjV1aWjOfk",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "QjV1aWjOfk",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600315
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "kRfGTCw2yK",
+    "name": "MeetRunあざみ野",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "新石川公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "新石川公園",
+    "prefectureCode": 14,
+    "cityCode": 14117,
+    "lat": "35.573576",
+    "lng": "139.55724",
+    "metaTitle": "MeetRunあざみ野",
+    "metaDescription": "MeetRunあざみ野",
+    "createdAt": "2025-02-18T10:07:24.654Z",
+    "updatedAt": "2025-02-18T10:09:04.733Z",
+    "staffs": [
+      {
+        "gymId": "kRfGTCw2yK",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "kRfGTCw2yK",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600316
+      },
+      {
+        "gymId": "kRfGTCw2yK",
+        "companyCode": 130,
+        "lineCode": 99316,
+        "stationCode": 9931601
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "svTO6987Sd",
+    "name": "MeetRun江田",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "鴨池公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "鴨池公園",
+    "prefectureCode": 14,
+    "cityCode": 14117,
+    "lat": "35.543651",
+    "lng": "139.561634",
+    "metaTitle": "MeetRun江田",
+    "metaDescription": "MeetRun江田",
+    "createdAt": "2025-02-18T10:09:11.257Z",
+    "updatedAt": "2025-02-18T10:10:42.910Z",
+    "staffs": [
+      {
+        "gymId": "svTO6987Sd",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "svTO6987Sd",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600317
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "sFAWvxZBLH",
+    "name": "MeetRun市が尾",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "谷本公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "谷本公園",
+    "prefectureCode": 14,
+    "cityCode": 14117,
+    "lat": "35.545828",
+    "lng": "139.538897",
+    "metaTitle": "MeetRun市が尾",
+    "metaDescription": "MeetRun市が尾",
+    "createdAt": "2025-02-18T10:10:49.461Z",
+    "updatedAt": "2025-02-18T10:11:47.993Z",
+    "staffs": [
+      {
+        "gymId": "sFAWvxZBLH",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "sFAWvxZBLH",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600318
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "LkDtwJdmKC",
+    "name": "MeetRun藤が丘",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "藤が丘公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "藤が丘公園",
+    "prefectureCode": 14,
+    "cityCode": 14117,
+    "lat": "35.542615",
+    "lng": "139.524249",
+    "metaTitle": "MeetRun藤が丘",
+    "metaDescription": "MeetRun藤が丘",
+    "createdAt": "2025-02-18T10:11:53.409Z",
+    "updatedAt": "2025-02-18T10:12:41.558Z",
+    "staffs": [
+      {
+        "gymId": "LkDtwJdmKC",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "LkDtwJdmKC",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600319
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "07ElNVHed5",
+    "name": "MeetRun青葉台",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "青葉台公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "青葉台公園",
+    "prefectureCode": 14,
+    "cityCode": 14117,
+    "lat": "35.795413",
+    "lng": "139.590753",
+    "metaTitle": "MeetRun青葉台",
+    "metaDescription": "MeetRun青葉台",
+    "createdAt": "2025-02-18T10:12:48.046Z",
+    "updatedAt": "2025-02-18T10:14:13.686Z",
+    "staffs": [
+      {
+        "gymId": "07ElNVHed5",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "07ElNVHed5",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600320
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "aNEaLvyUkQ",
+    "name": "MeetRun田奈",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "長津田第三公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "長津田第三公園",
+    "prefectureCode": 14,
+    "cityCode": 14117,
+    "lat": "35.534609",
+    "lng": "139.50406",
+    "metaTitle": "MeetRun田奈",
+    "metaDescription": "MeetRun田奈",
+    "createdAt": "2025-02-18T10:14:19.860Z",
+    "updatedAt": "2025-02-18T10:17:54.351Z",
+    "staffs": [
+      {
+        "gymId": "aNEaLvyUkQ",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "aNEaLvyUkQ",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600321
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "yaDJVROxMs",
+    "name": "MeetRun長津田",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "長津田みなみ台公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "長津田みなみ台公園",
+    "prefectureCode": 14,
+    "cityCode": 14113,
+    "lat": "35.525233",
+    "lng": "139.501107",
+    "metaTitle": "MeetRun長津田",
+    "metaDescription": "MeetRun長津田",
+    "createdAt": "2025-02-18T10:18:01.086Z",
+    "updatedAt": "2025-02-18T10:20:59.694Z",
+    "staffs": [
+      {
+        "gymId": "yaDJVROxMs",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "yaDJVROxMs",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600322
+      },
+      {
+        "gymId": "yaDJVROxMs",
+        "companyCode": 2,
+        "lineCode": 11306,
+        "stationCode": 1130609
+      },
+      {
+        "gymId": "yaDJVROxMs",
+        "companyCode": 16,
+        "lineCode": 26008,
+        "stationCode": 2600801
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "246aOUpd2e",
+    "name": "MeetRun洗足",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "洗足池公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "洗足池公園",
+    "prefectureCode": 13,
+    "cityCode": 13110,
+    "lat": "35.602904",
+    "lng": "139.690383",
+    "metaTitle": "MeetRun洗足",
+    "metaDescription": "MeetRun洗足",
+    "createdAt": "2025-02-18T23:39:57.462Z",
+    "updatedAt": "2025-02-18T23:43:00.708Z",
+    "staffs": [
+      {
+        "gymId": "246aOUpd2e",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "246aOUpd2e",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600205
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "8EGcq1QImh",
+    "name": "MeetRunつくし野",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "玄海田公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "玄海田公園",
+    "prefectureCode": 13,
+    "cityCode": 13209,
+    "lat": "35.517647",
+    "lng": "139.494051",
+    "metaTitle": "MeetRunつくし野",
+    "metaDescription": "MeetRunつくし野",
+    "createdAt": "2025-02-18T10:21:05.515Z",
+    "updatedAt": "2025-02-18T10:22:07.756Z",
+    "staffs": [
+      {
+        "gymId": "8EGcq1QImh",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "8EGcq1QImh",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600326
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "TcScSNinUW",
+    "name": "MeetRunすずかけ台",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "南つくし野やなぎ公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "南つくし野やなぎ公園",
+    "prefectureCode": 13,
+    "cityCode": 13209,
+    "lat": "35.519104",
+    "lng": "139.478058",
+    "metaTitle": "MeetRunすずかけ台",
+    "metaDescription": "MeetRunすずかけ台",
+    "createdAt": "2025-02-18T10:22:12.802Z",
+    "updatedAt": "2025-02-18T10:23:39.880Z",
+    "staffs": [
+      {
+        "gymId": "TcScSNinUW",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "TcScSNinUW",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600324
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "Ioc6LPyViZ",
+    "name": "MeetRun南町田",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "鶴間公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "鶴間公園",
+    "prefectureCode": 13,
+    "cityCode": 13209,
+    "lat": "35.510197",
+    "lng": "139.468019",
+    "metaTitle": "MeetRun南町田グランベリーパーク",
+    "metaDescription": "MeetRun南町田グランベリーパーク",
+    "createdAt": "2025-02-18T10:23:46.285Z",
+    "updatedAt": "2025-02-18T10:25:01.864Z",
+    "staffs": [
+      {
+        "gymId": "Ioc6LPyViZ",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Ioc6LPyViZ",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600325
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "NMEDPteTKT",
+    "name": "MeetRunつきみ野",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "鶴間公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "鶴間公園",
+    "prefectureCode": 13,
+    "cityCode": 13209,
+    "lat": "35.510197",
+    "lng": "139.468019",
+    "metaTitle": "MeetRunつきみ野",
+    "metaDescription": "MeetRunつきみ野",
+    "createdAt": "2025-02-18T10:25:08.313Z",
+    "updatedAt": "2025-02-18T10:26:08.154Z",
+    "staffs": [
+      {
+        "gymId": "NMEDPteTKT",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "NMEDPteTKT",
+        "companyCode": 16,
+        "lineCode": 26003,
+        "stationCode": 2600326
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "Yuqy3KOMvQ",
+    "name": "MeetRun中目黒",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "中目黒公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "中目黒公園",
+    "prefectureCode": 13,
+    "cityCode": 13110,
+    "lat": "35.640613",
+    "lng": "139.705191",
+    "metaTitle": "MeetRun中目黒",
+    "metaDescription": "MeetRun中目黒",
+    "createdAt": "2025-02-18T10:28:10.538Z",
+    "updatedAt": "2025-02-18T10:29:26.533Z",
+    "staffs": [
+      {
+        "gymId": "Yuqy3KOMvQ",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Yuqy3KOMvQ",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600103
+      },
+      {
+        "gymId": "Yuqy3KOMvQ",
+        "companyCode": 18,
+        "lineCode": 28003,
+        "stationCode": 2800321
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "T6YbppXPGu",
+    "name": "MeetRun祐天寺",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "世田谷公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "世田谷公園",
+    "prefectureCode": 13,
+    "cityCode": 13110,
+    "lat": "35.643736",
+    "lng": "139.681553",
+    "metaTitle": "MeetRun祐天寺",
+    "metaDescription": "MeetRun祐天寺",
+    "createdAt": "2025-02-18T10:29:34.250Z",
+    "updatedAt": "2025-02-18T10:30:31.334Z",
+    "staffs": [
+      {
+        "gymId": "T6YbppXPGu",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "T6YbppXPGu",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600104
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "UEQhRR7c5x",
+    "name": "MeetRun学芸大学",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "碑文谷公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "碑文谷公園",
+    "prefectureCode": 13,
+    "cityCode": 13110,
+    "lat": "35.626573",
+    "lng": "139.681774",
+    "metaTitle": "MeetRun学芸大学",
+    "metaDescription": "MeetRun学芸大学",
+    "createdAt": "2025-02-18T10:30:36.519Z",
+    "updatedAt": "2025-02-18T10:31:23.113Z",
+    "staffs": [
+      {
+        "gymId": "UEQhRR7c5x",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "UEQhRR7c5x",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600105
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "wA6nm2COJq",
+    "name": "MeetRun都立大学",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "駒沢オリンピック公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "駒沢オリンピック公園",
+    "prefectureCode": 13,
+    "cityCode": 13110,
+    "lat": "35.626573",
+    "lng": "139.681774",
+    "metaTitle": "MeetRun都立大学",
+    "metaDescription": "MeetRun都立大学",
+    "createdAt": "2025-02-18T10:32:01.299Z",
+    "updatedAt": "2025-02-18T10:33:11.291Z",
+    "staffs": [
+      {
+        "gymId": "wA6nm2COJq",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "wA6nm2COJq",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600106
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "JQKtoymDuO",
+    "name": "MeetRun自由が丘",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "世田谷区立ねこじゃらし公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "ねこじゃらし公園",
+    "prefectureCode": 13,
+    "cityCode": 13110,
+    "lat": "35.609814",
+    "lng": "139.659586",
+    "metaTitle": "MeetRun自由が丘",
+    "metaDescription": "MeetRun自由が丘",
+    "createdAt": "2025-02-18T10:33:18.558Z",
+    "updatedAt": "2025-02-18T10:36:35.964Z",
+    "staffs": [
+      {
+        "gymId": "JQKtoymDuO",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "JQKtoymDuO",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600107
+      },
+      {
+        "gymId": "JQKtoymDuO",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600410
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "exkHTRM4n1",
+    "name": "MeetRun大倉山",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "大倉山公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "大倉山公園",
+    "prefectureCode": 14,
+    "cityCode": 14109,
+    "lat": "35.525647",
+    "lng": "139.627471",
+    "metaTitle": "MeetRun大倉山",
+    "metaDescription": "MeetRun大倉山",
+    "createdAt": "2025-02-18T10:48:52.784Z",
+    "updatedAt": "2025-02-18T10:50:12.833Z",
+    "staffs": [
+      {
+        "gymId": "exkHTRM4n1",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "exkHTRM4n1",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600115
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "MoxX8bdoj7",
+    "name": "MeetRun田園調布",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "宝来公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "宝来公園",
+    "prefectureCode": 13,
+    "cityCode": 13111,
+    "lat": "35.594572",
+    "lng": "139.664179",
+    "metaTitle": "MeetRun田園調布",
+    "metaDescription": "MeetRun田園調布",
+    "createdAt": "2025-02-18T10:36:42.972Z",
+    "updatedAt": "2025-02-18T10:38:06.151Z",
+    "staffs": [
+      {
+        "gymId": "MoxX8bdoj7",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "MoxX8bdoj7",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600108
+      },
+      {
+        "gymId": "MoxX8bdoj7",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600208
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "rJ8ydIrj9m",
+    "name": "MeetRun多摩川",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "多摩川台公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "多摩川台公園",
+    "prefectureCode": 13,
+    "cityCode": 13111,
+    "lat": "35.589447",
+    "lng": "139.666569",
+    "metaTitle": "MeetRun多摩川",
+    "metaDescription": "MeetRun多摩川",
+    "createdAt": "2025-02-18T10:38:13.740Z",
+    "updatedAt": "2025-02-18T10:39:21.490Z",
+    "staffs": [
+      {
+        "gymId": "rJ8ydIrj9m",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "rJ8ydIrj9m",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600109
+      },
+      {
+        "gymId": "rJ8ydIrj9m",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600209
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "35PSQqWrAx",
+    "name": "MeetRun大岡山",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "洗足池公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "洗足池公園",
+    "prefectureCode": 13,
+    "cityCode": 13111,
+    "lat": "35.602904",
+    "lng": "139.690383",
+    "metaTitle": "MeetRun大岡山",
+    "metaDescription": "MeetRun大岡山",
+    "createdAt": "2025-02-18T23:43:23.603Z",
+    "updatedAt": "2025-02-18T23:44:21.250Z",
+    "staffs": [
+      {
+        "gymId": "35PSQqWrAx",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "35PSQqWrAx",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600206
+      },
+      {
+        "gymId": "35PSQqWrAx",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600408
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "ZQnVuVrKuu",
+    "name": "MeetRun新丸子",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "等々力緑地中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "等々力緑地",
+    "prefectureCode": 14,
+    "cityCode": 14133,
+    "lat": "35.586671",
+    "lng": "139.650669",
+    "metaTitle": "MeetRun新丸子",
+    "metaDescription": "MeetRun新丸子",
+    "createdAt": "2025-02-18T10:39:27.291Z",
+    "updatedAt": "2025-02-18T10:41:25.183Z",
+    "staffs": [
+      {
+        "gymId": "ZQnVuVrKuu",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "ZQnVuVrKuu",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600110
+      },
+      {
+        "gymId": "ZQnVuVrKuu",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600210
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "74tEsot0AN",
+    "name": "MeetRun元住吉",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "中原平和公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "中原平和公園",
+    "prefectureCode": 14,
+    "cityCode": 14133,
+    "lat": "35.568476",
+    "lng": "139.658668",
+    "metaTitle": "MeetRun元住吉",
+    "metaDescription": "MeetRun元住吉",
+    "createdAt": "2025-02-18T10:41:31.138Z",
+    "updatedAt": "2025-02-18T10:42:47.861Z",
+    "staffs": [
+      {
+        "gymId": "74tEsot0AN",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "74tEsot0AN",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600112
+      },
+      {
+        "gymId": "74tEsot0AN",
+        "companyCode": 16,
+        "lineCode": 26002,
+        "stationCode": 2600212
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "BTz4ktzqK6",
+    "name": "MeetRun綱島",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "綱島公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "綱島公園",
+    "prefectureCode": 14,
+    "cityCode": 14109,
+    "lat": "35.539743",
+    "lng": "139.635313",
+    "metaTitle": "MeetRun綱島",
+    "metaDescription": "MeetRun綱島",
+    "createdAt": "2025-02-18T10:46:50.325Z",
+    "updatedAt": "2025-02-18T10:48:23.857Z",
+    "staffs": [
+      {
+        "gymId": "BTz4ktzqK6",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "BTz4ktzqK6",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600114
+      },
+      {
+        "gymId": "BTz4ktzqK6",
+        "companyCode": 16,
+        "lineCode": 26009,
+        "stationCode": 2600902
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "PCtZZ9Tfzi",
+    "name": "MeetRun日吉",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。\n新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "日吉の丘公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "日吉の丘公園",
+    "prefectureCode": 14,
+    "cityCode": 14109,
+    "lat": "35.548054",
+    "lng": "139.641267",
+    "metaTitle": "MeetRun日吉",
+    "metaDescription": "MeetRun日吉",
+    "createdAt": "2025-02-18T10:44:10.117Z",
+    "updatedAt": "2025-02-18T10:48:43.244Z",
+    "staffs": [
+      {
+        "gymId": "PCtZZ9Tfzi",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "PCtZZ9Tfzi",
+        "companyCode": 16,
+        "lineCode": 26001,
+        "stationCode": 2600113
+      },
+      {
+        "gymId": "PCtZZ9Tfzi",
+        "companyCode": 130,
+        "lineCode": 99343,
+        "stationCode": 9934310
+      },
+      {
+        "gymId": "PCtZZ9Tfzi",
+        "companyCode": 16,
+        "lineCode": 26009,
+        "stationCode": 2600903
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "3vwZn3WAti",
+    "name": "MeetRun戸越公園",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "品川区立戸越公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "品川区立戸越公園",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.610639",
+    "lng": "139.722938",
+    "metaTitle": "MeetRun戸越公園",
+    "metaDescription": "MeetRun戸越公園",
+    "createdAt": "2025-02-18T23:51:09.460Z",
+    "updatedAt": "2025-02-18T23:52:10.082Z",
+    "staffs": [
+      {
+        "gymId": "3vwZn3WAti",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "3vwZn3WAti",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600403
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "H5DxNWkn4K",
+    "name": "MeetRun下神明",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "しながわ中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "しながわ中央公園",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.609636",
+    "lng": "139.728152",
+    "metaTitle": "MeetRun下神明",
+    "metaDescription": "MeetRun下神明",
+    "createdAt": "2025-02-18T23:50:05.882Z",
+    "updatedAt": "2025-02-18T23:52:38.446Z",
+    "staffs": [
+      {
+        "gymId": "H5DxNWkn4K",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "H5DxNWkn4K",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600402
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "76uffVTvtO",
+    "name": "MeetRun中延",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "しながわ中央公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "しながわ中央公園",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.609636",
+    "lng": "139.728152",
+    "metaTitle": "MeetRun中延",
+    "metaDescription": "MeetRun中延",
+    "createdAt": "2025-02-18T23:52:44.419Z",
+    "updatedAt": "2025-02-18T23:53:54.551Z",
+    "staffs": [
+      {
+        "gymId": "76uffVTvtO",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "76uffVTvtO",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600404
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "n1PihvStLf",
+    "name": "MeetRun荏原町",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "荏原町公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "荏原町公園",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.602242",
+    "lng": "139.708917",
+    "metaTitle": "MeetRun荏原町",
+    "metaDescription": "MeetRun荏原町",
+    "createdAt": "2025-02-18T23:53:59.193Z",
+    "updatedAt": "2025-02-18T23:55:14.191Z",
+    "staffs": [
+      {
+        "gymId": "n1PihvStLf",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "n1PihvStLf",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600405
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "gCjZHxusMP",
+    "name": "MeetRun旗の台",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "洗足池公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "洗足池公園",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.602904",
+    "lng": "139.690383",
+    "metaTitle": "MeetRun旗の台",
+    "metaDescription": "MeetRun旗の台",
+    "createdAt": "2025-02-18T23:55:19.409Z",
+    "updatedAt": "2025-02-18T23:56:19.619Z",
+    "staffs": [
+      {
+        "gymId": "gCjZHxusMP",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "gCjZHxusMP",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600406
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "UG7s3mXNEY",
+    "name": "MeetRun北千束",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "洗足池公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "洗足池公園",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.602904",
+    "lng": "139.690383",
+    "metaTitle": "MeetRun北千束",
+    "metaDescription": "MeetRun北千束",
+    "createdAt": "2025-02-18T23:56:23.489Z",
+    "updatedAt": "2025-02-18T23:56:59.334Z",
+    "staffs": [
+      {
+        "gymId": "UG7s3mXNEY",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "UG7s3mXNEY",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600407
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "O0xOQf769n",
+    "name": "MeetRun緑が丘",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "洗足池公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "洗足池公園",
+    "prefectureCode": 13,
+    "cityCode": 13110,
+    "lat": "35.602904",
+    "lng": "139.690383",
+    "metaTitle": "MeetRun緑が丘",
+    "metaDescription": "MeetRun緑が丘",
+    "createdAt": "2025-02-18T23:57:04.335Z",
+    "updatedAt": "2025-02-18T23:57:50.740Z",
+    "staffs": [
+      {
+        "gymId": "O0xOQf769n",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "O0xOQf769n",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600409
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "ryfBnssWxg",
+    "name": "MeetRun九品仏",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "等々力渓谷公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "等々力渓谷公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.603898",
+    "lng": "139.646237",
+    "metaTitle": "MeetRun九品仏",
+    "metaDescription": "MeetRun九品仏",
+    "createdAt": "2025-02-18T23:58:19.183Z",
+    "updatedAt": "2025-02-18T23:59:14.059Z",
+    "staffs": [
+      {
+        "gymId": "ryfBnssWxg",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "ryfBnssWxg",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600411
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "Q8GqcQyKSG",
+    "name": "MeetRun尾山台",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "等々力渓谷公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "等々力渓谷公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.603898",
+    "lng": "139.646237",
+    "metaTitle": "MeetRun尾山台",
+    "metaDescription": "MeetRun尾山台",
+    "createdAt": "2025-02-18T23:59:19.023Z",
+    "updatedAt": "2025-02-19T00:00:00.667Z",
+    "staffs": [
+      {
+        "gymId": "Q8GqcQyKSG",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "Q8GqcQyKSG",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600412
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "A2jxs9xoLP",
+    "name": "MeetRun等々力",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "等々力渓谷公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "等々力渓谷公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.603898",
+    "lng": "139.646237",
+    "metaTitle": "MeetRun等々力",
+    "metaDescription": "MeetRun等々力",
+    "createdAt": "2025-02-19T00:00:04.897Z",
+    "updatedAt": "2025-02-19T00:00:57.559Z",
+    "staffs": [
+      {
+        "gymId": "A2jxs9xoLP",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "A2jxs9xoLP",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600413
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "na2HB9V4i9",
+    "name": "MeetRun上野毛",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "上野毛自然公園中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "上野毛自然公園",
+    "prefectureCode": 13,
+    "cityCode": 13112,
+    "lat": "35.609985",
+    "lng": "139.636162",
+    "metaTitle": "MeetRun上野毛",
+    "metaDescription": "MeetRun上野毛",
+    "createdAt": "2025-02-19T00:01:02.262Z",
+    "updatedAt": "2025-02-19T00:01:54.873Z",
+    "staffs": [
+      {
+        "gymId": "na2HB9V4i9",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "na2HB9V4i9",
+        "companyCode": 16,
+        "lineCode": 26004,
+        "stationCode": 2600414
+      }
+    ],
+    "recommends": []
+  },
+  {
+    "id": "D0uy5u7yu4",
+    "name": "MeetRun大崎広小路",
+    "subName": "アウトドアフィットネスジム\n自然の中で新たな自分に会う\n若さと美しさと人間らしさを",
+    "tagline": "緑豊かな自然に囲まれた開放的な空間で、心身ともにリフレッシュできるトレーニングをご提供しています。新鮮な空気と太陽の光を浴びながら、ストレスから解放され、活力をチャージしましょう。",
+    "imageUrl": "https://storage.googleapis.com/meetrun-test/gyms/707fb941-7114-4f03-96df-4d64fc112f63",
+    "info": "五反田ふれあい水辺広場中心に様々なアウトドアフィットネスプログラムを提供しています。",
+    "location": "ふれあい水辺広場",
+    "prefectureCode": 13,
+    "cityCode": 13109,
+    "lat": "35.62424",
+    "lng": "139.726274",
+    "metaTitle": "MeetRun大崎広小路",
+    "metaDescription": "MeetRun大崎広小路",
+    "createdAt": "2025-02-19T00:01:58.650Z",
+    "updatedAt": "2025-02-19T00:04:53.923Z",
+    "staffs": [
+      {
+        "gymId": "D0uy5u7yu4",
+        "userId": "MKitamura"
+      }
+    ],
+    "stations": [
+      {
+        "gymId": "D0uy5u7yu4",
+        "companyCode": 16,
+        "lineCode": 26005,
+        "stationCode": 2600502
       }
     ],
     "recommends": []

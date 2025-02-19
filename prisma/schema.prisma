@@ -152,6 +152,9 @@ model Gym {
   cityCode        Int            @map("city_code") // 市区町村コード
   lat             Decimal        @db.Decimal(8, 6) // 緯度
   lng             Decimal        @db.Decimal(9, 6) // 経度
+  locatinLink     String?        @map("location_url") // 公園の情報 *リンク
+  snsLink         String?        @map("info_url") // sns情報 *リンク
+  externalLink    String?        @map("external_url") // その他 *リンク
   metaTitle       String         @map("meta_title") // メタタイトル | *条件(日本語で40文字以内に制限するために VARCHAR(120) に設定)は仕様変更のために一時退避
   metaDescription String         @map("meta_description") // メタディスクリプション | *条件(日本語で80文字以内に制限するために VARCHAR(240) に設定)は仕様変更のために一時退避
   // timestamps

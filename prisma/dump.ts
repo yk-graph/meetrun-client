@@ -3,7 +3,7 @@ import * as fs from 'fs'
 
 const prisma = new PrismaClient()
 
-// 1. Users 2. ActiveAreas
+// 1. Users 2. ActiveAreas 3. Stories
 async function fetchUsersData() {
   try {
     const data = await prisma.user.findMany({
@@ -17,7 +17,7 @@ async function fetchUsersData() {
   }
 }
 
-// 3. Gyms 4. Staffs 5. Stations 6. Recommends
+// 4. Gyms 5. Staffs 6. Stations 7. Recommends
 async function fetchGymsData() {
   try {
     const data = await prisma.gym.findMany({
@@ -33,7 +33,7 @@ async function fetchGymsData() {
   }
 }
 
-// 7. Programs 8. Notes
+// 8. Programs 9. Notes
 async function fetchProgramsData() {
   try {
     const data = await prisma.program.findMany({
@@ -47,13 +47,33 @@ async function fetchProgramsData() {
   }
 }
 
-// 9. Contents
+// 10. Contents
 async function fetchContentsData() {
   try {
     const data = await prisma.content.findMany()
     fs.writeFileSync('./prisma/data/content.json', JSON.stringify(data, null, 2))
   } catch (error) {
     console.error('Error In fetchContentsData >>>', error)
+  }
+}
+
+// 11. Entries
+async function fetchEntriesData() {
+  try {
+    const data = await prisma.entry.findMany()
+    fs.writeFileSync('./prisma/data/entry.json', JSON.stringify(data, null, 2))
+  } catch (error) {
+    console.error('Error In fetchEntriesData >>>', error)
+  }
+}
+
+// 12. Mathes
+async function fetchMatchesData() {
+  try {
+    const data = await prisma.match.findMany()
+    fs.writeFileSync('./prisma/data/match.json', JSON.stringify(data, null, 2))
+  } catch (error) {
+    console.error('Error In fetchMatchesData >>>', error)
   }
 }
 
