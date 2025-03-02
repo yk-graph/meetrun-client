@@ -4,7 +4,7 @@ import { AdminGymAreaPanelType, GymIndexResponse } from '@/types'
 import { convertPrefectureCodeToName } from '@/utils'
 
 async function fetchGyms(): Promise<GymIndexResponse[]> {
-  const res = await fetch(`${process.env.API_URL}/gyms?take=1000`, {
+  const res = await fetch(`${process.env.API_URL}/gyms?take=2000`, {
     cache: 'no-store',
   })
 

@@ -8,7 +8,7 @@ import { UserIndexResponse, UserIndexSearchParams } from '@/types'
 import { convertCityCodeToName, generateUserIndexQuery } from '@/utils'
 
 async function fetchUsers(searchParams: UserIndexSearchParams): Promise<UserIndexResponse[]> {
-  const query = generateUserIndexQuery(searchParams)
+  const query = generateUserIndexQuery({ ...searchParams, take: '2000' })
 
   const res = await fetch(`${process.env.API_URL}/users?${query}`, {
     cache: 'no-store',
