@@ -183,14 +183,28 @@ async function createContents() {
 //   }
 // }
 
+async function updateUsers() {
+  for (const data of userData) {
+    await prisma.user.update({
+      where: {
+        id: data.id,
+      },
+      data: {
+        avatarUrl: data.avatarUrl,
+      },
+    })
+  }
+}
+
 // Tips: ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
   // await createUsers()
-  await createGyms()
-  await createPrograms()
-  await createContents()
+  // await createGyms()
+  // await createPrograms()
+  // await createContents()
   // await createEntries()
   // await createMatches()
+  await updateUsers()
 }
 
 main()
