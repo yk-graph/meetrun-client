@@ -16,7 +16,7 @@ import {
 } from '@/utils'
 
 async function fetchGyms(searchParams: GymIndexSearchParams): Promise<GymIndexResponse[]> {
-  const query = generateGymIndexQuery(searchParams)
+  const query = generateGymIndexQuery({ ...searchParams, take: '2000' })
 
   const res = await fetch(`${process.env.API_URL}/gyms?${query}`, {
     cache: 'no-store',
