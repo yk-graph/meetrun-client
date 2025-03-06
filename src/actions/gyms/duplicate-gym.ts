@@ -56,15 +56,6 @@ export const duplicateGym = async (id: string): Promise<ActionResponse<string>> 
             })),
           },
         },
-        recommends: {
-          createMany: {
-            data: existingGym.recommends.map((recommend) => ({
-              title: recommend.title,
-              body: recommend.body,
-              imageUrl: recommend.imageUrl,
-            })),
-          },
-        },
       },
     })
 

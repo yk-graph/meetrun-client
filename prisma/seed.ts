@@ -190,7 +190,8 @@ async function updateUsers() {
         id: data.id,
       },
       data: {
-        avatarUrl: data.avatarUrl,
+        profile: data.profile,
+        company: data.company,
       },
     })
   }
