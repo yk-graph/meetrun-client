@@ -28,12 +28,14 @@ async function fetchContent(contentId: string): Promise<ContentResponse | null> 
 // metadataを生成する関数
 export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
   const content = await fetchContent(params.contentId)
+  const stationName =
+    content && content.gym.stations.length > 0 ? convertStationCodeToName(content.gym.stations[0].stationCode) : null
 
   // 親メタデータにアクセスして拡張する（置換しない）ことができます
   const previousImages = (await parent).openGraph?.images || []
 
   return {
-    title: `${content?.program.metaTitle} MeetRun ${content && content.gym.stations.length > 0 ? convertStationCodeToName(+content.gym.stations[0]) : null}`,
+    title: `${content?.program.metaTitle} MeetRun${stationName}`,
     description:
       content?.program.metaDescription ||
       'ランニングやウォーキングなど、ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
