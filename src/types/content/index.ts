@@ -1,4 +1,4 @@
-import { Content, Gym, Program } from '@prisma/client'
+import { Content, Gym, GymStation, Program } from '@prisma/client'
 
 import { GymIndexResponse, ProgramIndexResponse } from '@/types'
 
@@ -19,6 +19,8 @@ export type ContentIndexResponse = Content & {
 }
 
 export type ContentResponse = Content & {
-  gym: Gym
+  gym: Gym & {
+    stations: GymStation[]
+  }
   program: Program
 }

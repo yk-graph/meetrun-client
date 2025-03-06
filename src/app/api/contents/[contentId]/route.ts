@@ -12,7 +12,11 @@ export async function GET(_: NextRequest, { params }: { params: { contentId: str
         id: params.contentId,
       },
       include: {
-        gym: true,
+        gym: {
+          include: {
+            stations: true,
+          },
+        },
         program: true,
       },
     })

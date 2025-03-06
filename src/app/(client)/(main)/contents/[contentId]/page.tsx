@@ -7,6 +7,7 @@ import { EntryContentButton } from '@/components/action'
 import { LoadingDot } from '@/components/common'
 import { ParallaxContainer, ParallaxContentsContainer } from '@/components/container'
 import { type ContentResponse } from '@/types'
+import { convertStationCodeToName } from '@/utils'
 
 import ContentInfoSection from './_server/content-info-section'
 import CreatorDetailSection from './_server/creator-detail-section'
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props, parent: ResolvingMetad
   const previousImages = (await parent).openGraph?.images || []
 
   return {
-    title: content?.program.metaTitle || 'MeetRunのジムプログラム情報',
+    title: `${content?.program.metaTitle} MeetRun ${content && content.gym.stations.length > 0 ? convertStationCodeToName(+content.gym.stations[0]) : null}`,
     description:
       content?.program.metaDescription ||
       'ランニングやウォーキングなど、ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
