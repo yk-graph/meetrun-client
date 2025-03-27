@@ -35,6 +35,8 @@ export default async function UserDetailPage({ params }: Props) {
         <RunningMatchButton
           text="この人と一緒に走る"
           isLogin={isLogin}
+          userId={session?.user?.id}
+          targetId={params.userId}
           className="fixed z-30 inset-x-0 mx-auto h-fit w-fit bottom-8"
         />
       )}
