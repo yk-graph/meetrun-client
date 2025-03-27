@@ -16,9 +16,9 @@ export const RequestMatch = async (userId: string, targetId: string): Promise<Ac
       },
     })
 
-    return createSuccessResponse(RESPONSE_MESSAGE.ENTRY_CREATE_SUCCESS, 201)
+    return createSuccessResponse(RESPONSE_MESSAGE.MATCH_CREATE_SUCCESS, 201)
   } catch (error) {
-    console.error('[ERROR] entryContent >>>', error)
+    console.error('[ERROR] RequestMatch >>>', error)
     return createErrorResponse(RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR, 500)
   }
 }
