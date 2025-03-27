@@ -44,6 +44,9 @@ export const RESPONSE_MESSAGE = {
   ENTRY_CREATE_SUCCESS: 'エントリーしました',
   ENTRY_UPDATE_SUCCESS: 'エントリー情報を更新しました',
 
+  MATCH_CREATE_SUCCESS: 'マッチングリクエストを送信しました',
+  MATCH_UPDATE_SUCCESS: 'マッチングリクエストを更新しました',
+
   IMAGE_BAD_REQUEST: '画像が正しく登録されていません',
   IMAGE_UPLOAD_SUCCESS: '画像をアップロードしました',
   IMAGE_UPLOAD_FAILED: '画像のアップロードに失敗しました',

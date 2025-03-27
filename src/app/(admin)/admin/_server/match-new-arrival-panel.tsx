@@ -1,13 +1,13 @@
 import Link from 'next/link'
 
-import { EntryStatusButton } from '@/components/action'
+import { MatchStatusButton } from '@/components/action'
+import { Avatar } from '@/components/common'
 import { AdminPanelContainer } from '@/components/container'
-import { ENTRY_STATUS } from '@/constants'
-import { cn } from '@/lib/utils'
-import { EntryAdminIndexResponse } from '@/types'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+import { MatchAdminIndexResponse } from '@/types'
 import { convertDateToJST } from '@/utils'
 
-async function fetchEntries(): Promise<EntryAdminIndexResponse[]> {
+async function fetchMatches(): Promise<MatchAdminIndexResponse[]> {
   const res = await fetch(`${process.env.API_URL}/matches`, {
     cache: 'no-store',
   })
@@ -16,51 +16,58 @@ async function fetchEntries(): Promise<EntryAdminIndexResponse[]> {
 }
 
 async function MatchNewArrivalPanel() {
-  const entries = await fetchEntries()
+  const matches = await fetchMatches()
 
   // プログラムの総数
-  const totalEntries = entries.length || 0
+  const totalMatches = matches.length || 0
 
   return (
-    <AdminPanelContainer title={`総リクエスト数 ${totalEntries}件`}>
+    <AdminPanelContainer title={`総リクエスト数 ${totalMatches}件`}>
       <div className="space-y-2">
-        {entries.length > 0 ? (
-          entries.map((entry) => (
-            <div key={entry.id} className="flex items-center justify-between gap-x-4 p-2 border-b border-stone-200">
-              {/* エントリー日・ユーザー名・プログラム名・ジム名 */}
+        {matches.length > 0 ? (
+          matches.map((match) => (
+            <div key={match.id} className="flex items-center justify-between gap-x-4 p-2 border-b border-stone-200">
+              {/* リクエスト日・送信者・ターゲット */}
               <div className="flex items-center gap-x-4 flex-1 whitespace-nowrap">
-                <p className="text-xs text-stone-500">{convertDateToJST(entry.createdAt)}</p>
-                <p className="text-sm font-hPro6">
-                  <Link href={`/users/${entry.user.id}`} prefetch>
-                    {entry.user.name}
-                  </Link>
-                </p>
-                <p className="max-w-[480px] truncate">
-                  <Link href={`/programs/${entry.content.program.id}`} prefetch>
-                    {entry.content.program.title}
-                  </Link>
-                </p>
-                <div className="w-40">
-                  <Link href={`/gyms/${entry.content.gym.id}`} prefetch>
-                    in {entry.content.gym.name}
-                  </Link>
-                </div>
+                <p className="text-xs text-stone-500">{convertDateToJST(match.createdAt)}</p>
+
+                {match.userId && match.userName && match.userAvatarUrl ? (
+                  <TooltipProvider delayDuration={0} skipDelayDuration={0}>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Link href={`/users/${match.userId}`} prefetch>
+                          <Avatar src={match.userAvatarUrl} alt={match.userName} />
+                        </Link>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>{match.userName}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                ) : (
+                  <p>不明なユーザー</p>
+                )}
+                <p className="text-xs text-stone-500">→</p>
+                {match.targetId && match.targetName && match.targetAvatarUrl ? (
+                  <TooltipProvider delayDuration={0} skipDelayDuration={0}>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Link href={`/users/${match.targetId}`} prefetch>
+                          <Avatar src={match.targetAvatarUrl} alt={match.targetName} />
+                        </Link>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>{match.targetName}</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                ) : (
+                  <p>不明なユーザー</p>
+                )}
               </div>
               {/* ステータス・アクション */}
               <div className="flex items-center justify-end gap-x-2 w-32">
-                <div
-                  className={cn(
-                    'flex items-center justify-center py-1 px-2 rounded-full text-xs text-white font-hPro6 whitespace-nowrap',
-                    entry.status === 'PENDING' && 'bg-red-700',
-                    entry.status === 'IN_PROGRESS' && 'bg-yellow-700',
-                    entry.status === 'FIXED' && 'bg-green-900',
-                    entry.status === 'COMPLETED' && 'bg-blue-900',
-                    entry.status === 'CANCELED' && 'bg-stone-500',
-                  )}
-                >
-                  {ENTRY_STATUS[entry.status]}
-                </div>
-                <EntryStatusButton entryId={entry.id} status={entry.status} />
+                <MatchStatusButton matchId={match.id} status={match.status} />
               </div>
             </div>
           ))

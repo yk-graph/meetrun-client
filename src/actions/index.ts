@@ -25,6 +25,7 @@ export { updateGym } from './gyms/update-gym'
 export { uploadGoogleStorage } from './images/upload-google-storage'
 // matches
 export { RequestMatch } from './matches/request-match'
+export { updateMatchStatus } from './matches/update-match-status'
 // programs
 export { createProgram } from './programs/create-program'
 export { getProgramIds } from './programs/get-program-ids'
