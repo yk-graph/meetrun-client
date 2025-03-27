@@ -5,6 +5,7 @@ import { LoadingDot } from '@/components/common'
 import GymStationCheckerPanel from './_components/gym-station-checker-panel'
 import EntryNewArrivalPanel from './_server/entry-new-arrival-panel'
 import GymAreaPanel from './_server/gym-area-panel'
+import MatchNewArrivalPanel from './_server/match-new-arrival-panel'
 import ProgramCategoryPanel from './_server/program-category-panel'
 import UserNewArrivalPanel from './_server/user-new-arrival-panel'
 
@@ -15,6 +16,13 @@ export default async function AdminPage() {
       <div className="w-full">
         <Suspense fallback={<LoadingDot />}>
           <EntryNewArrivalPanel />
+        </Suspense>
+      </div>
+
+      {/* 新着リクエスト */}
+      <div className="w-full">
+        <Suspense fallback={<LoadingDot />}>
+          <MatchNewArrivalPanel />
         </Suspense>
       </div>
 

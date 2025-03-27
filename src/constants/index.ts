@@ -5,6 +5,7 @@ export const FETCH_GYM_LIMIT = 40 // ジム一覧の取得件数
 export const FETCH_PROGRAM_LIMIT = 40 // プログラム一覧の取得件数
 export const FETCH_CONTENT_LIMIT = 40 // コンテンツ一覧の取得件数
 export const FETCH_ENTRY_LIMIT = 40 // エントリー一覧の取得件数
+export const FETCH_MATCH_LIMIT = 40 // マッチング一覧の取得件数
 
 export const LINE_ACCOUNT_URL = 'https://lin.ee/0bg9YWn' // LINE公式アカウントのURL
 
