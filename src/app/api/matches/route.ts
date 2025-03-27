@@ -21,7 +21,32 @@ export async function GET(req: NextRequest) {
       orderBy: { createdAt: order },
     })
 
-    return NextResponse.json(matches)
+    const matchResult = await Promise.all(
+      matches.map(async (match) => {
+        const user = await prisma.user.findUnique({
+          where: { id: match.userId },
+          select: { id: true, name: true, avatarUrl: true },
+        })
+        const target = await prisma.user.findUnique({
+          where: { id: match.targetId },
+          select: { id: true, name: true, avatarUrl: true },
+        })
+
+        return {
+          id: match.id,
+          userId: user?.id,
+          userName: user?.name,
+          userAvatarUrl: user?.avatarUrl,
+          targetId: target?.id,
+          targetName: target?.name,
+          targetAvatarUrl: target?.avatarUrl,
+          status: match.status,
+          createdAt: match.createdAt,
+        }
+      }),
+    )
+
+    return NextResponse.json(matchResult)
   } catch (error) {
     console.error('[API ROUTE ERROR !! >>> GET /api/matches ]', error)
     return NextResponse.json({ error: RESPONSE_MESSAGE.INTERNAL_SERVER_ERROR }, { status: 500 })

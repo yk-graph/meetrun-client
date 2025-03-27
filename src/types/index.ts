@@ -16,6 +16,8 @@ export {
   type GymLocation,
   type GymResponse,
 } from './gym'
+// match
+export { type MatchAdminIndexResponse } from './match'
 // program
 export {
   type AdminProgramCategoryPanelType,
