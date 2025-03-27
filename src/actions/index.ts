@@ -23,6 +23,8 @@ export { getGymIds } from './gyms/get-gym-ids'
 export { updateGym } from './gyms/update-gym'
 // images
 export { uploadGoogleStorage } from './images/upload-google-storage'
+// matches
+export { RequestMatch } from './matches/request-match'
 // programs
 export { createProgram } from './programs/create-program'
 export { getProgramIds } from './programs/get-program-ids'
