@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       images: [
         {
-          url: `/users/${params.userId}/opengraph-image`,
+          url: `/api/og/${params.userId}`,
           alt: `${user?.name}`,
           width: 1200,
           height: 630,
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         'ランニングやウォーキングなど、ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
       images: [
         {
-          url: `/users/${params.userId}/opengraph-image`,
+          url: `/api/og/${params.userId}`,
           alt: `${user?.name}`,
         },
       ],
