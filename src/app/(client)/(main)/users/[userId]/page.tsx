@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { RunningMatchButton } from '@/components/action'
@@ -17,6 +18,41 @@ async function fetchUser(userId: string): Promise<UserResponse | null> {
     next: { revalidate: 60 },
   })
   return res.ok ? await res.json() : null
+}
+
+// metadataを生成する関数
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const user = await fetchUser(params.userId)
+
+  return {
+    title: 'MeetRunのメンバー情報',
+    description:
+      'ランニングやウォーキングなど、ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
+    keywords: ['ミートラン', 'アウトドア', '運動', 'フィットネス', 'ジム', 'ランニング'],
+    openGraph: {
+      images: [
+        {
+          url: `/users/${params.userId}/opengraph-image`,
+          alt: `${user?.name}`,
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: user?.requireMatching ? `${user?.name}さんと一緒に走る` : `${user?.name}さんのプロフィール`,
+      description:
+        user?.profile ||
+        'ランニングやウォーキングなど、ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
+      images: [
+        {
+          url: `/users/${params.userId}/opengraph-image`,
+          alt: `${user?.name}`,
+        },
+      ],
+    },
+  }
 }
 
 export default async function UserDetailPage({ params }: Props) {
