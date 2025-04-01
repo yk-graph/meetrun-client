@@ -23,13 +23,17 @@ export default async function Image({ name, avatarUrl, company, isAllowRequest }
     (
       <div
         style={{
-          fontSize: 128,
-          background: 'white',
           width: '100%',
           height: '100%',
           display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
+          background: 'linear-gradient(to bottom right, #3978d1, #051b39)',
+          borderRadius: '15px',
+          overflow: 'hidden',
+          position: 'relative',
+          padding: '1.4rem',
         }}
       >
         {name}
