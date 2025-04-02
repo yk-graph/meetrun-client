@@ -109,7 +109,7 @@ export async function GET(request: Request) {
             >
               <p
                 style={{
-                  fontSize: '40px',
+                  fontSize: '48px',
                   fontWeight: 'bold',
                   color: 'white',
                   margin: 0,
@@ -119,7 +119,7 @@ export async function GET(request: Request) {
               </p>
               <p
                 style={{
-                  fontSize: '24px',
+                  fontSize: '32px',
                   fontWeight: 'bold',
                   color: 'white',
                   margin: 0,
@@ -129,7 +129,7 @@ export async function GET(request: Request) {
               </p>
               <p
                 style={{
-                  fontSize: '24px',
+                  fontSize: '32px',
                   fontWeight: 'bold',
                   color: 'white',
                   margin: 0,
