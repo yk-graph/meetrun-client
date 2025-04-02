@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         'ランニングやウォーキングなど、ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
       images: [
         {
-          url: `${process.env.API_URL}/og?name=${user?.name}&company=${user?.company}&avatarUrl=${user?.avatarUrl}`,
+          url: `${process.env.API_URL}/og?name=${user?.name}&company=${user?.company}&avatar=${user?.avatarUrl}`,
           alt: `${user?.name}`,
         },
       ],
