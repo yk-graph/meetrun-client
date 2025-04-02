@@ -2530,6 +2530,36 @@
     ]
   },
   {
+    "id": "5LCWFmZKG3",
+    "email": "meetrun20230504-2757@example.com",
+    "tel": "080-0001-0249",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "砂川康隆",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-326.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "EXECUTIVE",
+    "profile": "",
+    "message": "肥満や体力の低下を感じたため、Meet Runに入会しました。",
+    "company": "コンサルティング企業向けの人材採用支援",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "5LCWFmZKG3",
+        "prefectureCode": 13,
+        "cityCode": 13116
+      }
+    ]
+  },
+  {
     "id": "0GR6Y4uZht",
     "email": "meetrun20230504-1361@example.com",
     "tel": "080-0001-0014",
@@ -3100,6 +3130,66 @@
     ]
   },
   {
+    "id": "0YiUfzszsf",
+    "email": "meetrun20230504-329@example.com",
+    "tel": "080-0001-0051",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "川西千隼",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-56.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "Meet Runのウェブサイトを見ていたところ、友達が既に入会していることを知り、私も入会することにしました。",
+    "company": "自動運転技術企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "0YiUfzszsf",
+        "prefectureCode": 13,
+        "cityCode": 13102
+      }
+    ]
+  },
+  {
+    "id": "3ca6W4z62l",
+    "email": "meetrun20230504-1874@example.com",
+    "tel": "080-0001-0148",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "前島英幸",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-225.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "FREELANCE",
+    "profile": "",
+    "message": "友達と一緒に運動をすることができるというMeet Runのコンセプトに魅了され、私も入会することに決めました。",
+    "company": "株式市場関連企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "3ca6W4z62l",
+        "prefectureCode": 13,
+        "cityCode": 13107
+      }
+    ]
+  },
+  {
     "id": "0sKEN5YeDe",
     "email": "meetrun20230504-1218@example.com",
     "tel": "080-0001-0033",
@@ -3366,6 +3456,36 @@
         "userId": "0woZpMlDQb",
         "prefectureCode": 13,
         "cityCode": 13115
+      }
+    ]
+  },
+  {
+    "id": "AOgPsAT4LY",
+    "email": "meetrun20230504-2361@example.com",
+    "tel": "080-0001-0552",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "島津天馬",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-250.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "健康維持のために、定期的な運動が必要だと思い、Meet Runに参加しました。",
+    "company": "自然災害予測企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "AOgPsAT4LY",
+        "prefectureCode": 13,
+        "cityCode": 13120
       }
     ]
   },
@@ -3640,36 +3760,6 @@
     ]
   },
   {
-    "id": "0YiUfzszsf",
-    "email": "meetrun20230504-329@example.com",
-    "tel": "080-0001-0051",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "川西千隼",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-56.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "TWENTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "Meet Runのウェブサイトを見ていたところ、友達が既に入会していることを知り、私も入会することにしました。",
-    "company": "自動運転技術企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "0YiUfzszsf",
-        "prefectureCode": 13,
-        "cityCode": 13102
-      }
-    ]
-  },
-  {
     "id": "0ZcXiioMZo",
     "email": "meetrun20230504-267@example.com",
     "tel": "080-0001-0052",
@@ -3936,6 +4026,36 @@
         "userId": "1AY3owz3ov",
         "prefectureCode": 13,
         "cityCode": 13111
+      }
+    ]
+  },
+  {
+    "id": "1INaD7rbXI",
+    "email": "meetrun20230504-1410@example.com",
+    "tel": "080-0001-0071",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "神戸明彦",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-76.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "Meet Run があれば、フィットネスの目標を達成できなくなる心配はもうありません。やる気と献身的な姿勢を維持できるよう、チームメイトを励ますチームができます。",
+    "company": "ソフトウェア開発企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "1INaD7rbXI",
+        "prefectureCode": 13,
+        "cityCode": 13122
       }
     ]
   },
@@ -4240,20 +4360,20 @@
     ]
   },
   {
-    "id": "1INaD7rbXI",
-    "email": "meetrun20230504-1410@example.com",
-    "tel": "080-0001-0071",
+    "id": "4GoN50yzDo",
+    "email": "meetrun20230504-1142@example.com",
+    "tel": "080-0001-0194",
     "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "神戸明彦",
+    "name": "葛西惇平",
     "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-76.jpg",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-271.jpg",
     "coverImage": "image-0.jpg",
     "gender": "MALE",
     "age": "TWENTY",
     "job": "EMPLOYEE",
     "profile": "",
-    "message": "Meet Run があれば、フィットネスの目標を達成できなくなる心配はもうありません。やる気と献身的な姿勢を維持できるよう、チームメイトを励ますチームができます。",
-    "company": "ソフトウェア開発企業",
+    "message": "Meet Runで出会った仲間と一緒に走るのが毎週の楽しみになっています。Meet Runありがとう！",
+    "company": "求人広告メディア運営会社",
     "position": "",
     "travel": "",
     "sport": "",
@@ -4263,9 +4383,9 @@
     "updatedAt": "2025-02-06T07:59:30.440Z",
     "activeAreas": [
       {
-        "userId": "1INaD7rbXI",
+        "userId": "4GoN50yzDo",
         "prefectureCode": 13,
-        "cityCode": 13122
+        "cityCode": 13107
       }
     ]
   },
@@ -5166,6 +5286,36 @@
         "userId": "29TtFlQaYb",
         "prefectureCode": 13,
         "cityCode": 13106
+      }
+    ]
+  },
+  {
+    "id": "2WvQOebO2o",
+    "email": "meetrun20230504-722@example.com",
+    "tel": "080-0001-0136",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "奧野大志",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-213.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "FREELANCE",
+    "profile": "ダイエット中ですが、無理なく楽しく運動するのがモットー！仕事はIT関係でデスクワークが多いため、平日はランニングや筋トレ、週末はバスケやアウトドアを楽しんでいます。サウナで汗を流し、地元の美味しいご飯を食べるのが楽しみだけど、ダイエット中なのでバランスを意識しながら続けています！",
+    "message": "Meet Runで経験をシェアしながら、新しい運動やトレーニング方法を知ることができました。",
+    "company": "保険業務を行う企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "2WvQOebO2o",
+        "prefectureCode": 13,
+        "cityCode": 13118
       }
     ]
   },
@@ -6190,36 +6340,6 @@
     ]
   },
   {
-    "id": "2WvQOebO2o",
-    "email": "meetrun20230504-722@example.com",
-    "tel": "080-0001-0136",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "奧野大志",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-213.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "TWENTY",
-    "job": "FREELANCE",
-    "profile": "ダイエット中ですが、無理なく楽しく運動するのがモットー！仕事はIT関係でデスクワークが多いため、平日はランニングや筋トレ、週末はバスケやアウトドアを楽しんでいます。サウナで汗を流し、地元の美味しいご飯を食べるのが楽しみだけど、ダイエット中なのでバランスを意識しながら続けています！",
-    "message": "Meet Runで経験をシェアしながら、新しい運動やトレーニング方法を知ることができました。",
-    "company": "保険業務を行う企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "2WvQOebO2o",
-        "prefectureCode": 13,
-        "cityCode": 13118
-      }
-    ]
-  },
-  {
     "id": "2XIYJfqL9G",
     "email": "meetrun20230504-2954@example.com",
     "tel": "080-0001-0137",
@@ -6546,36 +6666,6 @@
         "userId": "3BNSA9kIgJ",
         "prefectureCode": 13,
         "cityCode": 13106
-      }
-    ]
-  },
-  {
-    "id": "3ca6W4z62l",
-    "email": "meetrun20230504-1874@example.com",
-    "tel": "080-0001-0148",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "前島英幸",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-225.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "TWENTY",
-    "job": "FREELANCE",
-    "profile": "",
-    "message": "友達と一緒に運動をすることができるというMeet Runのコンセプトに魅了され、私も入会することに決めました。",
-    "company": "株式市場関連企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "3ca6W4z62l",
-        "prefectureCode": 13,
-        "cityCode": 13107
       }
     ]
   },
@@ -7930,36 +8020,6 @@
     ]
   },
   {
-    "id": "4GoN50yzDo",
-    "email": "meetrun20230504-1142@example.com",
-    "tel": "080-0001-0194",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "葛西惇平",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-271.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "TWENTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "Meet Runで出会った仲間と一緒に走るのが毎週の楽しみになっています。Meet Runありがとう！",
-    "company": "求人広告メディア運営会社",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "4GoN50yzDo",
-        "prefectureCode": 13,
-        "cityCode": 13107
-      }
-    ]
-  },
-  {
     "id": "4hH6XtQJLX",
     "email": "meetrun20230504-2564@example.com",
     "tel": "080-0001-0195",
@@ -8226,6 +8286,66 @@
         "userId": "4OetYhNVdn",
         "prefectureCode": 13,
         "cityCode": 13116
+      }
+    ]
+  },
+  {
+    "id": "4xErrHfjLJ",
+    "email": "meetrun20230504-79@example.com",
+    "tel": "080-0001-0215",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "木内海凪人",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-292.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "痩せる目標があるからこそ、仲間と共に頑張りたいと思っています。",
+    "company": "管理職採用に特化した人材会社",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "4xErrHfjLJ",
+        "prefectureCode": 13,
+        "cityCode": 13105
+      }
+    ]
+  },
+  {
+    "id": "CcaFsTFjbd",
+    "email": "meetrun20230504-24@example.com",
+    "tel": "080-0001-0729",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "中里悠太郎",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-427.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EXECUTIVE",
+    "profile": "",
+    "message": "週1回のMeet Runでの運動で、心身ともに健康な生活を送りましょう！",
+    "company": "ERPシステム開発企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "CcaFsTFjbd",
+        "prefectureCode": 13,
+        "cityCode": 13113
       }
     ]
   },
@@ -8560,36 +8680,6 @@
     ]
   },
   {
-    "id": "4xErrHfjLJ",
-    "email": "meetrun20230504-79@example.com",
-    "tel": "080-0001-0215",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "木内海凪人",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-292.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "TWENTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "痩せる目標があるからこそ、仲間と共に頑張りたいと思っています。",
-    "company": "管理職採用に特化した人材会社",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "4xErrHfjLJ",
-        "prefectureCode": 13,
-        "cityCode": 13105
-      }
-    ]
-  },
-  {
     "id": "4xVMCsYa9P",
     "email": "meetrun20230504-716@example.com",
     "tel": "080-0001-0216",
@@ -8890,6 +8980,36 @@
     ]
   },
   {
+    "id": "5dBVvoM79C",
+    "email": "meetrun20230504-2225@example.com",
+    "tel": "080-0001-0236",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "奧野賢大",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-313.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "FREELANCE",
+    "profile": "在宅ワークがメインなので、長時間座っているとどうしても体がなまってしまいます。そこで、ランニングや筋トレを取り入れ、少しずつ体重も減ってきました！週末はバスケや登山を楽しみ、運動後にはサウナでリフレッシュ。ダイエット中なので、お酒も控えめにして楽しんでいます！一緒に健康的に運動できる仲間を募集中！",
+    "message": "自分に合ったトレーニングで綺麗な体を手に入れたいと思い、Meet Runのジムに入会しました。",
+    "company": "グローバルリーダーを育成する企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "5dBVvoM79C",
+        "prefectureCode": 13,
+        "cityCode": 13103
+      }
+    ]
+  },
+  {
     "id": "55uTeHFutL",
     "email": "meetrun20230504-2880@example.com",
     "tel": "080-0001-0226",
@@ -9186,36 +9306,6 @@
         "userId": "5BwzqNgS72",
         "prefectureCode": 13,
         "cityCode": 13102
-      }
-    ]
-  },
-  {
-    "id": "5dBVvoM79C",
-    "email": "meetrun20230504-2225@example.com",
-    "tel": "080-0001-0236",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "奧野賢大",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-313.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "TWENTY",
-    "job": "FREELANCE",
-    "profile": "在宅ワークがメインなので、長時間座っているとどうしても体がなまってしまいます。そこで、ランニングや筋トレを取り入れ、少しずつ体重も減ってきました！週末はバスケや登山を楽しみ、運動後にはサウナでリフレッシュ。ダイエット中なので、お酒も控えめにして楽しんでいます！一緒に健康的に運動できる仲間を募集中！",
-    "message": "自分に合ったトレーニングで綺麗な体を手に入れたいと思い、Meet Runのジムに入会しました。",
-    "company": "グローバルリーダーを育成する企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "5dBVvoM79C",
-        "prefectureCode": 13,
-        "cityCode": 13103
       }
     ]
   },
@@ -9576,36 +9666,6 @@
         "userId": "5L0f8iBxzi",
         "prefectureCode": 13,
         "cityCode": 13115
-      }
-    ]
-  },
-  {
-    "id": "5LCWFmZKG3",
-    "email": "meetrun20230504-2757@example.com",
-    "tel": "080-0001-0249",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "砂川康隆",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-326.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "TWENTY",
-    "job": "EXECUTIVE",
-    "profile": "",
-    "message": "肥満や体力の低下を感じたため、Meet Runに入会しました。",
-    "company": "コンサルティング企業向けの人材採用支援",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "5LCWFmZKG3",
-        "prefectureCode": 13,
-        "cityCode": 13116
       }
     ]
   },
@@ -10270,6 +10330,36 @@
     ]
   },
   {
+    "id": "68y6P4yPgl",
+    "email": "meetrun20230504-1421@example.com",
+    "tel": "080-0001-0283",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "田所英一",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-360.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "スポーツにおいてパフォーマンスを向上させるために、Meet Runのジムに入会しました。",
+    "company": "UI/UXデザイン専門のスタートアップで活動",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "68y6P4yPgl",
+        "prefectureCode": 13,
+        "cityCode": 13104
+      }
+    ]
+  },
+  {
     "id": "63iUlrNTOp",
     "email": "meetrun20230504-1203@example.com",
     "tel": "080-0001-0272",
@@ -10600,20 +10690,20 @@
     ]
   },
   {
-    "id": "68y6P4yPgl",
-    "email": "meetrun20230504-1421@example.com",
-    "tel": "080-0001-0283",
+    "id": "DQjR2J5YhP",
+    "email": "meetrun20230504-460@example.com",
+    "tel": "080-0001-0866",
     "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "田所英一",
+    "name": "猪股壮太",
     "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-360.jpg",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-113.jpg",
     "coverImage": "image-0.jpg",
     "gender": "MALE",
-    "age": "TWENTY",
-    "job": "EMPLOYEE",
+    "age": "FORTY",
+    "job": "FREELANCE",
     "profile": "",
-    "message": "スポーツにおいてパフォーマンスを向上させるために、Meet Runのジムに入会しました。",
-    "company": "UI/UXデザイン専門のスタートアップで活動",
+    "message": "Meet Runで運動を楽しんで、健康的な生活を送りましょう！",
+    "company": "ブロックチェーン企業",
     "position": "",
     "travel": "",
     "sport": "",
@@ -10623,9 +10713,9 @@
     "updatedAt": "2025-02-06T07:59:30.440Z",
     "activeAreas": [
       {
-        "userId": "68y6P4yPgl",
+        "userId": "DQjR2J5YhP",
         "prefectureCode": 13,
-        "cityCode": 13104
+        "cityCode": 13112
       }
     ]
   },
@@ -10956,6 +11046,36 @@
         "userId": "6gyMvGemOx",
         "prefectureCode": 13,
         "cityCode": 13115
+      }
+    ]
+  },
+  {
+    "id": "7zggvhktDt",
+    "email": "meetrun20230504-1962@example.com",
+    "tel": "080-0001-0396",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "熊倉勝貴",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-22.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "FREELANCE",
+    "profile": "",
+    "message": "Meet Runのトレーニングで、大自然に囲まれて運動すると気持ちよすぎて、最高の気分になります！",
+    "company": "人工知能（AI）開発企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "7zggvhktDt",
+        "prefectureCode": 13,
+        "cityCode": 13102
       }
     ]
   },
@@ -11646,6 +11766,36 @@
         "userId": "6TJVwRjzNY",
         "prefectureCode": 13,
         "cityCode": 13115
+      }
+    ]
+  },
+  {
+    "id": "7GNMc1PBgv",
+    "email": "meetrun20230504-844@example.com",
+    "tel": "080-0001-0353",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "浅沼竜",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-430.png",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "EMPLOYEE",
+    "profile": "運動することが大好きで、ランニングや筋トレが日課です。運動を楽しむことをモットーにしているので、ポジティブで楽しい時間を一緒に過ごしてくれる方を探しています！そして、旅行先でもスポーツを取り入れたアクティブな時間を過ごすことが大好きです。",
+    "message": "運動の悩みや質問を仲間同士で相談しながら、経験をシェアするのが好きです。",
+    "company": "モバイルゲーム開発企業のプランナー",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "7GNMc1PBgv",
+        "prefectureCode": 13,
+        "cityCode": 13105
       }
     ]
   },
@@ -12370,6 +12520,66 @@
     ]
   },
   {
+    "id": "7gr67SdKFp",
+    "email": "meetrun20230504-1978@example.com",
+    "tel": "080-0001-0354",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "野呂文彦",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-431.png",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "平日の疲れをMeet Runで発散し、週末を最高の気分で過ごしましょう！",
+    "company": "スマートシティ関連の技術開発企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "7gr67SdKFp",
+        "prefectureCode": 13,
+        "cityCode": 13106
+      }
+    ]
+  },
+  {
+    "id": "9qctppI4kp",
+    "email": "meetrun20230504-308@example.com",
+    "tel": "080-0001-0471",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "江原健太郎",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-97.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "Meet Runで自分らしい居場所を見つけましょう。仲間とたくさん話して笑いましょう！",
+    "company": "高度な解析ソリューション企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "9qctppI4kp",
+        "prefectureCode": 13,
+        "cityCode": 13108
+      }
+    ]
+  },
+  {
     "id": "7BOcm7wpNM",
     "email": "meetrun20230504-832@example.com",
     "tel": "080-0001-0342",
@@ -12696,66 +12906,6 @@
         "userId": "7gfc7xAv39",
         "prefectureCode": 13,
         "cityCode": 13104
-      }
-    ]
-  },
-  {
-    "id": "7GNMc1PBgv",
-    "email": "meetrun20230504-844@example.com",
-    "tel": "080-0001-0353",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "浅沼竜",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-430.png",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "TWENTY",
-    "job": "EMPLOYEE",
-    "profile": "運動することが大好きで、ランニングや筋トレが日課です。運動を楽しむことをモットーにしているので、ポジティブで楽しい時間を一緒に過ごしてくれる方を探しています！そして、旅行先でもスポーツを取り入れたアクティブな時間を過ごすことが大好きです。",
-    "message": "運動の悩みや質問を仲間同士で相談しながら、経験をシェアするのが好きです。",
-    "company": "モバイルゲーム開発企業のプランナー",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "7GNMc1PBgv",
-        "prefectureCode": 13,
-        "cityCode": 13105
-      }
-    ]
-  },
-  {
-    "id": "7gr67SdKFp",
-    "email": "meetrun20230504-1978@example.com",
-    "tel": "080-0001-0354",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "野呂文彦",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-431.png",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "TWENTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "平日の疲れをMeet Runで発散し、週末を最高の気分で過ごしましょう！",
-    "company": "スマートシティ関連の技術開発企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "7gr67SdKFp",
-        "prefectureCode": 13,
-        "cityCode": 13106
       }
     ]
   },
@@ -13390,6 +13540,36 @@
     ]
   },
   {
+    "id": "7x3xxgGseb",
+    "email": "meetrun20230504-625@example.com",
+    "tel": "080-0001-0385",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "川井大空",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-3.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "TWENTY",
+    "job": "EMPLOYEE",
+    "profile": "新しいスポーツに挑戦するのが好きで、最近はランニングや筋トレに力を入れています。一緒に汗を流しながら、時には競い合うような関係になれる仲間を探しています！学生時代にスポーツをしていたので、運動に対する意欲が高いです。旅行にもよく出かけるので、旅先で一緒に体を動かすアクティブな方を歓迎します。家族との時間も大切にしており、特に家族旅行を楽しんでいます。",
+    "message": "Meet Runで週1回の運動を継続することで、身体的な健康だけでなく、精神的な健康も保つことができます！",
+    "company": "サイバーセキュリティ企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "7x3xxgGseb",
+        "prefectureCode": 13,
+        "cityCode": 13114
+      }
+    ]
+  },
+  {
     "id": "7TlQWODpSB",
     "email": "meetrun20230504-1102@example.com",
     "tel": "080-0001-0376",
@@ -13656,36 +13836,6 @@
         "userId": "7vSwvnDnQs",
         "prefectureCode": 13,
         "cityCode": 13113
-      }
-    ]
-  },
-  {
-    "id": "7x3xxgGseb",
-    "email": "meetrun20230504-625@example.com",
-    "tel": "080-0001-0385",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "川井大空",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-3.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "TWENTY",
-    "job": "EMPLOYEE",
-    "profile": "新しいスポーツに挑戦するのが好きで、最近はランニングや筋トレに力を入れています。一緒に汗を流しながら、時には競い合うような関係になれる仲間を探しています！学生時代にスポーツをしていたので、運動に対する意欲が高いです。旅行にもよく出かけるので、旅先で一緒に体を動かすアクティブな方を歓迎します。家族との時間も大切にしており、特に家族旅行を楽しんでいます。",
-    "message": "Meet Runで週1回の運動を継続することで、身体的な健康だけでなく、精神的な健康も保つことができます！",
-    "company": "サイバーセキュリティ企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "7x3xxgGseb",
-        "prefectureCode": 13,
-        "cityCode": 13114
       }
     ]
   },
@@ -13986,36 +14136,6 @@
         "userId": "7yxiC5gPwY",
         "prefectureCode": 13,
         "cityCode": 13101
-      }
-    ]
-  },
-  {
-    "id": "7zggvhktDt",
-    "email": "meetrun20230504-1962@example.com",
-    "tel": "080-0001-0396",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "熊倉勝貴",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-22.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "FREELANCE",
-    "profile": "",
-    "message": "Meet Runのトレーニングで、大自然に囲まれて運動すると気持ちよすぎて、最高の気分になります！",
-    "company": "人工知能（AI）開発企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "7zggvhktDt",
-        "prefectureCode": 13,
-        "cityCode": 13102
       }
     ]
   },
@@ -14706,6 +14826,36 @@
         "userId": "8ncBC1TLCr",
         "prefectureCode": 13,
         "cityCode": 13102
+      }
+    ]
+  },
+  {
+    "id": "bImv6Jrj3m",
+    "email": "meetrun20230504-1340@example.com",
+    "tel": "080-0001-0655",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "玉置友裕",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-353.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "ジョギングを始めたいと思っていたのですが、一人で走るのは寂しいと感じ、Meet Runに入りました。",
+    "company": "グリーンIT企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "bImv6Jrj3m",
+        "prefectureCode": 13,
+        "cityCode": 13108
       }
     ]
   },
@@ -15880,6 +16030,36 @@
     ]
   },
   {
+    "id": "9Qcvi2HTfT",
+    "email": "meetrun20230504-2435@example.com",
+    "tel": "080-0001-0472",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "寺西仁士",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-98.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EMPLOYEE",
+    "profile": "週末にランニング＆ハイキング！自然の中でリフレッシュしよう",
+    "message": "痩せる目標があるからこそ、仲間と共に頑張りたいと思っています。",
+    "company": "ストレージソリューション企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "9Qcvi2HTfT",
+        "prefectureCode": 13,
+        "cityCode": 13109
+      }
+    ]
+  },
+  {
     "id": "9JmVh3VUq5",
     "email": "meetrun20230504-2161@example.com",
     "tel": "080-0001-0459",
@@ -16236,66 +16416,6 @@
         "userId": "9p42IDX3l7",
         "prefectureCode": 13,
         "cityCode": 13107
-      }
-    ]
-  },
-  {
-    "id": "9qctppI4kp",
-    "email": "meetrun20230504-308@example.com",
-    "tel": "080-0001-0471",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "江原健太郎",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-97.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "Meet Runで自分らしい居場所を見つけましょう。仲間とたくさん話して笑いましょう！",
-    "company": "高度な解析ソリューション企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "9qctppI4kp",
-        "prefectureCode": 13,
-        "cityCode": 13108
-      }
-    ]
-  },
-  {
-    "id": "9Qcvi2HTfT",
-    "email": "meetrun20230504-2435@example.com",
-    "tel": "080-0001-0472",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "寺西仁士",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-98.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "EMPLOYEE",
-    "profile": "週末にランニング＆ハイキング！自然の中でリフレッシュしよう",
-    "message": "痩せる目標があるからこそ、仲間と共に頑張りたいと思っています。",
-    "company": "ストレージソリューション企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "9Qcvi2HTfT",
-        "prefectureCode": 13,
-        "cityCode": 13109
       }
     ]
   },
@@ -16986,6 +17106,36 @@
         "userId": "a0ogEs8XSC",
         "prefectureCode": 13,
         "cityCode": 13109
+      }
+    ]
+  },
+  {
+    "id": "DYM8QH9GNY",
+    "email": "meetrun20230504-903@example.com",
+    "tel": "080-0001-0893",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "花岡知也",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-212.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "FORTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "痩せるためには、一緒に頑張れる仲間が必要不可欠です！",
+    "company": "AI開発企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "DYM8QH9GNY",
+        "prefectureCode": 13,
+        "cityCode": 13116
       }
     ]
   },
@@ -18670,36 +18820,6 @@
     ]
   },
   {
-    "id": "AOgPsAT4LY",
-    "email": "meetrun20230504-2361@example.com",
-    "tel": "080-0001-0552",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "島津天馬",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-250.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "健康維持のために、定期的な運動が必要だと思い、Meet Runに参加しました。",
-    "company": "自然災害予測企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "AOgPsAT4LY",
-        "prefectureCode": 13,
-        "cityCode": 13120
-      }
-    ]
-  },
-  {
     "id": "Aoluzc5GCV",
     "email": "meetrun20230504-438@example.com",
     "tel": "080-0001-0553",
@@ -19270,6 +19390,36 @@
     ]
   },
   {
+    "id": "B60uFvxlod",
+    "email": "meetrun20230504-2981@example.com",
+    "tel": "080-0001-0612",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "小平奎",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-310.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EMPLOYEE",
+    "profile": "ランニングや筋トレを始めて体力がついてきました！週末にはバスケや登山、アウトドア活動を楽しんでいます。運動仲間を募集中です。アウトドア好きな方、一緒に運動しましょう！",
+    "message": "健康に興味がある人と繋がりたいので、Meet Runに参加してみました。",
+    "company": "ネットワークインフラ企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "B60uFvxlod",
+        "prefectureCode": 13,
+        "cityCode": 13111
+      }
+    ]
+  },
+  {
     "id": "ASMl8taSiH",
     "email": "meetrun20230504-51@example.com",
     "tel": "080-0001-0572",
@@ -19570,6 +19720,66 @@
     ]
   },
   {
+    "id": "B6klw0PmdA",
+    "email": "meetrun20230504-449@example.com",
+    "tel": "080-0001-0613",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "平賀柊晴",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-311.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "Meet Runの仲間と運動することで人生が充実しています！",
+    "company": "データベース管理企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "B6klw0PmdA",
+        "prefectureCode": 13,
+        "cityCode": 13112
+      }
+    ]
+  },
+  {
+    "id": "bs786Yka0H",
+    "email": "meetrun20230504-1140@example.com",
+    "tel": "080-0001-0681",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "長谷大二郎",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-379.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "Meet Runで週1回の運動を継続することで、生活のリズムを整えましょう！",
+    "company": "ソフトウェア企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "bs786Yka0H",
+        "prefectureCode": 13,
+        "cityCode": 13111
+      }
+    ]
+  },
+  {
     "id": "aVjZYNWe0Z",
     "email": "meetrun20230504-2406@example.com",
     "tel": "080-0001-0582",
@@ -19836,6 +20046,36 @@
         "userId": "aXP990z6Tg",
         "prefectureCode": 13,
         "cityCode": 13112
+      }
+    ]
+  },
+  {
+    "id": "b6w7Vf07e2",
+    "email": "meetrun20230504-2443@example.com",
+    "tel": "080-0001-0614",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "大浦聖斗",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-312.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EMPLOYEE",
+    "profile": "最近ランニングや筋トレを始めて、少しずつ体調が良くなっています！バスケやアウトドア活動が大好きで、登山やハイキングも楽しんでいます。運動後のサウナでリフレッシュし、共に運動できる仲間を募集中です！",
+    "message": "野球が好きで、週末には必ず練習しています。一緒に練習しましょう！",
+    "company": "IT製品開発企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "b6w7Vf07e2",
+        "prefectureCode": 13,
+        "cityCode": 13113
       }
     ]
   },
@@ -20136,6 +20376,36 @@
         "userId": "AZEOc8zMTp",
         "prefectureCode": 13,
         "cityCode": 13122
+      }
+    ]
+  },
+  {
+    "id": "B83M5AX6nc",
+    "email": "meetrun20230504-1673@example.com",
+    "tel": "080-0001-0615",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "都築祥一",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-313.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "Meet Runで新しい自分を発見することができるかもしれません。一緒に探してみましょう。",
+    "company": "スマートシティ技術企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "B83M5AX6nc",
+        "prefectureCode": 13,
+        "cityCode": 13114
       }
     ]
   },
@@ -20466,126 +20736,6 @@
         "userId": "b5zLroyDTX",
         "prefectureCode": 13,
         "cityCode": 13110
-      }
-    ]
-  },
-  {
-    "id": "B60uFvxlod",
-    "email": "meetrun20230504-2981@example.com",
-    "tel": "080-0001-0612",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "小平奎",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-310.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "EMPLOYEE",
-    "profile": "ランニングや筋トレを始めて体力がついてきました！週末にはバスケや登山、アウトドア活動を楽しんでいます。運動仲間を募集中です。アウトドア好きな方、一緒に運動しましょう！",
-    "message": "健康に興味がある人と繋がりたいので、Meet Runに参加してみました。",
-    "company": "ネットワークインフラ企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "B60uFvxlod",
-        "prefectureCode": 13,
-        "cityCode": 13111
-      }
-    ]
-  },
-  {
-    "id": "B6klw0PmdA",
-    "email": "meetrun20230504-449@example.com",
-    "tel": "080-0001-0613",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "平賀柊晴",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-311.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "Meet Runの仲間と運動することで人生が充実しています！",
-    "company": "データベース管理企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "B6klw0PmdA",
-        "prefectureCode": 13,
-        "cityCode": 13112
-      }
-    ]
-  },
-  {
-    "id": "b6w7Vf07e2",
-    "email": "meetrun20230504-2443@example.com",
-    "tel": "080-0001-0614",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "大浦聖斗",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-312.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "EMPLOYEE",
-    "profile": "最近ランニングや筋トレを始めて、少しずつ体調が良くなっています！バスケやアウトドア活動が大好きで、登山やハイキングも楽しんでいます。運動後のサウナでリフレッシュし、共に運動できる仲間を募集中です！",
-    "message": "野球が好きで、週末には必ず練習しています。一緒に練習しましょう！",
-    "company": "IT製品開発企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "b6w7Vf07e2",
-        "prefectureCode": 13,
-        "cityCode": 13113
-      }
-    ]
-  },
-  {
-    "id": "B83M5AX6nc",
-    "email": "meetrun20230504-1673@example.com",
-    "tel": "080-0001-0615",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "都築祥一",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-313.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "Meet Runで新しい自分を発見することができるかもしれません。一緒に探してみましょう。",
-    "company": "スマートシティ技術企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "B83M5AX6nc",
-        "prefectureCode": 13,
-        "cityCode": 13114
       }
     ]
   },
@@ -21760,36 +21910,6 @@
     ]
   },
   {
-    "id": "bImv6Jrj3m",
-    "email": "meetrun20230504-1340@example.com",
-    "tel": "080-0001-0655",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "玉置友裕",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-353.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "ジョギングを始めたいと思っていたのですが、一人で走るのは寂しいと感じ、Meet Runに入りました。",
-    "company": "グリーンIT企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "bImv6Jrj3m",
-        "prefectureCode": 13,
-        "cityCode": 13108
-      }
-    ]
-  },
-  {
     "id": "bIoKUSHo4j",
     "email": "meetrun20230504-1348@example.com",
     "tel": "080-0001-0656",
@@ -22540,36 +22660,6 @@
     ]
   },
   {
-    "id": "bs786Yka0H",
-    "email": "meetrun20230504-1140@example.com",
-    "tel": "080-0001-0681",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "長谷大二郎",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-379.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "Meet Runで週1回の運動を継続することで、生活のリズムを整えましょう！",
-    "company": "ソフトウェア企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "bs786Yka0H",
-        "prefectureCode": 13,
-        "cityCode": 13111
-      }
-    ]
-  },
-  {
     "id": "BS82C2g6sZ",
     "email": "meetrun20230504-727@example.com",
     "tel": "080-0001-0682",
@@ -23260,6 +23350,36 @@
     ]
   },
   {
+    "id": "C479hI9Cty",
+    "email": "meetrun20230504-1277@example.com",
+    "tel": "080-0001-0716",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "石坂聖太",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-414.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "THIRTY",
+    "job": "FREELANCE",
+    "profile": "",
+    "message": "Meet Run は、忙しい仕事のスケジュールがあり、定期的な運動ルーチンを維持するのが難しいと感じている人に最適です。チームメイトのサポートに頼って、モチベーションと献身を維持することができます。",
+    "company": "設立20年以上のIT企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "C479hI9Cty",
+        "prefectureCode": 13,
+        "cityCode": 13123
+      }
+    ]
+  },
+  {
     "id": "BYYGjrUvCs",
     "email": "meetrun20230504-1533@example.com",
     "tel": "080-0001-0705",
@@ -23586,36 +23706,6 @@
         "userId": "C3HQfU6xv7",
         "prefectureCode": 13,
         "cityCode": 13122
-      }
-    ]
-  },
-  {
-    "id": "C479hI9Cty",
-    "email": "meetrun20230504-1277@example.com",
-    "tel": "080-0001-0716",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "石坂聖太",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-414.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "FREELANCE",
-    "profile": "",
-    "message": "Meet Run は、忙しい仕事のスケジュールがあり、定期的な運動ルーチンを維持するのが難しいと感じている人に最適です。チームメイトのサポートに頼って、モチベーションと献身を維持することができます。",
-    "company": "設立20年以上のIT企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "C479hI9Cty",
-        "prefectureCode": 13,
-        "cityCode": 13123
       }
     ]
   },
@@ -23976,36 +24066,6 @@
         "userId": "CAxikhdnp2",
         "prefectureCode": 13,
         "cityCode": 13112
-      }
-    ]
-  },
-  {
-    "id": "CcaFsTFjbd",
-    "email": "meetrun20230504-24@example.com",
-    "tel": "080-0001-0729",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "中里悠太郎",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-427.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "THIRTY",
-    "job": "EXECUTIVE",
-    "profile": "",
-    "message": "週1回のMeet Runでの運動で、心身ともに健康な生活を送りましょう！",
-    "company": "ERPシステム開発企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "CcaFsTFjbd",
-        "prefectureCode": 13,
-        "cityCode": 13113
       }
     ]
   },
@@ -24970,6 +25030,66 @@
     ]
   },
   {
+    "id": "CP4yjWFPay",
+    "email": "meetrun20230504-2409@example.com",
+    "tel": "080-0001-0771",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "金澤幸一郎",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-10.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "FORTY",
+    "job": "EMPLOYEE",
+    "profile": "元アスリートで、今は自由なライフスタイルを楽しんでいる営業マン。バスケ、登山、ランニング、スカイダイビングなど、毎週末はスポーツで心と体を鍛えています。好きな旅行先はビーチ、山岳地帯、そしてどこにでも行きます！将来は世界一周して、各国のスポーツを学び、サウナをテーマにした自分のビジネスを持つのが目標です！",
+    "message": "Meet Run があれば、フィットネスの目標を達成できなくなる心配はもうありません。やる気と献身的な姿勢を維持できるよう、チームメイトを励ますチームができます。",
+    "company": "エンタープライズソフトウェア企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "CP4yjWFPay",
+        "prefectureCode": 13,
+        "cityCode": 13109
+      }
+    ]
+  },
+  {
+    "id": "CpvJZlpz8L",
+    "email": "meetrun20230504-2346@example.com",
+    "tel": "080-0001-0772",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "浅沼真佑",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-19.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "FORTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "痩せるためには一人よりも仲間がいる方が良いですよね！",
+    "company": "モバイルアプリ開発企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "CpvJZlpz8L",
+        "prefectureCode": 13,
+        "cityCode": 13110
+      }
+    ]
+  },
+  {
     "id": "CJT79HhPW1",
     "email": "meetrun20230504-2398@example.com",
     "tel": "080-0001-0762",
@@ -25236,66 +25356,6 @@
         "userId": "cOtEsA7hee",
         "prefectureCode": 13,
         "cityCode": 13108
-      }
-    ]
-  },
-  {
-    "id": "CP4yjWFPay",
-    "email": "meetrun20230504-2409@example.com",
-    "tel": "080-0001-0771",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "金澤幸一郎",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-10.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "FORTY",
-    "job": "EMPLOYEE",
-    "profile": "元アスリートで、今は自由なライフスタイルを楽しんでいる営業マン。バスケ、登山、ランニング、スカイダイビングなど、毎週末はスポーツで心と体を鍛えています。好きな旅行先はビーチ、山岳地帯、そしてどこにでも行きます！将来は世界一周して、各国のスポーツを学び、サウナをテーマにした自分のビジネスを持つのが目標です！",
-    "message": "Meet Run があれば、フィットネスの目標を達成できなくなる心配はもうありません。やる気と献身的な姿勢を維持できるよう、チームメイトを励ますチームができます。",
-    "company": "エンタープライズソフトウェア企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "CP4yjWFPay",
-        "prefectureCode": 13,
-        "cityCode": 13109
-      }
-    ]
-  },
-  {
-    "id": "CpvJZlpz8L",
-    "email": "meetrun20230504-2346@example.com",
-    "tel": "080-0001-0772",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "浅沼真佑",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-19.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "FORTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "痩せるためには一人よりも仲間がいる方が良いですよね！",
-    "company": "モバイルアプリ開発企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "CpvJZlpz8L",
-        "prefectureCode": 13,
-        "cityCode": 13110
       }
     ]
   },
@@ -25596,6 +25656,36 @@
         "userId": "cuKGUerC0s",
         "prefectureCode": 13,
         "cityCode": 13120
+      }
+    ]
+  },
+  {
+    "id": "daiICYXqA4",
+    "email": "meetrun20230504-2709@example.com",
+    "tel": "080-0001-0818",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "梅原侑史",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-65.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "FORTY",
+    "job": "FREELANCE",
+    "profile": "",
+    "message": "学生時代の体型に戻りたいという目標を持ち、ミートランのジムに入会しました。大学時代はスポーツや運動が好きで、毎日のように体を動かしていました。仕事に追われる毎日で運動不足になってしまいました。 今回のジム入会は、昔の自分に戻ることを目指して始めました！",
+    "company": "中堅IT企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "daiICYXqA4",
+        "prefectureCode": 13,
+        "cityCode": 13110
       }
     ]
   },
@@ -25926,6 +26016,36 @@
         "userId": "cyKzlaCYQN",
         "prefectureCode": 13,
         "cityCode": 13108
+      }
+    ]
+  },
+  {
+    "id": "D5bvdRW0pd",
+    "email": "meetrun20230504-1574@example.com",
+    "tel": "080-0001-0806",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "市村ひかる",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-53.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "FORTY",
+    "job": "FREELANCE",
+    "profile": "毎日サウナで心を鍛えつつ、夜は隣町の謎のライティングイベントに参加してます。好きなスポーツは「エアホッケー」と「暗闇での体力テスト」ですが、実際にはクマのように寝ている時間が多い。旅行先は「無人島」で、そこから世界を眺めて過ごしたいと思っています。未来の目標は、「サウナの神殿」を世界中に建設することです。",
+    "message": "野球を通じて友達を作りたいです。一緒に練習したり、試合を観戦しましょう！",
+    "company": "データ解析企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "D5bvdRW0pd",
+        "prefectureCode": 13,
+        "cityCode": 13121
       }
     ]
   },
@@ -26290,36 +26410,6 @@
     ]
   },
   {
-    "id": "D5bvdRW0pd",
-    "email": "meetrun20230504-1574@example.com",
-    "tel": "080-0001-0806",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "市村ひかる",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-53.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "FORTY",
-    "job": "FREELANCE",
-    "profile": "毎日サウナで心を鍛えつつ、夜は隣町の謎のライティングイベントに参加してます。好きなスポーツは「エアホッケー」と「暗闇での体力テスト」ですが、実際にはクマのように寝ている時間が多い。旅行先は「無人島」で、そこから世界を眺めて過ごしたいと思っています。未来の目標は、「サウナの神殿」を世界中に建設することです。",
-    "message": "野球を通じて友達を作りたいです。一緒に練習したり、試合を観戦しましょう！",
-    "company": "データ解析企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "D5bvdRW0pd",
-        "prefectureCode": 13,
-        "cityCode": 13121
-      }
-    ]
-  },
-  {
     "id": "D6coKb85fr",
     "email": "meetrun20230504-259@example.com",
     "tel": "080-0001-0807",
@@ -26650,20 +26740,20 @@
     ]
   },
   {
-    "id": "daiICYXqA4",
-    "email": "meetrun20230504-2709@example.com",
-    "tel": "080-0001-0818",
+    "id": "dJwVyMaYsc",
+    "email": "meetrun20230504-1513@example.com",
+    "tel": "080-0001-0850",
     "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "梅原侑史",
+    "name": "平林渉太",
     "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-65.jpg",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-97.jpg",
     "coverImage": "image-0.jpg",
     "gender": "MALE",
     "age": "FORTY",
-    "job": "FREELANCE",
+    "job": "EMPLOYEE",
     "profile": "",
-    "message": "学生時代の体型に戻りたいという目標を持ち、ミートランのジムに入会しました。大学時代はスポーツや運動が好きで、毎日のように体を動かしていました。仕事に追われる毎日で運動不足になってしまいました。 今回のジム入会は、昔の自分に戻ることを目指して始めました！",
-    "company": "中堅IT企業",
+    "message": "Meet Runで運動することで、自分の健康だけでなく、地球環境にも貢献できます！",
+    "company": "ITインフラ構築企業",
     "position": "",
     "travel": "",
     "sport": "",
@@ -26673,9 +26763,9 @@
     "updatedAt": "2025-02-06T07:59:30.440Z",
     "activeAreas": [
       {
-        "userId": "daiICYXqA4",
+        "userId": "dJwVyMaYsc",
         "prefectureCode": 13,
-        "cityCode": 13110
+        "cityCode": 13119
       }
     ]
   },
@@ -27610,36 +27700,6 @@
     ]
   },
   {
-    "id": "dJwVyMaYsc",
-    "email": "meetrun20230504-1513@example.com",
-    "tel": "080-0001-0850",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "平林渉太",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-97.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "FORTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "Meet Runで運動することで、自分の健康だけでなく、地球環境にも貢献できます！",
-    "company": "ITインフラ構築企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "dJwVyMaYsc",
-        "prefectureCode": 13,
-        "cityCode": 13119
-      }
-    ]
-  },
-  {
     "id": "dK6Q8qTYvV",
     "email": "meetrun20230504-2191@example.com",
     "tel": "080-0001-0851",
@@ -28090,36 +28150,6 @@
     ]
   },
   {
-    "id": "DQjR2J5YhP",
-    "email": "meetrun20230504-460@example.com",
-    "tel": "080-0001-0866",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "猪股壮太",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-113.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "FORTY",
-    "job": "FREELANCE",
-    "profile": "",
-    "message": "Meet Runで運動を楽しんで、健康的な生活を送りましょう！",
-    "company": "ブロックチェーン企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "DQjR2J5YhP",
-        "prefectureCode": 13,
-        "cityCode": 13112
-      }
-    ]
-  },
-  {
     "id": "DqSbOJYQNg",
     "email": "meetrun20230504-2055@example.com",
     "tel": "080-0001-0867",
@@ -28446,6 +28476,66 @@
         "userId": "DtDc1UKHuS",
         "prefectureCode": 13,
         "cityCode": 13123
+      }
+    ]
+  },
+  {
+    "id": "DXFV6PYqMX",
+    "email": "meetrun20230504-1011@example.com",
+    "tel": "080-0001-0891",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "福山智成",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-210.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "FORTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "友達がMeet Runで運動の楽しさを知っていると聞き、自分も試してみたくなりました。",
+    "company": "ソフトウェア企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "DXFV6PYqMX",
+        "prefectureCode": 13,
+        "cityCode": 13114
+      }
+    ]
+  },
+  {
+    "id": "DYGKrGSj7V",
+    "email": "meetrun20230504-1704@example.com",
+    "tel": "080-0001-0892",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "島袋アキヒロ",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-211.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "FORTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "Meet Runコミュニティの一員になって、一緒に運動を楽しみましょう！皆さんと一緒にコミュニティを盛り上げていきましょう！",
+    "company": "ハードウェアメーカー",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "DYGKrGSj7V",
+        "prefectureCode": 13,
+        "cityCode": 13115
       }
     ]
   },
@@ -28836,96 +28926,6 @@
         "userId": "dX4jXEKvmu",
         "prefectureCode": 13,
         "cityCode": 13113
-      }
-    ]
-  },
-  {
-    "id": "DXFV6PYqMX",
-    "email": "meetrun20230504-1011@example.com",
-    "tel": "080-0001-0891",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "福山智成",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-210.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "FORTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "友達がMeet Runで運動の楽しさを知っていると聞き、自分も試してみたくなりました。",
-    "company": "ソフトウェア企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "DXFV6PYqMX",
-        "prefectureCode": 13,
-        "cityCode": 13114
-      }
-    ]
-  },
-  {
-    "id": "DYGKrGSj7V",
-    "email": "meetrun20230504-1704@example.com",
-    "tel": "080-0001-0892",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "島袋アキヒロ",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-211.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "FORTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "Meet Runコミュニティの一員になって、一緒に運動を楽しみましょう！皆さんと一緒にコミュニティを盛り上げていきましょう！",
-    "company": "ハードウェアメーカー",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "DYGKrGSj7V",
-        "prefectureCode": 13,
-        "cityCode": 13115
-      }
-    ]
-  },
-  {
-    "id": "DYM8QH9GNY",
-    "email": "meetrun20230504-903@example.com",
-    "tel": "080-0001-0893",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "花岡知也",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-212.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "FORTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "痩せるためには、一緒に頑張れる仲間が必要不可欠です！",
-    "company": "AI開発企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "DYM8QH9GNY",
-        "prefectureCode": 13,
-        "cityCode": 13116
       }
     ]
   },
@@ -30490,6 +30490,36 @@
     ]
   },
   {
+    "id": "eLJDQRTfn9",
+    "email": "meetrun20230504-2710@example.com",
+    "tel": "080-0001-0961",
+    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
+    "name": "山上侑馬",
+    "role": "USER",
+    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-279.jpg",
+    "coverImage": "image-0.jpg",
+    "gender": "MALE",
+    "age": "FORTY",
+    "job": "EMPLOYEE",
+    "profile": "",
+    "message": "仕事で疲れている時、Meet Runで汗を流しストレス発散することができます。",
+    "company": "エンタープライズソフトウェア企業",
+    "position": "",
+    "travel": "",
+    "sport": "",
+    "requireMatching": true,
+    "isDummy": true,
+    "createdAt": "2025-01-27T16:41:10.234Z",
+    "updatedAt": "2025-02-06T07:59:30.440Z",
+    "activeAreas": [
+      {
+        "userId": "eLJDQRTfn9",
+        "prefectureCode": 13,
+        "cityCode": 13115
+      }
+    ]
+  },
+  {
     "id": "eJnlgsfuCk",
     "email": "meetrun20230504-277@example.com",
     "tel": "080-0001-0946",
@@ -30906,36 +30936,6 @@
         "userId": "eLbKz3LdLV",
         "prefectureCode": 13,
         "cityCode": 13114
-      }
-    ]
-  },
-  {
-    "id": "eLJDQRTfn9",
-    "email": "meetrun20230504-2710@example.com",
-    "tel": "080-0001-0961",
-    "password": "$2a$10$xM7w.YE7Kk/tHn4w8s5yWOhP9ImXVm4kgCl4Wylo.lCcMGM4WGlQ6",
-    "name": "山上侑馬",
-    "role": "USER",
-    "avatarUrl": "https://storage.googleapis.com/meetrun-test/users/user-image-279.jpg",
-    "coverImage": "image-0.jpg",
-    "gender": "MALE",
-    "age": "FORTY",
-    "job": "EMPLOYEE",
-    "profile": "",
-    "message": "仕事で疲れている時、Meet Runで汗を流しストレス発散することができます。",
-    "company": "エンタープライズソフトウェア企業",
-    "position": "",
-    "travel": "",
-    "sport": "",
-    "requireMatching": true,
-    "isDummy": true,
-    "createdAt": "2025-01-27T16:41:10.234Z",
-    "updatedAt": "2025-02-06T07:59:30.440Z",
-    "activeAreas": [
-      {
-        "userId": "eLJDQRTfn9",
-        "prefectureCode": 13,
-        "cityCode": 13115
       }
     ]
   },
