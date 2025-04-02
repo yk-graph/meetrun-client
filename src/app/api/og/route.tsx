@@ -8,11 +8,13 @@ export async function GET(request: Request) {
     const hasName = searchParams.has('name')
     const hasAvatar = searchParams.has('avatar')
     const hasCompany = searchParams.has('company')
-    const name = hasName ? searchParams.get('name')! : 'MeetRun'
+    const hasPosition = searchParams.has('position')
+    const name = hasName ? searchParams.get('name')! : null
     const avatarUrl = hasAvatar
       ? searchParams.get('avatar')!
       : 'https://storage.googleapis.com/meetrun-test/users/default-user.png'
-    const company = hasCompany ? searchParams.get('company')! : 'MeetRun'
+    const company = hasCompany ? searchParams.get('company')! : null
+    const position = hasPosition ? searchParams.get('position')! : null
 
     console.log(`name: ${name}, avatarUrl: ${avatarUrl}, company: ${company}`)
 
@@ -25,11 +27,11 @@ export async function GET(request: Request) {
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'center',
             background: 'linear-gradient(to bottom left, #147b87, #031922)',
             borderRadius: '16px',
             overflow: 'hidden',
             position: 'relative',
+            paddingTop: '120px',
           }}
         >
           <svg width="435" height="71" viewBox="0 0 435 71" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -57,11 +59,22 @@ export async function GET(request: Request) {
               fontWeight: 'bold',
               color: 'white',
               textAlign: 'center',
-              marginTop: '24px',
-              marginBottom: '64px',
+              marginTop: '32px',
+              marginBottom: '0',
             }}
           >
-            MeetRunで一緒に走りませんか？
+            一緒にランニングしませんか？
+          </p>
+          <p
+            style={{
+              fontSize: '48px',
+              fontWeight: 'bold',
+              color: 'white',
+              textAlign: 'center',
+              margin: '0',
+            }}
+          >
+            ランニング仲間募集中！
           </p>
           <div
             style={{
@@ -96,7 +109,7 @@ export async function GET(request: Request) {
             >
               <p
                 style={{
-                  fontSize: '48px',
+                  fontSize: '40px',
                   fontWeight: 'bold',
                   color: 'white',
                   margin: 0,
@@ -106,13 +119,23 @@ export async function GET(request: Request) {
               </p>
               <p
                 style={{
-                  fontSize: '32px',
+                  fontSize: '24px',
                   fontWeight: 'bold',
                   color: 'white',
                   margin: 0,
                 }}
               >
                 {company}
+              </p>
+              <p
+                style={{
+                  fontSize: '24px',
+                  fontWeight: 'bold',
+                  color: 'white',
+                  margin: 0,
+                }}
+              >
+                {position}
               </p>
             </div>
           </div>

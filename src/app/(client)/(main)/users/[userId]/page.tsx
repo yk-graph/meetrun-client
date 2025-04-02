@@ -25,14 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const user = await fetchUser(params.userId)
 
   return {
-    title: 'MeetRunのメンバー情報',
-    description:
-      'ランニングやウォーキングなど、ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
+    title: 'MeetRunとは？',
+    description: 'MeetRunは世界最大級のアウドドアフィットネスジムです。',
     keywords: ['ミートラン', 'アウトドア', '運動', 'フィットネス', 'ジム', 'ランニング'],
     openGraph: {
       images: [
         {
-          url: `${process.env.API_URL}/og?name=${user?.name}&company=${user?.company}&avatar=${user?.avatarUrl}`,
+          url: `${process.env.API_URL}/og?name=${user?.name}&company=${user?.company}&position=${user?.position}&avatar=${user?.avatarUrl}`,
           alt: `${user?.name}`,
           width: 1200,
           height: 630,
@@ -41,13 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: user?.requireMatching ? `${user?.name}さんと一緒に走る` : `${user?.name}さんのプロフィール`,
-      description:
-        user?.profile ||
-        'ランニングやウォーキングなど、ミートランは「運動のハードルを下げてすべての人を健康に」をコンセプトに、誰でも簡単に参加できるプログラムを提供しています。',
+      title: 'MeetRunとは？',
+      description: 'MeetRunは世界最大級のアウドドアフィットネスジムです。',
       images: [
         {
-          url: `${process.env.API_URL}/og?name=${user?.name}&company=${user?.company}&avatar=${user?.avatarUrl}`,
+          url: `${process.env.API_URL}/og?name=${user?.name}&company=${user?.company}&position=${user?.position}&avatar=${user?.avatarUrl}`,
           alt: `${user?.name}`,
         },
       ],
