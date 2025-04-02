@@ -14,6 +14,8 @@ export async function GET(request: Request) {
       : 'https://storage.googleapis.com/meetrun-test/users/default-user.png'
     const company = hasCompany ? searchParams.get('company')! : 'MeetRun'
 
+    console.log(`name: ${name}, avatarUrl: ${avatarUrl}, company: ${company}`)
+
     return new ImageResponse(
       (
         <div
@@ -28,7 +30,6 @@ export async function GET(request: Request) {
             borderRadius: '16px',
             overflow: 'hidden',
             position: 'relative',
-            padding: '40px',
           }}
         >
           <svg width="435" height="71" viewBox="0 0 435 71" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -70,7 +71,8 @@ export async function GET(request: Request) {
               width: '100%',
               height: '160px',
               position: 'absolute',
-              bottom: '24px',
+              bottom: '40px',
+              left: '40px',
             }}
           >
             <img
@@ -89,11 +91,12 @@ export async function GET(request: Request) {
                 flexDirection: 'column',
                 justifyContent: 'center',
                 alignItems: 'flex-start',
+                overflow: 'hidden',
               }}
             >
               <p
                 style={{
-                  fontSize: '56px',
+                  fontSize: '48px',
                   fontWeight: 'bold',
                   color: 'white',
                   margin: 0,
@@ -103,7 +106,7 @@ export async function GET(request: Request) {
               </p>
               <p
                 style={{
-                  fontSize: '40px',
+                  fontSize: '32px',
                   fontWeight: 'bold',
                   color: 'white',
                   margin: 0,
