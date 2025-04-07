@@ -40,6 +40,20 @@ export const EntryContentModal = () => {
   return (
     <ModalBaseContainer isOpen={isOpen} onClose={onClose}>
       {isSuccess ? (
+        <ModalContentContainer title="エントリーありがとうございます！">
+          <div className="flex flex-col items-center justify-center gap-y-8">
+            <p className="text-sm text-stone-500">
+              QRコードを読み込むか、「LINEを開く」ボタンを押してLINEを起動してください
+            </p>
+            <Image width={160} height={160} src={'/image/common/meetrun-line.png'} alt="QR" />
+            <Button>
+              <Link href={LINE_ACCOUNT_URL} target="_blank" rel="noopener noreferrer">
+                LINEを開く
+              </Link>
+            </Button>
+          </div>
+        </ModalContentContainer>
+      ) : (
         <ModalContentContainer
           title="このプログラムにエントリーする"
           footerContents={
@@ -58,20 +72,6 @@ export const EntryContentModal = () => {
               エントリーボタンを押すと、LINE公式アカウントのQRコードが表示されます
             </p>
             <p className="text-sm text-stone-500">今後の流れなどはプログラム提供者とLINEでやり取りしてください！</p>
-          </div>
-        </ModalContentContainer>
-      ) : (
-        <ModalContentContainer title="エントリーありがとうございます！">
-          <div className="flex flex-col items-center justify-center gap-y-8">
-            <p className="text-sm text-stone-500">
-              QRコードを読み込むか、「LINEを開く」ボタンを押してLINEを起動してください
-            </p>
-            <Image width={160} height={160} src={'/image/common/meetrun-line.png'} alt="QR" />
-            <Button>
-              <Link href={LINE_ACCOUNT_URL} target="_blank" rel="noopener noreferrer">
-                LINEを開く
-              </Link>
-            </Button>
           </div>
         </ModalContentContainer>
       )}
