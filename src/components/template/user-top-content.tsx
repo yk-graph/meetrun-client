@@ -1,24 +1,89 @@
+'use client'
+
 import Image from 'next/image'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useMemo, useState } from 'react'
 
-import { MapPin, UserRound } from 'lucide-react'
+import { SelectDropdown } from '@/components/input'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { generateUserIndexQuery } from '@/utils'
 
-import { Avatar } from '@/components/common'
-import { AGE, GENDER, JOB } from '@/constants'
-import { type UserResponse } from '@/types'
-import { convertActiveAreaToDisplayText } from '@/utils'
+import CityData from '@/data/city.json'
+import PrefectureData from '@/data/prefecture.json'
 
-interface Props {
-  user: UserResponse
-  actionButton?: React.ReactNode
-}
+export const UserTopContent = () => {
+  const searchParams = useSearchParams()
+  const router = useRouter()
 
-export const UserTopContent = ({ user, actionButton }: Props) => {
-  const areaText = convertActiveAreaToDisplayText(user.activeAreas)
+  // queryParams
+  const prefectureCode = searchParams.get('prefectureCode') || undefined
+  const cityCode = searchParams.get('cityCode') || undefined
+  const keyword = searchParams.get('keyword') || undefined
+
+  // state
+  const [selectedPrefecture, setSelectedPrefecture] = useState(prefectureCode)
+  const [prefectureKey, setPrefectureKey] = useState(+new Date())
+  const [selectedCity, setSelectedCity] = useState(cityCode)
+  const [cityKey, setCityKey] = useState(+new Date() + 10)
+  const [selectedKeyword, setSelectedKeyword] = useState(keyword)
+
+  const prefectureList = PrefectureData.map((prefecture) => ({
+    label: prefecture.name,
+    value: prefecture.code.toString(),
+  }))
+
+  const cityList = useMemo(
+    () =>
+      CityData.filter((city) => city.prefectureCode.toString() === selectedPrefecture).map((item) => ({
+        label: item.name,
+        value: item.code.toString(),
+      })),
+    [selectedPrefecture],
+  )
+
+  const handleChangePrefecture = (value: string) => {
+    setSelectedPrefecture((prev) => {
+      if (prev === value) return undefined
+
+      setSelectedCity(undefined) // 都道府県が変更された場合は、市区町村の選択状態をリセットする
+      setCityKey(+new Date() + 10)
+      return value
+    })
+  }
+
+  const handleChangeCity = (value: string) => {
+    setSelectedCity((prev) => {
+      if (prev === value) return undefined
+
+      return value
+    })
+  }
+
+  const handleSearch = () => {
+    const query = generateUserIndexQuery({
+      prefectureCode: selectedPrefecture,
+      cityCode: selectedCity,
+      keyword: selectedKeyword,
+    })
+
+    router.push(`/users?${query}`)
+  }
+
+  const handleReset = () => {
+    setSelectedPrefecture(undefined)
+    setPrefectureKey(+new Date())
+    setSelectedCity(undefined)
+    setCityKey(+new Date() + 10)
+    setSelectedKeyword(undefined)
+
+    router.push('/users')
+  }
 
   return (
     <div className="h-96 w-full relative">
       <Image
-        src={`/image/cover/${user.coverImage}`}
+        src={'/image/common/meet-1.jpg'}
         alt="カバー画像"
         fill
         sizes="100%"
@@ -26,30 +91,43 @@ export const UserTopContent = ({ user, actionButton }: Props) => {
         className="absolute inset-0 object-cover"
       />
       <div className="absolute inset-0 bg-black/25" />
-      <div className="absolute z-10 inset-0 m-auto h-full w-full s-container flex flex-col justify-end">
-        <div className="w-full mb-4 sm:mb-8 flex items-center gap-x-4 sm:gap-x-8">
-          <div className="w-[120px]">
-            <Avatar size="2xl" src={user.avatarUrl} alt={user.name} />
-          </div>
-          <div className="flex flex-col gap-y-1">
-            <div className="flex items-center justify-between">
-              <h2 className="text-white text-xl font-bold">{user.name}</h2>
-              {actionButton}
-            </div>
-            <div className="h-[1px] w-40 bg-white" />
-            <div className="flex items-center gap-x-2">
-              <UserRound className="h-4 w-4 stroke-white" />
-              {user.age && <span className="text-sm text-white">{AGE[user.age]}</span>}
-              {user.gender && <span className="text-sm text-white">{GENDER[user.gender]}</span>}
-              {user.job && <span className="text-sm text-white">{JOB[user.job]}</span>}
-            </div>
-            {(user.company || user.position) && (
-              <div className="flex flex-col mt-1">
-                <span className="text-sm text-white">{user.company}</span>
-                <span className="text-sm text-white">{user.position}</span>
-              </div>
-            )}
-          </div>
+      <div className="absolute z-10 inset-x-0 bottom-8 m-auto h-fit w-fit m-container flex flex-col items-center gap-y-6 sm:backdrop-blur-sm sm:py-4 sm:px-8 sm:border sm:border-white/25 sm:rounded-lg">
+        <div className="flex flex-col gap-y-4">
+          {/* 都道府県 */}
+          <SelectDropdown
+            key={prefectureKey}
+            items={prefectureList}
+            placeholder="都道府県"
+            width={80}
+            defaultValue={selectedPrefecture}
+            handleChange={handleChangePrefecture}
+          />
+
+          {/* 市区町村 */}
+          <SelectDropdown
+            key={cityKey}
+            items={cityList}
+            placeholder="市区町村"
+            width={80}
+            defaultValue={selectedCity}
+            handleChange={handleChangeCity}
+          />
+
+          {/* キーワード */}
+          <Input
+            value={selectedKeyword}
+            onChange={(e) => setSelectedKeyword(e.target.value)}
+            placeholder="キーワードを入力"
+            defaultValue={selectedKeyword || ''}
+          />
+        </div>
+        <div className="flex flex-col gap-y-2">
+          <Button size={'sm'} variant={'outline'} onClick={handleSearch}>
+            絞り込む
+          </Button>
+          <button className="text-sm text-white" onClick={handleReset}>
+            リセット
+          </button>
         </div>
       </div>
     </div>

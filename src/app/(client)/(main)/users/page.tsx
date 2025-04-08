@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
-import { OpenModalButton } from '@/components/action'
 import { LoadingDot } from '@/components/common'
 import { PageContainer } from '@/components/container'
-import { MainTopContent } from '@/components/template'
+import { UserTopContent } from '@/components/template'
 import { UserIndexSearchParams } from '@/types'
 
 import UserIndexSection from './_server/user-index-section'
@@ -22,16 +21,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
   const searchParamsProps = await searchParams
 
   return (
-    <PageContainer
-      containerSize="md"
-      topContent={
-        <MainTopContent
-          coverImage={'/image/common/meet-1.jpg'}
-          title={'メンバー一覧'}
-          bottomContents={<OpenModalButton label="条件で絞り込む" variant={'transparent'} modalKey={'users'} />}
-        />
-      }
-    >
+    <PageContainer containerSize="md" topContent={<UserTopContent />}>
       <Suspense fallback={<LoadingDot />}>
         <UserIndexSection searchParams={searchParamsProps} />
       </Suspense>

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 
 import { RunningMatchButton } from '@/components/action'
 import { PageContainer } from '@/components/container'
-import { UserTopContent } from '@/components/template'
+import { UserDetailTopContent } from '@/components/template'
 import { type UserResponse } from '@/types'
 
 import UserInfoSection from './_server/user-info-section'
@@ -60,7 +60,7 @@ export default async function UserDetailPage({ params }: Props) {
   if (!user) notFound()
 
   return (
-    <PageContainer containerSize="sm" topContent={<UserTopContent user={user} />}>
+    <PageContainer containerSize="sm" topContent={<UserDetailTopContent user={user} />}>
       <UserInfoSection user={user} />
 
       {/* エントリーボタン */}
