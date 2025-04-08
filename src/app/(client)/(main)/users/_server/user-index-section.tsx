@@ -4,10 +4,10 @@ import { GridContainer } from '@/components/container'
 import { SearchTermTemplate } from '@/components/template'
 import { Badge } from '@/components/ui/badge'
 import { UserIndexResponse, UserIndexSearchParams } from '@/types'
-import { convertCityCodeToName, convertPrefectureCodeToName, generateProgramIndexQuery } from '@/utils'
+import { convertCityCodeToName, convertPrefectureCodeToName, generateUserIndexQuery } from '@/utils'
 
 async function fetchUsers(searchParams: UserIndexSearchParams): Promise<UserIndexResponse[]> {
-  const query = generateProgramIndexQuery(searchParams)
+  const query = generateUserIndexQuery(searchParams)
 
   const res = await fetch(`${process.env.API_URL}/users?${query}`, {
     cache: 'no-store',

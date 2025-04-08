@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 
 import { getCurrentUser } from '@/actions'
 import { PageContainer } from '@/components/container'
-import { UserTopContent } from '@/components/template'
+import { UserDetailTopContent } from '@/components/template'
 import { type UserResponse } from '@/types'
 
 import UserInfoSection from './_server/user-info-section'
@@ -27,7 +27,7 @@ export default async function AccountMyPage() {
     <PageContainer
       containerSize="sm"
       topContent={
-        <UserTopContent
+        <UserDetailTopContent
           user={user}
           actionButton={
             <button className="text-xs text-white font-hPro6 border border-white rounded-md py-1 px-2 hover:bg-white/25 duration-100">
