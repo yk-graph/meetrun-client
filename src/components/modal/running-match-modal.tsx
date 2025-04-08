@@ -34,7 +34,6 @@ export const RunningMatchModal = () => {
           setIsSuccess(true)
         })
         .catch((error) => toast.error(error.message))
-        .finally(() => onClose())
     })
   }
 
