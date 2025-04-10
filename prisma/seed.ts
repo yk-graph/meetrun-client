@@ -152,43 +152,53 @@ async function createPrograms() {
 
 // 10. Contents
 async function createContents() {
-  const gymData = await prisma.gym.findMany({
-    select: { id: true },
-  })
-  const gymIds = gymData.map((gym) => gym.id)
-
-  const adachiData = await prisma.gym.findMany({
-    where: { cityCode: 13121 },
-    select: { id: true },
-  })
-  const adachiGymIds = adachiData.map((gym) => gym.id)
-
-  const programIds = ['6S7SgrqsB1', 'BLowk6WTpy', 'Ldq0KV97nG', 'PRdwHBq2EE', '8Vum3MWtQB', 'MOK3pO2slu', 'Nh7Hj2wlzt']
-  const adachiIds = [
-    'k3mxQIXH1k',
-    'tSLUXz0pW7',
-    'jxnSAj4LtO',
-    '25Cp3gx3My',
-    'RM58aLlKzy',
-    'u7D2UwixSx',
-    'NHv8GnvphZ',
-    'polLFyUjtb',
-    'G8FYg9OjlP',
-    'INrSQtyE5u',
-    'mAwPBfibnQ',
-  ]
-
-  for (const gymId of gymIds) {
-    for (const programId of programIds) {
-      await prisma.content.create({
-        data: {
-          id: `${gymId}${programId}`, // Generate a unique ID
-          gymId,
-          programId,
-        },
-      })
-    }
+  for (const data of contentDate) {
+    await prisma.content.create({
+      data: {
+        ...data,
+        gymId: data.gymId,
+        programId: data.programId,
+      },
+    })
   }
+
+  // const gymData = await prisma.gym.findMany({
+  //   select: { id: true },
+  // })
+  // const gymIds = gymData.map((gym) => gym.id)
+
+  // const adachiData = await prisma.gym.findMany({
+  //   where: { cityCode: 13121 },
+  //   select: { id: true },
+  // })
+  // const adachiGymIds = adachiData.map((gym) => gym.id)
+
+  // const programIds = ['6S7SgrqsB1', 'BLowk6WTpy', 'Ldq0KV97nG', 'PRdwHBq2EE', '8Vum3MWtQB', 'MOK3pO2slu', 'Nh7Hj2wlzt']
+  // const adachiIds = [
+  //   'k3mxQIXH1k',
+  //   'tSLUXz0pW7',
+  //   'jxnSAj4LtO',
+  //   '25Cp3gx3My',
+  //   'RM58aLlKzy',
+  //   'u7D2UwixSx',
+  //   'NHv8GnvphZ',
+  //   'polLFyUjtb',
+  //   'G8FYg9OjlP',
+  //   'INrSQtyE5u',
+  //   'mAwPBfibnQ',
+  // ]
+
+  // for (const gymId of gymIds) {
+  //   for (const programId of programIds) {
+  //     await prisma.content.create({
+  //       data: {
+  //         id: `${gymId}${programId}`, // Generate a unique ID
+  //         gymId,
+  //         programId,
+  //       },
+  //     })
+  //   }
+  // }
 
   // // 南千住
   // await prisma.content.create({
@@ -256,9 +266,9 @@ async function updateUsers() {
 
 // Tips: ダミーデータをインサートする際は、動かしたい関数をmain関数内で実行する -> $ npx prisma db seed コマンドを実行することで main関数が実行される
 async function main() {
-  // await createUsers()
-  // await createGyms()
-  // await createPrograms()
+  await createUsers()
+  await createGyms()
+  await createPrograms()
   await createContents()
   // await createEntries()
   // await createMatches()
