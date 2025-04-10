@@ -7,7 +7,7 @@ import { UserIndexResponse, UserIndexSearchParams } from '@/types'
 import { convertCityCodeToName, convertPrefectureCodeToName, generateUserIndexQuery } from '@/utils'
 
 async function fetchUsers(searchParams: UserIndexSearchParams): Promise<UserIndexResponse[]> {
-  const query = generateUserIndexQuery(searchParams)
+  const query = generateUserIndexQuery({ ...searchParams, take: '2000' })
 
   const res = await fetch(`${process.env.API_URL}/users?${query}`, {
     cache: 'no-store',
@@ -20,11 +20,18 @@ async function UserIndexSection({ searchParams }: { searchParams: UserIndexSearc
   const { prefectureCode, cityCode, keyword } = searchParams
 
   const users = await fetchUsers(searchParams)
+  const userCount = users.length
 
   return (
     <section className="space-y-4">
       <>
-        <Heading tag="h2" text="メンバー一覧" subText="MeetRun's Members" noMargin />
+        <Heading
+          tag="h2"
+          text="メンバー一覧"
+          subText="MeetRun's Members"
+          description={<p className="text-sm text-stone-500">該当メンバー数：{userCount}名</p>}
+          noMargin
+        />
         {/* 絞り込み条件 */}
         <SearchTermTemplate>
           <>
