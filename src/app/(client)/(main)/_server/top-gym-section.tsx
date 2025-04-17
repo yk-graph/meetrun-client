@@ -28,7 +28,7 @@ async function TopGymSection() {
 
       {gymCounts && (
         <p className="absolute inset-0 m-auto h-fit w-fit top-40 sm:top-24 text-xl text-white font-hPro6">
-          全国{gymCounts}ヵ所でジムを展開中！
+          全国{gymCounts < 1000 ? '1000' : gymCounts}ヵ所でジムを展開中！
         </p>
       )}
 

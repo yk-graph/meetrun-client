@@ -66,7 +66,7 @@ export default async function UserDetailPage({ params }: Props) {
       {/* エントリーボタン */}
       {user.requireMatching && (
         <RunningMatchButton
-          text="この人と一緒に走る"
+          text="この人をランニングに誘う"
           isLogin={isLogin}
           userId={session?.user?.id}
           targetId={params.userId}
