@@ -1,4 +1,4 @@
-import { Age, Category, Gender, Job, PrismaClient, UserRole } from '@prisma/client'
+import { Age, Category, EntryStatus, Gender, Job, PrismaClient, UserRole } from '@prisma/client'
 
 import contentDate from './data/content.json'
 import gymData from './data/gym.json'
@@ -229,26 +229,27 @@ async function createContents() {
 }
 
 // 11. Entries
-// async function createEntries() {
-//   for (const data of entryData) {
-//     await prisma.entry.create({
-//       data: {
-//         ...data,
-//       },
-//     })
-//   }
-// }
+async function createEntries() {
+  for (const data of entryData) {
+    await prisma.entry.create({
+      data: {
+        ...data,
+        status: data.status as EntryStatus,
+      },
+    })
+  }
+}
 
 // 12. Mathes
-// async function createMatches() {
-//   for (const data of matchData) {
-//     await prisma.match.create({
-//       data: {
-//         ...data,
-//       },
-//     })
-//   }
-// }
+async function createMatches() {
+  for (const data of matchData) {
+    await prisma.match.create({
+      data: {
+        ...data,
+      },
+    })
+  }
+}
 
 async function updateUsers() {
   for (const data of userData) {
@@ -270,8 +271,8 @@ async function main() {
   await createGyms()
   await createPrograms()
   await createContents()
-  // await createEntries()
-  // await createMatches()
+  await createEntries()
+  await createMatches()
   // await updateUsers()
 }
 

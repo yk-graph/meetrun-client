@@ -82,6 +82,8 @@ async function main() {
   await fetchGymsData()
   await fetchProgramsData()
   await fetchContentsData()
+  await fetchEntriesData()
+  await fetchMatchesData()
 }
 
 main()

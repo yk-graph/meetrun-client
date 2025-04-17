@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "Xi5fdjjxNMMKitamura",
+    "userId": "Xi5fdjjxNM",
+    "targetId": "MKitamura",
+    "status": true,
+    "createdAt": "2025-04-16T05:48:47.533Z",
+    "updatedAt": "2025-04-16T05:56:06.239Z",
+    "matchedAt": null,
+    "blockedAt": null
+  },
+  {
+    "id": "MKitamuraYkGraph",
+    "userId": "MKitamura",
+    "targetId": "YkGraph",
+    "status": false,
+    "createdAt": "2025-04-16T20:43:40.050Z",
+    "updatedAt": "2025-04-16T20:43:40.050Z",
+    "matchedAt": null,
+    "blockedAt": null
+  }
+]
