@@ -68,7 +68,7 @@ export const EntryContentButton = ({ text, userId, content, className }: Props) 
       </div>
       <div
         className={cn(
-          'flex justify-center items-center h-8 bg-white text-xs font-hPro6 rounded-b-md sm:rounded-b-none sm:rounded-r-md px-4 sm:px-8 duration-300',
+          'flex justify-center items-center w-full h-8 bg-white text-xs font-hPro6 rounded-b-md sm:rounded-b-none sm:rounded-r-md px-4 sm:px-8 duration-300',
           isOverFV && 'bg-stone-900 text-white',
         )}
       >
